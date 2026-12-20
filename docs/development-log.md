@@ -213,3 +213,84 @@ heuristic. Quantum advantage has not been demonstrated.
 
 Develop QNOID Verify v0.1 to automate cryptographic
 experiment verification and detect modified evidence files.
+
+
+---
+
+## 20 December 2026 — QNOID Verify v0.1.0
+
+### Milestone: Automated experiment verification
+
+QNOID Verify v0.1.0 was developed and successfully tested
+against the original Experiment 004 evidence and a live
+local Parano1d node.
+
+### Application capabilities
+
+- SHA-256 experiment data verification
+- BLAKE3 NFT metadata verification
+- Certificate image integrity verification
+- Canonical NFT metadata validation
+- Portable blockchain receipt verification
+- Merkle proof validation
+- Canonical chain inclusion verification
+- Authenticated transaction and NFT identity verification
+- Automated tamper detection
+- JSON verification report generation
+
+### Software testing
+
+- Synthetic self-tests: 16/16 passed
+- Live verification checks: 15/15 passed
+- Original experiment result: VERIFIED
+
+### Tamper detection experiment
+
+A separate copy of Experiment 004 was deliberately modified.
+
+The original measurement counts were changed as follows:
+
+- Outcome 00: 412 to 413
+- Outcome 10: 85 to 84
+- Total measurements remained unchanged at 1,000.
+
+The original research data was preserved without modification.
+
+QNOID Verify successfully detected the altered data.
+
+Results:
+
+- Experiment SHA-256 verification: FAILED
+- Experiment fingerprint in NFT metadata: FAILED
+- Remaining 13 verification checks: PASSED
+- Overall verification result: FAILED (expected)
+
+This demonstrates that valid blockchain evidence cannot
+authenticate experiment data that has been altered after
+its cryptographic commitment.
+
+### Published development files
+
+- [QNOID Verify application](../qnoid_verify.py)
+- [Successful verification report](../experiment_004_verification_report.json)
+- [Tamper detection report](../experiment_004_tamper_test_report.json)
+
+### Security and limitations
+
+QNOID Verify operates without wallet keys, IBM credentials
+or blockchain transaction submission.
+
+Verification uses the local Parano1d node and requires
+no additional NOID fees.
+
+Version 0.1.0 is configured specifically for Experiment 004.
+It verifies data integrity and authenticated blockchain
+inclusion, not independent quantum hardware provenance.
+
+### Next development objectives
+
+- Support multiple experiments
+- Develop a standard QNOID evidence package
+- Automate generation of verification reports
+- Develop a graphical user interface
+- Prepare a reproducible demonstration
