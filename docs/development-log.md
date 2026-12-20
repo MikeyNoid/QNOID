@@ -109,3 +109,23 @@ completed successfully.
 
 Further validation across different processors and
 calibration cycles is required.
+
+
+### Experiment 006 — Cross-processor validation
+
+- Processor: IBM Kingston
+- Default qubits: 0, 1
+- SmartSelect qubits: 88, 89
+- Default matching rate: 98.1%
+- SmartSelect matching rate: 98.0%
+- Difference: -0.1 percentage points
+
+SmartSelect successfully adapted to a different quantum
+processor, although the selected pair did not outperform
+the default layout in this trial.
+
+The difference is small and consistent with normal
+sampling variation. Further testing is required.
+
+This demonstrates that calibration-aware selection does
+not guarantee improved experimental results.
