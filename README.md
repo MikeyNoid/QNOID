@@ -101,6 +101,57 @@ Early-stage experimental research.
 
 Blockchain integration, independent verification of quantum origin and commercial permissions remain under investigation. No quantum performance advantage is currently claimed.
 
+
+## Blockchain Integration
+
+QNOID has successfully demonstrated blockchain-backed
+integrity verification of quantum experiment data on the
+Parano1d mainnet.
+
+### First verified experiment commitment
+
+| Property | Result |
+|---|---|
+| Experiment | QNOID-004 |
+| Quantum processor | IBM Fez |
+| Default matching measurements | 68.1% |
+| SmartSelect matching measurements | 97.8% |
+| Blockchain | Parano1d |
+| Confirmation block | 413946 |
+| Verification | Passed |
+| Total network fees | 0.0188 NOID |
+
+![QNOID Experiment 004](experiment_004_certificate.png)
+
+### Verification architecture
+
+IBM Quantum Hardware
+→ Experiment Data
+→ SHA-256 Fingerprint
+→ NFT Metadata
+→ BLAKE3 Commitment
+→ Parano1d Blockchain Receipt
+
+The complete cryptographic linkage was successfully
+verified on 20 December 2026.
+
+This establishes data integrity, not independent
+authentication of quantum hardware provenance.
+
+### Evidence
+
+- [Original experiment](experiment_004.json)
+- [NFT metadata](experiment_004_metadata_original.json)
+- [Blockchain receipt](experiment_004_mint_receipt.hex)
+- [Development log](docs/development-log.md)
+
+### Upcoming: QNOID Verify
+
+A standalone verification application designed to automate
+experiment integrity checks, authenticated blockchain
+receipt verification and tamper detection.
+
+
 ## Founder
 
 MikeyNoid
