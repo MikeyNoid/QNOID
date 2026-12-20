@@ -13,7 +13,8 @@ QNOID is an experimental research and development project exploring the integrat
 - QNOID Optimise — Quantum-assisted optimisation.
 - QNOID Shield — Experimental quantum machine learning.
 - QNOID Compute — Future quantum computing services.
-
+- QNOID SmartSelect — Calibration-aware quantum hardware selection.
+  
 ## Development log
 
 ### 20 December 2026 — Project initiated
@@ -30,6 +31,58 @@ QNOID is an experimental research and development project exploring the integrat
 |---|---:|---:|---:|
 | Local simulation | 1000 | 494 | 506 |
 | IBM Fez | 1000 | 492 | 508 |
+
+
+## QNOID SmartSelect v0.1
+
+SmartSelect is an experimental calibration-aware qubit
+selection tool that analyses IBM Quantum hardware to
+identify promising physical qubit pairs.
+
+### Features
+
+- Automatic hardware calibration analysis.
+- Physical qubit ranking and selection.
+- Preview mode without submitting quantum jobs.
+- Automated comparison of default and selected circuits.
+- Experimental data storage in JSON format.
+- SHA-256 data integrity fingerprinting.
+
+### Initial hardware results
+
+| Test | Default matching rate | SmartSelect matching rate |
+|---|---:|---:|
+| Experiment 004 | 68.1% | 97.8% |
+| Experiment 005 | 71.3% | 98.8% |
+
+The automated validation achieved a 95.8% reduction
+in mismatched measurements on IBM Fez.
+
+These preliminary results require further validation
+across different processors and calibration cycles.
+
+### Usage
+
+Install the dependencies:
+
+    pip install qiskit qiskit-ibm-runtime
+
+Preview qubit selection:
+
+    python smartselect.py
+
+Execute a hardware experiment:
+
+    python smartselect.py --run
+
+An IBM Quantum account and API key are required.
+
+### Research documentation
+
+See the [development log](docs/development-log.md)
+for experimental results, methodology and limitations.
+
+
 
 ## Roadmap
 
