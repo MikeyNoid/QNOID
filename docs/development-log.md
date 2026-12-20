@@ -89,3 +89,23 @@ SHA-256 fingerprints were generated for each record.
 ### Development disclosure
 
 All work documented here was conducted before the January 2027 BEYONDQUANTUM hackathon build period.
+
+
+### Experiment 005 — SmartSelect v0.1 automated validation
+
+Successfully executed the standalone QNOID SmartSelect
+application using IBM Fez.
+
+- Default qubits: 0 and 1
+- Selected qubits: 58 and 71
+- Default matching rate: 71.3%
+- SmartSelect matching rate: 98.8%
+- Improvement: 27.5 percentage points
+- Relative mismatch reduction: 95.8%
+
+Automated hardware selection, circuit execution, result
+retrieval, JSON storage and SHA-256 fingerprinting all
+completed successfully.
+
+Further validation across different processors and
+calibration cycles is required.
