@@ -1,0 +1,99 @@
+{
+  "tool": "QNOID Verify",
+  "version": "0.1.0",
+  "verified_at_utc": "2026-12-20T22:51:31.803278+00:00",
+  "status": "FAILED",
+  "offline": false,
+  "expected": {
+    "data_sha256": "c954a33b950114e2c29d42cded1691be844a9822ce307c6854e6de0840ee529b",
+    "metadata_hash": "c9338118347438ede87acb102a35f7d865834a7767e0952d43216391b6438280",
+    "txid": "e1ab6215a6e7f4937fb243f1819a41d383ebbb1d245a3d365797998bd8551f3b",
+    "collection_id": "347f68bd9f404f32308cb32e78294f3c9a7913d54b6acc71a6efcb0f83f2fa98",
+    "serial": 1,
+    "block": 413946
+  },
+  "fingerprints": {
+    "experiment_sha256": "3a807809eaacfa444de520d9791423d378e16ad5e6ec7164d92c231c3e6dd988",
+    "metadata_blake3": "c9338118347438ede87acb102a35f7d865834a7767e0952d43216391b6438280",
+    "image_blake3": "66ef3a13230145df4940e3473eae8d80cd02c5eba9237d1b9ca4e00ccc275133",
+    "receipt_sha256": "2e256ea264e0d723b299f4d94c66c8d465f761400ee004fdab7e6b2634c5fe70"
+  },
+  "checks": [
+    {
+      "check": "Experiment SHA-256",
+      "status": "FAIL",
+      "detail": "3a807809eaacfa444de520d9791423d378e16ad5e6ec7164d92c231c3e6dd988"
+    },
+    {
+      "check": "Metadata BLAKE3 commitment",
+      "status": "PASS",
+      "detail": "c9338118347438ede87acb102a35f7d865834a7767e0952d43216391b6438280"
+    },
+    {
+      "check": "Canonical NFT metadata",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Experiment fingerprint in NFT description",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "check": "Certificate image BLAKE3",
+      "status": "PASS",
+      "detail": "66ef3a13230145df4940e3473eae8d80cd02c5eba9237d1b9ca4e00ccc275133"
+    },
+    {
+      "check": "Certificate image byte count",
+      "status": "PASS",
+      "detail": "228775"
+    },
+    {
+      "check": "Certificate PNG header dimensions",
+      "status": "PASS",
+      "detail": "(1400, 1400)"
+    },
+    {
+      "check": "Portable receipt encoding",
+      "status": "PASS",
+      "detail": "2428 bytes"
+    },
+    {
+      "check": "Receipt reports no error",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Merkle inclusion proof",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Canonical chain inclusion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Transaction confirmed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Authenticated transaction ID",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Authenticated confirmation height",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Authenticated NFT metadata / collection / serial",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "limitation": "Data integrity and local-node receipt verification only; not independent quantum provenance or scientific validation."
+}
