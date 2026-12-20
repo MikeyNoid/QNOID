@@ -145,12 +145,55 @@ authentication of quantum hardware provenance.
 - [Blockchain receipt](experiment_004_mint_receipt.hex)
 - [Development log](docs/development-log.md)
 
-### Upcoming: QNOID Verify
+## QNOID Verify v0.1.0
 
-A standalone verification application designed to automate
-experiment integrity checks, authenticated blockchain
-receipt verification and tamper detection.
+**Status: Operational**
 
+QNOID Verify is a standalone Python application that
+authenticates experiment data against cryptographic
+commitments and confirmed Parano1d blockchain receipts.
+
+### Validation results
+
+| Test | Result |
+|---|---|
+| Automated self-tests | 16/16 passed |
+| Live Experiment 004 verification | 15/15 passed |
+| Original experiment data | VERIFIED |
+| Deliberately modified experiment data | REJECTED |
+| Additional blockchain fees | 0 NOID |
+
+### Run the verifier
+
+Dependencies:
+
+- Python 3.10 or later
+- blake3==1.0.12
+- A synced local Parano1d node for blockchain verification
+
+Run the self-tests:
+
+```bash
+python qnoid_verify.py --self-test
+```
+
+Verify Experiment 004:
+
+```bash
+python qnoid_verify.py
+```
+
+### Verification evidence
+
+- [Source code](qnoid_verify.py)
+- [Successful verification report](experiment_004_verification_report.json)
+- [Tamper detection report](experiment_004_tamper_test_report.json)
+
+QNOID Verify v0.1.0 currently supports Experiment 004.
+The application verifies data integrity and blockchain
+inclusion without requiring wallet keys or submitting
+transactions. It does not independently authenticate
+quantum hardware provenance.
 
 ## Founder
 
