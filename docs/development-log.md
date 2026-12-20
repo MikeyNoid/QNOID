@@ -129,3 +129,87 @@ sampling variation. Further testing is required.
 
 This demonstrates that calibration-aware selection does
 not guarantee improved experimental results.
+
+
+---
+
+## 20 December 2026 — Parano1d Blockchain Integration
+
+### Milestone: Blockchain-backed experiment verification
+
+QNOID successfully established communication with a local
+Parano1d node and committed the fingerprint of a quantum
+computing experiment to the blockchain using a native NFT.
+
+### Experiment 004
+
+- Quantum processor: IBM Fez
+- Default qubits: 0, 1
+- SmartSelect qubits: 58, 71
+- Shots per circuit: 1,000
+- Default matching measurements: 68.1%
+- SmartSelect matching measurements: 97.8%
+- Improvement: 29.7 percentage points
+
+### Blockchain record
+
+- Network: Parano1d mainnet
+- NFT: QNOID Experiment 004
+- NFT serial: 1
+- Preparation block: 413941
+- Mint confirmation block: 413946
+- Total network fees: 0.018800 NOID
+
+Mint transaction ID:
+
+e1ab6215a6e7f4937fb243f1819a41d383ebbb1d245a3d365797998bd8551f3b
+
+Collection ID:
+
+347f68bd9f404f32308cb32e78294f3c9a7913d54b6acc71a6efcb0f83f2fa98
+
+### Cryptographic fingerprints
+
+Experiment SHA-256:
+
+c954a33b950114e2c29d42cded1691be844a9822ce307c6854e6de0840ee529b
+
+Parano1d metadata BLAKE3 commitment:
+
+c9338118347438ede87acb102a35f7d865834a7767e0952d43216391b6438280
+
+### Verification results
+
+- [x] Experiment SHA-256 matches the NFT metadata
+- [x] Calculated BLAKE3 metadata commitment matches
+- [x] Portable blockchain receipt exported
+- [x] Merkle proof valid
+- [x] Canonical blockchain inclusion verified
+- [x] Transaction confirmed
+- [x] NFT metadata, collection ID and serial authenticated
+- [x] Complete experiment-to-blockchain data linkage verified
+
+Verification was performed using the local Parano1d node
+and independently calculated cryptographic fingerprints.
+
+### Preserved evidence
+
+- [Experiment data](../experiment_004.json)
+- [Original NFT metadata](../experiment_004_metadata_original.json)
+- [Blockchain receipt](../experiment_004_mint_receipt.hex)
+- [Certificate image](../experiment_004_certificate.png)
+
+### Limitations
+
+The blockchain commitment verifies data integrity and
+inclusion in the canonical chain at the time of verification.
+It does not independently certify the quantum origin or
+scientific accuracy of the experiment.
+
+SmartSelect remains an experimental qubit-selection
+heuristic. Quantum advantage has not been demonstrated.
+
+### Next milestone
+
+Develop QNOID Verify v0.1 to automate cryptographic
+experiment verification and detect modified evidence files.
