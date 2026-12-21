@@ -1,4 +1,4 @@
-# QNOID Development Log
+﻿# QNOID Development Log
 
 ## 20 December 2026 — Day 1
 
@@ -91,7 +91,7 @@ SHA-256 fingerprints were generated for each record.
 All work documented here was conducted before the January 2027 BEYONDQUANTUM hackathon build period.
 
 
-### Experiment 005 — SmartSelect v0.1 automated validation
+### Legacy-005 — SmartSelect v0.1 automated validation
 
 Successfully executed the standalone QNOID SmartSelect
 application using IBM Fez.
@@ -111,7 +111,7 @@ Further validation across different processors and
 calibration cycles is required.
 
 
-### Experiment 006 — Cross-processor validation
+### Legacy-006 — Cross-processor validation
 
 - Processor: IBM Kingston
 - Default qubits: 0, 1
@@ -294,3 +294,227 @@ inclusion, not independent quantum hardware provenance.
 - Automate generation of verification reports
 - Develop a graphical user interface
 - Prepare a reproducible demonstration
+
+
+---
+
+## 21 December 2026 - Day 2
+
+### Experiment numbering clarification
+
+The earlier single-basis SmartSelect v0.1 trials are
+identified in this documentation as Legacy-005 and
+Legacy-006 to distinguish them from the controlled
+two-basis experimental series introduced today.
+
+Original evidence files and identifiers remain unchanged.
+
+### Existing evidence verification
+
+- QNOID Verify synthetic self-tests: 16/16 passed.
+- Offline verification checks: 8/8 passed.
+- Live Parano1d verification checks: 15/15 passed.
+- Deliberately modified Experiment 004 evidence rejected.
+- Existing experimental fingerprints confirmed.
+
+### SmartSelect v0.2
+
+Introduced a controlled experimental methodology using
+four physical qubit selection groups:
+
+- Best calibration-ranked pair.
+- Randomly selected comparison pair.
+- Default transpiler-selected pair.
+- Worst calibration-ranked pair.
+
+Each group was measured in the X and Z bases using
+1,000 shots per circuit.
+
+Each experiment therefore contains eight circuits and
+8,000 measurement outcomes.
+
+The primary measurement is the two-basis witness score:
+
+    S = <XX> + <ZZ>
+
+The theoretical maximum is 2. Under trusted local
+Pauli measurements, a score above 1 witnesses
+entanglement.
+
+Calibration rankings use a heuristic combining CZ gate
+and readout errors. These scores are not probabilities.
+
+### Experiment 005 - IBM Fez
+
+- Execution software: SmartSelect v0.2
+- IBM job ID: dckl9bm3bgfs73dqj2qg
+- Default qubits: 0, 1
+- Best qubits: 58, 71
+- Random qubits: 105, 117
+- Worst qubits: 72, 73
+- Total shots: 8,000
+
+The hardware job completed successfully, but automatic
+JSON result storage encountered a NumPy boolean
+serialisation error.
+
+The completed job was retrieved without submitting
+another hardware experiment.
+
+Raw measurements were preserved, fingerprinted and
+used to reconstruct the results.
+
+SmartSelect v0.2.1 corrected the serialisation issue.
+
+### SmartSelect v0.2.2
+
+Introduced configurable experiment identifiers,
+allowing subsequent experiments to generate separately
+named evidence packages.
+
+The original software versions were preserved.
+
+### Experiment 006 - IBM Fez replication
+
+- Software: SmartSelect v0.2.2
+- IBM job ID: dckltqhkg2os73emj2qg
+- Total shots: 8,000
+- Randomisation seed: 5005
+
+Repeated the controlled experiment using the same
+processor and reported calibration rankings.
+
+Automatic plan, job and results storage completed
+successfully, including SHA-256 fingerprints.
+
+### Experiment 007 - IBM Kingston
+
+- Software: SmartSelect v0.2.2
+- IBM job ID: dckm9ve3bgfs73dqki90
+- Default qubits: 0, 1
+- Best qubits: 148, 149
+- Random qubits: 21, 36
+- Worst qubits: 145, 146
+- Total shots: 8,000
+- Randomisation seed: 5005
+
+The controlled methodology was transferred to a
+second physical quantum processor.
+
+### Consolidated controlled experimental results
+
+| Metric | Exp. 005 | Exp. 006 | Exp. 007 |
+|---|---:|---:|---:|
+| Processor | Fez | Fez | Kingston |
+| SmartSelect | 1.936 | 1.924 | 1.970 |
+| Random | 1.888 | 1.862 | 1.942 |
+| Default | 1.766 | 1.756 | 1.930 |
+| Worst | 0.044 | 0.014 | -0.054 |
+| Relative improvement | 9.63% | 9.57% | 2.07% |
+| Shots | 8000 | 8000 | 8000 |
+
+- Total measurements: 24,000.
+- Physical quantum processors: 2.
+- Mean observed relative improvement: 7.09%.
+- Predicted calibration ranking reproduced: 3/3.
+- Highest observed witness score: 1.970 out of 2.
+
+The mean improvement is descriptive and unweighted.
+It is not an estimate of general hardware performance.
+
+### Confidence intervals
+
+| Experiment | SmartSelect | Default |
+|---|---|---|
+| 005 | [1.890515, 1.966224] | [1.691133, 1.827356] |
+| 006 | [1.875457, 1.957458] | [1.679394, 1.819192] |
+| 007 | [1.935011, 1.989052] | [1.882946, 1.961884] |
+
+Intervals combine exact 97.5% marginal binomial
+intervals for the two measurement bases, providing
+at least 95% joint coverage within each group under
+the stated sampling assumptions.
+
+These are group-level intervals, not direct
+confidence intervals for differences between groups.
+
+### QNOID Scientific Verifier v0.1.0
+
+Developed a standalone scientific verification tool:
+
+    qnoid_science_verify.py
+
+Capabilities:
+
+- SHA-256 results file integrity verification.
+- Raw bitstring and measurement count consistency.
+- Shot count validation.
+- Independent recalculation of correlations.
+- Witness score recalculation.
+- Exact confidence interval recalculation.
+- Entanglement witness classification checks.
+
+No IBM credentials, blockchain connection or
+additional quantum hardware execution are required.
+
+### Scientific verifier validation
+
+| Test | Result |
+|---|---|
+| Experiment 005 reconstructed evidence | PASS |
+| Experiment 006 original evidence | PASS |
+| Experiment 007 original evidence | PASS |
+| Tampered score with original fingerprint | REJECTED |
+| Tampered score with regenerated fingerprint | REJECTED |
+
+All five planned tests passed.
+
+The tampering tests changed the recorded SmartSelect
+score from 1.970 to 1.990 in a separate test copy.
+
+Original experimental evidence remained unchanged.
+
+### Evidence preservation
+
+All three controlled experiments and associated
+software were uploaded to the private GitHub repository.
+
+Downloaded repository archives were compared against
+local files using SHA-256.
+
+- Experiment 005 upload: 10/10 files matched.
+- Experiment 006 upload: 7/7 files matched.
+- Experiment 007 upload: 7/7 files matched.
+
+### Limitations
+
+- Findings remain preliminary.
+- Fez experiments used the same reported calibration.
+- Kingston superiority has not been statistically
+  established by the current analysis.
+- Earlier negative Kingston results remain preserved.
+- One random comparison pair per experiment is
+  insufficient to characterise random selection generally.
+- Witness score is not equivalent to quantum state fidelity.
+- Confidence intervals assume independent shots and
+  trusted local Pauli measurements.
+- The verifier cannot authenticate quantum hardware origin
+  or detect all internally consistent fabricated datasets.
+- Quantum computational advantage is not claimed.
+- Experiments 005-007 are not yet anchored on Parano1d.
+
+### Next development objectives
+
+- Conduct Experiment 008 using fresh calibration data.
+- Expand validation across processors and calibration cycles.
+- Preserve reproducible reconstruction and tampering tests.
+- Develop a standard multi-experiment evidence package.
+- Prepare a consolidated scientific research report.
+- Extend Parano1d blockchain verification to the new evidence.
+- Develop the QNOID dashboard and hackathon demonstration.
+
+### Development disclosure
+
+All work documented on 21 December 2026 was conducted
+before the January 2027 BEYONDQUANTUM hackathon build period.
+
