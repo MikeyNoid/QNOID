@@ -518,3 +518,221 @@ local files using SHA-256.
 All work documented on 21 December 2026 was conducted
 before the January 2027 BEYONDQUANTUM hackathon build period.
 
+
+## Day 2 continued - Phase 4 scientific verification
+
+Date: 21 December 2026
+
+### Automated baseline verification
+
+Developed a reproducible 16-case automated testing suite
+for Scientific Verifier v0.1.0.
+
+All 16 tests passed in three consecutive executions.
+
+The suite validates genuine experimental results,
+cryptographic integrity, scientific calculations,
+measurement consistency and rejection of manipulated data.
+
+The test suite, clean execution report and corresponding
+SHA-256 fingerprints were preserved on GitHub.
+
+### Scientific Verifier v0.2.0
+
+Developed an enhanced evidence bundle verifier covering:
+
+- Independent SHA-256 verification of plan, job and results.
+- Strict structural and numeric validation.
+- Cross-file consistency.
+- Calibration score validation.
+- Circuit methodology checks.
+- Independent scientific recalculation.
+
+Initial testing identified an incorrect assumption
+that every calibration entry represented a unique
+physical qubit pair.
+
+The recorded calibration contained 352 directional
+entries representing 176 unique physical pairs.
+
+The verifier correctly halted under its original rules,
+but those rules did not reflect the SmartSelect
+calibration representation.
+
+This was a verifier implementation flaw, not evidence
+of experimental data corruption.
+
+Version v0.2.0 was retained for development transparency.
+
+### Scientific Verifier v0.2.1
+
+Corrected calibration handling to reproduce the original
+SmartSelect physical-pair deduplication methodology.
+
+Added deterministic replay of best, worst and seeded
+random pair selection.
+
+Verified the recorded default pair against the plan.
+
+Experiments 006 and 007 passed enhanced verification,
+covering 16,000 measurements and 704 calibration entries.
+
+The default layout is not independently retranspiled.
+
+### Scientific Verifier v0.2.2
+
+Introduced unified standard and reconstruction modes.
+
+Reconstruction verification supports Experiment 005,
+whose original results serialization failed after
+successful quantum hardware execution.
+
+The enhanced verifier checks:
+
+- Original plan, job, results and recovered raw fingerprints.
+- Reconstruction source fingerprint commitments.
+- Reconstruction metadata and job consistency.
+- Raw circuit indices and recorded submission assignments.
+- Raw and reconstructed counts and bitstrings.
+- Recorded layouts and shot counts.
+- Independent scientific calculation consistency.
+
+All eight reconstructed circuits and 8,000 measurements
+from Experiment 005 passed verification.
+
+Standard mode regression tests for Experiments 006
+and 007 also passed.
+
+### Consolidated evidence verification
+
+| Experiment | Processor | Mode | Measurements | Result |
+|---|---|---|---:|---|
+| 005 | IBM Fez | Reconstruction | 8,000 | PASS |
+| 006 | IBM Fez | Standard | 8,000 | PASS |
+| 007 | IBM Kingston | Standard | 8,000 | PASS |
+| Total | Two processors | Both modes | 24,000 | PASS |
+
+Validated 1,056 recorded calibration entries and all
+12 recorded group selections across the three experiments.
+
+### Expanded automated adversarial testing
+
+Created tests/test_science_verify_v022.py.
+
+| Test category | Passed |
+|---|---:|
+| Genuine evidence acceptance | 3/3 |
+| Cryptographic integrity | 4/4 |
+| Cross-file consistency | 3/3 |
+| Calibration and selection methodology | 4/4 |
+| Circuit methodology | 3/3 |
+| Scientific consistency | 4/4 |
+| Reconstruction consistency | 6/6 |
+| Verification mode enforcement | 2/2 |
+| Total | 29/29 |
+
+The suite includes 26 invalid evidence scenarios.
+
+Selected tampering tests regenerate SHA-256 fingerprints
+to exercise deeper internal consistency checks rather
+than relying exclusively on fingerprint mismatches.
+
+All manipulated evidence is generated in temporary
+directories.
+
+Both executions confirmed that the original experimental
+evidence and verifier remained unchanged.
+
+| Execution | Tests passed | Duration |
+|---|---:|---:|
+| First | 29/29 | 72.756 seconds |
+| Second | 29/29 | 72.776 seconds |
+
+The second execution returned exit code 0.
+
+The original 16-case suite and expanded 29-case suite
+provide 45 passing test cases across two verifier versions,
+with some overlapping coverage.
+
+### Software and report fingerprints
+
+Scientific Verifier v0.2.0:
+
+    305cb005eba13fe2cb128a0d9ad4a89c1bbaac8433240593264a7bb3fb3eeeb1
+
+Scientific Verifier v0.2.1:
+
+    20c07a12f9df307b08b4cf71ed08b55ed793c5072bd0fdddeb33a66b701214b1
+
+Scientific Verifier v0.2.2:
+
+    8bd4bfc390ebff4bc5ecd601e6ecaed602ada52c398cd0f0744fe26d49f6d619
+
+Expanded automated test suite:
+
+    b201912bdf9b609983cfc65d62b96f4a2ef3f78b84adb655e736dd234cffbf70
+
+Recorded test report:
+
+    7fa3d3155652f10e42a301ff82d7d1d1ac48f40d65a1dbff689d28f5e2a16be4
+
+### GitHub preservation
+
+All three enhanced verifier versions, the expanded test
+suite, execution report and associated fingerprints were
+uploaded to the private QNOID repository.
+
+A fresh repository archive was downloaded at 19:55:21
+on 21 December 2026.
+
+Repository verification confirmed:
+
+- All 10 newly uploaded files matched local originals.
+- All five associated SHA-256 fingerprints were valid.
+- All four testing files were correctly placed.
+- No misplaced root duplicates were present.
+- Total repository file count: 57.
+
+### Phase 4 limitations
+
+Scientific Verifier v0.2.2 establishes local evidence
+integrity and internal consistency.
+
+It does not establish independently authenticated quantum
+hardware provenance, full circuit equivalence, independent
+default transpilation or resistance to all internally
+consistent fabricated evidence.
+
+The automated testing suites are not a comprehensive
+security audit.
+
+The controlled experimental findings remain preliminary.
+
+Experiments 005-007 have not yet been anchored on Parano1d.
+
+### Phase 4 technical milestone
+
+The planned unified scientific verification and automated
+testing implementation has been completed.
+
+Final documentation preservation remains the closing
+administrative milestone.
+
+### Phase 5 planned objectives
+
+- Experiment 008 using fresh calibration data.
+- Additional quantum processor comparisons.
+- Broader calibration-cycle validation.
+- Expanded random selection controls.
+- More rigorous comparative statistical analysis.
+- Consolidated scientific research report.
+
+Subsequent phases will extend blockchain evidence
+integration and develop a user-friendly QNOID dashboard.
+
+### Development disclosure
+
+All work recorded in this section was conducted on
+21 December 2026, before the January 2027 BEYONDQUANTUM
+hackathon build period.
+
