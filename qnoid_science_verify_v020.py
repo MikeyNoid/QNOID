@@ -1,0 +1,432 @@
+﻿"""QNOID Scientific Evidence Verifier v0.2.0."""
+
+import argparse
+import hashlib
+import json
+import math
+import re
+from collections import Counter
+from pathlib import Path
+from scipy.stats import binomtest
+
+VERSION = "0.2.0"
+GROUPS = {"best", "random", "default", "worst"}
+BASES = {"X", "Z"}
+OUTCOMES = {"00", "01", "10", "11"}
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        check(key not in result, f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
+def load_verified(path):
+    raw = path.read_bytes()
+    fingerprint = path.with_suffix(".sha256")
+    expected = fingerprint.read_text(
+        encoding="utf-8-sig"
+    ).split()[0].lower()
+
+    check(
+        re.fullmatch(r"[0-9a-f]{64}", expected) is not None,
+        f"Invalid fingerprint: {path.name}"
+    )
+
+    actual = hashlib.sha256(raw).hexdigest()
+    check(actual == expected, f"SHA-256 mismatch: {path.name}")
+
+    data = json.loads(
+        raw.decode("utf-8-sig"),
+        object_pairs_hook=unique_keys,
+        parse_constant=reject_constant
+    )
+
+    check(type(data) is dict, "Expected JSON object")
+    print(f"SHA-256 PASS: {path.name}")
+    return data
+
+
+def integer(value, name, minimum=0):
+    check(
+        type(value) is int and value >= minimum,
+        f"Invalid integer: {name}"
+    )
+    return value
+
+
+def number(value, name):
+    check(
+        type(value) in (int, float) and math.isfinite(value),
+        f"Invalid number: {name}"
+    )
+    return value
+
+
+def close(actual, expected, name):
+    number(expected, name)
+    check(
+        math.isclose(
+            actual, expected,
+            rel_tol=0.0, abs_tol=1e-10
+        ),
+        f"{name} mismatch"
+    )
+
+
+def pair(value):
+    check(
+        type(value) is list and len(value) == 2,
+        "Invalid qubit pair"
+    )
+    for q in value:
+        integer(q, "qubit")
+    check(value[0] != value[1], "Repeated qubit")
+    return tuple(sorted(value))
+
+
+def calibration(row):
+    p = pair(row["pair"])
+    cz = number(row["cz_error"], "CZ error")
+    readout = row["readout_errors"]
+
+    check(
+        type(readout) is list and len(readout) == 2,
+        "Invalid readout errors"
+    )
+
+    errors = [cz] + [
+        number(v, "readout error") for v in readout
+    ]
+
+    check(
+        all(0 <= v <= 1 for v in errors),
+        "Calibration error outside valid range"
+    )
+
+    score = sum(errors)
+    close(score, row["score"], "Calibration score")
+    return p, score
+
+
+def verify_methodology(plan):
+    rows = plan["eligible_calibrations"]
+    check(type(rows) is list and rows, "Missing calibrations")
+
+    ranked = {}
+    scores = {}
+
+    for row in rows:
+        p, score = calibration(row)
+        check(p not in ranked, "Duplicate calibration pair")
+        ranked[p] = row
+        scores[p] = score
+
+    groups = plan["groups"]
+    check(set(groups) == GROUPS, "Invalid plan groups")
+
+    selected = {}
+
+    for group in GROUPS:
+        row = groups[group]
+        p, score = calibration(row)
+
+        check(p in ranked, "Selected pair not eligible")
+        check(row == ranked[p], "Selected calibration mismatch")
+
+        selected[group] = p
+
+    check(
+        len(set(selected.values())) == 4,
+        "Selection groups are not distinct"
+    )
+
+    alternatives = [
+        score for p, score in scores.items()
+        if p != selected["default"]
+    ]
+
+    close(
+        scores[selected["best"]],
+        min(alternatives),
+        "Best selection score"
+    )
+
+    close(
+        scores[selected["worst"]],
+        max(alternatives),
+        "Worst selection score"
+    )
+
+    order = plan["submission_order"]
+
+    check(
+        type(order) is list and len(order) == 8,
+        "Invalid circuit count"
+    )
+
+    seen = set()
+
+    for circuit in order:
+        group = circuit["group"]
+        basis = circuit["basis"]
+
+        check(group in GROUPS, "Invalid circuit group")
+        check(basis in BASES, "Invalid circuit basis")
+        check((group, basis) not in seen, "Duplicate circuit")
+
+        seen.add((group, basis))
+
+        layout = pair(circuit["layout"])
+
+        check(
+            layout == selected[group],
+            "Circuit layout mismatch"
+        )
+
+        gates = circuit["gates"]
+        check(type(gates) is list and gates, "Missing gates")
+
+        measured = []
+        cz_count = 0
+
+        for gate in gates:
+            name = gate["gate"]
+            qubits = gate["qubits"]
+            params = gate["params"]
+
+            check(
+                name in {"rz", "sx", "cz", "measure"},
+                "Unexpected gate"
+            )
+
+            check(
+                type(qubits) is list and qubits,
+                "Invalid gate qubits"
+            )
+
+            for q in qubits:
+                integer(q, "gate qubit")
+                check(q in layout, "Gate outside layout")
+
+            check(type(params) is list, "Invalid gate parameters")
+
+            if name == "cz":
+                check(pair(qubits) == layout, "Invalid CZ pair")
+                cz_count += 1
+            else:
+                check(len(qubits) == 1, "Invalid gate arity")
+
+            if name == "rz":
+                check(
+                    len(params) == 1
+                    and type(params[0]) is str
+                    and math.isfinite(float(params[0])),
+                    "Invalid rotation parameter"
+                )
+            else:
+                check(not params, "Unexpected gate parameters")
+
+            if name == "measure":
+                measured.extend(qubits)
+
+        check(cz_count == 1, "Incorrect CZ gate count")
+        check(sorted(measured) == list(layout),
+              "Incorrect measured qubits")
+
+    check(
+        seen == {(g, b) for g in GROUPS for b in BASES},
+        "Incomplete circuit coverage"
+    )
+
+    print(f"Calibration entries verified: {len(rows)}")
+    print("Methodology consistency: PASS")
+
+
+def verify_science(results, shots):
+    measurements = results["measurements"]
+    summary = results["summary"]
+
+    check(set(measurements) == GROUPS,
+          "Unexpected measurement groups")
+    check(set(summary) == GROUPS,
+          "Unexpected summary groups")
+
+    total = 0
+
+    for group in ["best", "random", "default", "worst"]:
+        score = lower = upper = 0.0
+
+        check(set(measurements[group]) == BASES,
+              "Unexpected measurement bases")
+
+        for basis in ["X", "Z"]:
+            m = measurements[group][basis]
+            counts = m["counts"]
+            bits = m["bitstrings"]
+
+            check(type(counts) is dict, "Invalid counts")
+            check(set(counts) <= OUTCOMES,
+                  "Invalid measurement outcomes")
+
+            for value in counts.values():
+                integer(value, "measurement count")
+
+            check(type(bits) is list, "Invalid bitstrings")
+
+            check(
+                all(type(b) is str and b in OUTCOMES for b in bits),
+                "Invalid raw bitstring"
+            )
+
+            check(Counter(bits) == counts,
+                  "Bitstring/count mismatch")
+
+            n = sum(counts.values())
+
+            check(n == shots and len(bits) == n,
+                  "Incorrect shot count")
+
+            check(integer(m["shots"], "recorded shots", 1) == n,
+                  "Recorded shot count mismatch")
+
+            matching = counts.get("00", 0) + counts.get("11", 0)
+            rate = matching / n
+            correlation = 2 * rate - 1
+
+            ci = binomtest(matching, n).proportion_ci(
+                confidence_level=0.975,
+                method="exact"
+            )
+
+            lo = 2 * ci.low - 1
+            hi = 2 * ci.high - 1
+
+            close(rate, m["matching_rate"], "Matching rate")
+            close(correlation, m["correlation"], "Correlation")
+
+            interval = m["correlation_interval"]
+
+            check(
+                type(interval) is list and len(interval) == 2,
+                "Invalid correlation interval"
+            )
+
+            close(lo, interval[0], "Correlation lower bound")
+            close(hi, interval[1], "Correlation upper bound")
+
+            score += correlation
+            lower += lo
+            upper += hi
+            total += n
+
+            print(f"{group:8} {basis}: {n} shots PASS")
+
+        saved = summary[group]
+
+        close(score, saved["score"], "Score")
+        close(lower, saved["lower_bound"], "Lower confidence bound")
+        close(upper, saved["upper_bound"], "Upper confidence bound")
+
+        witness = saved["witness_positive"]
+
+        check(type(witness) is bool,
+              "Invalid witness classification type")
+        check(witness == (lower > 1),
+              "Witness classification mismatch")
+
+        print(f"{group:8} SCORE={score:.3f} PASS")
+
+    check(total == 8 * shots, "Total shot count mismatch")
+
+    print(f"Total measurements verified: {total}")
+    print("Scientific consistency: PASS")
+
+
+def verify(plan_path, job_path, results_path):
+    print(f"QNOID Scientific Verifier v{VERSION}")
+
+    plan = load_verified(plan_path)
+    job = load_verified(job_path)
+    results = load_verified(results_path)
+
+    print("Cryptographic integrity: PASS")
+
+    check(plan["version"] == "0.2.2",
+          "Unsupported experimental software version")
+
+    check(
+        type(plan["experiment"]) is str
+        and re.fullmatch(r"[0-9]{3}", plan["experiment"])
+        and 1 <= int(plan["experiment"]) <= 999,
+        "Invalid experiment identifier"
+    )
+
+    integer(plan["seed"], "seed")
+    shots = integer(plan["shots_per_circuit"], "shots", 1)
+
+    check(
+        type(plan["backend"]) is str and plan["backend"].strip(),
+        "Invalid backend"
+    )
+
+    print("Core structural validation: PASS")
+
+    check(
+        json.dumps(plan, sort_keys=True)
+        == json.dumps(results["plan"], sort_keys=True),
+        "Embedded plan mismatch"
+    )
+
+    check(
+        type(job["job_id"]) is str and job["job_id"].strip(),
+        "Invalid job identifier"
+    )
+
+    check(job["job_id"] == results["job_id"],
+          "Job ID mismatch")
+
+    check(job["plan"] == plan_path.name,
+          "Job plan filename mismatch")
+
+    print("Cross-file consistency: PASS")
+    print("Experiment:", plan["experiment"])
+    print("Backend:", plan["backend"])
+    print("Job ID:", job["job_id"])
+
+    verify_methodology(plan)
+    verify_science(results, shots)
+
+    print()
+    print("ALL EVIDENCE BUNDLE CHECKS PASSED")
+    print("Scope: local integrity and internal consistency.")
+    print("Independent quantum provenance is not established.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description=f"QNOID Scientific Verifier v{VERSION}"
+    )
+
+    parser.add_argument("--plan", required=True, type=Path)
+    parser.add_argument("--job", required=True, type=Path)
+    parser.add_argument("--results", required=True, type=Path)
+
+    args = parser.parse_args()
+
+    try:
+        verify(args.plan, args.job, args.results)
+    except Exception as exc:
+        print("VERIFICATION FAILED:", exc)
+        raise SystemExit(1)
