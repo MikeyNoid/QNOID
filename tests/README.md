@@ -115,3 +115,67 @@ to all internally consistent fabricated evidence.
 The testing suites do not constitute a comprehensive
 security audit.
 
+---
+
+## Scientific Verifier v0.3.0
+
+### Reproducible integration and adversarial testing
+
+Files:
+
+- [Synthetic integration script](test_synthetic_integration_v030.py)
+- [Adversarial test script](test_adversarial_v030.py)
+- [Execution report](science_verify_test_report_v030.txt)
+
+Each file has an accompanying SHA-256 fingerprint.
+
+From the project root, run:
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_synthetic_integration_v030.py
+```
+
+The script prints a SYNTHETIC FOLDER path.
+Pass that exact path to the adversarial script:
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_adversarial_v030.py "SYNTHETIC_FOLDER_PATH"
+```
+
+Replace SYNTHETIC_FOLDER_PATH with the actual path
+printed by the first script.
+
+The integration script uses recorded Experiment 008
+calibration information as a fixture and generates
+explicitly labelled artificial measurement data.
+
+No IBM hardware execution or API credentials are required.
+
+### Recorded results
+
+- Synthetic integration: PASS.
+- Synthetic measurements verified: 16,000.
+- Group selection replay: 8/8.
+- Submission order replay: PASS.
+- Random comparison statistics: 11/11.
+- Adversarial test cases: 19/19.
+- Protected files unchanged: 10/10.
+- Overall reproducibility: PASS.
+
+Cumulative scientific verifier testing:
+
+| Version | Test cases passed |
+|---|---:|
+| v0.1.0 | 16/16 |
+| v0.2.2 | 29/29 |
+| v0.3.0 | 19/19 |
+| Total | 64/64 |
+
+These totals include overlapping test coverage.
+They do not represent 64 distinct attack techniques.
+
+SmartSelect producer self-tests are counted separately.
+
+Testing demonstrates detection of the specific
+manipulations exercised, not comprehensive security
+assurance or independent quantum provenance.
