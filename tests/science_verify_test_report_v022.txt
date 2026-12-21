@@ -1,0 +1,45 @@
+QNOID Scientific Verifier v0.2.2
+Automated Evidence Bundle Test Report
+UTC: 2026-12-21T19:47:03.068834+00:00
+Python: 3.14.11 (tags/v3.14.11:28de0e3, Dec  8 2026, 12:52:58) [MSC v.1944 64 bit (AMD64)]
+Verifier SHA-256: 8bd4bfc390ebff4bc5ecd601e6ecaed602ada52c398cd0f0744fe26d49f6d619
+Test suite SHA-256: b201912bdf9b609983cfc65d62b96f4a2ef3f78b84adb655e736dd234cffbf70
+
+test_01_valid_005 (__main__.EvidenceBundleTests.test_01_valid_005) ... ok
+test_02_valid_006 (__main__.EvidenceBundleTests.test_02_valid_006) ... ok
+test_03_valid_007 (__main__.EvidenceBundleTests.test_03_valid_007) ... ok
+test_04_plan_hash (__main__.EvidenceBundleTests.test_04_plan_hash) ... ok
+test_05_job_hash (__main__.EvidenceBundleTests.test_05_job_hash) ... ok
+test_06_results_hash (__main__.EvidenceBundleTests.test_06_results_hash) ... ok
+test_07_raw_hash (__main__.EvidenceBundleTests.test_07_raw_hash) ... ok
+test_08_job_id (__main__.EvidenceBundleTests.test_08_job_id) ... ok
+test_09_embedded_plan (__main__.EvidenceBundleTests.test_09_embedded_plan) ... ok
+test_10_plan_filename (__main__.EvidenceBundleTests.test_10_plan_filename) ... ok
+test_11_calibration_score (__main__.EvidenceBundleTests.test_11_calibration_score) ... ok
+test_12_best_selection (__main__.EvidenceBundleTests.test_12_best_selection) ... ok
+test_13_worst_selection (__main__.EvidenceBundleTests.test_13_worst_selection) ... ok
+test_14_random_selection (__main__.EvidenceBundleTests.test_14_random_selection) ... ok
+test_15_invalid_layout (__main__.EvidenceBundleTests.test_15_invalid_layout) ... ok
+test_16_invalid_gate (__main__.EvidenceBundleTests.test_16_invalid_gate) ... ok
+test_17_duplicate_assignment (__main__.EvidenceBundleTests.test_17_duplicate_assignment) ... ok
+test_18_counts (__main__.EvidenceBundleTests.test_18_counts) ... ok
+test_19_bitstrings (__main__.EvidenceBundleTests.test_19_bitstrings) ... ok
+test_20_witness_score (__main__.EvidenceBundleTests.test_20_witness_score) ... ok
+test_21_confidence_interval (__main__.EvidenceBundleTests.test_21_confidence_interval) ... ok
+test_22_source_fingerprint (__main__.EvidenceBundleTests.test_22_source_fingerprint) ... ok
+test_23_reconstruction_job_id (__main__.EvidenceBundleTests.test_23_reconstruction_job_id) ... ok
+test_24_circuit_index (__main__.EvidenceBundleTests.test_24_circuit_index) ... ok
+test_25_raw_counts (__main__.EvidenceBundleTests.test_25_raw_counts) ... ok
+test_26_raw_bitstrings (__main__.EvidenceBundleTests.test_26_raw_bitstrings) ... ok
+test_27_reconstruction_layout (__main__.EvidenceBundleTests.test_27_reconstruction_layout) ... ok
+test_28_missing_raw (__main__.EvidenceBundleTests.test_28_missing_raw) ... ok
+test_29_inappropriate_raw (__main__.EvidenceBundleTests.test_29_inappropriate_raw) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 72.776s
+
+OK
+
+Original evidence and verifier preserved: PASS
+
+Test suite exit code: 0
