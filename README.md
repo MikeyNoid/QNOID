@@ -510,4 +510,107 @@ The research and software documented through
 
 MikeyNoid
 
+---
 
+## Phase 5 research update - 21 December 2026
+
+### Expanded controlled quantum experiments
+
+SmartSelect v0.3.0 extends calibration-aware physical
+qubit selection to multiple randomly selected control
+pairs, sampled without replacement.
+
+The scientific verifier v0.3.0 independently recalculates
+comparison statistics and verifies deterministic random
+selection and circuit submission order.
+
+| Experiment | Backend | Default | SmartSelect | Relative improvement |
+|---|---|---:|---:|---:|
+| 005 | IBM Fez | 1.766 | 1.936 | 9.63% |
+| 006 | IBM Fez | 1.756 | 1.924 | 9.57% |
+| 007 | IBM Kingston | 1.930 | 1.970 | 2.07% |
+| 008 | IBM Kingston | 1.916 | 1.944 | 1.46% |
+| 009 | IBM Kingston | 1.874 | 1.940 | 3.52% |
+
+Cumulative controlled research:
+
+- Five controlled experiments on two IBM quantum processors.
+- 48 circuits and 48,000 genuine quantum measurements.
+- SmartSelect achieved the highest observed witness score
+  in all five experiments.
+- Unweighted mean relative improvement over the recorded
+  default configuration: approximately 5.25%.
+- 64/64 scientific verifier test cases passed across
+  versions, including overlapping test coverage.
+
+### Experiment 008
+
+- Backend: ibm_kingston
+- Job ID: dckp4dhkg2os73emn4h0
+- Default pair: [0, 1]
+- SmartSelect pair: [88, 89]
+- Random pair: [74, 75]
+- Worst-ranked pair: [145, 146]
+- Witness scores: default 1.916, best 1.944,
+  random 1.920, worst -0.032.
+- Eight circuits and 8,000 measurements.
+- Evidence verification passed.
+
+### Experiment 009
+
+- Backend: ibm_kingston
+- Job ID: dckphjss3rfc73bcl510
+- Default pair: [0, 1]
+- SmartSelect pair: [88, 89]
+- Random pairs: [74, 75], [3, 16], [4, 5],
+  [110, 111], [153, 154].
+- Worst-ranked pair: [145, 146]
+- Sixteen circuits and 16,000 measurements.
+- Default witness score: 1.874.
+- SmartSelect witness score: 1.940.
+- Random witness scores: 1.860, 1.896, 1.920,
+  1.902 and 1.906.
+- Random mean: 1.8968.
+- Random median: 1.902.
+- Random sample standard deviation: approximately 0.02239.
+- SmartSelect exceeded all five observed random scores.
+- Relative improvement over random mean: approximately 2.28%.
+- All evidence bundle verification checks passed.
+
+### Current software and testing
+
+- [SmartSelect v0.3.0](smartselect_v030.py)
+- [Scientific Verifier v0.3.0](qnoid_science_verify_v030.py)
+- [Reproducible testing documentation](tests/README.md)
+- [v0.3.0 test report](tests/science_verify_test_report_v030.txt)
+
+### Scientific limitations
+
+The measured quantity is the two-basis witness
+S = <XX> + <ZZ>, with ideal value 2 and separable
+bound 1 under trusted local Pauli measurements.
+
+Witness scores are not direct state fidelity measurements.
+Reported relative improvements are descriptive comparisons
+against the specific recorded default configuration.
+
+Experiments were performed on two processors on one day.
+Experiments 005 and 006 share calibration conditions,
+as do Experiments 008 and 009. These are not five
+independent calibration cycles.
+
+Experiment 009 confidence intervals overlap between
+SmartSelect and the default and random controls.
+Direct confidence intervals for between-group differences
+and broader comparative validation remain future work.
+
+Cryptographic and scientific verification establishes
+local evidence integrity and internal consistency.
+It does not independently authenticate quantum hardware
+provenance or establish universal scientific superiority.
+
+Experiments 005-009 have not yet been anchored to
+Parano1d. Unified blockchain evidence integration
+is planned for Phase 6.
+
+Phase 5 remains in progress.
