@@ -365,11 +365,135 @@ verification but have not yet been anchored on Parano1d.
   and inclusion, not scientific correctness.
 - Quantum computational advantage is not claimed.
 
+## Unified Scientific Verifier v0.2.2
+
+Phase 4 introduces a unified evidence bundle verifier:
+
+[qnoid_science_verify_v022.py](qnoid_science_verify_v022.py)
+
+The verifier supports both original experimental results
+and reconstructed experimental evidence.
+
+### Verification capabilities
+
+- SHA-256 integrity checks across evidence files.
+- Structural validation and strict numeric checks.
+- Cross-file plan and job consistency.
+- Calibration score recalculation.
+- Deterministic best, worst and seeded random selection replay.
+- Physical qubit pair deduplication.
+- Circuit layout, gate and assignment consistency checks.
+- Raw measurement and bitstring consistency.
+- Independent correlation and witness score recalculation.
+- Exact confidence interval recalculation.
+- Reconstruction source fingerprint validation.
+- Raw-to-reconstructed measurement consistency.
+
+### Standard verification
+
+From the repository root, using an environment with
+the required Python dependencies installed:
+
+```powershell
+python qnoid_science_verify_v022.py `
+    --plan experiment_007_plan_20261221T174218577103Z.json `
+    --job experiment_007_job_20261221T174218577103Z.json `
+    --results experiment_007_results_20261221T174218577103Z.json
+```
+
+### Reconstruction verification
+
+```powershell
+python qnoid_science_verify_v022.py `
+    --plan experiment_005_plan_20261221T163244584214Z.json `
+    --job experiment_005_job_20261221T163244584214Z.json `
+    --results experiment_005_reconstructed_results.json `
+    --raw experiment_005_recovered_raw.json
+```
+
+All corresponding SHA-256 files must be present.
+
+Verification requires no IBM API key, additional quantum
+hardware execution, wallet credentials or blockchain
+connection.
+
+### Verified experimental evidence
+
+| Experiment | Processor | Mode | Measurements | Result |
+|---|---|---|---:|---|
+| 005 | IBM Fez | Reconstruction | 8,000 | PASS |
+| 006 | IBM Fez | Standard | 8,000 | PASS |
+| 007 | IBM Kingston | Standard | 8,000 | PASS |
+| Total | Two processors | Both modes | 24,000 | PASS |
+
+The verifier validated 1,056 recorded calibration entries
+and reproduced all 12 recorded group selections across
+the three experiments. Default layouts are checked against
+the recorded plan rather than independently retranspiled.
+
+### Automated adversarial testing
+
+| Test category | Passed |
+|---|---:|
+| Genuine evidence acceptance | 3/3 |
+| Cryptographic integrity | 4/4 |
+| Cross-file consistency | 3/3 |
+| Calibration and selection methodology | 4/4 |
+| Circuit methodology | 3/3 |
+| Scientific consistency | 4/4 |
+| Reconstruction consistency | 6/6 |
+| Verification mode enforcement | 2/2 |
+| Total | 29/29 |
+
+All 29 tests passed in two consecutive executions:
+
+- First execution: 72.756 seconds.
+- Second execution: 72.776 seconds.
+- Second execution exit code: 0.
+- Original evidence and verifier preserved in both runs.
+
+The earlier v0.1.0 test suite passed all 16 tests
+in three consecutive executions.
+
+Across both verifier versions, 45 test cases have
+passed, with some overlapping test coverage.
+
+### Testing resources
+
+- [Testing instructions](tests/README.md)
+- [Expanded automated test suite](tests/test_science_verify_v022.py)
+- [Recorded test report](tests/science_verify_test_report_v022.txt)
+- [Test report fingerprint](tests/science_verify_test_report_v022.sha256)
+- [Unified verifier fingerprint](qnoid_science_verify_v022.sha256)
+
+Earlier verifier versions are retained for transparent
+development history. Version v0.2.2 is the recommended
+version for controlled Experiments 005-007.
+
+### Verification scope and limitations
+
+The verifier establishes local cryptographic integrity
+and internal evidence consistency.
+
+It does not independently authenticate quantum hardware
+origin, establish full circuit equivalence, reproduce
+default transpilation or detect all internally consistent
+fabricated evidence.
+
+Automated tests establish resistance to the specific
+manipulations tested and do not constitute a comprehensive
+security audit.
+
+Experiments 005-007 have not yet been anchored on Parano1d.
+
 ## Next development milestones
 
+- [x] Unified scientific evidence bundle verifier.
+- [x] Standard and reconstruction verification.
+- [x] Expanded 29-case adversarial testing suite.
 - [ ] Experiment 008 using fresh calibration data.
 - [ ] Broader cross-processor validation.
-- [ ] Reproducible automated scientific verifier tests.
+- [x] Reproducible automated scientific verifier tests.
 - [ ] Standard multi-experiment evidence packages.
 - [ ] Consolidated scientific research report.
 - [ ] Blockchain anchoring of controlled experiments.
@@ -385,4 +509,5 @@ The research and software documented through
 ## Founder
 
 MikeyNoid
+
 
