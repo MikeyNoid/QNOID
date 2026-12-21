@@ -1,0 +1,147 @@
+QNOID SCIENTIFIC VERIFIER v0.3.0
+REPRODUCIBLE SYNTHETIC AND ADVERSARIAL TEST REPORT
+UTC: 2026-12-21T21:31:57.412295+00:00
+Python: 3.14.11 (tags/v3.14.11:28de0e3, Dec  8 2026, 12:52:58) [MSC v.1944 64 bit (AMD64)]
+Scope: Synthetic testing only. No IBM hardware execution.
+
+
+=== SYNTHETIC INTEGRATION ===
+QNOID Scientific Verifier v0.3.0
+SHA-256 PASS: synthetic_plan.json
+SHA-256 PASS: synthetic_job.json
+SHA-256 PASS: synthetic_results.json
+Cryptographic integrity: PASS
+Verification mode: STANDARD
+Core structural validation: PASS
+Cross-file consistency: PASS
+Experiment: 999
+Backend: SYNTHETIC_TEST_ONLY
+Job ID: SYNTHETIC-NOT-AN-IBM-JOB
+Selection replay PASS: default [0, 1]
+Selection replay PASS: best [88, 89]
+Selection replay PASS: random_01 [74, 75]
+Selection replay PASS: random_02 [3, 16]
+Selection replay PASS: random_03 [4, 5]
+Selection replay PASS: random_04 [110, 111]
+Selection replay PASS: random_05 [153, 154]
+Selection replay PASS: worst [145, 146]
+Unique physical pairs: 176
+Random candidates: 173
+Selection replay: 8/8 PASS
+Submission order replay: PASS
+Calibration entries verified: 352
+Methodology consistency: PASS
+default  X: 1000 shots PASS
+default  Z: 1000 shots PASS
+default  SCORE=1.800 PASS
+best     X: 1000 shots PASS
+best     Z: 1000 shots PASS
+best     SCORE=1.920 PASS
+random_01 X: 1000 shots PASS
+random_01 Z: 1000 shots PASS
+random_01 SCORE=1.840 PASS
+random_02 X: 1000 shots PASS
+random_02 Z: 1000 shots PASS
+random_02 SCORE=1.760 PASS
+random_03 X: 1000 shots PASS
+random_03 Z: 1000 shots PASS
+random_03 SCORE=1.920 PASS
+random_04 X: 1000 shots PASS
+random_04 Z: 1000 shots PASS
+random_04 SCORE=1.880 PASS
+random_05 X: 1000 shots PASS
+random_05 Z: 1000 shots PASS
+random_05 SCORE=1.960 PASS
+worst    X: 1000 shots PASS
+worst    Z: 1000 shots PASS
+worst    SCORE=0.000 PASS
+Random statistic PASS: count
+Random statistic PASS: mean
+Random statistic PASS: median
+Random statistic PASS: minimum
+Random statistic PASS: maximum
+Random statistic PASS: sample_stddev
+Random statistic PASS: best_minus_random_mean
+Random statistic PASS: best_minus_random_median
+Random statistic PASS: random_pairs_outperformed
+Random statistic PASS: random_pairs_tied
+Random statistic PASS: random_pairs_outperforming_best
+Random comparison statistics: PASS
+Total measurements verified: 16000
+Scientific consistency: PASS
+
+ALL EVIDENCE BUNDLE CHECKS PASSED
+Scope: local integrity and internal consistency.
+Independent quantum provenance is not established.
+Saved: C:\Users\Owner\AppData\Local\Temp\QNOID-v030-synthetic-v_svpqbb\synthetic_plan.json
+Saved: C:\Users\Owner\AppData\Local\Temp\QNOID-v030-synthetic-v_svpqbb\synthetic_job.json
+Saved: C:\Users\Owner\AppData\Local\Temp\QNOID-v030-synthetic-v_svpqbb\synthetic_results.json
+
+=== SYNTHETIC RANDOM COMPARISON ===
+{
+  "count": 5,
+  "mean": 1.8719999999999999,
+  "median": 1.88,
+  "minimum": 1.7599999999999998,
+  "maximum": 1.96,
+  "sample_stddev": 0.07694153624668544,
+  "best_minus_random_mean": 0.04800000000000004,
+  "best_minus_random_median": 0.040000000000000036,
+  "random_pairs_outperformed": 3,
+  "random_pairs_tied": 1,
+  "random_pairs_outperforming_best": 1
+}
+
+=== INDEPENDENT VERIFICATION ===
+
+SYNTHETIC FOLDER: C:\Users\Owner\AppData\Local\Temp\QNOID-v030-synthetic-v_svpqbb
+VERIFIER EXIT CODE: 0
+SYNTHETIC INTEGRATION PASS: True
+
+EXIT CODE: 0
+
+=== ADVERSARIAL TESTING ===
+01. PASS - Valid control
+02. PASS - Fingerprint tampering
+03. PASS - Random selection swap
+04. PASS - Duplicate random pair
+05. PASS - Submission order alteration
+06. PASS - Missing circuit
+07. PASS - Random group count alteration
+08. PASS - Random seed alteration
+09. PASS - Unsupported sampling algorithm
+10. PASS - Raw measurement alteration
+11. PASS - Random witness score alteration
+12. PASS - Random mean alteration
+13. PASS - Random median alteration
+14. PASS - Standard deviation alteration
+15. PASS - Win count alteration
+16. PASS - Tie count alteration
+17. PASS - Loss count alteration
+18. PASS - Missing statistic
+19. PASS - Job ID alteration
+
+TESTS PASSED: 19/19
+ORIGINAL SYNTHETIC EVIDENCE UNCHANGED: True
+ADVERSARIAL TESTING PASS: True
+
+EXIT CODE: 0
+
+=== FINAL VALIDATION SUMMARY ===
+SYNTHETIC INTEGRATION PASS: True
+ADVERSARIAL TESTING PASS: True
+PROTECTED FILES UNCHANGED: True
+PROTECTED FILE COUNT: 10
+OVERALL REPRODUCIBILITY PASS: True
+
+PROTECTED FILE SHA-256 FINGERPRINTS:
+e3fda77488367e76bad36b9072bcb42284074c9e08c3780db1680293edca49cb  smartselect_v030.py
+56ec36315bfaf0ab7691c521c636d77e5d05fed899e27563377fc8196f894aa4  qnoid_science_verify_v030.py
+19014a5d955a31a3299a591c59a7ed82bc5b93f671a236bc70b781230eddeec1  experiment_009_job_20261221T212325500377Z.json
+8c61c024cec0c781c11695535b8389d5fc784ce560142b27ebc5de5a4033b658  experiment_009_job_20261221T212325500377Z.sha256
+92a8b9e51f5598a4bbb4b7663359da6467e54cb6ba042ca0d50bf2caa034eb12  experiment_009_plan_20261221T212325500377Z.json
+5a215d4c92793e2a7613f122b408d884f5cf325edcaf10c1a6a7f3fee12e3a2b  experiment_009_plan_20261221T212325500377Z.sha256
+fd1e49d44dc5712b0a77b0614646f9370b129dce7f7550adb4c09f0b0bcb017d  experiment_009_results_20261221T212325500377Z.json
+fb922762b69db19bfd6dcfd50201911764f08c9ed4369d626146955b75f7a89a  experiment_009_results_20261221T212325500377Z.sha256
+f380f5a597e3ace3bf8aa633de0cfd685c1a06d888139bb2da7b3438d7136ac7  tests\test_synthetic_integration_v030.py
+77a850bd6a0d441c5064e850bf0df05caaf3208ab59bcee00a1796635f11ece4  tests\test_adversarial_v030.py
