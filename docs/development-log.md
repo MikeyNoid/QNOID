@@ -736,3 +736,111 @@ All work recorded in this section was conducted on
 21 December 2026, before the January 2027 BEYONDQUANTUM
 hackathon build period.
 
+---
+
+## 2026-12-21 - Phase 5 expanded research and preservation
+
+### Experiment 008
+
+Executed SmartSelect v0.2.2 on IBM Kingston following
+a refreshed calibration retrieval.
+
+Job: dckp4dhkg2os73emn4h0
+
+Eight circuits, 8,000 measurements. SmartSelect achieved
+1.944 versus default 1.916 and random control 1.920.
+Worst-ranked control scored -0.032.
+
+Relative improvement over default: approximately 1.46%.
+
+Scientific verification passed. Six evidence files
+were uploaded and their GitHub copies verified.
+
+### SmartSelect and Scientific Verifier v0.3.0
+
+Implemented multiple random controls, deterministic
+sampling without replacement, submission order replay,
+and independent recalculation of descriptive statistics.
+
+SmartSelect self-tests: 13/13 passed.
+
+Scientific Verifier v0.3.0 passed backwards compatibility
+checks against Experiments 005-008.
+
+### Experiment 009
+
+Executed on IBM Kingston using seed 5005, five random
+control pairs and 1,000 shots per circuit.
+
+Job: dckphjss3rfc73bcl510
+
+Sixteen circuits and 16,000 measurements.
+
+SmartSelect: 1.940
+Default: 1.874
+Random mean: 1.8968
+Random median: 1.902
+Worst-ranked control: 0.018
+
+SmartSelect exceeded all five observed random controls.
+Relative improvements were approximately 3.52% over
+default and 2.28% over random mean.
+
+Verified 352 calibration entries, 176 unique physical
+pairs, 173 random candidates, eight group selections,
+submission order and all 11 random comparison statistics.
+
+The default pair is recorded rather than independently
+reproduced through fresh transpilation.
+
+### Reproducible software testing
+
+Preserved standalone synthetic integration and
+adversarial testing scripts.
+
+Verified 16,000 synthetic measurements separately
+from genuine hardware measurements.
+
+All 19 adversarial test cases passed: one valid
+control and 18 deliberately corrupted evidence bundles.
+
+All ten protected files remained unchanged.
+Overall reproducibility validation passed.
+
+The permanent report and both testing scripts were
+preserved with SHA-256 fingerprints.
+
+### GitHub preservation milestone
+
+Uploaded eight core software and evidence files
+and six testing files.
+
+Verified the downloaded repository against the
+previous backup and new local files:
+
+- 14/14 new files matched.
+- 63/63 previous files remained unchanged.
+- 6/6 new SHA-256 sidecars verified.
+- 77 repository files present.
+- No unexpected additions, removals or modifications.
+
+Verified backup: QNOID-main (12).zip
+
+SHA-256:
+71f709c515b2ca4fb9f85e950c198df4e93f1fe902c793f362880ed3df62b78f
+
+### Outstanding work
+
+Phase 5 remains open pending broader scientific
+validation, comparative statistical analysis and
+consolidated reporting.
+
+Experiments 008 and 009 share calibration conditions.
+Observed score differences are descriptive and should
+not be presented as established general superiority.
+
+Review local filesystem details in test reports before
+public release. Preserve pre-hackathon development
+history and confirm competition eligibility rules.
+
+Unified blockchain anchoring remains planned for Phase 6.
