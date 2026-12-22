@@ -534,3 +534,45 @@ with its adjacent SHA-256 sidecar.
 
 Its statistical reproduction uses the existing measurements
 rather than submitting a new quantum hardware experiment.
+
+
+## Experiment 011 - Historical reproducibility closeout
+
+Preserved test:
+
+`test_experiment_011_reproducibility_original.py`
+
+Fingerprint sidecar:
+
+`test_experiment_011_reproducibility_original.sha256`
+
+Original source SHA-256:
+
+`4f1ab664e5f2eacf10c7ec0b09d24f99db2215eb0065c01ad92c4aaa3618e7cc`
+
+The preserved test is historical and must not be assumed
+to run directly against a later repository revision.
+
+The successful Step 142E.6C.2 execution reconstructed
+155 historical files from trusted archives 18 and 19.
+Only the outer working-directory safeguard was adapted
+in memory. The nested statistical analysis retained its
+original isolation procedure.
+
+The test reproduced all sixteen circuits, 16,000 recorded
+measurements, eight group scores, sixteen numerical
+cross-checks and both statistical decisions.
+
+All sixteen non-timestamp report fields matched exactly.
+The timestamp-normalised report matched the original
+bytes and SHA-256 fingerprint.
+
+All 159 live protected files remained unchanged.
+Both trusted archives remained unchanged.
+Temporary directories were removed and both execution
+exit codes were zero.
+
+This test verifies computational reproducibility under
+the preserved analysis methodology and software versions.
+It does not establish independent quantum hardware
+replication or scientific validity beyond its stated scope.

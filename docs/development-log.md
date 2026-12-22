@@ -1327,3 +1327,71 @@ The historical statistical report and Experiment 010 report
 remain unchanged. Unified blockchain anchoring remains Phase 6.
 
 The original eight-phase roadmap remains unchanged.
+
+
+## Experiment 011 - Historical reproducibility closeout
+
+Date: 2026-12-22 UTC.
+
+The original Step 142D.4 reproducibility test was initially
+executed successfully but was omitted from the first
+Experiment 011 GitHub evidence release.
+
+The original test was subsequently recovered from PowerShell
+history, preserved as a 484-line Python source file and
+fingerprinted without changing its statistical logic.
+
+An attempted execution against the updated repository
+encountered a historical document compatibility mismatch.
+Investigation confirmed that the three affected documents
+contained legitimate append-only updates.
+
+Step 142E.6C.2 reconstructed the historical environment
+using 143 files from trusted archive 18 and twelve original
+Experiment 011 evidence files from trusted archive 19.
+
+The outer working-directory safeguard was adapted in memory.
+The original test functions remained unchanged (2/2).
+The nested analysis independently applied its original
+working-directory adaptation, retaining all four statistical
+functions unchanged (4/4).
+
+Historical execution results:
+
+- Trusted archives verified: 2/2.
+- Historical snapshot files verified: 155/155.
+- Historical summary checks: 21/21.
+- Recorded measurements reproduced: 16,000.
+- Measurement circuits reproduced: 16/16.
+- Group scores and variances reproduced: 8/8 each.
+- Numerical cross-checks: 16/16.
+- Statistical decisions reproduced: 2/2.
+- Exact non-timestamp report fields: 16/16.
+- Timestamp-normalised report byte match: PASS.
+- Historical snapshot unchanged: 155/155.
+- Live protected files unchanged: 159/159.
+- Trusted archives unchanged: 2/2.
+- Temporary directories removed successfully.
+- New permanent files created during reproduction: zero.
+- New quantum hardware jobs submitted: zero.
+- Historical subprocess and outer Python exit codes: zero.
+
+The reproduced report creation timestamp was
+2026-12-22T21:56:29.906571+00:00.
+
+Its raw SHA-256 was:
+
+`68fcb30d825091f55281fd83c9acffb82cfdbb13ab2458e0c8a85cc1d86bd62f`
+
+Its timestamp-normalised SHA-256 matched the original:
+
+`8c8da0beeac3ee38e3ac27b33c1174c9b4ab907bdeb515c9a6563eeeb78fa2e4`
+
+The original test, statistical analysis source, reports and
+hardware evidence remain unchanged.
+
+This is a documented computational reproduction, not
+independent hardware replication or third-party certification.
+
+Supplementary GitHub release and final repository
+synchronisation remain pending at this checkpoint.

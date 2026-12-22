@@ -1080,3 +1080,37 @@ Experiment 011 blockchain anchoring remains pending Phase 6.
 
 The original eight-phase roadmap remains unchanged.
 This research was conducted before the hackathon build period.
+
+
+## Experiment 011 - Historical reproducibility closeout
+
+The original Experiment 011 reproducibility test has been
+preserved at:
+
+`tests/test_experiment_011_reproducibility_original.py`
+
+Its SHA-256 fingerprint is:
+
+`4f1ab664e5f2eacf10c7ec0b09d24f99db2215eb0065c01ad92c4aaa3618e7cc`
+
+A subsequent isolated historical execution reproduced all
+16,000 recorded measurements, eight group scores, sixteen
+numerical cross-checks and both pre-specified statistical
+decisions.
+
+All sixteen non-timestamp statistical report fields matched
+exactly. After normalising the report creation timestamp,
+the reproduced report matched the original byte-for-byte.
+
+The original report SHA-256 remains:
+
+`8c8da0beeac3ee38e3ac27b33c1174c9b4ab907bdeb515c9a6563eeeb78fa2e4`
+
+This demonstrates computational reproducibility from preserved
+evidence, not a new hardware replication, independent
+third-party validation or authenticated quantum provenance.
+
+The historical execution required an isolated reconstruction
+of the earlier repository and an in-memory working-directory
+adaptation. The preserved source and original evidence
+were not modified.
