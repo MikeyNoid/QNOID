@@ -179,3 +179,87 @@ SmartSelect producer self-tests are counted separately.
 Testing demonstrates detection of the specific
 manipulations exercised, not comprehensive security
 assurance or independent quantum provenance.
+
+
+## Statistical validation v0.1.0
+
+Added 22 December 2026.
+
+### Independent numerical validation
+
+- [Test source](test_statistics_independent_v010.py)
+- [Source fingerprint](test_statistics_independent_v010.sha256)
+
+This fixed regression test independently reconstructs
+group statistics from recorded measurement bitstrings.
+
+Verified:
+
+- 16 experimental evidence fingerprints.
+- Statistical software and scientific verifier fingerprints.
+- 24 group calculations.
+- 15 statistical comparisons.
+- 105 numerical comparison checks.
+- Both Holm correction families.
+
+### Adversarial statistical testing
+
+- [Test source](test_statistics_adversarial_v010.py)
+- [Source fingerprint](test_statistics_adversarial_v010.sha256)
+
+All 14 cases passed:
+
+1. Valid control.
+2. Report fingerprint tampering.
+3. Incorrect witness score.
+4. Incorrect sampling variance.
+5. Incorrect difference.
+6. Incorrect standard error.
+7. Incorrect z-statistic.
+8. Incorrect p-value.
+9. Incorrect lower confidence bound.
+10. Incorrect upper confidence bound.
+11. Incorrect Holm correction.
+12. Incorrect random mean comparison.
+13. Incorrect evidence fingerprint.
+14. Incorrect software fingerprint.
+
+The tests use temporary copies and, where appropriate,
+update the expected report fingerprint to exercise
+deeper mathematical validation.
+
+### Reproduce both tests
+
+Run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_statistics_independent_v010.py
+.\.venv\Scripts\python.exe .\tests\test_statistics_adversarial_v010.py
+```
+
+### Preserved results
+
+- [Permanent testing report](statistics_test_report_v010.txt)
+- [Report fingerprint](statistics_test_report_v010.sha256)
+
+Both saved programs passed on repeat execution.
+All 48 protected files remained unchanged.
+
+Cumulative scientific verifier and statistical adversarial
+test cases passed: 78/78 across software versions.
+
+This count includes overlapping cases and excludes
+producer self-tests and individual numerical checks.
+
+### Testing limitations
+
+The independent validator is a fixed regression test
+for the preserved statistical report, not a general-purpose
+statistical report validator.
+
+The adversarial suite is not exhaustive. Report completeness,
+duplicate comparison entries and aggregate summary
+manipulation require additional validation.
+
+These tests do not establish statistical assumptions,
+independent IBM provenance or comprehensive security.
