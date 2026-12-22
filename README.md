@@ -949,3 +949,41 @@ This work was completed before the January 2027 hackathon
 build period and is disclosed as pre-existing development.
 The original eight-phase roadmap is unchanged.
 Phase 5 remains in progress.
+
+
+### Experiment 010: Protocol compliance verification
+
+The preserved Experiment 010 protocol was checked against
+the executed plan, embedded results plan, hardware job
+record, raw measurements and statistical report.
+
+All eight experimental groups matched the recorded
+calibration preview, including their physical qubit pairs
+and calibration ranking scores. All 16 circuits and
+16,000 measurements satisfied the checked protocol
+requirements.
+
+Both planned statistical comparisons retained support
+under the pre-specified Holm-adjusted decision rules.
+
+The original compliance verification source is preserved
+in `tests/test_experiment_010_protocol_compliance_original.py`
+with its SHA-256 sidecar.
+
+The preserved standalone test executed successfully.
+A separate output-validation wrapper initially rejected
+a legitimate repeated summary marker. Its validation
+scope was corrected to the final summary section without
+changing the original scientific test or experimental
+evidence. All 12 expected summary markers subsequently
+passed, and all 143 protected local files remained
+unchanged during the corrected execution.
+
+These checks establish local protocol consistency and
+computational repeatability. They do not independently
+authenticate IBM provenance, protocol creation time,
+complete processor calibration stability or the absence
+of undisclosed hardware jobs.
+
+Experiment 010 blockchain anchoring remains pending
+under the original unified blockchain integration roadmap.

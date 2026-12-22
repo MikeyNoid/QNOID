@@ -428,3 +428,47 @@ or Parano1d transactions.
 
 The existing historical Experiments 005-009 statistical
 verification suite remains unchanged.
+
+
+### Experiment 010 original protocol compliance test
+
+Preserved source:
+
+`tests/test_experiment_010_protocol_compliance_original.py`
+
+SHA-256:
+
+8f4186284299508b32b2462f58e62e1918419192e4d05aea53fe15e341f44aae
+
+Run from the original QNOID repository root using
+the existing Python virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -B .\tests\test_experiment_010_protocol_compliance_original.py
+```
+
+The test checks pinned evidence fingerprints,
+experimental parameters, calibration preview group
+consistency, circuit coverage, raw measurements,
+statistical methodology, recorded chronology and
+protected input integrity.
+
+Validated standalone results:
+
+- Protected inputs: 8/8.
+- Calibration groups: 8/8.
+- Circuits: 16/16.
+- Measurements: 16,000/16,000.
+- Planned statistical comparisons: 2/2.
+- Standalone exit code: 0.
+
+An initial outer wrapper marker-validation error was
+corrected without modifying this original test.
+The corrected wrapper verified all 12 expected final
+summary markers and all 143 protected repository files.
+
+This original test is machine-specific and requires
+the preserved Experiment 010 evidence and software.
+Cross-platform portability has not been established.
+
+No IBM hardware submission is required.

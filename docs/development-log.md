@@ -1127,3 +1127,66 @@ is unchanged.
 
 This checkpoint records development before the
 January 2027 hackathon build period.
+
+
+### 2026-12-22: Experiment 010 protocol compliance closeout
+
+Checkpoints 141E.5A through 141E.5D.2:
+
+- Inspected the complete pre-execution protocol and
+  executed evidence structures.
+- Verified eight protected input fingerprints.
+- Confirmed all eight recorded calibration group pairs
+  and ranking scores matched the executed plan.
+- Confirmed exact coverage of 16 circuits and 16,000
+  measurements, including raw bitstring/count consistency.
+- Confirmed both planned statistical comparisons and
+  their pre-specified decision rules.
+- Confirmed the recorded local chronology.
+- Preserved all eight original protocol limitations.
+- Preserved the original compliance verification source
+  from PowerShell history entry 226.
+- Validated the preserved source syntax and SHA-256
+  fingerprint.
+- Executed the preserved standalone compliance source.
+
+The standalone scientific test returned exit code 0.
+However, the initial outer verification wrapper returned
+exit code 1 because it incorrectly required a calibration
+summary marker to occur only once throughout the output.
+
+The repeated marker was legitimate. The wrapper was
+recovered from PowerShell history entry 243 and corrected
+in memory by restricting marker uniqueness checks to
+the final summary section.
+
+Original wrapper SHA-256:
+
+f019b35e155d9c6483e83135e84f8dd2fca8cf6c44206077f574426cc07c6a39
+
+Corrected wrapper SHA-256:
+
+9f67d1f05df56ed3e528bf4d502ed898974412590080477fb0ae26428a23ec17
+
+Exactly one targeted source replacement was applied.
+Unrelated wrapper source and strict marker validation
+were preserved. All 12 final summary markers passed.
+
+All 143 protected repository files remained unchanged.
+The verified GitHub archive remained unchanged.
+Both the standalone test and corrected wrapper returned
+exit code 0. No additional hardware jobs were submitted
+by these verification procedures.
+
+The correction was applied in memory; the outer wrapper
+is not included as a standalone repository artifact.
+
+The original compliance source and its sidecar are
+prepared for the next GitHub checkpoint.
+
+Local protocol compliance is not independent
+preregistration or authentication of IBM provenance.
+
+The historical Experiments 005-009 statistical report
+remains unchanged. The original eight-phase roadmap
+remains unchanged, with Phase 5 in progress.
