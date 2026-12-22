@@ -844,3 +844,79 @@ public release. Preserve pre-hackathon development
 history and confirm competition eligibility rules.
 
 Unified blockchain anchoring remains planned for Phase 6.
+
+
+## 22 December 2026 - Phase 5 statistical development
+
+### Step 139: comparative statistical analysis
+
+Completed statistical analysis of Experiments 005-009
+using previously preserved hardware measurements.
+
+Development activities:
+
+- Reverified five experimental evidence bundles.
+- Recalculated 24 witness scores and sampling variances.
+- Implemented 15 comparative statistical tests.
+- Applied separate Holm multiple-comparison corrections.
+- Preserved the original statistical prototype.
+- Created QNOID Statistical Analysis v0.1.0.
+- Generated a structured statistical report.
+- Independently reproduced calculations from bitstrings.
+- Verified 105 numerical comparison fields.
+- Completed 14 adversarial test cases successfully.
+- Reproduced both saved statistical testing programs.
+- Preserved a permanent testing report.
+- Confirmed all 48 protected files remained unchanged.
+- Created six SHA-256 fingerprint sidecars.
+- Uploaded and verified all 12 new repository files.
+
+### Findings
+
+Four of five default comparisons and three of ten
+exploratory random comparisons remained significant
+after their respective Holm corrections.
+
+All five selected-pair versus default differences were
+positive in the observed data.
+
+Mean relative default improvement was approximately 5.25%.
+
+Experiment 008 remained statistically inconclusive.
+
+### Preservation checkpoint
+
+QNOID-main (14).zip:
+
+- Repository files: 89.
+- Previous files unchanged: 77/77.
+- New files verified: 12/12.
+- New fingerprint sidecars verified: 6/6.
+- Archive size: 392404 bytes.
+- Archive SHA-256:
+  2a2694337daec057eb403c1cbc4be8f709322db3d95eacb12e1394eb54917fd4
+
+This checkpoint precedes the associated documentation update.
+
+### Scientific safeguards
+
+The analysis is retrospective and uses approximate
+normal tests with unadjusted comparative confidence
+intervals and separate Holm correction families.
+
+Independent numerical reproduction is not independent
+scientific replication or authentication of hardware origin.
+
+Hardware drift, shared calibration conditions and
+measurement dependence remain limitations.
+
+Statistical report completeness, duplicate entries and
+aggregate summary manipulation require further checks.
+
+No additional IBM hardware jobs were submitted.
+
+The original eight-phase roadmap remains unchanged.
+Phase 5 remains in progress.
+
+This work is pre-hackathon development and must be
+disclosed appropriately when assessing submission eligibility.
