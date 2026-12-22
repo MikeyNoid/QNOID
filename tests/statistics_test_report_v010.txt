@@ -1,0 +1,66 @@
+QNOID STATISTICAL VALIDATION TEST REPORT
+Version: 0.1.0
+UTC: 2026-12-22T03:38:46.714103+00:00
+Python: 3.14.11 (tags/v3.14.11:28de0e3, Dec  8 2026, 12:52:58) [MSC v.1944 64 bit (AMD64)]
+
+SOURCE SHA256 FINGERPRINTS
+qnoid_statistics_prototype.py: 94a8e9e6b809a680b9f6e1a5d236bb2081d2fe5a686ce440f4a966334acd09a9
+qnoid_statistics_v010.py: b3f400093169f276d5648dec54ef2475d7d8627f2241ab11ddac3a2a82b61c09
+qnoid_statistical_report_v010.json: 11d61a5ac7690b5fb836223d1fcba78f40f71088bd907acf92062c2348046904
+tests/test_statistics_independent_v010.py: d3fa02b46515068934e794f7ef8334d9c4c5ca253af7f0d4724466b5c57c7d5d
+tests/test_statistics_adversarial_v010.py: 8ac493badb44640bdf99f297a9c11ad6b25b42d6f3c4d05a6fbf9340d74e2faf
+
+=== INDEPENDENT STATISTICAL VALIDATION ===
+REPORT FINGERPRINT: PASS
+EVIDENCE FINGERPRINTS VERIFIED: 16
+SOFTWARE FINGERPRINTS: PASS
+INDEPENDENT GROUP CALCULATIONS: 24
+INDEPENDENT FAMILY VALIDATION: PASS default_comparisons
+INDEPENDENT FAMILY VALIDATION: PASS exploratory_random_comparisons
+
+=== INDEPENDENT STATISTICAL VALIDATION ===
+GROUP CALCULATIONS VERIFIED: 24
+COMPARISONS VERIFIED: 15
+COMPARISON NUMERIC CHECKS: 105
+REPORT UNCHANGED: True
+INDEPENDENT STATISTICAL VALIDATION PASS: True
+EXIT CODE: 0
+TEST PROGRAM PASS: True
+
+=== STATISTICAL ADVERSARIAL TESTING ===
+01. Valid control: PASS
+02. Fingerprint tampering: PASS
+03. Witness score: PASS
+04. Sampling variance: PASS
+05. Incorrect difference: PASS
+06. Incorrect se: PASS
+07. Incorrect z: PASS
+08. Incorrect p: PASS
+09. Incorrect lower: PASS
+10. Incorrect upper: PASS
+11. Holm correction: PASS
+12. Random mean comparison: PASS
+13. Evidence fingerprint: PASS
+14. Software fingerprint: PASS
+
+=== STATISTICAL ADVERSARIAL TEST SUMMARY ===
+TEST CASES: 14
+TESTS PASSED: 14
+TESTS FAILED: 0
+PROTECTED FILES UNCHANGED: 20/20
+STATISTICAL ADVERSARIAL TEST PASS: True
+EXIT CODE: 0
+TEST PROGRAM PASS: True
+
+=== REPRODUCIBILITY SUMMARY ===
+TEST PROGRAMS PASSED: 2/2
+PROTECTED FILES UNCHANGED: 48/48
+STATISTICAL REPRODUCIBILITY PASS: True
+
+LIMITATIONS
+Tests validate selected numerical and integrity behaviours.
+Adversarial cases are not exhaustive.
+Report completeness and aggregate summaries require further checks.
+Statistical assumptions are not independently established.
+Analysis is retrospective.
+Local verification does not authenticate IBM provenance.
