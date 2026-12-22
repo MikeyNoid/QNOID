@@ -614,3 +614,115 @@ Parano1d. Unified blockchain evidence integration
 is planned for Phase 6.
 
 Phase 5 remains in progress.
+
+
+## Phase 5 update: comparative statistical analysis
+
+Development date: 22 December 2026 (UTC).
+
+QNOID Statistical Analysis v0.1.0 provides a reproducible
+comparative analysis of SmartSelect Experiments 005-009.
+
+### Research scope
+
+- Five controlled hardware experiments.
+- IBM Quantum processors: ibm_fez and ibm_kingston.
+- 48 circuits and 48,000 recorded quantum measurements.
+- 24 independently recalculated group witness scores.
+- 15 comparative statistical tests.
+- Mean relative improvement over the tested default layout:
+  5.25% (equally weighted across experiments).
+- Selected pairs achieved higher observed witness scores
+  than the default layout in all five experiments.
+
+### Default-layout comparisons
+
+| Experiment | Best minus default | 95% CI | Holm-adjusted p | Significant |
+|---|---:|---:|---:|---|
+| 005 | +0.170 | [0.1234, 0.2166] | 4.40752e-12 | Yes |
+| 006 | +0.168 | [0.1197, 0.2163] | 3.7964e-11 | Yes |
+| 007 | +0.040 | [0.0125, 0.0675] | 0.00880234 | Yes |
+| 008 | +0.028 | [-0.0045, 0.0605] | 0.0913335 | No |
+| 009 | +0.066 | [0.0287, 0.1033] | 0.00156045 | Yes |
+
+Four of five default comparisons remain statistically
+significant at alpha = 0.05 after Holm correction.
+Experiment 008 is directionally positive but statistically
+inconclusive under this analysis.
+
+Three of ten exploratory random comparisons remain
+significant after their separate Holm correction.
+
+### Statistical methodology
+
+The analysis uses two-sided approximate normal tests
+for differences in witness scores, with sampling
+variances calculated from binary measurement outcomes.
+
+Holm corrections are applied separately to the five
+default comparisons and ten exploratory random comparisons.
+
+Reported comparative confidence intervals are unadjusted
+95% normal intervals.
+
+The analysis is retrospective and was not preregistered.
+
+### Reproduce the analysis
+
+From the repository root, using the configured Python
+environment:
+
+```powershell
+.\.venv\Scripts\python.exe .\qnoid_statistics_v010.py
+```
+
+To generate a new structured report without overwriting
+the preserved original:
+
+```powershell
+.\.venv\Scripts\python.exe .\qnoid_statistics_v010.py --output reproduced_statistics.json
+```
+
+### Statistical software and evidence
+
+- [Statistical analysis software](qnoid_statistics_v010.py)
+- [Original statistical prototype](qnoid_statistics_prototype.py)
+- [Structured statistical report](qnoid_statistical_report_v010.json)
+- [Report fingerprint](qnoid_statistical_report_v010.sha256)
+- [Independent validation](tests/test_statistics_independent_v010.py)
+- [Adversarial testing](tests/test_statistics_adversarial_v010.py)
+- [Permanent test report](tests/statistics_test_report_v010.txt)
+
+Independent validation reproduced 24 group calculations,
+15 comparisons and 105 numerical comparison checks.
+
+All 14 adversarial test cases passed, including rejection
+of 13 manipulated reports. Both saved test programs
+reproduced their results with 48 protected files unchanged.
+
+### Interpretation and limitations
+
+These findings support improved observed witness scores
+for the selected pairs under the tested conditions.
+
+They do not establish universal superiority, quantum
+advantage, state fidelity, or independent IBM provenance.
+
+The statistical analysis assumes independent measurements
+and does not explicitly model hardware drift or
+between-experiment dependence.
+
+Experiments share calibration conditions in some cases.
+The random-mean comparison is conditional on sampled
+pairs and does not establish population-wide performance.
+
+Separate Holm families do not provide a single correction
+across all 15 comparisons.
+
+Report completeness, duplicate comparison entries and
+aggregate summary manipulation require further validation.
+
+Phase 5 remains in progress. Expanded evidence anchoring
+and the user-facing dashboard remain subsequent roadmap
+phases. No additional IBM hardware runs were required
+for this statistical development session.
