@@ -1011,3 +1011,119 @@ experiment is Experiment 010, following repository checkpoint
 preservation and verification.
 
 The original eight-phase roadmap remains unchanged.
+
+
+---
+
+## 2026-12-22 - Experiment 010 checkpoint (Step 141)
+
+Phase 5: Expanded quantum research.
+
+### Preparation and execution
+
+- Verified the existing SmartSelect and scientific verifier.
+- Previewed fresh IBM Fez calibration data.
+- Confirmed materially changed calibration values.
+- Selected [142, 143] as the best-ranked physical pair.
+- Preserved the local pre-execution protocol before submission.
+- Used seed 5010 and five random control pairs.
+- Submitted 16 circuits with 1000 shots per circuit.
+- Hardware job: dcldpe4s3rfc73bdje40.
+- Hardware execution completed with exit code 0.
+
+### Scientific verification
+
+Scientific verifier v0.3.0 confirmed:
+
+- Eight of eight qubit selection replays.
+- Submission order replay.
+- 352 calibration entries and 176 unique physical pairs.
+- 173 eligible random candidates.
+- All 16000 measurements.
+- Eight witness scores and eleven random-control statistics.
+- Local integrity and internal scientific consistency.
+
+### Statistical findings
+
+Best witness score: 1.948.
+Default witness score: 1.832.
+Random control mean: 1.8124.
+
+Primary comparison:
+
+- Absolute improvement: 0.1160
+- Relative improvement: 6.331878%
+- Holm-adjusted p: 1.804838222588e-08
+
+Secondary comparison:
+
+- Absolute improvement: 0.1356
+- Relative improvement: 7.481792%
+- Holm-adjusted p: 9.068364894217e-25
+
+Both pre-specified comparisons were statistically
+supported under the recorded approximate normal model.
+
+### Validation and source preservation
+
+Step 141D.1 independently calculated scores, sampling
+variances, confidence intervals and Holm-adjusted p-values.
+
+Step 141D.2 reproduced the calculations using NumPy
+and SciPy, passing all 16 numerical cross-checks.
+
+Step 141D.3 recovered the original analysis source from
+PowerShell history entry 175 and preserved its fingerprint.
+
+Step 141D.4 executed the analysis in an isolated temporary
+directory. Only the working-directory guard was adapted.
+The four analysis functions remained unchanged.
+All non-timestamp report fields matched exactly.
+Timestamp-normalized report bytes and SHA-256 matched.
+
+Step 141E.1 verified all 127 previous repository files
+and all 12 new experiment evidence/source files.
+
+Step 141E.2 recovered the original reproducibility test
+from PowerShell history entry 193 and preserved its
+307-line Python source and fingerprint.
+
+Recovered source files use normalized LF line endings
+with the PowerShell wrappers removed.
+
+### Evidence fingerprints
+
+Pre-execution protocol:
+`25aa9bd80a8e61a9ff0e68bdd1a5937bbc65fcba0be959603d55ee7e1e9cccaf`
+
+Experimental results:
+`5bf6c69efc10c8a03e77a88bf25fe2f3098420f186b6d845b0f4fd1edf935032`
+
+Statistical report:
+`ae7f03c605d30eb5774f5c5e71792c2bc7f4a902522685ce00e416f8783bc831`
+
+Original statistical analysis:
+`c9009ddadc3c05175747777632822f5d88549ab70409b63e1bb731837eb71848`
+
+Original reproducibility test:
+`c6229777cc9d1f440841c0456b8e1e7037d0a1c268c55c17113eec055685aa7e`
+
+### Checkpoint status
+
+The controlled dataset now contains 64000 locally
+verified measurements across six experiments.
+
+The historical statistical report remains unchanged.
+No new hardware jobs were submitted during verification.
+
+The local pre-execution timestamp is not independently
+authenticated. Statistical inference remains conditional
+on the sampling model and sampled control pairs.
+Independent IBM provenance is not established.
+
+Experiment 010 blockchain anchoring remains pending.
+Phase 5 remains in progress. The eight-phase roadmap
+is unchanged.
+
+This checkpoint records development before the
+January 2027 hackathon build period.

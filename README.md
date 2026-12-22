@@ -828,3 +828,124 @@ build period and must be disclosed in accordance with applicable rules.
 
 Phase 5 remains in progress. The original eight-phase roadmap
 is unchanged.
+
+
+---
+
+## Experiment 010 - Pre-specified fresh-calibration research
+
+Completed on 22 December 2026 using IBM Quantum processor
+`ibm_fez`, with SmartSelect v0.3.0.
+
+This experiment extends the controlled research dataset
+with materially different calibration conditions from
+Experiments 005 and 006. The best-ranked physical pair
+changed from [58, 71] to [142, 143].
+
+The pre-execution protocol was preserved locally before
+hardware submission. It specified the hypotheses,
+statistical methodology and multiple-comparison correction.
+This is local pre-specification, not independently
+timestamped preregistration.
+
+### Experimental configuration
+
+- Hardware job: `dcldpe4s3rfc73bdje40`
+- Seed: 5010
+- Measurement bases: X and Z
+- Groups: default, best, five random controls and worst
+- Circuits: 16
+- Shots per circuit: 1000
+- Total measurements: 16000
+
+### Observed witness scores
+
+| Group | Physical pair | Witness score |
+|---|---|---:|
+| Default | [0, 1] | 1.832 |
+| SmartSelect | [142, 143] | 1.948 |
+| Random 01 | [9, 10] | 1.884 |
+| Random 02 | [22, 23] | 1.942 |
+| Random 03 | [25, 37] | 1.802 |
+| Random 04 | [91, 92] | 1.862 |
+| Random 05 | [112, 113] | 1.572 |
+| Worst | [72, 73] | 0.900 |
+
+The witness is S = <XX> + <ZZ>, with an ideal value of 2
+and a separable-state bound of 1 under trusted local
+Pauli measurements. It is not a direct fidelity measure.
+
+### Pre-specified statistical comparisons
+
+| Comparison | Absolute difference | Relative improvement | Holm-adjusted p |
+|---|---:|---:|---:|
+| Best versus default | 0.1160 | 6.33% | 1.804838e-08 |
+| Best versus random mean | 0.1356 | 7.48% | 9.068365e-25 |
+
+Both planned comparisons were directionally and
+statistically supported at alpha = 0.05.
+
+The unadjusted approximate 95% confidence intervals
+for the absolute differences were:
+
+- Best versus default: [0.075615, 0.156385]
+- Best versus random mean: [0.109903, 0.161297]
+
+SmartSelect exceeded all five sampled random controls
+in observed score. Its advantage over the strongest
+individual random control was only 0.006 and is
+descriptive, not a demonstrated significant difference.
+
+### Controlled research dataset update
+
+Experiments 005-010 now comprise:
+
+- Six controlled experiments.
+- Two physical IBM Quantum processors.
+- 64 circuits and 64000 locally verified measurements.
+- Six observed improvements over default selection.
+- Approximately 5.43% mean relative improvement over default,
+  equally weighted across experiments.
+
+The historical Experiments 005-009 statistical report
+remains unchanged. Experiment 010 has its own separate
+pre-specified statistical report and correction family.
+No pooled significance claim is made across all six runs.
+
+### Evidence and reproducibility
+
+The experiment plan, hardware job record, raw measurement
+results, pre-execution protocol, statistical report,
+original analysis source and reproducibility test are
+preserved with SHA-256 sidecars.
+
+Scientific verifier v0.3.0 passed all bundle checks.
+An alternative NumPy/SciPy implementation reproduced
+the statistical calculations, including 16 numerical
+cross-checks.
+
+Isolated execution of the preserved analysis reproduced
+the report byte-for-byte after normalizing its creation
+timestamp.
+
+See `tests/README.md` for reproduction instructions.
+
+### Limitations and project status
+
+The statistical tests assume independent sampling and
+use approximate normal inference. Hardware drift and
+systematic measurement errors are not explicitly modelled.
+The random-mean comparison is conditional on the five
+sampled physical pairs.
+
+Local fingerprints and scientific consistency checks do
+not independently authenticate IBM provenance. The
+results do not establish universal SmartSelect superiority.
+
+Experiment 010 is not yet anchored on Parano1d.
+Unified blockchain evidence integration remains Phase 6.
+
+This work was completed before the January 2027 hackathon
+build period and is disclosed as pre-existing development.
+The original eight-phase roadmap is unchanged.
+Phase 5 remains in progress.

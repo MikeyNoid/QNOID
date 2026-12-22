@@ -345,3 +345,86 @@ specified cases, not exhaustive security assurance.
 The tests do not independently authenticate IBM provenance.
 Cross-platform execution has not yet been demonstrated.
 The verifier remains scoped to Experiments 005-009.
+
+
+---
+
+## Experiment 010 - Statistical reproducibility
+
+Added 22 December 2026.
+
+### Scientific verification
+
+From the QNOID repository root on the tested Windows
+environment, run:
+
+```powershell
+.\.venv\Scripts\python.exe .\qnoid_science_verify_v030.py --plan ".\experiment_010_plan_20261222T202525502247Z.json" --job ".\experiment_010_job_20261222T202525502247Z.json" --results ".\experiment_010_results_20261222T202525502247Z.json"
+```
+
+Expected result: all evidence bundle checks passed,
+16000 measurements verified, exit code 0.
+
+### Preserved statistical analysis
+
+`experiment_010_statistical_analysis_original.py`
+
+This is the original report-producing source recovered
+from PowerShell history. It uses exclusive file creation
+and must not be run directly against an existing report.
+
+### Preserved reproducibility test
+
+`tests/test_experiment_010_reproducibility_original.py`
+
+Run from the original repository location:
+
+```powershell
+Set-Location "$HOME\QNOID"
+.\.venv\Scripts\python.exe .\tests\test_experiment_010_reproducibility_original.py
+```
+
+The test retains its original working-directory guard
+and expects the pinned input files in the repository root.
+
+The tested environment uses NumPy 2.5.5 and SciPy 1.18.1.
+Exact numerical reproduction in other environments has
+not yet been established.
+
+The test copies seven fingerprinted inputs into a
+temporary directory and adapts only the report producer's
+working-directory safeguard in the temporary source.
+
+It checks that all four original analysis functions
+remain unchanged, executes the analysis in isolation,
+and compares the reproduced report with the original.
+
+Expected checks:
+
+- Eleven trusted input fingerprints.
+- 16000 measurements reproduced.
+- Two statistical comparisons reproduced.
+- All non-timestamp report fields matched.
+- Timestamp-normalized byte reproduction.
+- Eleven original protected files unchanged.
+- Temporary directory removed.
+- Exit code 0.
+
+Expected normalized report SHA-256:
+
+`ae7f03c605d30eb5774f5c5e71792c2bc7f4a902522685ce00e416f8783bc831`
+
+The original reproducibility test passed as an inline
+PowerShell/Python execution before its source was
+recovered and preserved. The recovered standalone
+file was syntax-checked and fingerprinted.
+
+This is computational reproduction of the same
+experimental dataset, not independent hardware
+replication or independent provenance verification.
+
+The test requires no IBM credentials, hardware jobs
+or Parano1d transactions.
+
+The existing historical Experiments 005-009 statistical
+verification suite remains unchanged.
