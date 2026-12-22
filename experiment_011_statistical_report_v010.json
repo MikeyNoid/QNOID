@@ -1,0 +1,252 @@
+{
+  "analysis_type": "pre_specified",
+  "backend": "ibm_kingston",
+  "comparisons": [
+    {
+      "ci_95_lower": 0.004122254737539743,
+      "ci_95_upper": 0.06387774526246032,
+      "comparison": "best_minus_default",
+      "difference": 0.03400000000000003,
+      "directional_support": true,
+      "holm_adjusted_p": 0.025722115188277987,
+      "p_value": 0.025722115188277987,
+      "relative_improvement_percent": 1.7671517671517687,
+      "standard_error": 0.015244027695474066,
+      "statistical_support": true,
+      "z_statistic": 2.2303816733483495
+    },
+    {
+      "ci_95_lower": 0.554878450668182,
+      "ci_95_upper": 0.6163215493318178,
+      "comparison": "best_minus_random_mean",
+      "difference": 0.5855999999999999,
+      "directional_support": true,
+      "holm_adjusted_p": 3.4985153238139336e-305,
+      "p_value": 1.7492576619069668e-305,
+      "relative_improvement_percent": 42.66977557563391,
+      "standard_error": 0.0156745478866681,
+      "statistical_support": true,
+      "z_statistic": 37.359929245428425
+    }
+  ],
+  "created_utc": "2026-12-22T21:24:44.043562+00:00",
+  "experiment": "011",
+  "exploratory": {
+    "best_minus_random_median": 0.10999999999999988,
+    "best_minus_strongest_random": 0.050000000000000044,
+    "best_minus_worst": 1.8579999999999999,
+    "random_controls_outperformed": 5
+  },
+  "groups": {
+    "best": {
+      "bases": {
+        "X": {
+          "correlation": 0.974,
+          "matching_outcomes": 987,
+          "sampling_variance": 5.1375375375375364e-05,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.984,
+          "matching_outcomes": 992,
+          "sampling_variance": 3.177577577577577e-05,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 8.315115115115114e-05,
+      "score": 1.958
+    },
+    "default": {
+      "bases": {
+        "X": {
+          "correlation": 0.966,
+          "matching_outcomes": 983,
+          "sampling_variance": 6.69109109109109e-05,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.958,
+          "matching_outcomes": 979,
+          "sampling_variance": 8.231831831831833e-05,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.00014922922922922923,
+      "score": 1.924
+    },
+    "random_01": {
+      "bases": {
+        "X": {
+          "correlation": 0.05,
+          "matching_outcomes": 525,
+          "sampling_variance": 0.0009984984984984983,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.038,
+          "matching_outcomes": 519,
+          "sampling_variance": 0.0009995555555555556,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.0019980540540540537,
+      "score": 0.088
+    },
+    "random_02": {
+      "bases": {
+        "X": {
+          "correlation": 0.968,
+          "matching_outcomes": 984,
+          "sampling_variance": 6.303903903903905e-05,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.94,
+          "matching_outcomes": 970,
+          "sampling_variance": 0.00011651651651651652,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.00017955555555555558,
+      "score": 1.908
+    },
+    "random_03": {
+      "bases": {
+        "X": {
+          "correlation": 0.636,
+          "matching_outcomes": 818,
+          "sampling_variance": 0.0005961001001001,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.52,
+          "matching_outcomes": 760,
+          "sampling_variance": 0.0007303303303303302,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.0013264304304304302,
+      "score": 1.1560000000000001
+    },
+    "random_04": {
+      "bases": {
+        "X": {
+          "correlation": 0.924,
+          "matching_outcomes": 962,
+          "sampling_variance": 0.00014637037037037038,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.924,
+          "matching_outcomes": 962,
+          "sampling_variance": 0.00014637037037037038,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.00029274074074074076,
+      "score": 1.848
+    },
+    "random_05": {
+      "bases": {
+        "X": {
+          "correlation": 0.934,
+          "matching_outcomes": 967,
+          "sampling_variance": 0.00012777177177177176,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.928,
+          "matching_outcomes": 964,
+          "sampling_variance": 0.0001389549549549549,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.00026672672672672666,
+      "score": 1.862
+    },
+    "worst": {
+      "bases": {
+        "X": {
+          "correlation": 0.056,
+          "matching_outcomes": 528,
+          "sampling_variance": 0.0009978618618618617,
+          "shots": 1000
+        },
+        "Z": {
+          "correlation": 0.044,
+          "matching_outcomes": 522,
+          "sampling_variance": 0.0009990630630630627,
+          "shots": 1000
+        }
+      },
+      "sampling_variance": 0.0019969249249249246,
+      "score": 0.1
+    }
+  },
+  "input_sha256": {
+    "experiment_010_preexecution_protocol.json": "25aa9bd80a8e61a9ff0e68bdd1a5937bbc65fcba0be959603d55ee7e1e9cccaf",
+    "experiment_010_statistical_report_v010.json": "ae7f03c605d30eb5774f5c5e71792c2bc7f4a902522685ce00e416f8783bc831",
+    "experiment_011_job_20261222T211521398187Z.json": "9f699088bf462bdcb73c650efb4173c38c26e65f58b8fab3b9b7065245e21c7e",
+    "experiment_011_job_20261222T211521398187Z.sha256": "23bad7c49f7ad8c56dd561f9d3a639754a405d91d5758387d1f082d557b3bdaf",
+    "experiment_011_plan_20261222T211521398187Z.json": "44cb563974b93ca307e360847e5cd80c728409467f129461b1683baac0f18cef",
+    "experiment_011_plan_20261222T211521398187Z.sha256": "e9a3e3438487fc2b1014aa2227cda2002c3db49f7ab7a55262402bd9b66a8c96",
+    "experiment_011_preexecution_protocol.json": "b433cd1483b1f7b7078ec433030e6748f81fbb983e3bcb1c1f637294b254bfa7",
+    "experiment_011_preexecution_protocol.sha256": "b5ab4e122f0ea91217e4e4595f98dcf02fe21d95dd8863bd71733d1b8b786545",
+    "experiment_011_results_20261222T211521398187Z.json": "9187a8863b5063b14ee6f53c2c8b77b1894cace33dfdf71ef7fe050803a550ca",
+    "experiment_011_results_20261222T211521398187Z.sha256": "ebf52c7d28b8e6383580f1dd32ae27ac06ede09ecb25b0fbc8245e425d30aec5",
+    "qnoid_science_verify_v030.py": "56ec36315bfaf0ab7691c521c636d77e5d05fed899e27563377fc8196f894aa4",
+    "qnoid_statistical_report_v010.json": "11d61a5ac7690b5fb836223d1fcba78f40f71088bd907acf92062c2348046904",
+    "smartselect_v030.py": "e3fda77488367e76bad36b9072bcb42284074c9e08c3780db1680293edca49cb"
+  },
+  "job_id": "dclegr1kg2os73ennv1g",
+  "limitations": [
+    "Calibration ranking score is a heuristic, not an error probability.",
+    "Witness score is not state fidelity.",
+    "Entanglement interpretation assumes trusted local measurements.",
+    "Statistical comparisons assume independent sampling.",
+    "Hardware drift and systematic errors are not fully modelled.",
+    "Random-control inference is conditional on sampled pairs.",
+    "Local timestamp and fingerprint do not independently prove creation time.",
+    "Local evidence verification does not authenticate IBM provenance.",
+    "Distinct physical pairs may share individual qubits.",
+    "Random mean may be strongly influenced by poorly calibrated sampled pairs.",
+    "The calibration preview records group pairs and ranking scores, not a complete independently authenticated calibration snapshot.",
+    "Confidence intervals are unadjusted.",
+    "Holm correction covers only the two planned tests.",
+    "Random mean uncertainty is conditional on sampled pairs.",
+    "Shared qubits and hardware drift may introduce dependence.",
+    "Independent computational reproduction is not independent hardware replication.",
+    "Extremely small approximate p-values are model-dependent and should not be interpreted as exact physical probabilities."
+  ],
+  "methodology": {
+    "comparison_method": "Two-sided approximate normal comparison using independently estimated sampling variances.",
+    "confidence_level": 0.95,
+    "directional_support": "Observed difference greater than zero",
+    "exploratory_comparisons": "Descriptive only",
+    "primary_and_secondary_adjustment": "Holm across two tests",
+    "primary_comparison": "best minus default",
+    "report_absolute_difference": true,
+    "report_relative_difference_when_defined": true,
+    "secondary_comparison": "best minus random mean",
+    "significance_threshold": 0.05,
+    "statistical_support": "Positive difference and Holm-adjusted p below 0.05"
+  },
+  "numpy_version": "2.5.5",
+  "project": "QNOID",
+  "random_controls": {
+    "count": 5,
+    "mean": 1.3724,
+    "mean_sampling_variance": 0.0001625403003003003,
+    "median": 1.848
+  },
+  "report_version": "1.0.0",
+  "scipy_version": "1.18.1",
+  "summary": {
+    "circuits": 16,
+    "groups_verified": 8,
+    "measurements": 16000,
+    "numerical_cross_checks": 16,
+    "planned_comparisons": 2,
+    "statistically_supported_comparisons": 2
+  }
+}

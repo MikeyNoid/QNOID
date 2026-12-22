@@ -1190,3 +1190,140 @@ preregistration or authentication of IBM provenance.
 The historical Experiments 005-009 statistical report
 remains unchanged. The original eight-phase roadmap
 remains unchanged, with Phase 5 in progress.
+
+
+## 2026-12-22 - Experiment 011 research and verification
+
+### Hardware execution
+
+Experiment 011 was conducted on IBM Kingston using SmartSelect
+v0.3.0, seed 5011, five random controls, two measurement bases
+and 1000 shots per circuit.
+
+IBM job ID: dclegr1kg2os73ennv1g.
+
+The calibration preview differed from the historical Kingston
+calibration used in Experiments 008 and 009.
+
+| Group | Historical ranking score | Current ranking score |
+| --- | ---: | ---: |
+| Best | 0.009996580563099627 | 0.006389876119795995 |
+| Default | 0.025764195516292304 | 0.029505047714927624 |
+| Worst | 1.5029296875 | 1.4984130859375 |
+
+The selected best physical pair changed from [88, 89] to
+[148, 149]. All eight planned groups and sixteen submission
+positions matched the recorded pre-execution preview.
+
+The ranking score is a heuristic, not an error probability.
+
+### Local chronology
+
+- Protocol: 2026-12-22T21:13:31.964214+00:00
+- Calibration: 2026-12-22T21:14:45.003976+00:00
+- Results: 2026-12-22T21:16:48.849538+00:00
+- Statistical report: 2026-12-22T21:24:44.043562+00:00
+
+Local chronology is not independent preregistration.
+
+### Statistical analysis
+
+The standard-library calculation and separate NumPy/SciPy
+implementation agreed on all sixteen numerical cross-checks
+and both planned statistical decisions.
+
+Best versus default:
+- Difference: 0.034
+- Relative improvement: 1.7671517671517687%
+- Holm-adjusted p: approximately 0.025722115188278
+- Statistical support: true
+
+Best versus sampled random mean:
+- Difference: 0.5856
+- Relative improvement: approximately 42.6697755756339%
+- Holm-adjusted p: approximately 3.498515323813e-305
+- Statistical support: true
+
+The second comparison is conditional on the sampled controls.
+The random median was 1.848, compared with the mean of 1.3724.
+All five random controls, including poor performers, were retained.
+
+The statistical report SHA-256 is:
+
+8c8da0beeac3ee38e3ac27b33c1174c9b4ab907bdeb515c9a6563eeeb78fa2e4
+
+### Transparent verification correction
+
+The initial Step 142C.1 inventory check stopped with an
+unexpected-inventory error because the wrapper incorrectly
+assumed that three automatically generated SHA-256 sidecars
+would not already exist.
+
+The subsequent read-only investigation identified the three
+expected sidecars. The corrected verification retained and
+validated the complete eight-file initial evidence inventory,
+including the original sidecar bytes.
+
+The initial failure was a verification-wrapper inventory
+assumption, not a demonstrated evidence-integrity failure.
+No additional hardware execution was required.
+
+### Original source preservation and standalone compliance
+
+The original statistical analysis was preserved from
+PowerShell history entry 291.
+
+The original compliance test was preserved from PowerShell
+history entry 311, with all four original functions retained.
+The extracted source uses LF line endings.
+
+Compliance source SHA-256:
+
+ce7f1dae7d4070da24173f8ed3299bf6321df58e2bab94526252d76d66081db3
+
+Step 142E.4 executed the saved compliance test directly,
+without source adaptations.
+
+Verified:
+- Historical repository files: 143/143
+- Experiment 011 files: 14/14
+- SHA-256 sidecars: 7/7
+- Expected standalone summary markers: 16/16
+- Calibration preview groups: 8/8
+- Historical calibration score changes: 3/3
+- Submission order and physical layouts: 16/16 each
+- Raw measurements: 16000
+- Statistical decision rules: 2/2
+- Protocol limitations: 11/11
+- Execution policies: 9/9
+- Protected project files unchanged: 157/157
+
+Standalone and outer Python exit codes were both zero.
+No additional hardware jobs were submitted by the test.
+
+### Scientific boundaries
+
+The experiment uses a two-basis entanglement witness, not
+full state tomography or a direct state-fidelity measurement.
+
+Distinct physical pairs can share individual qubits.
+Random-control inference is conditional on sampled pairs.
+Hardware drift and systematic dependence are not fully modelled.
+Confidence intervals are unadjusted and Holm correction covers
+only the two pre-specified comparisons.
+
+Local evidence cannot authenticate IBM provenance, independently
+establish preregistration, or prove the absence of undisclosed jobs.
+
+Statistical reproduction is not independent hardware replication.
+
+### Release status
+
+Experiment 011 research and local verification are complete.
+Documentation staging, GitHub release verification and final
+local synchronisation remain pending at this checkpoint.
+
+The historical statistical report and Experiment 010 report
+remain unchanged. Unified blockchain anchoring remains Phase 6.
+
+The original eight-phase roadmap remains unchanged.

@@ -987,3 +987,96 @@ of undisclosed hardware jobs.
 
 Experiment 010 blockchain anchoring remains pending
 under the original unified blockchain integration roadmap.
+
+
+## Experiment 011 - Fresh-calibration Kingston research
+
+Experiment 011 extends the controlled two-qubit SmartSelect
+research programme to a changed calibration on IBM Kingston.
+
+- Experiment: 011
+- Backend: ibm_kingston
+- IBM job ID: dclegr1kg2os73ennv1g
+- Random seed: 5011
+- Measurement circuits: 16
+- Shots per circuit: 1000
+- Total measurements: 16000
+- Random control pairs: 5
+
+The locally recorded pre-execution protocol specified two
+statistical comparisons before hardware execution.
+
+### Observed witness scores
+
+| Selection group | Witness score |
+| --- | ---: |
+| Default | 1.924 |
+| SmartSelect best | 1.958 |
+| Random 01 | 0.088 |
+| Random 02 | 1.908 |
+| Random 03 | 1.156 |
+| Random 04 | 1.848 |
+| Random 05 | 1.862 |
+| Worst | 0.100 |
+
+The random-control mean was 1.3724 and the median was 1.848.
+All five random controls were retained.
+
+### Pre-specified statistical results
+
+| Comparison | Absolute difference | Relative improvement | Holm-adjusted p |
+| --- | ---: | ---: | ---: |
+| Best versus default | 0.0340 | 1.7672% | 0.0257221 |
+| Best versus random mean | 0.5856 | 42.6698% | 3.4985e-305 |
+
+Both planned comparisons met the pre-specified directional
+and statistical decision rules.
+
+The unadjusted 95% confidence intervals were approximately
+[0.004122, 0.063878] and [0.554878, 0.616322], respectively.
+
+The large improvement against the random mean is conditional
+on the five sampled pairs and is strongly influenced by poorly
+performing random controls. The descriptive improvement over
+the random median was 0.110 witness units.
+
+The witness score is not quantum state fidelity.
+The statistical model assumes independent sampling and does
+not fully account for hardware drift or systematic dependence.
+
+### Verification and reproducibility
+
+All 16000 raw measurements, eight group scores and sixteen
+numerical statistical cross-checks were verified.
+
+The original statistical analysis and protocol compliance
+source files were preserved with SHA-256 fingerprints.
+
+The standalone protocol compliance test passed with zero
+source adaptations and all sixteen expected summary markers.
+All 157 protected project files remained unchanged.
+
+Statistical reproduction uses the same hardware observations;
+it is not independent hardware replication.
+
+Local fingerprints and timestamps establish local consistency,
+not independently authenticated IBM provenance or preregistration.
+
+### Controlled research programme status
+
+Experiments 005 through 011 now comprise seven controlled
+experiments, eighty circuits and 80000 measurements across
+IBM Fez and IBM Kingston.
+
+SmartSelect produced a higher observed witness score than
+default selection in all seven experiments. Six comparisons
+were statistically supported under their respective analyses.
+
+These results are not a pooled significance test and do not
+establish universal superiority across quantum hardware.
+
+The historical statistical report remains unchanged.
+Experiment 011 blockchain anchoring remains pending Phase 6.
+
+The original eight-phase roadmap remains unchanged.
+This research was conducted before the hackathon build period.

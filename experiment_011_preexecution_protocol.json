@@ -1,0 +1,207 @@
+{
+  "analysis": {
+    "comparison_method": "Two-sided approximate normal comparison using independently estimated sampling variances.",
+    "confidence_level": 0.95,
+    "directional_support": "Observed difference greater than zero",
+    "exploratory_comparisons": "Descriptive only",
+    "primary_and_secondary_adjustment": "Holm across two tests",
+    "primary_comparison": "best minus default",
+    "report_absolute_difference": true,
+    "report_relative_difference_when_defined": true,
+    "secondary_comparison": "best minus random mean",
+    "significance_threshold": 0.05,
+    "statistical_support": "Positive difference and Holm-adjusted p below 0.05"
+  },
+  "backend": "ibm_kingston",
+  "calibration_preview": {
+    "groups": {
+      "best": {
+        "pair": [
+          148,
+          149
+        ],
+        "score": 0.006389876119795995
+      },
+      "default": {
+        "pair": [
+          0,
+          1
+        ],
+        "score": 0.029505047714927624
+      },
+      "random_01": {
+        "pair": [
+          146,
+          147
+        ],
+        "score": 1.4930419921875
+      },
+      "random_02": {
+        "pair": [
+          61,
+          62
+        ],
+        "score": 0.01994894370746833
+      },
+      "random_03": {
+        "pair": [
+          116,
+          121
+        ],
+        "score": 0.2868352719811451
+      },
+      "random_04": {
+        "pair": [
+          132,
+          133
+        ],
+        "score": 0.04685227471810405
+      },
+      "random_05": {
+        "pair": [
+          47,
+          48
+        ],
+        "score": 0.017603731682349355
+      },
+      "worst": {
+        "pair": [
+          145,
+          146
+        ],
+        "score": 1.4984130859375
+      }
+    },
+    "observed_utc_date": "2026-12-22",
+    "submission_order": [
+      [
+        "random_01",
+        "Z"
+      ],
+      [
+        "random_05",
+        "X"
+      ],
+      [
+        "worst",
+        "X"
+      ],
+      [
+        "random_02",
+        "Z"
+      ],
+      [
+        "random_04",
+        "X"
+      ],
+      [
+        "random_03",
+        "Z"
+      ],
+      [
+        "random_04",
+        "Z"
+      ],
+      [
+        "worst",
+        "Z"
+      ],
+      [
+        "random_03",
+        "X"
+      ],
+      [
+        "random_01",
+        "X"
+      ],
+      [
+        "default",
+        "Z"
+      ],
+      [
+        "best",
+        "X"
+      ],
+      [
+        "random_05",
+        "Z"
+      ],
+      [
+        "random_02",
+        "X"
+      ],
+      [
+        "default",
+        "X"
+      ],
+      [
+        "best",
+        "Z"
+      ]
+    ]
+  },
+  "created_utc": "2026-12-22T21:13:31.964214+00:00",
+  "execution_policy": [
+    "Check actual execution calibration against preview.",
+    "Record and disclose any calibration differences.",
+    "Preserve positive, negative and inconclusive results.",
+    "Do not repeat hardware jobs solely to improve outcomes.",
+    "Preserve original raw measurements and fingerprints.",
+    "Keep historical Experiments 005-009 report unchanged.",
+    "Keep Experiment 010 protocol and statistical report unchanged.",
+    "Retain all five randomly selected controls regardless of calibration ranking.",
+    "Compare actual submission order against the recorded preview."
+  ],
+  "experiment": "011",
+  "exploratory_hypotheses": [
+    "Best score exceeds median random score.",
+    "Best score exceeds worst-ranked score."
+  ],
+  "historical_comparison": {
+    "calibration_values_changed": true,
+    "experiments": [
+      "008",
+      "009"
+    ],
+    "previous_best_pair": [
+      88,
+      89
+    ],
+    "previous_best_score": 0.009996580563099627,
+    "previous_default_score": 0.025764195516292304,
+    "previous_worst_score": 1.5029296875
+  },
+  "ideal_witness_score": 2,
+  "limitations": [
+    "Calibration ranking score is a heuristic, not an error probability.",
+    "Witness score is not state fidelity.",
+    "Entanglement interpretation assumes trusted local measurements.",
+    "Statistical comparisons assume independent sampling.",
+    "Hardware drift and systematic errors are not fully modelled.",
+    "Random-control inference is conditional on sampled pairs.",
+    "Local timestamp and fingerprint do not independently prove creation time.",
+    "Local evidence verification does not authenticate IBM provenance.",
+    "Distinct physical pairs may share individual qubits.",
+    "Random mean may be strongly influenced by poorly calibrated sampled pairs.",
+    "The calibration preview records group pairs and ranking scores, not a complete independently authenticated calibration snapshot."
+  ],
+  "measurement_bases": [
+    "X",
+    "Z"
+  ],
+  "planned_circuits": 16,
+  "planned_measurements": 16000,
+  "primary_hypothesis": "SmartSelect best witness score exceeds the default witness score.",
+  "primary_metric": "S = <XX> + <ZZ>",
+  "project": "QNOID",
+  "protocol_version": "1.0.0",
+  "random_pairs": 5,
+  "research_phase": 5,
+  "secondary_hypothesis": "SmartSelect best witness score exceeds the mean of five random control scores.",
+  "seed": 5011,
+  "separable_bound": 1,
+  "shots_per_circuit": 1000,
+  "software": "smartselect_v030.py",
+  "software_sha256": "e3fda77488367e76bad36b9072bcb42284074c9e08c3780db1680293edca49cb",
+  "status": "pre_execution"
+}

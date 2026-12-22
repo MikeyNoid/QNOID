@@ -472,3 +472,65 @@ the preserved Experiment 010 evidence and software.
 Cross-platform portability has not been established.
 
 No IBM hardware submission is required.
+
+
+## Experiment 011 - Preserved protocol compliance test
+
+Original test source:
+
+`tests/test_experiment_011_protocol_compliance_original.py`
+
+Original SHA-256 sidecar:
+
+`tests/test_experiment_011_protocol_compliance_original.sha256`
+
+Run from the QNOID repository root using the existing
+Windows virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -B .\tests\test_experiment_011_protocol_compliance_original.py
+```
+
+The original test was preserved from PowerShell history
+entry 311 with LF line endings and no source logic changes.
+
+Source SHA-256:
+
+ce7f1dae7d4070da24173f8ed3299bf6321df58e2bab94526252d76d66081db3
+
+### Standalone validation results
+
+| Check | Result |
+| --- | --- |
+| Trusted input fingerprints | 10/10 |
+| Calibration preview groups | 8/8 |
+| Historical calibration changes | 3/3 |
+| Submission order | 16/16 |
+| Physical layouts | 16/16 |
+| Raw measurements | 16000 |
+| Random controls retained | 5/5 |
+| Planned statistical comparisons | 2/2 |
+| Statistical decision rules | 2/2 |
+| Protocol limitations | 11/11 |
+| Execution policies | 9/9 |
+| Local chronology | PASS |
+| Source adaptations | 0 |
+| Standalone Python exit code | 0 |
+
+The external Step 142E.4 wrapper additionally verified all
+157 protected project files before and after execution,
+seven sidecars and sixteen exact final-summary markers.
+
+The original source remained unchanged and no additional
+hardware jobs were submitted.
+
+The test checks local protocol compliance and evidence
+consistency. It does not authenticate IBM provenance or
+independently prove preregistration.
+
+The original statistical analysis source is separately
+preserved in `experiment_011_statistical_analysis_original.py`
+with its adjacent SHA-256 sidecar.
+
+Its statistical reproduction uses the existing measurements
+rather than submitting a new quantum hardware experiment.
