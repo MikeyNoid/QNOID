@@ -1,0 +1,106 @@
+{
+  "dataset": "Experiments 005-009",
+  "evidence": {
+    "005": {
+      "experiment_005_job_20261221T163244584214Z.json": {
+        "bytes": 100,
+        "sha256": "aabaec2af475ec38a24b7b3b2a346ef70e4793578fb01b81376206b1ded0b673"
+      },
+      "experiment_005_plan_20261221T163244584214Z.json": {
+        "bytes": 93213,
+        "sha256": "61219c3a585604c7c1233164bffe57348bb99e801eeccdd93e665d2c667d5dd3"
+      },
+      "experiment_005_reconstructed_results.json": {
+        "bytes": 236556,
+        "sha256": "8923c6328af96e6856e2d48dbf41258930f8221a4e2b95758b114ba972254b03"
+      },
+      "experiment_005_recovered_raw.json": {
+        "bytes": 113340,
+        "sha256": "4a9484011d8d1a0b0244e6ad8d0726cebab34896681eaa6370290ec91192d765"
+      }
+    },
+    "006": {
+      "experiment_006_job_20261221T171624254685Z.json": {
+        "bytes": 100,
+        "sha256": "a2b3b61d6672562879acc7a121f27c54fbee84a8e3f253c1181517867ea92dff"
+      },
+      "experiment_006_plan_20261221T171624254685Z.json": {
+        "bytes": 93215,
+        "sha256": "b2259722af6684cf8a5a469e24b276b34f3fcdb67158eaaf858eac445c5ae914"
+      },
+      "experiment_006_results_20261221T171624254685Z.json": {
+        "bytes": 235326,
+        "sha256": "82209f115eb0b188cc38ddc6f5f80d879aab4d4ca9e4b1abfdc143d3f828ff43"
+      }
+    },
+    "007": {
+      "experiment_007_job_20261221T174218577103Z.json": {
+        "bytes": 100,
+        "sha256": "e1c7bff3ba4b145935edc3bf95978041bce58433b057eb8b5b6ba9f5ad3ee8a1"
+      },
+      "experiment_007_plan_20261221T174218577103Z.json": {
+        "bytes": 93224,
+        "sha256": "f7ebff6aaece7f07e120998bf9de79aef204775beb4516cb325b07e13b0424dc"
+      },
+      "experiment_007_results_20261221T174218577103Z.json": {
+        "bytes": 235276,
+        "sha256": "849a043b09a8196a8ef636c90ffd82425492544dfe5c563714ae898b68a70698"
+      }
+    },
+    "008": {
+      "experiment_008_job_20261221T205516013159Z.json": {
+        "bytes": 100,
+        "sha256": "b254adbdfd0e68448f7c830a8caaa53d8cf27b2c54c267a4e2bc714f0c5e440a"
+      },
+      "experiment_008_plan_20261221T205516013159Z.json": {
+        "bytes": 93146,
+        "sha256": "4bb5239f4b70db8e7965588f0d8e0899fc4ea452284e422ae691126dc361bf29"
+      },
+      "experiment_008_results_20261221T205516013159Z.json": {
+        "bytes": 235199,
+        "sha256": "59697991ba16c577b9ef9aefffdddbe7e462f81dd6874b0cfb8bd80eb19d9d5f"
+      }
+    },
+    "009": {
+      "experiment_009_job_20261221T212325500377Z.json": {
+        "bytes": 100,
+        "sha256": "19014a5d955a31a3299a591c59a7ed82bc5b93f671a236bc70b781230eddeec1"
+      },
+      "experiment_009_plan_20261221T212325500377Z.json": {
+        "bytes": 109023,
+        "sha256": "92a8b9e51f5598a4bbb4b7663359da6467e54cb6ba042ca0d50bf2caa034eb12"
+      },
+      "experiment_009_results_20261221T212325500377Z.json": {
+        "bytes": 384956,
+        "sha256": "fd1e49d44dc5712b0a77b0614646f9370b129dce7f7550adb4c09f0b0bcb017d"
+      }
+    }
+  },
+  "historical_report": {
+    "bytes": 12680,
+    "filename": "qnoid_statistical_report_v010.json",
+    "sha256": "11d61a5ac7690b5fb836223d1fcba78f40f71088bd907acf92062c2348046904"
+  },
+  "limitations": [
+    "Fingerprints establish consistency with the pinned checkpoint.",
+    "The checkpoint is not independent authentication of IBM provenance.",
+    "The manifest fingerprint must be obtained from a trusted source."
+  ],
+  "manifest_version": "0.1.0",
+  "project": "QNOID",
+  "software": {
+    "qnoid_science_verify_v030.py": {
+      "bytes": 21174,
+      "sha256": "56ec36315bfaf0ab7691c521c636d77e5d05fed899e27563377fc8196f894aa4"
+    },
+    "qnoid_statistics_v010.py": {
+      "bytes": 8981,
+      "sha256": "b3f400093169f276d5648dec54ef2475d7d8627f2241ab11ddac3a2a82b61c09"
+    }
+  },
+  "trusted_checkpoint": {
+    "archive": "QNOID-main (15).zip",
+    "file_count": 89,
+    "sha256": "3eafcc6266df37f33d333822286b67f65e1d07ab508b75e1d297f717539dfd4d"
+  }
+}

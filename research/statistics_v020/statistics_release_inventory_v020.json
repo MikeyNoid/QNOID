@@ -1,0 +1,303 @@
+{
+  "category_counts": {
+    "development_archive": 28,
+    "portable_tests": 4,
+    "runtime": 4
+  },
+  "checkpoint": "140G.5B.1",
+  "dataset": "Experiments 005-009",
+  "file_count": 36,
+  "files": [
+    {
+      "bytes": 8708,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_aggregate_adversarial.py",
+      "sha256": "2ba4c03fad6c4db49a310afb7978397fee108bb65e9f0efdeb50142333be94dc",
+      "staged_path": "original_tests/test_aggregate_adversarial.py"
+    },
+    {
+      "bytes": 96,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_aggregate_adversarial.sha256",
+      "sha256": "dc198bf99c21f301e55dc5f59b11c0b4d3b5a0426b266454128207c0e3a98b5a",
+      "staged_path": "original_tests/test_aggregate_adversarial.sha256"
+    },
+    {
+      "bytes": 6407,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_evidence_tampering.py",
+      "sha256": "8f5f5e4be62f87f26fcfb1adf176846f3b0f05493c1a7c6c6510f287c7a06d9c",
+      "staged_path": "original_tests/test_evidence_tampering.py"
+    },
+    {
+      "bytes": 93,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_evidence_tampering.sha256",
+      "sha256": "6bd1fdc47b213466757d7e1289e673dfcb6c0b088f1597d7b07c0cc94a6703f5",
+      "staged_path": "original_tests/test_evidence_tampering.sha256"
+    },
+    {
+      "bytes": 6794,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_mathematical_functions.py",
+      "sha256": "68ab97357228972414451740a211067316c42d91e6bed610ab1e67a04ba1dd82",
+      "staged_path": "original_tests/test_mathematical_functions.py"
+    },
+    {
+      "bytes": 97,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_mathematical_functions.sha256",
+      "sha256": "47faa33731cb6df3388fecf90b170095bbe1b415a944a15f5a639f4e59177e79",
+      "staged_path": "original_tests/test_mathematical_functions.sha256"
+    },
+    {
+      "bytes": 8742,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_metadata_adversarial.py",
+      "sha256": "5b9672669f8cc00dd3d439eeea37aa4e3cc65ff8510297376637edbabec25407",
+      "staged_path": "original_tests/test_metadata_adversarial.py"
+    },
+    {
+      "bytes": 95,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_metadata_adversarial.sha256",
+      "sha256": "6e52320512d68b77ed446850b63250fcc708601a914b53f7ea91a22ea8fa71b6",
+      "staged_path": "original_tests/test_metadata_adversarial.sha256"
+    },
+    {
+      "bytes": 4426,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_report_reproducibility.py",
+      "sha256": "dad97131afb5c190159bf704851ee9119824ef7d92fabd00b70f5214a69f5434",
+      "staged_path": "original_tests/test_report_reproducibility.py"
+    },
+    {
+      "bytes": 97,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_report_reproducibility.sha256",
+      "sha256": "bf12a9656020e77a67c90bdd250c539455f11643b0f659ffad953ade4686f285",
+      "staged_path": "original_tests/test_report_reproducibility.sha256"
+    },
+    {
+      "bytes": 1315,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_source_manifest.json",
+      "sha256": "81245a7e0e257ebdec9409a5e28d405599f33742d9b8ab69581d12f18785de88",
+      "staged_path": "original_tests/test_source_manifest.json"
+    },
+    {
+      "bytes": 92,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_source_manifest.sha256",
+      "sha256": "5c9c3cf94c1a6e2565d7c15e1153ac165bd280f18111b25d45980c0d223abcf0",
+      "staged_path": "original_tests/test_source_manifest.sha256"
+    },
+    {
+      "bytes": 13983,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_statistics_integrated_adversarial_original.py",
+      "sha256": "d07a87033172e1f35ce68307bc3df177c83cd28b57877667ec416d9c85dcac91",
+      "staged_path": "original_tests/test_statistics_integrated_adversarial_original.py"
+    },
+    {
+      "bytes": 117,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_statistics_integrated_adversarial_original.sha256",
+      "sha256": "2a56697d2fd6b63a31ac3faef72b4a6ec852fb30e5d21d5fec98c774b476accd",
+      "staged_path": "original_tests/test_statistics_integrated_adversarial_original.sha256"
+    },
+    {
+      "bytes": 6182,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_structure_adversarial.py",
+      "sha256": "0a90f1f4e533891680957134a8a72dd6b916b6e9d71547c559195bca4fcfd53f",
+      "staged_path": "original_tests/test_structure_adversarial.py"
+    },
+    {
+      "bytes": 96,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/original_tests/test_structure_adversarial.sha256",
+      "sha256": "9c6d820c0f72f3c48af1a1f21e8d2519d8524c28a42af92362548079f2a03aea",
+      "staged_path": "original_tests/test_structure_adversarial.sha256"
+    },
+    {
+      "bytes": 1309,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/prototype_manifest.json",
+      "sha256": "c6df5efbfe5b60b9e2a7321af55f1afd57322515a5074f3fc3482644319215c7",
+      "staged_path": "prototype_manifest.json"
+    },
+    {
+      "bytes": 90,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/prototype_manifest.sha256",
+      "sha256": "8472cd938d547385ea34b50c04bff1f620f4ecd745cdb2836abdc450b369508b",
+      "staged_path": "prototype_manifest.sha256"
+    },
+    {
+      "bytes": 3935,
+      "category": "runtime",
+      "repository_path": "qnoid_statistics_trusted_manifest_v010.json",
+      "sha256": "5cf37a4a5ee447d81ec1a22fd84ee3c10f05cef38885b41aa269be83270a47c2",
+      "staged_path": "qnoid_statistics_trusted_manifest_v010.json"
+    },
+    {
+      "bytes": 110,
+      "category": "runtime",
+      "repository_path": "qnoid_statistics_trusted_manifest_v010.sha256",
+      "sha256": "4eb62df27a93a183297b1b0891d60ebe646114a3367f66412bde4cc9571e1ea3",
+      "staged_path": "qnoid_statistics_trusted_manifest_v010.sha256"
+    },
+    {
+      "bytes": 27643,
+      "category": "runtime",
+      "repository_path": "qnoid_statistics_verify_v020.py",
+      "sha256": "e488b3d19f13e2aa848897311d9beae1135dc6e489c0f952bdf6bc31af83d803",
+      "staged_path": "qnoid_statistics_verify_v020.py"
+    },
+    {
+      "bytes": 98,
+      "category": "runtime",
+      "repository_path": "qnoid_statistics_verify_v020.sha256",
+      "sha256": "4a5df23f75d47f2e9bfd1fe8df703e89a755293cedc76543c114c7caa3eb9595",
+      "staged_path": "qnoid_statistics_verify_v020.sha256"
+    },
+    {
+      "bytes": 12315,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/qnoid_statistics_verify_v020_foundation.py",
+      "sha256": "aa9d48a8d8d8164f214a7bc530c354b270d2236a4a1d7759b7196df561772a39",
+      "staged_path": "qnoid_statistics_verify_v020_foundation.py"
+    },
+    {
+      "bytes": 109,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/qnoid_statistics_verify_v020_foundation.sha256",
+      "sha256": "675852ee54f58fb519987e2647fd2a47506d5901c732c34198f17ad2547319db",
+      "staged_path": "qnoid_statistics_verify_v020_foundation.sha256"
+    },
+    {
+      "bytes": 7057,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_aggregate_prototype.py",
+      "sha256": "8e6e16e123c9bf87a0f0898fb292e3344f85322073d2ab5b9718408807858d18",
+      "staged_path": "statistics_aggregate_prototype.py"
+    },
+    {
+      "bytes": 100,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_aggregate_prototype.sha256",
+      "sha256": "1cf7476575372371ca26c8ce7bc9d727be0ad0243e3825bf24df8c1657027f10",
+      "staged_path": "statistics_aggregate_prototype.sha256"
+    },
+    {
+      "bytes": 9036,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_metadata_prototype.py",
+      "sha256": "2fb65a83959f7a716a581caafd1627f2ae7135385989c70b2f4880f26459c2e6",
+      "staged_path": "statistics_metadata_prototype.py"
+    },
+    {
+      "bytes": 99,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_metadata_prototype.sha256",
+      "sha256": "c764199f43f6c5b125570abb20adf64fd39a76f5444ca1807447959d3814ce92",
+      "staged_path": "statistics_metadata_prototype.sha256"
+    },
+    {
+      "bytes": 9249,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_numerical_component.py",
+      "sha256": "46e097ca41a42e84d80d9561360286ae3ec77cdd840ec785c26a3ad0ea28a73b",
+      "staged_path": "statistics_numerical_component.py"
+    },
+    {
+      "bytes": 100,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_numerical_component.sha256",
+      "sha256": "0f93a953c496d3bc7cdcbce3178c0e9a690a8bc36ff0e464ba8e11261a718373",
+      "staged_path": "statistics_numerical_component.sha256"
+    },
+    {
+      "bytes": 7223,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_structure_prototype.py",
+      "sha256": "56e50c9a12bf33634d29bd53157b57b50ef2bd2e3820be738509069e7cd62fad",
+      "staged_path": "statistics_structure_prototype.py"
+    },
+    {
+      "bytes": 100,
+      "category": "development_archive",
+      "repository_path": "research/statistics_v020/statistics_structure_prototype.sha256",
+      "sha256": "ba934f5f1fec7f756e0f9a393b20a449fde6eafcaa0011e35bb6d497673a183f",
+      "staged_path": "statistics_structure_prototype.sha256"
+    },
+    {
+      "bytes": 19553,
+      "category": "portable_tests",
+      "repository_path": "tests/test_statistics_integrated_extended_v020.py",
+      "sha256": "385682c224c778c9ca7c4e14e075495e9f8768519cafd924f068530a2f55f1d6",
+      "staged_path": "test_statistics_integrated_extended_v020.py"
+    },
+    {
+      "bytes": 110,
+      "category": "portable_tests",
+      "repository_path": "tests/test_statistics_integrated_extended_v020.sha256",
+      "sha256": "58d33021558cbe0636cb090513ccfad8597f1122c703bd2a335cf9e0288242ba",
+      "staged_path": "test_statistics_integrated_extended_v020.sha256"
+    },
+    {
+      "bytes": 14154,
+      "category": "portable_tests",
+      "repository_path": "tests/test_statistics_integrated_v020.py",
+      "sha256": "9c6c20346b835c147412c0e1d8ee4c452a07d1f2928caa4db70fc385641d952c",
+      "staged_path": "test_statistics_integrated_v020.py"
+    },
+    {
+      "bytes": 101,
+      "category": "portable_tests",
+      "repository_path": "tests/test_statistics_integrated_v020.sha256",
+      "sha256": "a164e73d0f22d0fe12c54525f93db723b3cc6d0060998e1692d8f5f1cb271292",
+      "staged_path": "test_statistics_integrated_v020.sha256"
+    }
+  ],
+  "historical_report": {
+    "filename": "qnoid_statistical_report_v010.json",
+    "sha256": "11d61a5ac7690b5fb836223d1fcba78f40f71088bd907acf92062c2348046904"
+  },
+  "inventory_version": "0.1.0",
+  "limitations": [
+    "Recorded validation results refer to prior local executions.",
+    "The 60 integrated cases include the original 40 cases.",
+    "Testing is not exhaustive security assurance.",
+    "Independent IBM provenance has not been authenticated.",
+    "Cross-platform execution has not been demonstrated.",
+    "Historical development sources may require their original environment.",
+    "The integrated verifier is scoped to Experiments 005-009.",
+    "The inventory does not include its own fingerprint or sidecar.",
+    "Pre-hackathon development must be disclosed."
+  ],
+  "project": "QNOID",
+  "recorded_validation": {
+    "comparison_numeric_checks": 105,
+    "groups_verified": 24,
+    "integrated_regression_cases": 60,
+    "integrated_regression_cases_passed": 60,
+    "invalid_inputs_rejected": 54,
+    "mean_relative_default_improvement_percent": 5.24985346182821,
+    "raw_measurements_verified": 48000,
+    "statistical_comparisons_verified": 15,
+    "summary_fields_verified": 6,
+    "trusted_evidence_files": 16,
+    "trusted_software_files": 2,
+    "valid_controls_accepted": 6,
+    "verified_experiments": 5
+  },
+  "status": "locally validated; repository upload pending",
+  "trusted_previous_checkpoint": {
+    "archive": "QNOID-main (15).zip",
+    "file_count": 89,
+    "sha256": "3eafcc6266df37f33d333822286b67f65e1d07ab508b75e1d297f717539dfd4d"
+  },
+  "verifier_version": "0.2.0"
+}

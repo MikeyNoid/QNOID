@@ -1,0 +1,48 @@
+{
+  "checkpoint": "Step 140G.1",
+  "project": "QNOID",
+  "prototypes": [
+    {
+      "command_length": 7260,
+      "filename": "statistics_structure_prototype.py",
+      "functions": [
+        "exact_identities",
+        "exact_keys",
+        "finite_number",
+        "reject_constant",
+        "require",
+        "strict_load",
+        "unique_object",
+        "validate_structure"
+      ],
+      "history_id": 4,
+      "sha256": "56e50c9a12bf33634d29bd53157b57b50ef2bd2e3820be738509069e7cd62fad"
+    },
+    {
+      "command_length": 7094,
+      "filename": "statistics_aggregate_prototype.py",
+      "functions": [
+        "digest",
+        "independent_comparison",
+        "independent_group",
+        "independent_holm",
+        "require"
+      ],
+      "history_id": 14,
+      "sha256": "8e6e16e123c9bf87a0f0898fb292e3344f85322073d2ab5b9718408807858d18"
+    },
+    {
+      "command_length": 9073,
+      "filename": "statistics_metadata_prototype.py",
+      "functions": [
+        "digest",
+        "require",
+        "validate_metadata"
+      ],
+      "history_id": 16,
+      "sha256": "2fb65a83959f7a716a581caafd1627f2ae7135385989c70b2f4880f26459c2e6"
+    }
+  ],
+  "source": "PowerShell session history",
+  "trusted_archive_sha256": "3eafcc6266df37f33d333822286b67f65e1d07ab508b75e1d297f717539dfd4d"
+}

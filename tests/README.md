@@ -263,3 +263,85 @@ manipulation require additional validation.
 
 These tests do not establish statistical assumptions,
 independent IBM provenance or comprehensive security.
+
+
+## Integrated statistical verification regression v0.2.0
+
+The consolidated statistical verifier is supported by two preserved
+portable regression suites:
+
+| Suite | Recorded local result |
+|---|---:|
+| `test_statistics_integrated_v020.py` | 40/40 |
+| `test_statistics_integrated_extended_v020.py` | 60/60 |
+
+The extended suite includes the original 40 cases.
+These results must not be added together as 100 distinct cases.
+
+### Reproduction
+
+Run from the repository root:
+
+```bash
+python tests/test_statistics_integrated_v020.py --root . --verifier-dir .
+```
+
+```bash
+python tests/test_statistics_integrated_extended_v020.py --root . --verifier-dir .
+```
+
+For Windows PowerShell with the project's existing virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_statistics_integrated_extended_v020.py --root . --verifier-dir .
+```
+
+The integrated suites require the preserved historical report,
+trusted manifest, consolidated verifier and 18 trusted input files.
+
+They do not require the original downloaded GitHub ZIP archive,
+PowerShell command history, IBM credentials or quantum hardware access.
+
+### Coverage
+
+The extended suite covers:
+
+- Genuine historical and candidate reports.
+- Equivalent candidate formatting and record reordering.
+- Missing, duplicate and unexpected report identities.
+- Invalid numerical types and ranges.
+- Altered witness scores, variances and relative improvements.
+- Altered statistical comparisons and Holm corrections.
+- Altered aggregate summaries and scientific metadata.
+- Duplicate JSON keys, malformed JSON and non-finite numbers.
+- Missing or altered trusted evidence and software.
+- Coordinated evidence, report and manifest tampering.
+- Invalid command-line verification modes.
+
+The recorded extended result was 60/60: six valid controls accepted
+and 54 invalid cases correctly rejected.
+
+Expected verifier exit codes are 0 for successful verification,
+1 for verification failure and 2 for invalid command-line arguments.
+
+The suites use temporary copies for evidence tampering tests.
+Recorded executions confirmed that trusted original inputs and
+protected verification files remained unchanged.
+
+### Historical development sources
+
+Original recovered tests, prototypes and intermediate components
+are preserved under `research/statistics_v020/`.
+
+Some archived sources depend on their original development environment.
+They are retained for traceability rather than advertised as portable
+standalone regression programs.
+
+### Limitations
+
+Passing these tests demonstrates the expected behaviour for the
+specified cases, not exhaustive security assurance.
+
+The tests do not independently authenticate IBM provenance.
+Cross-platform execution has not yet been demonstrated.
+The verifier remains scoped to Experiments 005-009.

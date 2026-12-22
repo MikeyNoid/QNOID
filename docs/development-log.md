@@ -920,3 +920,94 @@ Phase 5 remains in progress.
 
 This work is pre-hackathon development and must be
 disclosed appropriately when assessing submission eligibility.
+
+
+## 22 December 2026 - Consolidated statistical verifier checkpoint
+
+### Steps 140A-140G
+
+The historical statistical report for Experiments 005-009 was
+independently examined and subjected to structural, metadata,
+numerical, reproducibility and adversarial verification.
+
+Development work included:
+
+- Independent recalculation from preserved measurement bitstrings.
+- Exact report, experiment, group and comparison identity validation.
+- Strict JSON parsing, including duplicate keys and non-finite numbers.
+- Verification of scientific methodology and limitation metadata.
+- A trusted manifest derived from the pinned 89-file repository checkpoint.
+- Consolidation of verification components into version 0.2.0.
+- Historical and candidate verification modes.
+- Preservation of original development prototypes and test sources.
+- A portable 40-case integrated regression suite.
+- Extension to a 60-case integrated regression suite.
+- Final integrity audit and machine-readable release inventory.
+
+### Recorded results
+
+Both standalone verification modes passed against the genuine report.
+
+The consolidated verifier independently checked 48,000 measurements,
+24 experimental groups, five relative improvements, 15 statistical
+comparisons, 105 comparison numerical values and six summary fields.
+
+Four of five default comparisons and three of ten exploratory random
+comparisons were statistically significant in the positive direction
+after their respective Holm corrections.
+
+The mean relative default improvement was approximately 5.24985 percent.
+
+The integrated regression suite passed 60/60 cases, comprising six
+accepted valid controls and 54 correctly rejected invalid cases.
+The 60 cases include the original 40 and must not be counted twice.
+
+Coordinated evidence, report and manifest modifications were rejected
+under the pinned trust model. Valid candidate reports with equivalent
+formatting or reordered records were accepted.
+
+### Integrity and preservation
+
+The final staging audit verified 36 files and 18 fingerprint sidecars.
+A subsequent release inventory and its sidecar brought the planned
+repository additions to 38 files.
+
+The original 89 repository files remained unchanged throughout these
+validation and inventory steps.
+
+Integrated verifier SHA-256:
+
+`e488b3d19f13e2aa848897311d9beae1135dc6e489c0f952bdf6bc31af83d803`
+
+Trusted manifest SHA-256:
+
+`5cf37a4a5ee447d81ec1a22fd84ee3c10f05cef38885b41aa269be83270a47c2`
+
+Extended regression suite SHA-256:
+
+`385682c224c778c9ca7c4e14e075495e9f8768519cafd924f068530a2f55f1d6`
+
+Release inventory SHA-256:
+
+`f37a5a855cf15f40a1dd2634f512d436af69addc9e462be12106da9322983173`
+
+No additional IBM hardware jobs were submitted during these local
+statistical validation steps.
+
+### Status and limitations
+
+The recorded validation is local and is not independent peer review
+or comprehensive security certification.
+
+Independent IBM provenance authentication and cross-platform execution
+remain outstanding. The statistical assumptions and limitations
+documented for the historical report remain applicable.
+
+This checkpoint was developed before the planned hackathon build period.
+Pre-hackathon development must be disclosed.
+
+Phase 5 remains in progress. The next planned quantum hardware
+experiment is Experiment 010, following repository checkpoint
+preservation and verification.
+
+The original eight-phase roadmap remains unchanged.

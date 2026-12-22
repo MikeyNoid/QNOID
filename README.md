@@ -726,3 +726,105 @@ Phase 5 remains in progress. Expanded evidence anchoring
 and the user-facing dashboard remain subsequent roadmap
 phases. No additional IBM hardware runs were required
 for this statistical development session.
+
+
+## Consolidated statistical verification v0.2.0
+
+Development checkpoint: 22 December 2026.
+
+QNOID includes a consolidated, independently implemented statistical
+verification tool for the historical dataset of Experiments 005-009.
+
+The verifier checks report structure, exact experiment identities,
+scientific metadata, trusted evidence fingerprints and numerical
+consistency with the preserved measurement records.
+
+### Recorded local validation
+
+| Validation metric | Result |
+|---|---:|
+| Controlled experiments | 5 |
+| Raw measurements | 48,000 |
+| Experimental groups | 24 |
+| Relative improvements | 5 |
+| Statistical comparisons | 15 |
+| Comparison numerical checks | 105 |
+| Aggregate summary fields | 6 |
+| Trusted experimental evidence files | 16 |
+| Trusted software files | 2 |
+| Integrated regression cases passed | 60/60 |
+| Valid control cases accepted | 6/6 |
+| Invalid cases correctly rejected | 54/54 |
+
+The 60-case suite includes the original 40 integrated cases.
+These are recorded local results, not independent third-party certification.
+
+### Verification modes
+
+Historical mode requires the exact pinned historical report fingerprint.
+
+Candidate mode accepts equivalent report formatting and record ordering,
+but independently checks the report against the same pinned evidence,
+metadata requirements and numerical calculations.
+
+From the repository root, using Python:
+
+```bash
+python qnoid_statistics_verify_v020.py --root . --report qnoid_statistical_report_v010.json --mode historical
+```
+
+```bash
+python qnoid_statistics_verify_v020.py --root . --report qnoid_statistical_report_v010.json --mode candidate
+```
+
+Run the extended integrated regression suite:
+
+```bash
+python tests/test_statistics_integrated_extended_v020.py --root . --verifier-dir .
+```
+
+The consolidated verifier and integrated regression suite use Python's
+standard library. No IBM credentials or new quantum hardware jobs are
+required for these verification operations.
+
+### Trust model and limitations
+
+The verifier pins the trusted manifest fingerprint. The manifest pins
+the experimental evidence and relevant historical software fingerprints.
+
+The trust model requires an authentic verifier and a trusted reference
+for its fingerprint. A locally stored fingerprint is not, by itself,
+independent proof of authenticity.
+
+The verification establishes consistency with preserved evidence.
+It does not independently authenticate IBM hardware provenance,
+prove scientific correctness beyond the implemented checks,
+or establish exhaustive resistance to tampering.
+
+The statistical analysis remains retrospective. Its assumptions and
+limitations, including measurement independence, normal approximations,
+hardware drift, repeated calibration conditions and multiple-comparison
+families, remain applicable.
+
+The v0.2.0 verifier is scoped to Experiments 005-009.
+Future experiments require separately versioned verification support.
+
+Cross-platform execution has not yet been demonstrated.
+
+### Verification resources
+
+- [Consolidated verifier](qnoid_statistics_verify_v020.py)
+- [Trusted evidence manifest](qnoid_statistics_trusted_manifest_v010.json)
+- [Extended regression suite](tests/test_statistics_integrated_extended_v020.py)
+- [Release inventory](research/statistics_v020/statistics_release_inventory_v020.json)
+- [Testing documentation](tests/README.md)
+
+Historical development prototypes and recovered test sources are
+preserved under `research/statistics_v020/`. These archival sources
+are not all portable standalone programs.
+
+This development occurred before the planned January 2027 hackathon
+build period and must be disclosed in accordance with applicable rules.
+
+Phase 5 remains in progress. The original eight-phase roadmap
+is unchanged.
