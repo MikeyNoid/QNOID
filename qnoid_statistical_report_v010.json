@@ -1,0 +1,390 @@
+{
+  "analysis_software_sha256": "b3f400093169f276d5648dec54ef2475d7d8627f2241ab11ddac3a2a82b61c09",
+  "default_comparisons": [
+    {
+      "comparison": "default",
+      "difference": 0.16999999999999993,
+      "experiment": "005",
+      "holm_p": 4.40752032927615e-12,
+      "lower": 0.12338541176767517,
+      "p": 8.8150406585523e-13,
+      "se": 0.023783390205133703,
+      "upper": 0.21661458823232468,
+      "z": 7.147845556656805
+    },
+    {
+      "comparison": "default",
+      "difference": 0.16799999999999993,
+      "experiment": "006",
+      "holm_p": 3.7964005701774334e-11,
+      "lower": 0.11967697480440552,
+      "p": 9.491001425443584e-12,
+      "se": 0.024655057734101374,
+      "upper": 0.21632302519559432,
+      "z": 6.8140177083273485
+    },
+    {
+      "comparison": "default",
+      "difference": 0.040000000000000036,
+      "experiment": "007",
+      "holm_p": 0.008802344432064754,
+      "lower": 0.012471241638618784,
+      "p": 0.004401172216032377,
+      "se": 0.014045542968403801,
+      "upper": 0.06752875836138128,
+      "z": 2.847878511352831
+    },
+    {
+      "comparison": "default",
+      "difference": 0.028000000000000025,
+      "experiment": "008",
+      "holm_p": 0.0913334834117953,
+      "lower": -0.00450344960876084,
+      "p": 0.0913334834117953,
+      "se": 0.016583697386862172,
+      "upper": 0.06050344960876089,
+      "z": 1.688405145536604
+    },
+    {
+      "comparison": "default",
+      "difference": 0.06600000000000006,
+      "experiment": "009",
+      "holm_p": 0.0015604484688509909,
+      "lower": 0.028722858985779656,
+      "p": 0.0005201494896169969,
+      "se": 0.019019298981133193,
+      "upper": 0.10327714101422046,
+      "z": 3.4701594451757076
+    }
+  ],
+  "evidence": [
+    {
+      "experiment": "005",
+      "scientific_verification": true,
+      "sha256": {
+        "experiment_005_job_20261221T163244584214Z.json": "aabaec2af475ec38a24b7b3b2a346ef70e4793578fb01b81376206b1ded0b673",
+        "experiment_005_plan_20261221T163244584214Z.json": "61219c3a585604c7c1233164bffe57348bb99e801eeccdd93e665d2c667d5dd3",
+        "experiment_005_reconstructed_results.json": "8923c6328af96e6856e2d48dbf41258930f8221a4e2b95758b114ba972254b03",
+        "experiment_005_recovered_raw.json": "4a9484011d8d1a0b0244e6ad8d0726cebab34896681eaa6370290ec91192d765"
+      }
+    },
+    {
+      "experiment": "006",
+      "scientific_verification": true,
+      "sha256": {
+        "experiment_006_job_20261221T171624254685Z.json": "a2b3b61d6672562879acc7a121f27c54fbee84a8e3f253c1181517867ea92dff",
+        "experiment_006_plan_20261221T171624254685Z.json": "b2259722af6684cf8a5a469e24b276b34f3fcdb67158eaaf858eac445c5ae914",
+        "experiment_006_results_20261221T171624254685Z.json": "82209f115eb0b188cc38ddc6f5f80d879aab4d4ca9e4b1abfdc143d3f828ff43"
+      }
+    },
+    {
+      "experiment": "007",
+      "scientific_verification": true,
+      "sha256": {
+        "experiment_007_job_20261221T174218577103Z.json": "e1c7bff3ba4b145935edc3bf95978041bce58433b057eb8b5b6ba9f5ad3ee8a1",
+        "experiment_007_plan_20261221T174218577103Z.json": "f7ebff6aaece7f07e120998bf9de79aef204775beb4516cb325b07e13b0424dc",
+        "experiment_007_results_20261221T174218577103Z.json": "849a043b09a8196a8ef636c90ffd82425492544dfe5c563714ae898b68a70698"
+      }
+    },
+    {
+      "experiment": "008",
+      "scientific_verification": true,
+      "sha256": {
+        "experiment_008_job_20261221T205516013159Z.json": "b254adbdfd0e68448f7c830a8caaa53d8cf27b2c54c267a4e2bc714f0c5e440a",
+        "experiment_008_plan_20261221T205516013159Z.json": "4bb5239f4b70db8e7965588f0d8e0899fc4ea452284e422ae691126dc361bf29",
+        "experiment_008_results_20261221T205516013159Z.json": "59697991ba16c577b9ef9aefffdddbe7e462f81dd6874b0cfb8bd80eb19d9d5f"
+      }
+    },
+    {
+      "experiment": "009",
+      "scientific_verification": true,
+      "sha256": {
+        "experiment_009_job_20261221T212325500377Z.json": "19014a5d955a31a3299a591c59a7ed82bc5b93f671a236bc70b781230eddeec1",
+        "experiment_009_plan_20261221T212325500377Z.json": "92a8b9e51f5598a4bbb4b7663359da6467e54cb6ba042ca0d50bf2caa034eb12",
+        "experiment_009_results_20261221T212325500377Z.json": "fd1e49d44dc5712b0a77b0614646f9370b129dce7f7550adb4c09f0b0bcb017d"
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "backend": "ibm_fez",
+      "experiment": "005",
+      "groups": {
+        "best": {
+          "sampling_variance": 0.00012604604604604615,
+          "score": 1.936
+        },
+        "default": {
+          "sampling_variance": 0.00043960360360360357,
+          "score": 1.766
+        },
+        "random": {
+          "sampling_variance": 0.00021793793793793812,
+          "score": 1.888
+        },
+        "worst": {
+          "sampling_variance": 0.001980204204204204,
+          "score": 0.04400000000000015
+        }
+      },
+      "job_id": "dckl9bm3bgfs73dqj2qg",
+      "relative_default_improvement_percent": 9.62627406568516
+    },
+    {
+      "backend": "ibm_fez",
+      "experiment": "006",
+      "groups": {
+        "best": {
+          "sampling_variance": 0.0001492532532532534,
+          "score": 1.924
+        },
+        "default": {
+          "sampling_variance": 0.0004586186186186186,
+          "score": 1.756
+        },
+        "random": {
+          "sampling_variance": 0.00026664664664664687,
+          "score": 1.8619999999999999
+        },
+        "worst": {
+          "sampling_variance": 0.0019822822822822823,
+          "score": 0.014000000000000123
+        }
+      },
+      "job_id": "dckltqhkg2os73emj2qg",
+      "relative_default_improvement_percent": 9.567198177676534
+    },
+    {
+      "backend": "ibm_kingston",
+      "experiment": "007",
+      "groups": {
+        "best": {
+          "sampling_variance": 5.960760760760766e-05,
+          "score": 1.97
+        },
+        "default": {
+          "sampling_variance": 0.0001376696696696698,
+          "score": 1.93
+        },
+        "random": {
+          "sampling_variance": 0.00011443043043043053,
+          "score": 1.942
+        },
+        "worst": {
+          "sampling_variance": 0.002000092092092092,
+          "score": -0.05400000000000005
+        }
+      },
+      "job_id": "dckm9ve3bgfs73dqki90",
+      "relative_default_improvement_percent": 2.072538860103629
+    },
+    {
+      "backend": "ibm_kingston",
+      "experiment": "008",
+      "groups": {
+        "best": {
+          "sampling_variance": 0.00011051051051051061,
+          "score": 1.944
+        },
+        "default": {
+          "sampling_variance": 0.00016450850850850866,
+          "score": 1.916
+        },
+        "random": {
+          "sampling_variance": 0.0001567567567567569,
+          "score": 1.92
+        },
+        "worst": {
+          "sampling_variance": 0.002001201201201201,
+          "score": -0.03200000000000003
+        }
+      },
+      "job_id": "dckp4dhkg2os73emn4h0",
+      "relative_default_improvement_percent": 1.4613778705636757
+    },
+    {
+      "backend": "ibm_kingston",
+      "experiment": "009",
+      "groups": {
+        "best": {
+          "sampling_variance": 0.00011831031031031042,
+          "score": 1.94
+        },
+        "default": {
+          "sampling_variance": 0.00024342342342342365,
+          "score": 1.8739999999999999
+        },
+        "random_01": {
+          "sampling_variance": 0.0002701821821821824,
+          "score": 1.8599999999999999
+        },
+        "random_02": {
+          "sampling_variance": 0.00020228228228228245,
+          "score": 1.896
+        },
+        "random_03": {
+          "sampling_variance": 0.00015682882882882897,
+          "score": 1.92
+        },
+        "random_04": {
+          "sampling_variance": 0.0001913393393393395,
+          "score": 1.902
+        },
+        "random_05": {
+          "sampling_variance": 0.00018374774774774792,
+          "score": 1.906
+        },
+        "worst": {
+          "sampling_variance": 0.002001117117117117,
+          "score": 0.018000000000000016
+        }
+      },
+      "job_id": "dckphjss3rfc73bcl510",
+      "relative_default_improvement_percent": 3.521878335112063
+    }
+  ],
+  "exploratory_random_comparisons": [
+    {
+      "comparison": "random",
+      "difference": 0.04800000000000004,
+      "experiment": "005",
+      "holm_p": 0.06756530511185227,
+      "lower": 0.01164892973442487,
+      "p": 0.009652186444550324,
+      "se": 0.018546805223110106,
+      "upper": 0.08435107026557521,
+      "z": 2.588046804966173
+    },
+    {
+      "comparison": "random",
+      "difference": 0.062000000000000055,
+      "experiment": "006",
+      "holm_p": 0.018915830038132016,
+      "lower": 0.022029231443512737,
+      "p": 0.002364478754766502,
+      "se": 0.020393624001140656,
+      "upper": 0.10197076855648737,
+      "z": 3.0401658869719412
+    },
+    {
+      "comparison": "random",
+      "difference": 0.028000000000000025,
+      "experiment": "007",
+      "holm_p": 0.15406644383410908,
+      "lower": 0.002143473621587913,
+      "p": 0.033800592942004895,
+      "se": 0.013192347707593147,
+      "upper": 0.05385652637841214,
+      "z": 2.122442541738345
+    },
+    {
+      "comparison": "random",
+      "difference": 0.02400000000000002,
+      "experiment": "008",
+      "holm_p": 0.28418585994303597,
+      "lower": -0.008042100451229127,
+      "p": 0.14209292997151798,
+      "se": 0.01634831083834864,
+      "upper": 0.05604210045122917,
+      "z": 1.4680415755065426
+    },
+    {
+      "comparison": "random_01",
+      "difference": 0.08000000000000007,
+      "experiment": "009",
+      "holm_p": 0.0004932352265927789,
+      "lower": 0.04136869259190511,
+      "p": 4.932352265927789e-05,
+      "se": 0.019710212898203124,
+      "upper": 0.11863130740809504,
+      "z": 4.058809532559298
+    },
+    {
+      "comparison": "random_02",
+      "difference": 0.04400000000000004,
+      "experiment": "009",
+      "holm_p": 0.0839679532550002,
+      "lower": 0.008906649594773497,
+      "p": 0.013994658875833368,
+      "se": 0.01790509962531884,
+      "upper": 0.07909335040522658,
+      "z": 2.457400456894499
+    },
+    {
+      "comparison": "random_03",
+      "difference": 0.020000000000000018,
+      "experiment": "009",
+      "holm_p": 0.28418585994303597,
+      "lower": -0.01251054710342836,
+      "p": 0.2279176068740295,
+      "se": 0.016587318624151987,
+      "upper": 0.052510547103428395,
+      "z": 1.2057403883759121
+    },
+    {
+      "comparison": "random_04",
+      "difference": 0.038000000000000034,
+      "experiment": "009",
+      "holm_p": 0.15406644383410908,
+      "lower": 0.003510778814657306,
+      "p": 0.030813288766821816,
+      "se": 0.017596864767612724,
+      "upper": 0.07248922118534276,
+      "z": 2.1594755941944594
+    },
+    {
+      "comparison": "random_05",
+      "difference": 0.03400000000000003,
+      "experiment": "009",
+      "holm_p": 0.15406644383410908,
+      "lower": -6.381645513115625e-05,
+      "p": 0.05043075274293101,
+      "se": 0.017379817549619394,
+      "upper": 0.06806381645513121,
+      "z": 1.9562921131323734
+    },
+    {
+      "comparison": "random_mean",
+      "difference": 0.04320000000000013,
+      "experiment": "009",
+      "holm_p": 0.005401500566330727,
+      "lower": 0.018525810651971394,
+      "p": 0.000600166729592303,
+      "se": 0.012589103444071213,
+      "upper": 0.06787418934802886,
+      "z": 3.431539044215654
+    }
+  ],
+  "limitations": [
+    "Assumes independent measurement sampling.",
+    "Normal approximation may be imperfect near boundaries.",
+    "Hardware drift and measurement dependence are not modelled.",
+    "Repeated calibration conditions limit generalisability.",
+    "Random mean applies only to the sampled control pairs.",
+    "Analysis choices were retrospective, not preregistered.",
+    "Local verification does not authenticate IBM provenance.",
+    "No correction jointly across both comparison families."
+  ],
+  "methodology": {
+    "alpha": 0.05,
+    "analysis_type": "retrospective",
+    "confidence_intervals": "unadjusted",
+    "confidence_level": 0.95,
+    "correction_families": "default and random separately",
+    "multiple_comparisons": "Holm",
+    "test": "two-sided approximate normal test"
+  },
+  "python_version": "3.14.11 (tags/v3.14.11:28de0e3, Dec  8 2026, 12:52:58) [MSC v.1944 64 bit (AMD64)]",
+  "scipy_version": "1.18.1",
+  "software": "QNOID Statistical Analysis Tool",
+  "summary": {
+    "default_comparisons": 5,
+    "mean_relative_default_improvement_percent": 5.249853461828213,
+    "random_comparisons": 10,
+    "significant_positive_default": 4,
+    "significant_positive_random": 3,
+    "verified_experiments": 5
+  },
+  "verifier_sha256": "56ec36315bfaf0ab7691c521c636d77e5d05fed899e27563377fc8196f894aa4",
+  "version": "0.1.0"
+}
