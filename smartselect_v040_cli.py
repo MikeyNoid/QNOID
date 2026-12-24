@@ -30,13 +30,11 @@ from qiskit_ibm_runtime import QiskitRuntimeService
 
 
 INVENTORY_HASH = (
-    "a799b74098ea949f735ba9f82100699c475"
-    "809ebfd27ccd56dfe48336b44e12f"
+    "aa90cde563cb95bbfc3a2ebaf75a2cbd57cdf88c50af36efa4e95d04a190ff30"
 )
 
 INVENTORY_SIDECAR_HASH = (
-    "8f81459624d4fde62a5045e1677743983"
-    "f8e22fb3934b0ba5216c9947d981cea"
+    "9373452a1aaccb2b8a3daeceb2b7ba3f48884d09e5498a2a885615fad30168cd"
 )
 
 

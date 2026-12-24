@@ -9,7 +9,7 @@ import os
 
 from datetime import datetime
 
-from qiskit_ibm_runtime.options import SamplerOptions
+from qiskit_ibm_runtime.options_models.sampler import SamplerOptions
 
 import smartselect_v040_storage as storage
 import smartselect_v040_session as session

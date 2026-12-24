@@ -1219,3 +1219,34 @@ timestamped commitment. It cannot independently establish
 scientific correctness or authenticate the origin of measurements.
 
 Experiment 012 has not yet been executed on real quantum hardware.
+
+### SmartSelect v0.4.0 SDK compatibility correction
+
+On 24 December 2026, the initial Experiment 012 hardware
+submission attempt stopped during IBM Executor Sampler
+construction because the installed runtime expected a
+different SamplerOptions class.
+
+The session-record module now imports SamplerOptions from
+qiskit_ibm_runtime.options_models.sampler.
+
+The scientific configuration, experiment dimensions and
+measurement methodology remain unchanged.
+
+Post-correction validation completed:
+
+- Operational software inventory: 84/84 verified.
+- Python source compilation: 42/42 passed.
+- Installed package versions: 4/4 matched.
+- Actual Executor Sampler constructor: passed offline.
+- Consolidated regression suites: 7/7 passed.
+- Regression rejection tests: 185/185 passed.
+- Isolated historical reconstruction: 317/317 verified.
+- Original preview evidence: 51/51 preserved.
+
+These checks establish offline software behaviour and
+evidence integrity within the tested scope. They do not
+establish successful live quantum execution.
+
+Experiment 012 remains pending a fresh calibration preview
+and renewed explicit hardware authorization.

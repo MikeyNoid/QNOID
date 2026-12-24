@@ -1482,3 +1482,70 @@ anchoring remain pending.
 
 No scientific conclusions about Experiment 012 hardware
 performance are claimed at this checkpoint.
+
+## 2026-12-24 - SmartSelect v0.4.0 SDK recovery
+
+Checkpoint: Steps 143A.3G.13B through 143A.3G.13G.5.
+
+### Incident
+
+The initial hardware submission attempt failed during
+Executor Sampler construction because the legacy
+SamplerOptions class was incompatible with the installed
+qiskit-ibm-runtime 0.53.0 Executor Sampler interface.
+
+No hardware job was submitted during the failed attempt.
+The original preview and empty execution state were
+preserved.
+
+### Controlled correction
+
+One SDK import was corrected in the session-record module.
+Its fingerprint sidecar, software inventory, inventory
+sidecar, CLI inventory references and CLI sidecar were
+updated as a controlled six-file correction.
+
+The actual SDK constructor was validated offline before
+and after applying the permanent correction.
+
+### Historical regression recovery
+
+Historical tests depended on the earlier 159-file GitHub
+snapshot, including historical documentation fingerprints.
+
+The operational 84-file inventory did not contain every
+historical testing dependency.
+
+An isolated reconstruction combined:
+
+- 159 historical repository files.
+- 84 operational software files.
+- 38 additional historical regression files.
+- 2 historical foundation files.
+- 34 historical source archive files.
+
+Total: 317 files.
+
+All seven consolidated regression suites passed, including
+185 rejection tests. All 317 isolated dependencies
+remained unchanged.
+
+Regression execution time: 33.59 seconds.
+
+### Engineering lessons
+
+- Exercise actual installed SDK constructors offline.
+- Trace transitive fingerprint dependencies.
+- Validate corrections in fresh Python processes.
+- Separate historical test environments from current
+  documentation.
+- Audit complete regression dependency inventories.
+- Preserve failed-attempt evidence and original backups.
+- Require fresh preview evidence and renewed authorization
+  following software changes.
+
+Python-level network guards were active during regression.
+These guards are not an operating-system network sandbox.
+
+No hardware jobs were submitted during regression.
+Live execution and recovery remain to be demonstrated.
