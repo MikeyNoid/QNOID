@@ -576,3 +576,92 @@ This test verifies computational reproducibility under
 the preserved analysis methodology and software versions.
 It does not establish independent quantum hardware
 replication or scientific validity beyond its stated scope.
+
+
+## Experiment 012 - Engineering amendment regression
+
+On 24 December 2026, eight additional regression modules
+were validated in isolated staging and following controlled
+promotion into the live QNOID project.
+
+### Recorded post-promotion results
+
+| Regression module | Recorded result |
+| --- | --- |
+| test_qnoid_paths.py | 10 passed, 1 skipped |
+| test_qnoid_historical_runner.py | 9/9 passed |
+| test_qnoid_execution_guard.py | 43/43 passed |
+| test_qnoid_historical_launcher.py | 35/35 passed |
+| test_qnoid_ibm_sdk.py | 38/38 passed |
+| test_qnoid_empty_token.py | 5/5 passed |
+| test_qnoid_measurement_compatibility.py | PASS |
+| test_qnoid_fingerprint_dependencies.py | 22/22 passed |
+
+The measurement compatibility regression replayed all
+45,000 original measurements and all 45 submission
+group mappings.
+
+It explicitly covered the legitimate zero-count outcome
+found in Experiment 012, omitted zero outcomes and fully
+normalized measurement counts.
+
+The historical launcher reproduced the preserved GHZ
+methodology validation, including nine reference states
+and twenty random-state cross-checks.
+
+### Execution requirements
+
+The regression modules have different execution interfaces.
+They must not be assumed to support a single unrestricted
+test-discovery command.
+
+The validated execution used separate Python processes,
+with isolated interpreter mode, disabled bytecode writes
+and UTF-8 mode.
+
+Historical and measurement regressions may require
+authenticated external archives, manifests and preserved
+experiment artifacts.
+
+The validated environment used Qiskit 2.6.3, Qiskit IBM
+Runtime 0.53.0, NumPy 2.5.5 and SciPy 1.18.1.
+
+### Regression safeguards and limitations
+
+The actual installed IBM SDK constructor was exercised
+offline. Empty-token regression confirmed rejection before
+service construction.
+
+Expected local initialization probes were classified
+separately from deliberate guard rejection tests.
+
+Python audit-hook restrictions are not an operating-system
+security sandbox.
+
+The historical launcher currently supports the preserved
+GHZ methodology test only.
+
+The fingerprint dependency mechanism is read-only and
+reports potential transitive impacts. It does not
+automatically modify fingerprints.
+
+One symbolic-link test was skipped due to Windows
+privilege restrictions. Separate junction validation
+completed successfully.
+
+### Protected inventory
+
+At the post-promotion checkpoint:
+
+- Original live files: 377/377 verified.
+- Promoted amendment files: 26/26 verified.
+- Combined authenticated live inventory: 403/403 verified.
+- Complete staged inventory: 403/403 verified.
+- Historical profile files: 302/302 verified.
+- Historical archives: 3/3 verified.
+- Experiment 012 preservation archive: matched.
+- Promotion receipt: matched.
+
+These results establish the recorded local regression
+behaviour within the tested scope. They do not establish
+universal correctness or independent hardware provenance.
