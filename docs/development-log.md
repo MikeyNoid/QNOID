@@ -1395,3 +1395,90 @@ independent hardware replication or third-party certification.
 
 Supplementary GitHub release and final repository
 synchronisation remain pending at this checkpoint.
+
+---
+
+## 2026-12-24 - SmartSelect v0.4.0 - Pre-Experiment 012 Checkpoint
+
+### Development milestone
+
+Completed the offline implementation and validation of the
+three-qubit GHZ scientific planning, evidence verification,
+submission and recovery pathways.
+
+### Completed work
+
+- Calibration-aware connected-chain ranking.
+- Nine-group, five-setting experimental design.
+- Fixed physical layouts and measurement observable validation.
+- Deterministic selection and submission seeds.
+- Exact QPY artifact preservation and semantic verification.
+- Canonical JSON evidence and independent trust references.
+- Explicit submission confirmation and calibration revalidation.
+- Session-bound intent, job and results evidence.
+- Duplicate submission and uncertain retry safeguards.
+- Existing-job recovery without automatic resubmission.
+- Operational CLI with separate preview, submission and recovery.
+- Pinned software inventory and package version verification.
+
+### Validation checkpoints
+
+| Step | Outcome |
+|---|---|
+| 143A.3G.8S | Final controller behavioural regression passed |
+| 143A.3G.9C.1 | Corrected CLI and argument regression passed |
+| 143A.3G.9D | CLI behavioural regression passed |
+| 143A.3G.10A | Seven consolidated regression suites passed |
+| 143A.3G.10B.1 | Integrated scientific pathway regression passed |
+| 143A.3G.11A | GitHub checkpoint inventory audit passed |
+| 143A.3G.11B.1 | Verified GitHub upload package prepared |
+
+### Development defects and corrections
+
+The initial CLI inventory implementation contained an escaping
+defect affecting its fingerprint sidecar calculation. The failed
+files were preserved separately, and the corrected implementation
+passed inventory and argument regression tests.
+
+An artificial backend fixture initially defined a read-only name
+property incompatible with the parent Qiskit backend constructor.
+The fixture was corrected and the integrated scientific regression
+subsequently passed.
+
+The initial upload package preparation assumed a standard Windows
+Desktop directory. This dependency was removed, and the corrected
+package was independently verified.
+
+### Checkpoint inventory
+
+- Python sources: 42.
+- SHA-256 sidecars: 42.
+- Verified software files: 84.
+- Consolidated regression suites: 7/7.
+- Consolidated rejection checks: 185/185.
+- Integrated scientific rejection checks: 5/5.
+- Integrated artificial measurements: 45,000/45,000.
+- Independent synthetic fidelity expectations: 9/9.
+- Real hardware jobs submitted: 0.
+
+Checkpoint manifest SHA-256:
+
+`0957a576fc43bbc951d2f025e1c81aaea3a0478a5daf0bec2684aa9c7438164a`
+
+The historical source archive remains preserved locally pending
+publication review. A preliminary sensitive-content scan found
+no configured credential patterns, but this does not constitute
+a comprehensive security or privacy audit.
+
+### Next steps
+
+Complete the GitHub preservation checkpoint, verify the uploaded
+software against the local fingerprints, and prepare the live
+IBM Fez calibration preview.
+
+Hardware submission requires separate explicit approval.
+Experiment 012 results and subsequent blockchain evidence
+anchoring remain pending.
+
+No scientific conclusions about Experiment 012 hardware
+performance are claimed at this checkpoint.

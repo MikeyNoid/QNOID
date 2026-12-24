@@ -1114,3 +1114,108 @@ The historical execution required an isolated reconstruction
 of the earlier repository and an in-memory working-directory
 adaptation. The preserved source and original evidence
 were not modified.
+
+---
+
+## SmartSelect v0.4.0 - Pre-Experiment 012 Checkpoint
+
+**Status:** Offline implementation and regression validation completed.
+Live hardware validation remains pending.
+
+SmartSelect v0.4.0 extends the earlier two-qubit Bell-state research
+programme into controlled three-qubit GHZ-state experiments.
+
+### Experiment 012 design
+
+| Parameter | Planned configuration |
+|---|---|
+| Quantum processor | IBM Fez |
+| Quantum state | Three-qubit GHZ |
+| Comparison groups | 9 |
+| Measurement settings | ZZZ, XXX, XYY, YXY, YYX |
+| Circuits | 45 |
+| Shots per circuit | 1,000 |
+| Total planned measurements | 45,000 |
+| Selection seed | 5012 |
+| Submission seed | 15012 |
+| Transpiler seed | 7 |
+
+The comparison groups comprise calibration-selected best and worst
+chains, default and native transpiler controls, and five seeded
+random controls. Named group overlaps are retained and disclosed.
+
+The scientific analysis uses a GHZ fidelity estimator with
+Clopper-Pearson confidence intervals and Bonferroni adjustment
+across the 45 measurement settings.
+
+The selection score is a calibration-based heuristic, not a
+guarantee of superior hardware performance.
+
+### Evidence integrity and execution safeguards
+
+The implementation preserves exact compiled QPY circuit artifacts,
+semantic circuit fingerprints, calibration snapshots, submission
+ordering, software fingerprints and independently retained trust
+references.
+
+The operational pathway separates preview, explicit submission
+and existing-job recovery. Preview does not submit a quantum job.
+
+Session evidence and submission intent are persisted before
+submission. Returned job identifiers and recovered results are
+bound to the preceding evidence chain.
+
+Uncertain submissions are not automatically retried.
+Existing execution records are protected against overwrite.
+
+### Offline validation
+
+- 42 Python source files and 42 SHA-256 sidecars verified.
+- Seven consolidated regression suites completed successfully.
+- Integrated scientific pathway tested with 45,000 artificial
+  measurements using actual Qiskit measurement containers.
+- Nine independently specified synthetic fidelity expectations
+  reproduced successfully.
+- All 45 compiled circuit artifacts restored and verified.
+- Submission and recovery controller safeguards tested using
+  artificial service and job fixtures.
+- No real IBM quantum hardware jobs submitted during these tests.
+
+### Operational entry point
+
+The operational entry point is `smartselect_v040_cli.py`.
+
+Earlier controller modules are retained as historical development
+stages. The CLI uses the final session-bound submission and
+recovery controllers.
+
+The validated environment uses:
+
+- Qiskit 2.6.3
+- Qiskit IBM Runtime 0.53.0
+- NumPy 2.5.5
+- SciPy 1.18.1
+
+### Research limitations
+
+Offline validation establishes behaviour under the tested
+conditions. It does not establish real quantum hardware
+performance, authenticated hardware provenance or universal
+software correctness.
+
+Result association depends on the provider returning circuit
+results in submission order.
+
+The calibration freshness safeguard concerns retrieval timing
+and snapshot consistency; it does not guarantee that the
+underlying physical calibration is recent.
+
+Some historical regression scripts retain local environment
+and archived-source dependencies. Portability improvements
+are planned separately.
+
+Blockchain anchoring can demonstrate evidence integrity and
+timestamped commitment. It cannot independently establish
+scientific correctness or authenticate the origin of measurements.
+
+Experiment 012 has not yet been executed on real quantum hardware.
