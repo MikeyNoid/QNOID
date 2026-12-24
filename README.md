@@ -1,437 +1,23 @@
-﻿# QNOID
+﻿# QNOID Scientific Verifier Tests
 
-### Harnessing quantum computing for the Parano1d ecosystem
+This directory contains automated regression tests,
+adversarial tests, execution reports and SHA-256
+fingerprints for the QNOID Scientific Verifier.
 
-## Overview
+## Test suite history
 
-QNOID is an experimental research and development project exploring the integration of genuine quantum computing hardware with the Parano1d blockchain.
+| Verifier version | Test cases | Successful runs | Result |
+|---|---:|---:|---|
+| v0.1.0 | 16 | 3 | PASS |
+| v0.2.2 | 29 | 2 | PASS |
 
-## Proposed services
+Across both versions, 45 test cases have passed,
+with some overlapping coverage.
 
-- QNOID Random — Quantum-generated randomness.
-- QNOID Lab — Quantum experiments and data verification.
-- QNOID Optimise — Quantum-assisted optimisation.
-- QNOID Shield — Experimental quantum machine learning.
-- QNOID Compute — Future quantum computing services.
-- QNOID SmartSelect — Calibration-aware quantum hardware selection.
-  
-## Development log
+## Scientific Verifier v0.2.2
 
-### 20 December 2026 — Project initiated
-
-- Established the Python development environment.
-- Installed Qiskit 2.6.3 and IBM Quantum Runtime 0.53.0.
-- Successfully connected to IBM Quantum hardware.
-- Completed a simulated quantum experiment.
-- Completed a physical quantum experiment using IBM Fez.
-
-### Initial experimental results
-
-| Platform | Measurements | Zeros | Ones |
-|---|---:|---:|---:|
-| Local simulation | 1000 | 494 | 506 |
-| IBM Fez | 1000 | 492 | 508 |
-
-
-## QNOID SmartSelect v0.1
-
-SmartSelect is an experimental calibration-aware qubit
-selection tool that analyses IBM Quantum hardware to
-identify promising physical qubit pairs.
-
-### Features
-
-- Automatic hardware calibration analysis.
-- Physical qubit ranking and selection.
-- Preview mode without submitting quantum jobs.
-- Automated comparison of default and selected circuits.
-- Experimental data storage in JSON format.
-- SHA-256 data integrity fingerprinting.
-
-### Initial hardware results
-
-| Test | Default matching rate | SmartSelect matching rate |
-|---|---:|---:|
-| Experiment 004 | 68.1% | 97.8% |
-| Legacy-005 | 71.3% | 98.8% |
-
-The automated validation achieved a 95.8% reduction
-in mismatched measurements on IBM Fez.
-
-These preliminary results require further validation
-across different processors and calibration cycles.
-
-### Usage
-
-Install the dependencies:
-
-    pip install qiskit qiskit-ibm-runtime
-
-Preview qubit selection:
-
-    python smartselect.py
-
-Execute a hardware experiment:
-
-    python smartselect.py --run
-
-An IBM Quantum account and API key are required.
-
-### Research documentation
-
-See the [development log](docs/development-log.md)
-for experimental results, methodology and limitations.
-
-
-
-## Roadmap
-
-- [x] Establish quantum computing environment
-- [x] Execute first simulated experiment
-- [x] Execute first real quantum experiment
-- [x] Establish quantum data storage and verification
-- [x] Complete initial entanglement witness experiments
-- [x] Develop initial reusable quantum computing tools
-- [x] Demonstrate initial Parano1d integration
-- [ ] Develop a public-facing dashboard
-
-## Project status
-
-Early-stage experimental research.
-
-Initial blockchain integration and scientific evidence verification have been demonstrated. Independent quantum hardware provenance, broader scientific validation and commercial permissions remain under investigation. No quantum computational advantage is claimed.
-
-
-## Blockchain Integration
-
-QNOID has successfully demonstrated blockchain-backed
-integrity verification of quantum experiment data on the
-Parano1d mainnet.
-
-### First verified experiment commitment
-
-| Property | Result |
-|---|---|
-| Experiment | QNOID-004 |
-| Quantum processor | IBM Fez |
-| Default matching measurements | 68.1% |
-| SmartSelect matching measurements | 97.8% |
-| Blockchain | Parano1d |
-| Confirmation block | 413946 |
-| Verification | Passed |
-| Total network fees | 0.0188 NOID |
-
-![QNOID Experiment 004](experiment_004_certificate.png)
-
-### Verification architecture
-
-IBM Quantum Hardware
-→ Experiment Data
-→ SHA-256 Fingerprint
-→ NFT Metadata
-→ BLAKE3 Commitment
-→ Parano1d Blockchain Receipt
-
-The complete cryptographic linkage was successfully
-verified on 20 December 2026.
-
-This establishes data integrity, not independent
-authentication of quantum hardware provenance.
-
-### Evidence
-
-- [Original experiment](experiment_004.json)
-- [NFT metadata](experiment_004_metadata_original.json)
-- [Blockchain receipt](experiment_004_mint_receipt.hex)
-- [Development log](docs/development-log.md)
-
-## QNOID Verify v0.1.0
-
-**Status: Operational**
-
-QNOID Verify is a standalone Python application that
-authenticates experiment data against cryptographic
-commitments and confirmed Parano1d blockchain receipts.
-
-### Validation results
-
-| Test | Result |
-|---|---|
-| Automated self-tests | 16/16 passed |
-| Live Experiment 004 verification | 15/15 passed |
-| Original experiment data | VERIFIED |
-| Deliberately modified experiment data | REJECTED |
-| Additional blockchain fees | 0 NOID |
-
-### Run the verifier
-
-Dependencies:
-
-- Python 3.10 or later
-- blake3==1.0.12
-- A synced local Parano1d node for blockchain verification
-
-Run the self-tests:
-
-```bash
-python qnoid_verify.py --self-test
-```
-
-Verify Experiment 004:
-
-```bash
-python qnoid_verify.py
-```
-
-### Verification evidence
-
-- [Source code](qnoid_verify.py)
-- [Successful verification report](experiment_004_verification_report.json)
-- [Tamper detection report](experiment_004_tamper_test_report.json)
-
-QNOID Verify v0.1.0 currently supports Experiment 004.
-The application verifies data integrity and blockchain
-inclusion without requiring wallet keys or submitting
-transactions. It does not independently authenticate
-quantum hardware provenance.
-
-
-## SmartSelect v0.2.2
-
-**Status: Experimental prototype validated in three controlled trials**
-
-SmartSelect now supports controlled comparisons between
-four physical qubit selection strategies:
-
-- Best calibration-ranked pair.
-- Random comparison pair.
-- Default transpiler-selected pair.
-- Worst calibration-ranked pair.
-
-Each group is measured in both the X and Z bases.
-
-The two-basis witness score is:
-
-    S = <XX> + <ZZ>
-
-The theoretical maximum is 2. Under trusted local
-Pauli measurements, scores above 1 witness entanglement.
-
-### Controlled hardware results - 21 December 2026
-
-| Experiment | Processor | SmartSelect | Random | Default | Worst | Relative improvement |
-|---|---|---:|---:|---:|---:|---:|
-| 005 | IBM Fez | 1.936 | 1.888 | 1.766 | 0.044 | +9.63% |
-| 006 | IBM Fez | 1.924 | 1.862 | 1.756 | 0.014 | +9.57% |
-| 007 | IBM Kingston | 1.970 | 1.942 | 1.930 | -0.054 | +2.07% |
-
-### Research milestones
-
-- Three controlled quantum hardware experiments.
-- Two physical IBM quantum processors.
-- 24,000 saved measurement outcomes.
-- 24 measurement circuits.
-- Predicted calibration rankings reproduced in all three trials.
-- Mean observed relative improvement: 7.09%.
-- Highest observed witness score: 1.970 out of 2.
-
-The mean improvement is an unweighted descriptive
-summary of these three experiments, not a general
-performance guarantee.
-
-Earlier single-basis experiments 005 and 006 are
-identified in the documentation as Legacy-005 and
-Legacy-006 to avoid numbering ambiguity.
-
-The earlier Kingston trial produced a negative result:
-98.0% matching measurements with SmartSelect versus
-98.1% with default selection.
-
-This result remains part of the research record.
-
-### Run SmartSelect v0.2.2
-
-Tested dependency versions:
-
-    pip install qiskit==2.6.3 qiskit-ibm-runtime==0.53.0 numpy==2.5.5 scipy==1.18.1
-
-Preview a new experiment without submitting a hardware job:
-
-    python smartselect_v022.py --experiment 008 --backend ibm_fez --shots 1000 --seed 5005
-
-Execute a hardware experiment:
-
-    python smartselect_v022.py --experiment 008 --backend ibm_fez --shots 1000 --seed 5005 --run
-
-An IBM Quantum account and API key are required.
-
-Use a new experiment identifier for each new experiment.
-The example above does not indicate that Experiment 008
-has already been performed.
-
-## QNOID Scientific Verifier v0.1.0
-
-**Status: All five initial validation tests passed**
-
-The scientific verifier independently recalculates
-reported scientific metrics from saved measurement data.
-
-### Verification capabilities
-
-- SHA-256 results file fingerprint verification.
-- Raw bitstring and count consistency.
-- Measurement count validation.
-- X and Z correlation recalculation.
-- Two-basis witness score recalculation.
-- Exact confidence interval recalculation.
-- Entanglement witness classification validation.
-
-### Validation results
-
-| Test | Result |
-|---|---|
-| Experiment 005 reconstructed evidence | PASS |
-| Experiment 006 original evidence | PASS |
-| Experiment 007 original evidence | PASS |
-| Tampered evidence with original fingerprint | REJECTED |
-| Tampered evidence with regenerated fingerprint | REJECTED |
-
-All 24,000 saved measurements passed the applicable
-integrity and calculation consistency checks.
-
-### Run the scientific verifier
-
-Install SciPy:
-
-    pip install scipy==1.18.1
-
-Verify Experiment 005:
-
-    python qnoid_science_verify.py experiment_005_reconstructed_results.json
-
-Verify Experiment 006:
-
-    python qnoid_science_verify.py experiment_006_results_20261221T171624254685Z.json
-
-Verify Experiment 007:
-
-    python qnoid_science_verify.py experiment_007_results_20261221T174218577103Z.json
-
-The corresponding SHA-256 file must be present.
-
-No IBM API key, quantum hardware execution, wallet
-credentials or blockchain connection is required.
-
-### Evidence and source code
-
-- [SmartSelect v0.2.2](smartselect_v022.py)
-- [Scientific verifier](qnoid_science_verify.py)
-- [Experiment 005 reconstructed results](experiment_005_reconstructed_results.json)
-- [Experiment 005 recovered raw data](experiment_005_recovered_raw.json)
-- [Experiment 006 results](experiment_006_results_20261221T171624254685Z.json)
-- [Experiment 007 results](experiment_007_results_20261221T174218577103Z.json)
-- [Full development log](docs/development-log.md)
-
-## QNOID verification architecture
-
-QNOID currently comprises three complementary tools:
-
-| Component | Purpose |
-|---|---|
-| SmartSelect | Calibration-aware qubit selection and evidence generation |
-| Scientific Verifier | Local integrity and scientific calculation consistency |
-| QNOID Verify | Cryptographic commitments and Parano1d blockchain inclusion |
-
-Blockchain-backed verification has been demonstrated
-for Experiment 004.
-
-Experiments 005-007 have passed local scientific
-verification but have not yet been anchored on Parano1d.
-
-## Scientific limitations
-
-- Results remain preliminary.
-- The two Fez trials used the same reported calibration.
-- Statistical superiority on Kingston has not been
-  established by the current analysis.
-- Group confidence intervals are not direct confidence
-  intervals for differences between selection strategies.
-- Witness scores are not quantum state fidelity.
-- Calibration-aware qubit selection is an established
-  technique, not a claim of novel quantum physics.
-- Scientific verification cannot authenticate hardware
-  origin or detect all internally consistent fabrication.
-- Blockchain commitments establish evidence integrity
-  and inclusion, not scientific correctness.
-- Quantum computational advantage is not claimed.
-
-## Unified Scientific Verifier v0.2.2
-
-Phase 4 introduces a unified evidence bundle verifier:
-
-[qnoid_science_verify_v022.py](qnoid_science_verify_v022.py)
-
-The verifier supports both original experimental results
-and reconstructed experimental evidence.
-
-### Verification capabilities
-
-- SHA-256 integrity checks across evidence files.
-- Structural validation and strict numeric checks.
-- Cross-file plan and job consistency.
-- Calibration score recalculation.
-- Deterministic best, worst and seeded random selection replay.
-- Physical qubit pair deduplication.
-- Circuit layout, gate and assignment consistency checks.
-- Raw measurement and bitstring consistency.
-- Independent correlation and witness score recalculation.
-- Exact confidence interval recalculation.
-- Reconstruction source fingerprint validation.
-- Raw-to-reconstructed measurement consistency.
-
-### Standard verification
-
-From the repository root, using an environment with
-the required Python dependencies installed:
-
-```powershell
-python qnoid_science_verify_v022.py `
-    --plan experiment_007_plan_20261221T174218577103Z.json `
-    --job experiment_007_job_20261221T174218577103Z.json `
-    --results experiment_007_results_20261221T174218577103Z.json
-```
-
-### Reconstruction verification
-
-```powershell
-python qnoid_science_verify_v022.py `
-    --plan experiment_005_plan_20261221T163244584214Z.json `
-    --job experiment_005_job_20261221T163244584214Z.json `
-    --results experiment_005_reconstructed_results.json `
-    --raw experiment_005_recovered_raw.json
-```
-
-All corresponding SHA-256 files must be present.
-
-Verification requires no IBM API key, additional quantum
-hardware execution, wallet credentials or blockchain
-connection.
-
-### Verified experimental evidence
-
-| Experiment | Processor | Mode | Measurements | Result |
-|---|---|---|---:|---|
-| 005 | IBM Fez | Reconstruction | 8,000 | PASS |
-| 006 | IBM Fez | Standard | 8,000 | PASS |
-| 007 | IBM Kingston | Standard | 8,000 | PASS |
-| Total | Two processors | Both modes | 24,000 | PASS |
-
-The verifier validated 1,056 recorded calibration entries
-and reproduced all 12 recorded group selections across
-the three experiments. Default layouts are checked against
-the recorded plan rather than independently retranspiled.
-
-### Automated adversarial testing
+The expanded suite verifies complete experimental
+evidence bundles in standard and reconstruction modes.
 
 | Test category | Passed |
 |---|---:|
@@ -445,954 +31,637 @@ the recorded plan rather than independently retranspiled.
 | Verification mode enforcement | 2/2 |
 | Total | 29/29 |
 
-All 29 tests passed in two consecutive executions:
+The suite includes three genuine evidence bundles
+and 26 deliberately invalid evidence scenarios.
 
-- First execution: 72.756 seconds.
-- Second execution: 72.776 seconds.
-- Second execution exit code: 0.
-- Original evidence and verifier preserved in both runs.
+Selected tampering tests regenerate SHA-256 fingerprints
+to exercise deeper internal consistency checks.
 
-The earlier v0.1.0 test suite passed all 16 tests
-in three consecutive executions.
+All manipulated evidence is generated in temporary
+directories. The suite checks that original evidence
+files and the verifier remain unchanged.
 
-Across both verifier versions, 45 test cases have
-passed, with some overlapping test coverage.
+## Requirements
 
-### Testing resources
+- Python with SciPy installed.
+- Complete QNOID experimental evidence files.
+- Corresponding SHA-256 fingerprints.
 
-- [Testing instructions](tests/README.md)
-- [Expanded automated test suite](tests/test_science_verify_v022.py)
-- [Recorded test report](tests/science_verify_test_report_v022.txt)
-- [Test report fingerprint](tests/science_verify_test_report_v022.sha256)
-- [Unified verifier fingerprint](qnoid_science_verify_v022.sha256)
+The recorded v0.2.2 tests used Python 3.14.11.
 
-Earlier verifier versions are retained for transparent
-development history. Version v0.2.2 is the recommended
-version for controlled Experiments 005-007.
+No IBM API key, quantum hardware execution, wallet
+credentials or blockchain connection is required.
 
-### Verification scope and limitations
+## Running the tests
 
-The verifier establishes local cryptographic integrity
-and internal evidence consistency.
+From the QNOID repository root, using the configured
+Python virtual environment:
 
-It does not independently authenticate quantum hardware
-origin, establish full circuit equivalence, reproduce
-default transpilation or detect all internally consistent
-fabricated evidence.
+### Original baseline suite
 
-Automated tests establish resistance to the specific
-manipulations tested and do not constitute a comprehensive
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_science_verify.py
+```
+
+### Expanded evidence bundle suite
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_science_verify_v022.py
+```
+
+A successful expanded test execution should report:
+
+- Ran 29 tests.
+- OK.
+- Original evidence and verifier preserved: PASS.
+- Process exit code 0.
+
+## Recorded v0.2.2 execution results
+
+Date: 21 December 2026.
+
+| Execution | Tests passed | Duration |
+|---|---:|---:|
+| First | 29/29 | 72.756 seconds |
+| Second | 29/29 | 72.776 seconds |
+
+Both executions preserved the original evidence
+and verifier.
+
+The second execution was captured in the test report
+and returned exit code 0.
+
+## Testing resources
+
+- [Original test suite](test_science_verify.py)
+- [Original clean report](science_verify_test_report_clean_v010.txt)
+- [Expanded test suite](test_science_verify_v022.py)
+- [Expanded test suite fingerprint](test_science_verify_v022.sha256)
+- [Expanded test report](science_verify_test_report_v022.txt)
+- [Expanded report fingerprint](science_verify_test_report_v022.sha256)
+- [Unified Scientific Verifier](../qnoid_science_verify_v022.py)
+
+## Verification limitations
+
+These tests validate local evidence integrity,
+internal consistency and resistance to the specific
+manipulations tested.
+
+They do not establish independently authenticated
+quantum provenance, full circuit equivalence,
+independent default transpilation or resistance
+to all internally consistent fabricated evidence.
+
+The testing suites do not constitute a comprehensive
 security audit.
-
-Experiments 005-007 have not yet been anchored on Parano1d.
-
-## Next development milestones
-
-- [x] Unified scientific evidence bundle verifier.
-- [x] Standard and reconstruction verification.
-- [x] Expanded 29-case adversarial testing suite.
-- [ ] Experiment 008 using fresh calibration data.
-- [ ] Broader cross-processor validation.
-- [x] Reproducible automated scientific verifier tests.
-- [ ] Standard multi-experiment evidence packages.
-- [ ] Consolidated scientific research report.
-- [ ] Blockchain anchoring of controlled experiments.
-- [ ] Public-facing QNOID dashboard.
-- [ ] Reproducible hackathon demonstration.
-
-## Development disclosure
-
-The research and software documented through
-21 December 2026 were developed before the January
-2027 BEYONDQUANTUM hackathon build period.
-
-## Founder
-
-MikeyNoid
 
 ---
 
-## Phase 5 research update - 21 December 2026
+## Scientific Verifier v0.3.0
 
-### Expanded controlled quantum experiments
+### Reproducible integration and adversarial testing
 
-SmartSelect v0.3.0 extends calibration-aware physical
-qubit selection to multiple randomly selected control
-pairs, sampled without replacement.
+Files:
 
-The scientific verifier v0.3.0 independently recalculates
-comparison statistics and verifies deterministic random
-selection and circuit submission order.
+- [Synthetic integration script](test_synthetic_integration_v030.py)
+- [Adversarial test script](test_adversarial_v030.py)
+- [Execution report](science_verify_test_report_v030.txt)
 
-| Experiment | Backend | Default | SmartSelect | Relative improvement |
-|---|---|---:|---:|---:|
-| 005 | IBM Fez | 1.766 | 1.936 | 9.63% |
-| 006 | IBM Fez | 1.756 | 1.924 | 9.57% |
-| 007 | IBM Kingston | 1.930 | 1.970 | 2.07% |
-| 008 | IBM Kingston | 1.916 | 1.944 | 1.46% |
-| 009 | IBM Kingston | 1.874 | 1.940 | 3.52% |
+Each file has an accompanying SHA-256 fingerprint.
 
-Cumulative controlled research:
-
-- Five controlled experiments on two IBM quantum processors.
-- 48 circuits and 48,000 genuine quantum measurements.
-- SmartSelect achieved the highest observed witness score
-  in all five experiments.
-- Unweighted mean relative improvement over the recorded
-  default configuration: approximately 5.25%.
-- 64/64 scientific verifier test cases passed across
-  versions, including overlapping test coverage.
-
-### Experiment 008
-
-- Backend: ibm_kingston
-- Job ID: dckp4dhkg2os73emn4h0
-- Default pair: [0, 1]
-- SmartSelect pair: [88, 89]
-- Random pair: [74, 75]
-- Worst-ranked pair: [145, 146]
-- Witness scores: default 1.916, best 1.944,
-  random 1.920, worst -0.032.
-- Eight circuits and 8,000 measurements.
-- Evidence verification passed.
-
-### Experiment 009
-
-- Backend: ibm_kingston
-- Job ID: dckphjss3rfc73bcl510
-- Default pair: [0, 1]
-- SmartSelect pair: [88, 89]
-- Random pairs: [74, 75], [3, 16], [4, 5],
-  [110, 111], [153, 154].
-- Worst-ranked pair: [145, 146]
-- Sixteen circuits and 16,000 measurements.
-- Default witness score: 1.874.
-- SmartSelect witness score: 1.940.
-- Random witness scores: 1.860, 1.896, 1.920,
-  1.902 and 1.906.
-- Random mean: 1.8968.
-- Random median: 1.902.
-- Random sample standard deviation: approximately 0.02239.
-- SmartSelect exceeded all five observed random scores.
-- Relative improvement over random mean: approximately 2.28%.
-- All evidence bundle verification checks passed.
-
-### Current software and testing
-
-- [SmartSelect v0.3.0](smartselect_v030.py)
-- [Scientific Verifier v0.3.0](qnoid_science_verify_v030.py)
-- [Reproducible testing documentation](tests/README.md)
-- [v0.3.0 test report](tests/science_verify_test_report_v030.txt)
-
-### Scientific limitations
-
-The measured quantity is the two-basis witness
-S = <XX> + <ZZ>, with ideal value 2 and separable
-bound 1 under trusted local Pauli measurements.
-
-Witness scores are not direct state fidelity measurements.
-Reported relative improvements are descriptive comparisons
-against the specific recorded default configuration.
-
-Experiments were performed on two processors on one day.
-Experiments 005 and 006 share calibration conditions,
-as do Experiments 008 and 009. These are not five
-independent calibration cycles.
-
-Experiment 009 confidence intervals overlap between
-SmartSelect and the default and random controls.
-Direct confidence intervals for between-group differences
-and broader comparative validation remain future work.
-
-Cryptographic and scientific verification establishes
-local evidence integrity and internal consistency.
-It does not independently authenticate quantum hardware
-provenance or establish universal scientific superiority.
-
-Experiments 005-009 have not yet been anchored to
-Parano1d. Unified blockchain evidence integration
-is planned for Phase 6.
-
-Phase 5 remains in progress.
-
-
-## Phase 5 update: comparative statistical analysis
-
-Development date: 22 December 2026 (UTC).
-
-QNOID Statistical Analysis v0.1.0 provides a reproducible
-comparative analysis of SmartSelect Experiments 005-009.
-
-### Research scope
-
-- Five controlled hardware experiments.
-- IBM Quantum processors: ibm_fez and ibm_kingston.
-- 48 circuits and 48,000 recorded quantum measurements.
-- 24 independently recalculated group witness scores.
-- 15 comparative statistical tests.
-- Mean relative improvement over the tested default layout:
-  5.25% (equally weighted across experiments).
-- Selected pairs achieved higher observed witness scores
-  than the default layout in all five experiments.
-
-### Default-layout comparisons
-
-| Experiment | Best minus default | 95% CI | Holm-adjusted p | Significant |
-|---|---:|---:|---:|---|
-| 005 | +0.170 | [0.1234, 0.2166] | 4.40752e-12 | Yes |
-| 006 | +0.168 | [0.1197, 0.2163] | 3.7964e-11 | Yes |
-| 007 | +0.040 | [0.0125, 0.0675] | 0.00880234 | Yes |
-| 008 | +0.028 | [-0.0045, 0.0605] | 0.0913335 | No |
-| 009 | +0.066 | [0.0287, 0.1033] | 0.00156045 | Yes |
-
-Four of five default comparisons remain statistically
-significant at alpha = 0.05 after Holm correction.
-Experiment 008 is directionally positive but statistically
-inconclusive under this analysis.
-
-Three of ten exploratory random comparisons remain
-significant after their separate Holm correction.
-
-### Statistical methodology
-
-The analysis uses two-sided approximate normal tests
-for differences in witness scores, with sampling
-variances calculated from binary measurement outcomes.
-
-Holm corrections are applied separately to the five
-default comparisons and ten exploratory random comparisons.
-
-Reported comparative confidence intervals are unadjusted
-95% normal intervals.
-
-The analysis is retrospective and was not preregistered.
-
-### Reproduce the analysis
-
-From the repository root, using the configured Python
-environment:
+From the project root, run:
 
 ```powershell
-.\.venv\Scripts\python.exe .\qnoid_statistics_v010.py
+.\.venv\Scripts\python.exe .\tests\test_synthetic_integration_v030.py
 ```
 
-To generate a new structured report without overwriting
-the preserved original:
+The script prints a SYNTHETIC FOLDER path.
+Pass that exact path to the adversarial script:
 
 ```powershell
-.\.venv\Scripts\python.exe .\qnoid_statistics_v010.py --output reproduced_statistics.json
+.\.venv\Scripts\python.exe .\tests\test_adversarial_v030.py "SYNTHETIC_FOLDER_PATH"
 ```
 
-### Statistical software and evidence
+Replace SYNTHETIC_FOLDER_PATH with the actual path
+printed by the first script.
 
-- [Statistical analysis software](qnoid_statistics_v010.py)
-- [Original statistical prototype](qnoid_statistics_prototype.py)
-- [Structured statistical report](qnoid_statistical_report_v010.json)
-- [Report fingerprint](qnoid_statistical_report_v010.sha256)
-- [Independent validation](tests/test_statistics_independent_v010.py)
-- [Adversarial testing](tests/test_statistics_adversarial_v010.py)
-- [Permanent test report](tests/statistics_test_report_v010.txt)
+The integration script uses recorded Experiment 008
+calibration information as a fixture and generates
+explicitly labelled artificial measurement data.
 
-Independent validation reproduced 24 group calculations,
-15 comparisons and 105 numerical comparison checks.
+No IBM hardware execution or API credentials are required.
 
-All 14 adversarial test cases passed, including rejection
-of 13 manipulated reports. Both saved test programs
-reproduced their results with 48 protected files unchanged.
+### Recorded results
 
-### Interpretation and limitations
+- Synthetic integration: PASS.
+- Synthetic measurements verified: 16,000.
+- Group selection replay: 8/8.
+- Submission order replay: PASS.
+- Random comparison statistics: 11/11.
+- Adversarial test cases: 19/19.
+- Protected files unchanged: 10/10.
+- Overall reproducibility: PASS.
 
-These findings support improved observed witness scores
-for the selected pairs under the tested conditions.
+Cumulative scientific verifier testing:
 
-They do not establish universal superiority, quantum
-advantage, state fidelity, or independent IBM provenance.
-
-The statistical analysis assumes independent measurements
-and does not explicitly model hardware drift or
-between-experiment dependence.
-
-Experiments share calibration conditions in some cases.
-The random-mean comparison is conditional on sampled
-pairs and does not establish population-wide performance.
-
-Separate Holm families do not provide a single correction
-across all 15 comparisons.
-
-Report completeness, duplicate comparison entries and
-aggregate summary manipulation require further validation.
-
-Phase 5 remains in progress. Expanded evidence anchoring
-and the user-facing dashboard remain subsequent roadmap
-phases. No additional IBM hardware runs were required
-for this statistical development session.
-
-
-## Consolidated statistical verification v0.2.0
-
-Development checkpoint: 22 December 2026.
-
-QNOID includes a consolidated, independently implemented statistical
-verification tool for the historical dataset of Experiments 005-009.
-
-The verifier checks report structure, exact experiment identities,
-scientific metadata, trusted evidence fingerprints and numerical
-consistency with the preserved measurement records.
-
-### Recorded local validation
-
-| Validation metric | Result |
+| Version | Test cases passed |
 |---|---:|
-| Controlled experiments | 5 |
-| Raw measurements | 48,000 |
-| Experimental groups | 24 |
-| Relative improvements | 5 |
-| Statistical comparisons | 15 |
-| Comparison numerical checks | 105 |
-| Aggregate summary fields | 6 |
-| Trusted experimental evidence files | 16 |
-| Trusted software files | 2 |
-| Integrated regression cases passed | 60/60 |
-| Valid control cases accepted | 6/6 |
-| Invalid cases correctly rejected | 54/54 |
+| v0.1.0 | 16/16 |
+| v0.2.2 | 29/29 |
+| v0.3.0 | 19/19 |
+| Total | 64/64 |
 
-The 60-case suite includes the original 40 integrated cases.
-These are recorded local results, not independent third-party certification.
+These totals include overlapping test coverage.
+They do not represent 64 distinct attack techniques.
 
-### Verification modes
+SmartSelect producer self-tests are counted separately.
 
-Historical mode requires the exact pinned historical report fingerprint.
+Testing demonstrates detection of the specific
+manipulations exercised, not comprehensive security
+assurance or independent quantum provenance.
 
-Candidate mode accepts equivalent report formatting and record ordering,
-but independently checks the report against the same pinned evidence,
-metadata requirements and numerical calculations.
 
-From the repository root, using Python:
+## Statistical validation v0.1.0
 
-```bash
-python qnoid_statistics_verify_v020.py --root . --report qnoid_statistical_report_v010.json --mode historical
+Added 22 December 2026.
+
+### Independent numerical validation
+
+- [Test source](test_statistics_independent_v010.py)
+- [Source fingerprint](test_statistics_independent_v010.sha256)
+
+This fixed regression test independently reconstructs
+group statistics from recorded measurement bitstrings.
+
+Verified:
+
+- 16 experimental evidence fingerprints.
+- Statistical software and scientific verifier fingerprints.
+- 24 group calculations.
+- 15 statistical comparisons.
+- 105 numerical comparison checks.
+- Both Holm correction families.
+
+### Adversarial statistical testing
+
+- [Test source](test_statistics_adversarial_v010.py)
+- [Source fingerprint](test_statistics_adversarial_v010.sha256)
+
+All 14 cases passed:
+
+1. Valid control.
+2. Report fingerprint tampering.
+3. Incorrect witness score.
+4. Incorrect sampling variance.
+5. Incorrect difference.
+6. Incorrect standard error.
+7. Incorrect z-statistic.
+8. Incorrect p-value.
+9. Incorrect lower confidence bound.
+10. Incorrect upper confidence bound.
+11. Incorrect Holm correction.
+12. Incorrect random mean comparison.
+13. Incorrect evidence fingerprint.
+14. Incorrect software fingerprint.
+
+The tests use temporary copies and, where appropriate,
+update the expected report fingerprint to exercise
+deeper mathematical validation.
+
+### Reproduce both tests
+
+Run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_statistics_independent_v010.py
+.\.venv\Scripts\python.exe .\tests\test_statistics_adversarial_v010.py
 ```
 
-```bash
-python qnoid_statistics_verify_v020.py --root . --report qnoid_statistical_report_v010.json --mode candidate
-```
+### Preserved results
 
-Run the extended integrated regression suite:
+- [Permanent testing report](statistics_test_report_v010.txt)
+- [Report fingerprint](statistics_test_report_v010.sha256)
+
+Both saved programs passed on repeat execution.
+All 48 protected files remained unchanged.
+
+Cumulative scientific verifier and statistical adversarial
+test cases passed: 78/78 across software versions.
+
+This count includes overlapping cases and excludes
+producer self-tests and individual numerical checks.
+
+### Testing limitations
+
+The independent validator is a fixed regression test
+for the preserved statistical report, not a general-purpose
+statistical report validator.
+
+The adversarial suite is not exhaustive. Report completeness,
+duplicate comparison entries and aggregate summary
+manipulation require additional validation.
+
+These tests do not establish statistical assumptions,
+independent IBM provenance or comprehensive security.
+
+
+## Integrated statistical verification regression v0.2.0
+
+The consolidated statistical verifier is supported by two preserved
+portable regression suites:
+
+| Suite | Recorded local result |
+|---|---:|
+| `test_statistics_integrated_v020.py` | 40/40 |
+| `test_statistics_integrated_extended_v020.py` | 60/60 |
+
+The extended suite includes the original 40 cases.
+These results must not be added together as 100 distinct cases.
+
+### Reproduction
+
+Run from the repository root:
+
+```bash
+python tests/test_statistics_integrated_v020.py --root . --verifier-dir .
+```
 
 ```bash
 python tests/test_statistics_integrated_extended_v020.py --root . --verifier-dir .
 ```
 
-The consolidated verifier and integrated regression suite use Python's
-standard library. No IBM credentials or new quantum hardware jobs are
-required for these verification operations.
+For Windows PowerShell with the project's existing virtual environment:
 
-### Trust model and limitations
+```powershell
+.\.venv\Scripts\python.exe .\tests\test_statistics_integrated_extended_v020.py --root . --verifier-dir .
+```
 
-The verifier pins the trusted manifest fingerprint. The manifest pins
-the experimental evidence and relevant historical software fingerprints.
+The integrated suites require the preserved historical report,
+trusted manifest, consolidated verifier and 18 trusted input files.
 
-The trust model requires an authentic verifier and a trusted reference
-for its fingerprint. A locally stored fingerprint is not, by itself,
-independent proof of authenticity.
+They do not require the original downloaded GitHub ZIP archive,
+PowerShell command history, IBM credentials or quantum hardware access.
 
-The verification establishes consistency with preserved evidence.
-It does not independently authenticate IBM hardware provenance,
-prove scientific correctness beyond the implemented checks,
-or establish exhaustive resistance to tampering.
+### Coverage
 
-The statistical analysis remains retrospective. Its assumptions and
-limitations, including measurement independence, normal approximations,
-hardware drift, repeated calibration conditions and multiple-comparison
-families, remain applicable.
+The extended suite covers:
 
-The v0.2.0 verifier is scoped to Experiments 005-009.
-Future experiments require separately versioned verification support.
+- Genuine historical and candidate reports.
+- Equivalent candidate formatting and record reordering.
+- Missing, duplicate and unexpected report identities.
+- Invalid numerical types and ranges.
+- Altered witness scores, variances and relative improvements.
+- Altered statistical comparisons and Holm corrections.
+- Altered aggregate summaries and scientific metadata.
+- Duplicate JSON keys, malformed JSON and non-finite numbers.
+- Missing or altered trusted evidence and software.
+- Coordinated evidence, report and manifest tampering.
+- Invalid command-line verification modes.
 
+The recorded extended result was 60/60: six valid controls accepted
+and 54 invalid cases correctly rejected.
+
+Expected verifier exit codes are 0 for successful verification,
+1 for verification failure and 2 for invalid command-line arguments.
+
+The suites use temporary copies for evidence tampering tests.
+Recorded executions confirmed that trusted original inputs and
+protected verification files remained unchanged.
+
+### Historical development sources
+
+Original recovered tests, prototypes and intermediate components
+are preserved under `research/statistics_v020/`.
+
+Some archived sources depend on their original development environment.
+They are retained for traceability rather than advertised as portable
+standalone regression programs.
+
+### Limitations
+
+Passing these tests demonstrates the expected behaviour for the
+specified cases, not exhaustive security assurance.
+
+The tests do not independently authenticate IBM provenance.
 Cross-platform execution has not yet been demonstrated.
-
-### Verification resources
-
-- [Consolidated verifier](qnoid_statistics_verify_v020.py)
-- [Trusted evidence manifest](qnoid_statistics_trusted_manifest_v010.json)
-- [Extended regression suite](tests/test_statistics_integrated_extended_v020.py)
-- [Release inventory](research/statistics_v020/statistics_release_inventory_v020.json)
-- [Testing documentation](tests/README.md)
-
-Historical development prototypes and recovered test sources are
-preserved under `research/statistics_v020/`. These archival sources
-are not all portable standalone programs.
-
-This development occurred before the planned January 2027 hackathon
-build period and must be disclosed in accordance with applicable rules.
-
-Phase 5 remains in progress. The original eight-phase roadmap
-is unchanged.
+The verifier remains scoped to Experiments 005-009.
 
 
 ---
 
-## Experiment 010 - Pre-specified fresh-calibration research
+## Experiment 010 - Statistical reproducibility
 
-Completed on 22 December 2026 using IBM Quantum processor
-`ibm_fez`, with SmartSelect v0.3.0.
+Added 22 December 2026.
 
-This experiment extends the controlled research dataset
-with materially different calibration conditions from
-Experiments 005 and 006. The best-ranked physical pair
-changed from [58, 71] to [142, 143].
+### Scientific verification
 
-The pre-execution protocol was preserved locally before
-hardware submission. It specified the hypotheses,
-statistical methodology and multiple-comparison correction.
-This is local pre-specification, not independently
-timestamped preregistration.
+From the QNOID repository root on the tested Windows
+environment, run:
 
-### Experimental configuration
+```powershell
+.\.venv\Scripts\python.exe .\qnoid_science_verify_v030.py --plan ".\experiment_010_plan_20261222T202525502247Z.json" --job ".\experiment_010_job_20261222T202525502247Z.json" --results ".\experiment_010_results_20261222T202525502247Z.json"
+```
 
-- Hardware job: `dcldpe4s3rfc73bdje40`
-- Seed: 5010
-- Measurement bases: X and Z
-- Groups: default, best, five random controls and worst
-- Circuits: 16
-- Shots per circuit: 1000
-- Total measurements: 16000
+Expected result: all evidence bundle checks passed,
+16000 measurements verified, exit code 0.
 
-### Observed witness scores
+### Preserved statistical analysis
 
-| Group | Physical pair | Witness score |
-|---|---|---:|
-| Default | [0, 1] | 1.832 |
-| SmartSelect | [142, 143] | 1.948 |
-| Random 01 | [9, 10] | 1.884 |
-| Random 02 | [22, 23] | 1.942 |
-| Random 03 | [25, 37] | 1.802 |
-| Random 04 | [91, 92] | 1.862 |
-| Random 05 | [112, 113] | 1.572 |
-| Worst | [72, 73] | 0.900 |
+`experiment_010_statistical_analysis_original.py`
 
-The witness is S = <XX> + <ZZ>, with an ideal value of 2
-and a separable-state bound of 1 under trusted local
-Pauli measurements. It is not a direct fidelity measure.
+This is the original report-producing source recovered
+from PowerShell history. It uses exclusive file creation
+and must not be run directly against an existing report.
 
-### Pre-specified statistical comparisons
+### Preserved reproducibility test
 
-| Comparison | Absolute difference | Relative improvement | Holm-adjusted p |
-|---|---:|---:|---:|
-| Best versus default | 0.1160 | 6.33% | 1.804838e-08 |
-| Best versus random mean | 0.1356 | 7.48% | 9.068365e-25 |
+`tests/test_experiment_010_reproducibility_original.py`
 
-Both planned comparisons were directionally and
-statistically supported at alpha = 0.05.
+Run from the original repository location:
 
-The unadjusted approximate 95% confidence intervals
-for the absolute differences were:
+```powershell
+Set-Location "$HOME\QNOID"
+.\.venv\Scripts\python.exe .\tests\test_experiment_010_reproducibility_original.py
+```
 
-- Best versus default: [0.075615, 0.156385]
-- Best versus random mean: [0.109903, 0.161297]
+The test retains its original working-directory guard
+and expects the pinned input files in the repository root.
 
-SmartSelect exceeded all five sampled random controls
-in observed score. Its advantage over the strongest
-individual random control was only 0.006 and is
-descriptive, not a demonstrated significant difference.
+The tested environment uses NumPy 2.5.5 and SciPy 1.18.1.
+Exact numerical reproduction in other environments has
+not yet been established.
 
-### Controlled research dataset update
+The test copies seven fingerprinted inputs into a
+temporary directory and adapts only the report producer's
+working-directory safeguard in the temporary source.
 
-Experiments 005-010 now comprise:
+It checks that all four original analysis functions
+remain unchanged, executes the analysis in isolation,
+and compares the reproduced report with the original.
 
-- Six controlled experiments.
-- Two physical IBM Quantum processors.
-- 64 circuits and 64000 locally verified measurements.
-- Six observed improvements over default selection.
-- Approximately 5.43% mean relative improvement over default,
-  equally weighted across experiments.
+Expected checks:
 
-The historical Experiments 005-009 statistical report
-remains unchanged. Experiment 010 has its own separate
-pre-specified statistical report and correction family.
-No pooled significance claim is made across all six runs.
+- Eleven trusted input fingerprints.
+- 16000 measurements reproduced.
+- Two statistical comparisons reproduced.
+- All non-timestamp report fields matched.
+- Timestamp-normalized byte reproduction.
+- Eleven original protected files unchanged.
+- Temporary directory removed.
+- Exit code 0.
 
-### Evidence and reproducibility
+Expected normalized report SHA-256:
 
-The experiment plan, hardware job record, raw measurement
-results, pre-execution protocol, statistical report,
-original analysis source and reproducibility test are
-preserved with SHA-256 sidecars.
+`ae7f03c605d30eb5774f5c5e71792c2bc7f4a902522685ce00e416f8783bc831`
 
-Scientific verifier v0.3.0 passed all bundle checks.
-An alternative NumPy/SciPy implementation reproduced
-the statistical calculations, including 16 numerical
-cross-checks.
+The original reproducibility test passed as an inline
+PowerShell/Python execution before its source was
+recovered and preserved. The recovered standalone
+file was syntax-checked and fingerprinted.
 
-Isolated execution of the preserved analysis reproduced
-the report byte-for-byte after normalizing its creation
-timestamp.
+This is computational reproduction of the same
+experimental dataset, not independent hardware
+replication or independent provenance verification.
 
-See `tests/README.md` for reproduction instructions.
+The test requires no IBM credentials, hardware jobs
+or Parano1d transactions.
 
-### Limitations and project status
-
-The statistical tests assume independent sampling and
-use approximate normal inference. Hardware drift and
-systematic measurement errors are not explicitly modelled.
-The random-mean comparison is conditional on the five
-sampled physical pairs.
-
-Local fingerprints and scientific consistency checks do
-not independently authenticate IBM provenance. The
-results do not establish universal SmartSelect superiority.
-
-Experiment 010 is not yet anchored on Parano1d.
-Unified blockchain evidence integration remains Phase 6.
-
-This work was completed before the January 2027 hackathon
-build period and is disclosed as pre-existing development.
-The original eight-phase roadmap is unchanged.
-Phase 5 remains in progress.
+The existing historical Experiments 005-009 statistical
+verification suite remains unchanged.
 
 
-### Experiment 010: Protocol compliance verification
+### Experiment 010 original protocol compliance test
 
-The preserved Experiment 010 protocol was checked against
-the executed plan, embedded results plan, hardware job
-record, raw measurements and statistical report.
+Preserved source:
 
-All eight experimental groups matched the recorded
-calibration preview, including their physical qubit pairs
-and calibration ranking scores. All 16 circuits and
-16,000 measurements satisfied the checked protocol
-requirements.
+`tests/test_experiment_010_protocol_compliance_original.py`
 
-Both planned statistical comparisons retained support
-under the pre-specified Holm-adjusted decision rules.
+SHA-256:
 
-The original compliance verification source is preserved
-in `tests/test_experiment_010_protocol_compliance_original.py`
-with its SHA-256 sidecar.
+8f4186284299508b32b2462f58e62e1918419192e4d05aea53fe15e341f44aae
 
-The preserved standalone test executed successfully.
-A separate output-validation wrapper initially rejected
-a legitimate repeated summary marker. Its validation
-scope was corrected to the final summary section without
-changing the original scientific test or experimental
-evidence. All 12 expected summary markers subsequently
-passed, and all 143 protected local files remained
-unchanged during the corrected execution.
+Run from the original QNOID repository root using
+the existing Python virtual environment:
 
-These checks establish local protocol consistency and
-computational repeatability. They do not independently
-authenticate IBM provenance, protocol creation time,
-complete processor calibration stability or the absence
-of undisclosed hardware jobs.
+```powershell
+.\.venv\Scripts\python.exe -B .\tests\test_experiment_010_protocol_compliance_original.py
+```
 
-Experiment 010 blockchain anchoring remains pending
-under the original unified blockchain integration roadmap.
+The test checks pinned evidence fingerprints,
+experimental parameters, calibration preview group
+consistency, circuit coverage, raw measurements,
+statistical methodology, recorded chronology and
+protected input integrity.
+
+Validated standalone results:
+
+- Protected inputs: 8/8.
+- Calibration groups: 8/8.
+- Circuits: 16/16.
+- Measurements: 16,000/16,000.
+- Planned statistical comparisons: 2/2.
+- Standalone exit code: 0.
+
+An initial outer wrapper marker-validation error was
+corrected without modifying this original test.
+The corrected wrapper verified all 12 expected final
+summary markers and all 143 protected repository files.
+
+This original test is machine-specific and requires
+the preserved Experiment 010 evidence and software.
+Cross-platform portability has not been established.
+
+No IBM hardware submission is required.
 
 
-## Experiment 011 - Fresh-calibration Kingston research
+## Experiment 011 - Preserved protocol compliance test
 
-Experiment 011 extends the controlled two-qubit SmartSelect
-research programme to a changed calibration on IBM Kingston.
+Original test source:
 
-- Experiment: 011
-- Backend: ibm_kingston
-- IBM job ID: dclegr1kg2os73ennv1g
-- Random seed: 5011
-- Measurement circuits: 16
-- Shots per circuit: 1000
-- Total measurements: 16000
-- Random control pairs: 5
+`tests/test_experiment_011_protocol_compliance_original.py`
 
-The locally recorded pre-execution protocol specified two
-statistical comparisons before hardware execution.
+Original SHA-256 sidecar:
 
-### Observed witness scores
+`tests/test_experiment_011_protocol_compliance_original.sha256`
 
-| Selection group | Witness score |
-| --- | ---: |
-| Default | 1.924 |
-| SmartSelect best | 1.958 |
-| Random 01 | 0.088 |
-| Random 02 | 1.908 |
-| Random 03 | 1.156 |
-| Random 04 | 1.848 |
-| Random 05 | 1.862 |
-| Worst | 0.100 |
+Run from the QNOID repository root using the existing
+Windows virtual environment:
 
-The random-control mean was 1.3724 and the median was 1.848.
-All five random controls were retained.
+```powershell
+.\.venv\Scripts\python.exe -B .\tests\test_experiment_011_protocol_compliance_original.py
+```
 
-### Pre-specified statistical results
+The original test was preserved from PowerShell history
+entry 311 with LF line endings and no source logic changes.
 
-| Comparison | Absolute difference | Relative improvement | Holm-adjusted p |
-| --- | ---: | ---: | ---: |
-| Best versus default | 0.0340 | 1.7672% | 0.0257221 |
-| Best versus random mean | 0.5856 | 42.6698% | 3.4985e-305 |
+Source SHA-256:
 
-Both planned comparisons met the pre-specified directional
-and statistical decision rules.
+ce7f1dae7d4070da24173f8ed3299bf6321df58e2bab94526252d76d66081db3
 
-The unadjusted 95% confidence intervals were approximately
-[0.004122, 0.063878] and [0.554878, 0.616322], respectively.
+### Standalone validation results
 
-The large improvement against the random mean is conditional
-on the five sampled pairs and is strongly influenced by poorly
-performing random controls. The descriptive improvement over
-the random median was 0.110 witness units.
+| Check | Result |
+| --- | --- |
+| Trusted input fingerprints | 10/10 |
+| Calibration preview groups | 8/8 |
+| Historical calibration changes | 3/3 |
+| Submission order | 16/16 |
+| Physical layouts | 16/16 |
+| Raw measurements | 16000 |
+| Random controls retained | 5/5 |
+| Planned statistical comparisons | 2/2 |
+| Statistical decision rules | 2/2 |
+| Protocol limitations | 11/11 |
+| Execution policies | 9/9 |
+| Local chronology | PASS |
+| Source adaptations | 0 |
+| Standalone Python exit code | 0 |
 
-The witness score is not quantum state fidelity.
-The statistical model assumes independent sampling and does
-not fully account for hardware drift or systematic dependence.
+The external Step 142E.4 wrapper additionally verified all
+157 protected project files before and after execution,
+seven sidecars and sixteen exact final-summary markers.
 
-### Verification and reproducibility
+The original source remained unchanged and no additional
+hardware jobs were submitted.
 
-All 16000 raw measurements, eight group scores and sixteen
-numerical statistical cross-checks were verified.
+The test checks local protocol compliance and evidence
+consistency. It does not authenticate IBM provenance or
+independently prove preregistration.
 
-The original statistical analysis and protocol compliance
-source files were preserved with SHA-256 fingerprints.
+The original statistical analysis source is separately
+preserved in `experiment_011_statistical_analysis_original.py`
+with its adjacent SHA-256 sidecar.
 
-The standalone protocol compliance test passed with zero
-source adaptations and all sixteen expected summary markers.
-All 157 protected project files remained unchanged.
-
-Statistical reproduction uses the same hardware observations;
-it is not independent hardware replication.
-
-Local fingerprints and timestamps establish local consistency,
-not independently authenticated IBM provenance or preregistration.
-
-### Controlled research programme status
-
-Experiments 005 through 011 now comprise seven controlled
-experiments, eighty circuits and 80000 measurements across
-IBM Fez and IBM Kingston.
-
-SmartSelect produced a higher observed witness score than
-default selection in all seven experiments. Six comparisons
-were statistically supported under their respective analyses.
-
-These results are not a pooled significance test and do not
-establish universal superiority across quantum hardware.
-
-The historical statistical report remains unchanged.
-Experiment 011 blockchain anchoring remains pending Phase 6.
-
-The original eight-phase roadmap remains unchanged.
-This research was conducted before the hackathon build period.
+Its statistical reproduction uses the existing measurements
+rather than submitting a new quantum hardware experiment.
 
 
 ## Experiment 011 - Historical reproducibility closeout
 
-The original Experiment 011 reproducibility test has been
-preserved at:
+Preserved test:
 
-`tests/test_experiment_011_reproducibility_original.py`
+`test_experiment_011_reproducibility_original.py`
 
-Its SHA-256 fingerprint is:
+Fingerprint sidecar:
+
+`test_experiment_011_reproducibility_original.sha256`
+
+Original source SHA-256:
 
 `4f1ab664e5f2eacf10c7ec0b09d24f99db2215eb0065c01ad92c4aaa3618e7cc`
 
-A subsequent isolated historical execution reproduced all
-16,000 recorded measurements, eight group scores, sixteen
-numerical cross-checks and both pre-specified statistical
-decisions.
+The preserved test is historical and must not be assumed
+to run directly against a later repository revision.
 
-All sixteen non-timestamp statistical report fields matched
-exactly. After normalising the report creation timestamp,
-the reproduced report matched the original byte-for-byte.
+The successful Step 142E.6C.2 execution reconstructed
+155 historical files from trusted archives 18 and 19.
+Only the outer working-directory safeguard was adapted
+in memory. The nested statistical analysis retained its
+original isolation procedure.
 
-The original report SHA-256 remains:
+The test reproduced all sixteen circuits, 16,000 recorded
+measurements, eight group scores, sixteen numerical
+cross-checks and both statistical decisions.
 
-`8c8da0beeac3ee38e3ac27b33c1174c9b4ab907bdeb515c9a6563eeeb78fa2e4`
+All sixteen non-timestamp report fields matched exactly.
+The timestamp-normalised report matched the original
+bytes and SHA-256 fingerprint.
 
-This demonstrates computational reproducibility from preserved
-evidence, not a new hardware replication, independent
-third-party validation or authenticated quantum provenance.
+All 159 live protected files remained unchanged.
+Both trusted archives remained unchanged.
+Temporary directories were removed and both execution
+exit codes were zero.
 
-The historical execution required an isolated reconstruction
-of the earlier repository and an in-memory working-directory
-adaptation. The preserved source and original evidence
-were not modified.
+This test verifies computational reproducibility under
+the preserved analysis methodology and software versions.
+It does not establish independent quantum hardware
+replication or scientific validity beyond its stated scope.
 
----
 
-## SmartSelect v0.4.0 - Pre-Experiment 012 Checkpoint
+## Experiment 012 - Engineering amendment regression
 
-**Status:** Offline implementation and regression validation completed.
-Live hardware validation remains pending.
+On 24 December 2026, eight additional regression modules
+were validated in isolated staging and following controlled
+promotion into the live QNOID project.
 
-SmartSelect v0.4.0 extends the earlier two-qubit Bell-state research
-programme into controlled three-qubit GHZ-state experiments.
+### Recorded post-promotion results
 
-### Experiment 012 design
+| Regression module | Recorded result |
+| --- | --- |
+| test_qnoid_paths.py | 10 passed, 1 skipped |
+| test_qnoid_historical_runner.py | 9/9 passed |
+| test_qnoid_execution_guard.py | 43/43 passed |
+| test_qnoid_historical_launcher.py | 35/35 passed |
+| test_qnoid_ibm_sdk.py | 38/38 passed |
+| test_qnoid_empty_token.py | 5/5 passed |
+| test_qnoid_measurement_compatibility.py | PASS |
+| test_qnoid_fingerprint_dependencies.py | 22/22 passed |
 
-| Parameter | Planned configuration |
-|---|---|
-| Quantum processor | IBM Fez |
-| Quantum state | Three-qubit GHZ |
-| Comparison groups | 9 |
-| Measurement settings | ZZZ, XXX, XYY, YXY, YYX |
-| Circuits | 45 |
-| Shots per circuit | 1,000 |
-| Total planned measurements | 45,000 |
-| Selection seed | 5012 |
-| Submission seed | 15012 |
-| Transpiler seed | 7 |
+The measurement compatibility regression replayed all
+45,000 original measurements and all 45 submission
+group mappings.
 
-The comparison groups comprise calibration-selected best and worst
-chains, default and native transpiler controls, and five seeded
-random controls. Named group overlaps are retained and disclosed.
+It explicitly covered the legitimate zero-count outcome
+found in Experiment 012, omitted zero outcomes and fully
+normalized measurement counts.
 
-The scientific analysis uses a GHZ fidelity estimator with
-Clopper-Pearson confidence intervals and Bonferroni adjustment
-across the 45 measurement settings.
+The historical launcher reproduced the preserved GHZ
+methodology validation, including nine reference states
+and twenty random-state cross-checks.
 
-The selection score is a calibration-based heuristic, not a
-guarantee of superior hardware performance.
+### Execution requirements
 
-### Evidence integrity and execution safeguards
+The regression modules have different execution interfaces.
+They must not be assumed to support a single unrestricted
+test-discovery command.
 
-The implementation preserves exact compiled QPY circuit artifacts,
-semantic circuit fingerprints, calibration snapshots, submission
-ordering, software fingerprints and independently retained trust
-references.
+The validated execution used separate Python processes,
+with isolated interpreter mode, disabled bytecode writes
+and UTF-8 mode.
 
-The operational pathway separates preview, explicit submission
-and existing-job recovery. Preview does not submit a quantum job.
+Historical and measurement regressions may require
+authenticated external archives, manifests and preserved
+experiment artifacts.
 
-Session evidence and submission intent are persisted before
-submission. Returned job identifiers and recovered results are
-bound to the preceding evidence chain.
+The validated environment used Qiskit 2.6.3, Qiskit IBM
+Runtime 0.53.0, NumPy 2.5.5 and SciPy 1.18.1.
 
-Uncertain submissions are not automatically retried.
-Existing execution records are protected against overwrite.
+### Regression safeguards and limitations
 
-### Offline validation
+The actual installed IBM SDK constructor was exercised
+offline. Empty-token regression confirmed rejection before
+service construction.
 
-- 42 Python source files and 42 SHA-256 sidecars verified.
-- Seven consolidated regression suites completed successfully.
-- Integrated scientific pathway tested with 45,000 artificial
-  measurements using actual Qiskit measurement containers.
-- Nine independently specified synthetic fidelity expectations
-  reproduced successfully.
-- All 45 compiled circuit artifacts restored and verified.
-- Submission and recovery controller safeguards tested using
-  artificial service and job fixtures.
-- No real IBM quantum hardware jobs submitted during these tests.
-
-### Operational entry point
-
-The operational entry point is `smartselect_v040_cli.py`.
-
-Earlier controller modules are retained as historical development
-stages. The CLI uses the final session-bound submission and
-recovery controllers.
-
-The validated environment uses:
-
-- Qiskit 2.6.3
-- Qiskit IBM Runtime 0.53.0
-- NumPy 2.5.5
-- SciPy 1.18.1
-
-### Research limitations
-
-Offline validation establishes behaviour under the tested
-conditions. It does not establish real quantum hardware
-performance, authenticated hardware provenance or universal
-software correctness.
-
-Result association depends on the provider returning circuit
-results in submission order.
-
-The calibration freshness safeguard concerns retrieval timing
-and snapshot consistency; it does not guarantee that the
-underlying physical calibration is recent.
-
-Some historical regression scripts retain local environment
-and archived-source dependencies. Portability improvements
-are planned separately.
-
-Blockchain anchoring can demonstrate evidence integrity and
-timestamped commitment. It cannot independently establish
-scientific correctness or authenticate the origin of measurements.
-
-Experiment 012 has not yet been executed on real quantum hardware.
-
-### SmartSelect v0.4.0 SDK compatibility correction
-
-On 24 December 2026, the initial Experiment 012 hardware
-submission attempt stopped during IBM Executor Sampler
-construction because the installed runtime expected a
-different SamplerOptions class.
-
-The session-record module now imports SamplerOptions from
-qiskit_ibm_runtime.options_models.sampler.
-
-The scientific configuration, experiment dimensions and
-measurement methodology remain unchanged.
-
-Post-correction validation completed:
-
-- Operational software inventory: 84/84 verified.
-- Python source compilation: 42/42 passed.
-- Installed package versions: 4/4 matched.
-- Actual Executor Sampler constructor: passed offline.
-- Consolidated regression suites: 7/7 passed.
-- Regression rejection tests: 185/185 passed.
-- Isolated historical reconstruction: 317/317 verified.
-- Original preview evidence: 51/51 preserved.
-
-These checks establish offline software behaviour and
-evidence integrity within the tested scope. They do not
-establish successful live quantum execution.
-
-Experiment 012 remains pending a fresh calibration preview
-and renewed explicit hardware authorization.
-
-
-## Experiment 012 - Three-qubit GHZ hardware research
-
-Completed on 24 December 2026 using IBM Fez and
-SmartSelect v0.4.0.
-
-This section supersedes the earlier pending-execution
-checkpoint statements retained above.
-
-### Experimental configuration
-
-- Physical quantum processor: IBM Fez.
-- Target state: positive three-qubit GHZ state.
-- Nine experimental groups.
-- Five measurement settings per group.
-- Measurement settings: ZZZ, XXX, XYY, YXY and YYX.
-- 1,000 measurements per circuit.
-- 45 circuits and 45,000 total measurements.
-- Five random-layout control groups.
-
-### Observed GHZ fidelities
-
-| Group | Fidelity |
-| --- | ---: |
-| SmartSelect best | 95.425% |
-| Default | 89.750% |
-| Native | 94.125% |
-| Random 01 | 92.675% |
-| Random 02 | 90.425% |
-| Random 03 | 78.075% |
-| Random 04 | 91.675% |
-| Random 05 | 89.625% |
-| Random mean | 88.495% |
-| Worst | 17.375% |
-
-The calibration-selected best group achieved the highest
-observed fidelity among the nine experimental groups.
-
-Its estimated fidelity advantages were:
-
-- Default: 5.675 percentage points.
-- Native: 1.300 percentage points.
-- Random mean: 6.930 percentage points.
-- Worst: 78.050 percentage points.
-
-### Statistical interpretation
-
-The analysis used exact Clopper-Pearson binomial intervals
-with Bonferroni adjustment across 45 measurement settings.
-
-The simultaneous confidence construction targets at least
-95% family-wise coverage under the stated sampling model.
-
-| Comparison | Difference | Simultaneous interval |
-| --- | ---: | ---: |
-| Best versus default | 5.675 pp | -1.095 to 12.348 pp |
-| Best versus native | 1.300 pp | -4.553 to 7.129 pp |
-| Best versus random mean | 6.930 pp | 0.049 to 13.695 pp |
-| Best versus worst | 78.050 pp | 67.022 to 87.885 pp |
-
-The intervals exclude zero for the random-mean and worst
-comparisons, but not for the default and native comparisons.
-
-The random-mean comparison only narrowly excludes zero.
-
-Eight of the nine groups satisfied the adopted GHZ fidelity
-entanglement criterion using their conservative lower bounds.
-
-These findings concern this particular hardware experiment.
-They do not establish universal SmartSelect superiority,
-independent hardware replication or a general quantum
-computational advantage.
-
-### Evidence and reproducibility
-
-The original experiment contains 55 preserved evidence files,
-including 45 compiled QPY circuit artifacts and ten JSON
-records.
-
-Independent local verification reconstructed all 45,000 raw
-measurements, measurement success counts, group fidelities,
-variance estimates, confidence intervals and comparison
-decisions.
-
-The original operational software inventory of 84 files
-remains unchanged following hardware execution.
-
-Original results SHA-256:
-
-`9ec52158e9556248a0cef91a0c32646a311d6bc7fe27049a7b7d3980e8f0a51f`
-
-The evidence fingerprint authenticates the retained local
-artifact against the trusted reference. It does not
-independently authenticate IBM as the measurement origin.
-
-### Engineering and reproducibility improvements
-
-Following Experiment 012, ten engineering amendment
-milestones were addressed through an additive programme.
-
-Five supporting modules and eight regression modules were
-introduced, with thirteen corresponding SHA-256 sidecars.
-
-The resulting 26 files passed isolated staging validation,
-controlled promotion and post-promotion regression.
-
-Improvements include:
-
-- Portable project path resolution.
-- Authenticated historical archive handling.
-- Restricted offline historical execution.
-- Actual installed IBM SDK compatibility regression.
-- Empty-token rejection regression.
-- Zero-count measurement compatibility.
-- Historical group-label compatibility.
-- Transitive fingerprint dependency analysis.
-
-All eight amendment regression processes completed
-successfully in staging and following local promotion.
-
-One Windows symbolic-link test was skipped because the
-required privileges were unavailable. Separate Windows
-junction validation passed.
-
-### Current limitations and status
-
-The historical scientific launcher currently supports
-the preserved GHZ methodology replay only.
-
-Some regression modules require separately retained,
-authenticated historical fixtures.
+Expected local initialization probes were classified
+separately from deliberate guard rejection tests.
 
 Python audit-hook restrictions are not an operating-system
 security sandbox.
 
-The fingerprint dependency mechanism reports potential
-downstream impacts; it does not automatically rewrite
-fingerprints.
+The historical launcher currently supports the preserved
+GHZ methodology test only.
 
-Experiment 012 hardware execution and local scientific
-verification are complete. Blockchain anchoring,
-publication review and GitHub synchronisation remain
-outstanding at this checkpoint.
+The fingerprint dependency mechanism is read-only and
+reports potential transitive impacts. It does not
+automatically modify fingerprints.
 
-The existing Phase 5 research roadmap remains unchanged.
+One symbolic-link test was skipped due to Windows
+privilege restrictions. Separate junction validation
+completed successfully.
+
+### Protected inventory
+
+At the post-promotion checkpoint:
+
+- Original live files: 377/377 verified.
+- Promoted amendment files: 26/26 verified.
+- Combined authenticated live inventory: 403/403 verified.
+- Complete staged inventory: 403/403 verified.
+- Historical profile files: 302/302 verified.
+- Historical archives: 3/3 verified.
+- Experiment 012 preservation archive: matched.
+- Promotion receipt: matched.
+
+These results establish the recorded local regression
+behaviour within the tested scope. They do not establish
+universal correctness or independent hardware provenance.
