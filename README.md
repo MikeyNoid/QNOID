@@ -1250,3 +1250,149 @@ establish successful live quantum execution.
 
 Experiment 012 remains pending a fresh calibration preview
 and renewed explicit hardware authorization.
+
+
+## Experiment 012 - Three-qubit GHZ hardware research
+
+Completed on 24 December 2026 using IBM Fez and
+SmartSelect v0.4.0.
+
+This section supersedes the earlier pending-execution
+checkpoint statements retained above.
+
+### Experimental configuration
+
+- Physical quantum processor: IBM Fez.
+- Target state: positive three-qubit GHZ state.
+- Nine experimental groups.
+- Five measurement settings per group.
+- Measurement settings: ZZZ, XXX, XYY, YXY and YYX.
+- 1,000 measurements per circuit.
+- 45 circuits and 45,000 total measurements.
+- Five random-layout control groups.
+
+### Observed GHZ fidelities
+
+| Group | Fidelity |
+| --- | ---: |
+| SmartSelect best | 95.425% |
+| Default | 89.750% |
+| Native | 94.125% |
+| Random 01 | 92.675% |
+| Random 02 | 90.425% |
+| Random 03 | 78.075% |
+| Random 04 | 91.675% |
+| Random 05 | 89.625% |
+| Random mean | 88.495% |
+| Worst | 17.375% |
+
+The calibration-selected best group achieved the highest
+observed fidelity among the nine experimental groups.
+
+Its estimated fidelity advantages were:
+
+- Default: 5.675 percentage points.
+- Native: 1.300 percentage points.
+- Random mean: 6.930 percentage points.
+- Worst: 78.050 percentage points.
+
+### Statistical interpretation
+
+The analysis used exact Clopper-Pearson binomial intervals
+with Bonferroni adjustment across 45 measurement settings.
+
+The simultaneous confidence construction targets at least
+95% family-wise coverage under the stated sampling model.
+
+| Comparison | Difference | Simultaneous interval |
+| --- | ---: | ---: |
+| Best versus default | 5.675 pp | -1.095 to 12.348 pp |
+| Best versus native | 1.300 pp | -4.553 to 7.129 pp |
+| Best versus random mean | 6.930 pp | 0.049 to 13.695 pp |
+| Best versus worst | 78.050 pp | 67.022 to 87.885 pp |
+
+The intervals exclude zero for the random-mean and worst
+comparisons, but not for the default and native comparisons.
+
+The random-mean comparison only narrowly excludes zero.
+
+Eight of the nine groups satisfied the adopted GHZ fidelity
+entanglement criterion using their conservative lower bounds.
+
+These findings concern this particular hardware experiment.
+They do not establish universal SmartSelect superiority,
+independent hardware replication or a general quantum
+computational advantage.
+
+### Evidence and reproducibility
+
+The original experiment contains 55 preserved evidence files,
+including 45 compiled QPY circuit artifacts and ten JSON
+records.
+
+Independent local verification reconstructed all 45,000 raw
+measurements, measurement success counts, group fidelities,
+variance estimates, confidence intervals and comparison
+decisions.
+
+The original operational software inventory of 84 files
+remains unchanged following hardware execution.
+
+Original results SHA-256:
+
+`9ec52158e9556248a0cef91a0c32646a311d6bc7fe27049a7b7d3980e8f0a51f`
+
+The evidence fingerprint authenticates the retained local
+artifact against the trusted reference. It does not
+independently authenticate IBM as the measurement origin.
+
+### Engineering and reproducibility improvements
+
+Following Experiment 012, ten engineering amendment
+milestones were addressed through an additive programme.
+
+Five supporting modules and eight regression modules were
+introduced, with thirteen corresponding SHA-256 sidecars.
+
+The resulting 26 files passed isolated staging validation,
+controlled promotion and post-promotion regression.
+
+Improvements include:
+
+- Portable project path resolution.
+- Authenticated historical archive handling.
+- Restricted offline historical execution.
+- Actual installed IBM SDK compatibility regression.
+- Empty-token rejection regression.
+- Zero-count measurement compatibility.
+- Historical group-label compatibility.
+- Transitive fingerprint dependency analysis.
+
+All eight amendment regression processes completed
+successfully in staging and following local promotion.
+
+One Windows symbolic-link test was skipped because the
+required privileges were unavailable. Separate Windows
+junction validation passed.
+
+### Current limitations and status
+
+The historical scientific launcher currently supports
+the preserved GHZ methodology replay only.
+
+Some regression modules require separately retained,
+authenticated historical fixtures.
+
+Python audit-hook restrictions are not an operating-system
+security sandbox.
+
+The fingerprint dependency mechanism reports potential
+downstream impacts; it does not automatically rewrite
+fingerprints.
+
+Experiment 012 hardware execution and local scientific
+verification are complete. Blockchain anchoring,
+publication review and GitHub synchronisation remain
+outstanding at this checkpoint.
+
+The existing Phase 5 research roadmap remains unchanged.
