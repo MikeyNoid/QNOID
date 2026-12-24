@@ -1549,3 +1549,197 @@ These guards are not an operating-system network sandbox.
 
 No hardware jobs were submitted during regression.
 Live execution and recovery remain to be demonstrated.
+
+
+## 2026-12-24 - Experiment 012 hardware and engineering validation
+
+Checkpoint: Steps 143A.3G.14 through 143A.3G.29.
+
+### Hardware execution and recovery
+
+Experiment 012 completed on IBM Fez using the corrected
+SmartSelect v0.4.0 operational pathway.
+
+The experiment comprised nine groups, five settings per
+group, 45 circuits and 45,000 raw measurements.
+
+The existing-job recovery pathway retrieved the completed
+results without submitting another hardware job.
+
+Original results SHA-256:
+
+`9ec52158e9556248a0cef91a0c32646a311d6bc7fe27049a7b7d3980e8f0a51f`
+
+### Independent scientific reconstruction
+
+All 45 measurement records and 45,000 raw bitstrings
+were independently validated.
+
+Success counts were reconstructed from the intended
+positive-GHZ measurement rules.
+
+Group fidelities and variance estimates were independently
+recomputed. Exact binomial confidence intervals were
+independently reconstructed through binomial tail inversion
+rather than relying solely on the operational beta-quantile
+implementation.
+
+The best group achieved 0.95425 fidelity, compared with
+0.89750 for default, 0.94125 for native, 0.88495 for the
+random mean and 0.17375 for the worst group.
+
+The simultaneous comparison intervals excluded zero for
+best versus random mean and best versus worst, but not
+best versus default or best versus native.
+
+Eight of nine groups met the conservative GHZ fidelity
+entanglement criterion.
+
+### Evidence association and preservation
+
+All 45 result indices were reconciled with the original
+submission records, measurement settings and binary
+circuit fingerprints.
+
+The original random_01 through random_05 labels were
+mapped through the existing compatibility adapter to
+random01 through random05.
+
+Twenty-five adapted labels and twenty unchanged labels
+were verified.
+
+All 55 original experiment evidence files and all 84
+original operational software files were preserved.
+
+A separate local preservation archive contains these
+139 files and an authenticated inventory manifest.
+
+Preservation archive SHA-256:
+
+`1ca5a2a3bcb57880a8f7f97d26207a8d31364f3d3b91f2a34c01bd3664dabb7a`
+
+This archive is a local preservation artifact, not an
+independent off-device backup or blockchain commitment.
+
+### Engineering amendment register
+
+The following ten milestones were addressed:
+
+| ID | Engineering issue | Resolution |
+| --- | --- | --- |
+| AM01 | Empty IBM API token | Permanent rejection regression |
+| AM02 | Executor Sampler options compatibility | Actual SDK regression for existing correction |
+| AM03 | Mock-only coverage risk | Installed SDK constructor validation |
+| AM04 | Explicit zero-count outcomes | Actual measurement validator regression |
+| AM05 | Transitive fingerprint dependencies | Read-only AST dependency analysis |
+| AM06 | Windows path assumptions | Portable path resolver and regression |
+| AM07 | Historical archive dependencies | Authenticated fixtures and restricted replay |
+| AM08 | Original versus adapted group labels | Original evidence compatibility regression |
+| AM09 | Historical execution safeguards | Restricted Python audit-hook guard |
+| AM10 | SDK initialization activity | Explicit local probe classification |
+
+The zero-count and group-label incidents occurred during
+independent verification. They did not require changes
+to the original hardware results or existing correct
+operational validators.
+
+The engineering programme retained the corrected original
+operational software rather than unnecessarily rewriting
+historical implementations.
+
+### Staging and fingerprint dependency analysis
+
+An isolated 377-file baseline was established.
+
+Historical archives 15, 18 and 20 were authenticated.
+Archives 18 and 20 supplied 302 historical profile files.
+
+The final staged inventory contained 403 authenticated
+files, including 26 additive amendment files.
+
+The dependency scan parsed 116 Python sources, identified
+347 known fingerprint occurrences, 19 unresolved static
+occurrences and 13 split-literal occurrences.
+
+The unresolved occurrences were classified in the earlier
+audit as blockchain, synthetic or historical/scientific
+references rather than assumed to be missing current files.
+
+Seven historical noncanonical sidecars were preserved
+without line-ending normalization.
+
+All five simulated transitive-impact checks passed.
+
+### Controlled promotion
+
+Step 143A.3G.26 installed all 26 amendment files using
+exclusive creation and verification.
+
+No original files were overwritten.
+
+Post-promotion verification authenticated 403 live files,
+including all 377 original baseline files.
+
+Promotion receipt SHA-256:
+
+`58c4a82bb923005e85eb3073fa45435c7b5177b03397691625fb9fde810637c3`
+
+The receipt records the promotion checkpoint and is not
+retroactively rewritten to represent later validation.
+
+### Post-promotion regression
+
+Step 143A.3G.27 completed all eight amendment regression
+processes.
+
+The regression programme included actual SDK constructor
+validation, empty-token rejection, historical archive
+authentication, restricted execution, fingerprint
+dependency analysis and replay of all 45,000 original
+measurements.
+
+The preserved GHZ methodology test was successfully
+replayed in an isolated historical environment.
+
+One Windows symbolic-link test was skipped because of
+insufficient privileges. Separate junction tests passed.
+
+All 403 authenticated live files, 403 staged files and
+302 historical profile files remained unchanged.
+
+No additional hardware jobs were requested during the
+amendment regression programme.
+
+### Engineering lessons
+
+- Derive inventory counts from authenticated manifests.
+- Validate fingerprint syntax before comparing hashes.
+- Avoid manual transcription of trusted fingerprints.
+- Exercise actual installed SDK interfaces offline.
+- Accept legitimate zero-count measurement entries.
+- Preserve original labels and validate explicit mappings.
+- Account for adjacent Python string literals in hash scans.
+- Separate historical environments from evolving documents.
+- Distinguish blocked local initialization probes from
+  attempted external network connections.
+- Preserve original evidence and use additive corrections
+  where appropriate.
+
+### Outstanding work and limitations
+
+Historical execution currently supports the preserved GHZ
+methodology replay only.
+
+Some regression modules require authenticated external
+fixtures. Python-level execution restrictions do not
+constitute an operating-system sandbox.
+
+Static fingerprint dependency analysis does not establish
+complete dynamic dependency coverage and does not perform
+automatic fingerprint updates.
+
+Experiment 012 blockchain anchoring, publication review
+and GitHub synchronisation remain pending.
+
+The original Phase 5 roadmap is retained, including the
+planned QuantumShield research module.
