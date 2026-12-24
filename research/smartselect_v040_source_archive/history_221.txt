@@ -1,0 +1,586 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $metadataEntry = Get-History -Id 214
+    $bindingEntry = Get-History -Id 215
+
+    $metadataPattern = '(?ms)^[ \t]*\$extension = @''\n(.*?)\n[ \t]*''@'
+    $bindingPattern = '(?ms)^[ \t]*\$bindingExtension = @''\n(.*?)\n[ \t]*''@'
+
+    $metadataMatches = [regex]::Matches(
+        $metadataEntry.CommandLine.Replace("`r`n", "`n"),
+        $metadataPattern
+    )
+
+    $bindingMatches = [regex]::Matches(
+        $bindingEntry.CommandLine.Replace("`r`n", "`n"),
+        $bindingPattern
+    )
+
+    if ($metadataMatches.Count -ne 1 -or
+        $bindingMatches.Count -ne 1) {
+        throw "Extension extraction count mismatch"
+    }
+
+    $metadataPayload = [Convert]::ToBase64String(
+        [Text.Encoding]::UTF8.GetBytes(
+            $metadataMatches[0].Groups[1].Value
+        )
+    )
+
+    $bindingPayload = [Convert]::ToBase64String(
+        [Text.Encoding]::UTF8.GetBytes(
+            $bindingMatches[0].Groups[1].Value
+        )
+    )
+
+    $prefix = @"
+metadata_payload = '$metadataPayload'
+binding_payload = '$bindingPayload'
+"@
+
+    $script = @'
+import ast
+import base64
+import builtins
+import hashlib
+import symtable
+import textwrap
+import types
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+print("=== STEP 143A.3F.9K ===")
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = Path(name)
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+    print(f"VERIFIED: {name}")
+
+destinations = (
+    Path("smartselect_v040_plan.py"),
+    Path("smartselect_v040_plan.sha256"),
+)
+
+for path in destinations:
+    require(
+        not path.exists(),
+        f"Destination already exists: {path}"
+    )
+
+def extract_function(tree, name):
+    matches = [
+        node for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef)
+        and node.name == name
+    ]
+
+    require(
+        len(matches) == 1,
+        f"Unexpected function count: {name}"
+    )
+
+    return matches[0]
+
+try:
+    metadata_source = base64.b64decode(
+        metadata_payload,
+        validate=True
+    ).decode("utf-8")
+
+    binding_source = base64.b64decode(
+        binding_payload,
+        validate=True
+    ).decode("utf-8")
+
+    require(
+        digest(metadata_source.encode("utf-8")) ==
+        "344516028280628bf2224b80584b8bbb68589e25d255046c112b47a1d8c1ec16",
+        "Metadata extension fingerprint mismatch"
+    )
+
+    require(
+        digest(binding_source.encode("utf-8")) ==
+        "48f6d75858ddd26954eb2aabee1be02c8aa437135ce15f2a3dcc8f717bff66a9",
+        "Binding extension fingerprint mismatch"
+    )
+
+    print("Recovered extension fingerprints: 2/2 MATCH")
+
+    plan_tree = ast.parse(
+        Path(
+            "tests/test_plan_integration_original.py"
+        ).read_bytes()
+    )
+
+    dual_tree = ast.parse(
+        Path(
+            "tests/test_dual_fingerprint_original.py"
+        ).read_bytes()
+    )
+
+    metadata_tree = ast.parse(
+        textwrap.dedent(metadata_source)
+    )
+
+    binding_tree = ast.parse(
+        textwrap.dedent(binding_source)
+    )
+
+    header = '''
+"""SmartSelect v0.4.0 synthetic experiment planning prototype."""
+
+import copy
+import hashlib
+import io
+import json
+import math
+import platform
+
+from datetime import datetime, timezone
+from importlib.metadata import version
+
+import qiskit
+from qiskit import qpy
+
+import smartselect_v040_core as ss
+
+VERSION = "0.4.0"
+DEVELOPMENT_STATUS = "synthetic_prototype_pending_validation"
+
+GROUPS = (
+    "default", "best", "worst", "native",
+    "random_01", "random_02", "random_03",
+    "random_04", "random_05",
+)
+
+SETTINGS = tuple(ss.SETTINGS)
+
+expected_identities = {
+    (g, s) for g in GROUPS for s in SETTINGS
+}
+'''
+
+    plan_pins = {
+        name: pins[name]
+        for name in (
+            "smartselect_v040_core.py",
+            "tests/test_compiled_submission_original.py",
+            "tests/test_dual_fingerprint_original.py",
+        )
+    }
+
+    header += "\npins = " + repr(plan_pins) + "\n"
+
+    original_nodes = []
+
+    for name in (
+        "require", "digest", "canonical_json"
+    ):
+        original_nodes.append(
+            extract_function(plan_tree, name)
+        )
+
+    for name in (
+        "serialize",
+        "restore",
+        "finite_number",
+        "register_manifest",
+        "semantic_manifest",
+        "semantic_fingerprint",
+        "verify_binary",
+        "verify_semantics",
+    ):
+        original_nodes.append(
+            extract_function(dual_tree, name)
+        )
+
+    for name in ("build_plan", "validate_plan"):
+        original_nodes.append(
+            extract_function(plan_tree, name)
+        )
+
+    function_sources = [
+        ast.unparse(node)
+        for node in original_nodes
+    ]
+
+    candidate = (
+        header.strip()
+        + "\n\n"
+        + "\n\n".join(function_sources)
+        + "\n"
+    )
+
+    candidate_bytes = candidate.encode("utf-8")
+
+    require(
+        len(candidate_bytes) == 7939,
+        "Original candidate byte count mismatch"
+    )
+
+    require(
+        len(candidate.splitlines()) == 126,
+        "Original candidate line count mismatch"
+    )
+
+    require(
+        digest(candidate_bytes) ==
+        "448e8813b5925fb7cef2b0dc194b54e86d42b5cb1841b397214c8c4c96af5de1",
+        "Original candidate fingerprint mismatch"
+    )
+
+    print("Original candidate fingerprint: MATCH")
+    print("Original candidate bytes: 7939")
+    print("Original candidate lines: 126")
+
+    metadata_assignments = {}
+
+    for node in metadata_tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    if target.id in (
+                        "trusted_metadata",
+                        "expected_fields",
+                    ):
+                        require(
+                            target.id not in metadata_assignments,
+                            "Duplicate metadata assignment"
+                        )
+
+                        metadata_assignments[target.id] = node
+
+    require(
+        set(metadata_assignments) ==
+        {"trusted_metadata", "expected_fields"},
+        "Metadata configuration extraction mismatch"
+    )
+
+    class IntegrateFunctions(ast.NodeTransformer):
+        def visit_Attribute(self, node):
+            node = self.generic_visit(node)
+
+            if (
+                isinstance(node.value, ast.Name)
+                and node.value.id == "module"
+            ):
+                require(
+                    node.attr in {
+                        "canonical_json",
+                        "validate_plan",
+                        "semantic_fingerprint",
+                    },
+                    f"Unexpected module dependency: {node.attr}"
+                )
+
+                return ast.copy_location(
+                    ast.Name(
+                        id=node.attr,
+                        ctx=ast.Load()
+                    ),
+                    node
+                )
+
+            return node
+
+    strengthened_nodes = [
+        extract_function(
+            metadata_tree,
+            "validate_metadata"
+        ),
+        extract_function(
+            metadata_tree,
+            "validate_strengthened"
+        ),
+        extract_function(
+            binding_tree,
+            "validate_bound"
+        ),
+    ]
+
+    integrated_functions = []
+
+    for node in strengthened_nodes:
+        transformed = IntegrateFunctions().visit(
+            ast.parse(ast.unparse(node))
+        )
+
+        function = transformed.body[0]
+
+        if function.name == "validate_bound":
+            function.args.args.extend([
+                ast.arg(arg="trusted_records"),
+                ast.arg(arg="trusted_semantics"),
+                ast.arg(arg="trusted_calibration_hash"),
+                ast.arg(arg="trusted_submission_hash"),
+            ])
+
+        ast.fix_missing_locations(transformed)
+
+        integrated_functions.append(
+            ast.unparse(transformed)
+        )
+
+    integrated = (
+        candidate
+        + "\nfrom datetime import timedelta\n\n"
+        + ast.unparse(
+            metadata_assignments["trusted_metadata"]
+        )
+        + "\n\n"
+        + ast.unparse(
+            metadata_assignments["expected_fields"]
+        )
+        + "\n\n"
+        + "\n\n".join(integrated_functions)
+        + "\n"
+    )
+
+    integrated_tree = ast.parse(integrated)
+
+    for original in original_nodes:
+        recovered = extract_function(
+            integrated_tree,
+            original.name
+        )
+
+        require(
+            ast.dump(
+                recovered,
+                include_attributes=False
+            ) ==
+            ast.dump(
+                original,
+                include_attributes=False
+            ),
+            f"Original function changed: {original.name}"
+        )
+
+    print("Original functions preserved: 13/13")
+
+    compiled = compile(
+        integrated,
+        "<strengthened_planning_candidate>",
+        "exec"
+    )
+
+    print("Integrated source compilation: PASS")
+
+    table = symtable.symtable(
+        integrated,
+        "<strengthened_planning_candidate>",
+        "exec"
+    )
+
+    module_names = {
+        symbol.get_name()
+        for symbol in table.get_symbols()
+        if symbol.is_assigned()
+        or symbol.is_imported()
+        or symbol.is_namespace()
+    }
+
+    available = (
+        module_names
+        | set(dir(builtins))
+        | {"__name__", "__file__"}
+    )
+
+    def dependencies(scope):
+        result = {
+            symbol.get_name()
+            for symbol in scope.get_symbols()
+            if symbol.is_global()
+            and symbol.is_referenced()
+        }
+
+        for child in scope.get_children():
+            result.update(dependencies(child))
+
+        return result
+
+    function_names = [
+        node.name for node in integrated_tree.body
+        if isinstance(node, ast.FunctionDef)
+    ]
+
+    require(
+        len(function_names) == 16
+        and len(set(function_names)) == 16,
+        "Integrated function inventory mismatch"
+    )
+
+    for name in function_names:
+        scopes = [
+            child
+            for child in table.get_children()
+            if child.get_name() == name
+            and str(child.get_type()) == "function"
+        ]
+
+        require(
+            len(scopes) == 1,
+            f"Unexpected function scope: {name}"
+        )
+
+        unresolved = (
+            dependencies(scopes[0]) - available
+        )
+
+        require(
+            not unresolved,
+            f"Unresolved dependencies: {name}: {unresolved}"
+        )
+
+        print(f"DEPENDENCIES VERIFIED: {name}")
+
+    module = types.ModuleType(
+        "smartselect_v040_plan_candidate"
+    )
+
+    module.__file__ = str(
+        destinations[0].resolve()
+    )
+
+    exec(compiled, module.__dict__)
+
+    for name in function_names:
+        require(
+            callable(getattr(module, name)),
+            f"Integrated function not callable: {name}"
+        )
+
+    require(
+        len(module.trusted_metadata) == 20,
+        "Trusted metadata inventory mismatch"
+    )
+
+    require(
+        len(module.expected_fields) == 24,
+        "Expected schema inventory mismatch"
+    )
+
+    require(
+        module.trusted_metadata["hardware_authorized"]
+        is False,
+        "Unexpected hardware authorization"
+    )
+
+    require(
+        module.trusted_metadata["source_sha256"]
+        == plan_pins,
+        "Integrated metadata source pins mismatch"
+    )
+
+    print("\n=== INTEGRATED FUNCTION INTERFACE ===")
+
+    bound = extract_function(
+        integrated_tree,
+        "validate_bound"
+    )
+
+    arguments = [
+        arg.arg for arg in bound.args.args
+    ]
+
+    require(
+        arguments == [
+            "candidate_plan",
+            "candidate_artifacts",
+            "expected_hash",
+            "trusted_records",
+            "trusted_semantics",
+            "trusted_calibration_hash",
+            "trusted_submission_hash",
+        ],
+        "Independent binding interface mismatch"
+    )
+
+    print("validate_bound arguments:", arguments)
+
+    integrated_bytes = integrated.encode("utf-8")
+
+    print("\n=== STEP 143A.3F.9K CANDIDATE SUMMARY ===")
+    print("Original candidate fingerprint: MATCH")
+    print("Recovered extension fingerprints: 2/2 MATCH")
+    print("Original functions preserved: 13/13")
+    print("Strengthened functions integrated: 3/3")
+    print("Integrated functions callable: 16/16")
+    print("Integrated source compilation: PASS")
+    print("Unresolved function dependencies: 0")
+    print("Independent module load: PASS")
+    print("Trusted metadata fields: 20/20")
+    print("Expected schema fields: 24/24")
+    print("Explicit trusted reference arguments: 4/4")
+    print("Hardware authorization: False")
+    print(f"Integrated candidate bytes: {len(integrated_bytes)}")
+    print(f"Integrated candidate lines: {len(integrated.splitlines())}")
+    print(f"Integrated candidate SHA256: {digest(integrated_bytes)}")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not path.exists(),
+            f"Unexpected destination created: {path}"
+        )
+
+    print("\nScoped protected files unchanged: 8/8")
+    print("Files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nSTRENGTHENED MODULE INTEGRATION PREVIEW: PASS")
+'@
+
+    ($prefix + "`n" + $script) |
+        & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Integration preview failed: $exitCode"
+    }
+}

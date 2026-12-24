@@ -1,0 +1,585 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $specs = @(
+        @(214, "metadata", "extension", "344516028280628bf2224b80584b8bbb68589e25d255046c112b47a1d8c1ec16"),
+        @(215, "binding", "bindingExtension", "48f6d75858ddd26954eb2aabee1be02c8aa437135ce15f2a3dcc8f717bff66a9"),
+        @(221, "integration", "script", "71108d927e2ed34f3b7c4e0fb68aa02032fae3d40f337e7a73fcd9cf1fd96337"),
+        @(225, "safeguard", "direct", "5e5c8266c5963e3ad67004a505e1a8f44697de738f910ca95fda2fa1f5454ac9"),
+        @(227, "strict", "script", "fccb9fa894a29889111e77cd5ac76eee3dc4acfd2d797c9a761c965ac3449396"),
+        @(229, "boundary", "direct", "2b9ea907f3263a765e18b9ad9e989593de9c4dfd6ab5139447d1ee7d360a794f"),
+        @(231, "final", "script", "9922280505c20abc9a1b6c479bdcc4707953dca6834a11fe0a6fafe3aeac4a5b"),
+        @(236, "primitives", "direct", "418ea759c3902fd00a7c6094b8954c5c771b924a9d740297e41385b8727924c8"),
+        @(237, "manifest", "direct", "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df"),
+        @(239, "storage_integration", "script", "7c99665a0e671de0fb0be008e6fda5b9944d5fa57e5d553767915d681e21a816"),
+        @(242, "storage_final", "script", "c4ed112fd60ce6a56ab76b6542bae4db07aa2ea2ee35ad2de8979d76a94cab49")
+    )
+
+    $prefixLines = @()
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        foreach ($spec in $specs) {
+
+            $id = $spec[0]
+            $label = $spec[1]
+            $kind = $spec[2]
+            $expected = $spec[3]
+
+            $entry = Get-History -Id $id
+
+            $expectedStatus = if ($id -eq 239) {
+                "Failed"
+            }
+            else {
+                "Completed"
+            }
+
+            if ($entry.ExecutionStatus.ToString() -ne $expectedStatus) {
+                throw "History status mismatch: $id"
+            }
+
+            $command = $entry.CommandLine.Replace(
+                "`r`n", "`n"
+            )
+
+            if ($kind -eq "direct") {
+                $pattern = '(?ms)^[ \t]*@''\n(.*?)\n[ \t]*''@ \|'
+            }
+            else {
+                $pattern = '(?ms)^[ \t]*\$' +
+                    [regex]::Escape($kind) +
+                    ' = @''\n(.*?)\n[ \t]*''@'
+            }
+
+            $found = [regex]::Matches(
+                $command, $pattern
+            )
+
+            if ($found.Count -ne 1) {
+                throw "Source extraction mismatch: $label"
+            }
+
+            $bytes = [Text.Encoding]::UTF8.GetBytes(
+                $found[0].Groups[1].Value
+            )
+
+            $actual = [BitConverter]::ToString(
+                $sha.ComputeHash($bytes)
+            ).Replace("-", "").ToLowerInvariant()
+
+            if ($actual -cne $expected) {
+                throw "Source fingerprint mismatch: $label"
+            }
+
+            $payload = [Convert]::ToBase64String(
+                $bytes
+            )
+
+            $prefixLines += "${label}_payload = '$payload'"
+
+            Write-Host "PINNED SOURCE: $label : MATCH"
+        }
+    }
+    finally {
+        $sha.Dispose()
+    }
+
+    if ($prefixLines.Count -ne 11) {
+        throw "Source payload inventory mismatch"
+    }
+
+    $prefix = $prefixLines -join "`n"
+
+    $script = @'
+import base64
+import copy
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+print("=== STEP 143A.3F.10G.1 ===")
+
+root = Path.cwd().resolve()
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = root / name
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+destinations = tuple(
+    root / name for name in (
+        "smartselect_v040_plan.py",
+        "smartselect_v040_plan.sha256",
+        "smartselect_v040_storage.py",
+        "smartselect_v040_storage.sha256",
+        "tests/test_artifact_storage_original.py",
+        "tests/test_artifact_storage_original.sha256",
+        "synthetic_storage_validation",
+    )
+)
+
+require(
+    all(not os.path.lexists(p) for p in destinations),
+    "Unexpected permanent destination"
+)
+
+def recover(payload, namespace, marker, label):
+
+    source = base64.b64decode(
+        payload, validate=True
+    ).decode("utf-8")
+
+    output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(output):
+            exec(
+                compile(source, f"<{label}>", "exec"),
+                namespace
+            )
+    except Exception:
+        print(output.getvalue(), end="")
+        raise
+
+    require(
+        output.getvalue().splitlines().count(marker) == 1,
+        f"Recovery completion mismatch: {label}"
+    )
+
+    print("RECOVERED:", label)
+
+    return namespace
+
+try:
+    planning_ns = recover(
+        final_payload,
+        {
+            "__name__": "__main__",
+            "metadata_payload": metadata_payload,
+            "binding_payload": binding_payload,
+            "integration_payload": integration_payload,
+            "safeguard_payload": safeguard_payload,
+            "strict_payload": strict_payload,
+            "boundary_payload": boundary_payload,
+            "final_payload": final_payload,
+        },
+        "FINAL PLANNING INTEGRATION: PASS",
+        "validated_planning"
+    )
+
+    planning_source = planning_ns["final_candidate"]
+
+    planning_hash = digest(
+        planning_source.encode("utf-8")
+    )
+
+    require(
+        len(planning_source.encode("utf-8")) == 18537,
+        "Planning candidate size mismatch"
+    )
+
+    require(
+        planning_hash ==
+        "d0afad8bd8432bd64fc5dd41f4f4b53d7cded91653997f381d7ea677cc66b7db",
+        "Planning candidate fingerprint mismatch"
+    )
+
+    print("Final planning candidate: MATCH")
+
+    storage_ns = recover(
+        storage_final_payload,
+        {
+            "__name__": "__main__",
+            "primitives_payload": primitives_payload,
+            "manifest_payload": manifest_payload,
+            "integration_payload": storage_integration_payload,
+        },
+        "CORRECTED STORAGE MODULE REINTEGRATION: PASS",
+        "validated_storage"
+    )
+
+    storage_source = storage_ns["final_candidate"]
+
+    storage_hash = digest(
+        storage_source.encode("utf-8")
+    )
+
+    require(
+        len(storage_source.encode("utf-8")) == 8187,
+        "Storage candidate size mismatch"
+    )
+
+    require(
+        storage_hash ==
+        "bbe29b91a5710b709c1e8ab29380f6804a6fbac08519f18e37ea72156ddd6c9a",
+        "Storage candidate fingerprint mismatch"
+    )
+
+    print("Final storage candidate: MATCH")
+
+    storage = storage_ns["final_ns"]
+    planner = planning_ns["module"]
+
+    require(
+        storage["PLANNING_SOURCE_HASH"] == planning_hash,
+        "Cross-module planning fingerprint mismatch"
+    )
+
+    plan = planning_ns["plan"]
+    artifacts = planning_ns["artifacts"]
+
+    trusted_records = planning_ns["trusted_records"]
+    trusted_semantics = planning_ns["trusted_semantics"]
+    trusted_binary_inventory = planning_ns[
+        "trusted_binary_inventory"
+    ]
+
+    calibration_hash = planning_ns["calibration_hash"]
+    submission_hash = planning_ns["submission_hash"]
+
+    canonical = storage["canonical_json"]
+
+    original_plan = copy.deepcopy(plan)
+    original_artifacts = dict(artifacts)
+    original_records = copy.deepcopy(trusted_records)
+    original_semantics = tuple(trusted_semantics)
+    original_binary_inventory = copy.deepcopy(
+        trusted_binary_inventory
+    )
+
+    require(
+        plan["execution_mode"] == "synthetic_prototype"
+        and plan["hardware_authorized"] is False,
+        "Synthetic execution boundary violated"
+    )
+
+    require(
+        len(artifacts) == 45
+        and len(trusted_records) == 45
+        and len(trusted_semantics) == 45,
+        "Circuit evidence inventory mismatch"
+    )
+
+    require(
+        plan["calibration_sha256"] == calibration_hash
+        and plan["submission_evidence_sha256"] == submission_hash,
+        "Independent planning evidence mismatch"
+    )
+
+    plan_bytes = canonical(plan)
+    plan_hash = digest(plan_bytes)
+
+    manifest_records = []
+
+    for index, trusted_record in enumerate(
+        trusted_records
+    ):
+
+        filename = f"circuit_{index:03d}.qpy"
+
+        payload = artifacts[filename]
+
+        require(
+            type(payload) is bytes
+            and storage["valid_size"](len(payload)),
+            f"Invalid QPY payload: {filename}"
+        )
+
+        require(
+            payload.startswith(b"QISKIT"),
+            f"QPY signature mismatch: {filename}"
+        )
+
+        binary_hash = digest(payload)
+
+        require(
+            trusted_binary_inventory[filename] == {
+                "bytes": len(payload),
+                "binary_sha256": binary_hash,
+            },
+            f"Independent binary evidence mismatch: {filename}"
+        )
+
+        require(
+            trusted_record["submission_index"] == index,
+            f"Submission index mismatch: {index}"
+        )
+
+        semantic_hash = trusted_semantics[index]
+
+        require(
+            storage["valid_hash"](semantic_hash),
+            f"Invalid semantic fingerprint: {index}"
+        )
+
+        record_hash = digest(
+            canonical(trusted_record)
+        )
+
+        manifest_records.append({
+            "submission_index": index,
+            "filename": filename,
+            "bytes": len(payload),
+            "binary_sha256": binary_hash,
+            "semantic_sha256": semantic_hash,
+            "submission_record_sha256": record_hash,
+        })
+
+    manifest = storage["build_manifest"](
+        plan_bytes,
+        manifest_records,
+        calibration_hash,
+        submission_hash,
+    )
+
+    manifest_bytes = canonical(manifest)
+    manifest_hash = digest(manifest_bytes)
+
+    require(
+        storage["validate_manifest"](
+            manifest, manifest_hash
+        ) is True,
+        "Integrated manifest validation failed"
+    )
+
+    require(
+        manifest["plan"] == {
+            "filename": "plan.json",
+            "bytes": len(plan_bytes),
+            "sha256": plan_hash,
+        },
+        "Manifest plan reference mismatch"
+    )
+
+    require(
+        manifest["artifacts"] == manifest_records,
+        "Manifest artifact references mismatch"
+    )
+
+    require(
+        manifest["total_artifact_bytes"] ==
+        sum(len(payload) for payload in artifacts.values()),
+        "Manifest aggregate size mismatch"
+    )
+
+    require(
+        manifest["planning_source_sha256"] == planning_hash,
+        "Manifest planning source binding mismatch"
+    )
+
+    require(
+        manifest["calibration_sha256"] == calibration_hash
+        and manifest["submission_evidence_sha256"] == submission_hash,
+        "Manifest independent evidence binding mismatch"
+    )
+
+    require(
+        manifest["hardware_authorized"] is False,
+        "Manifest hardware authorization mismatch"
+    )
+
+    require(
+        canonical(json.loads(manifest_bytes)) ==
+        manifest_bytes,
+        "Manifest canonical round-trip mismatch"
+    )
+
+    print("Genuine synthetic QPY references: 45/45")
+    print("Independent binary fingerprints: 45/45 MATCH")
+    print("Semantic fingerprint references: 45/45")
+    print("Submission record fingerprints: 45/45")
+    print("Cross-module planning binding: MATCH")
+
+    # Verify the original planning boundary using
+    # the same exact bytes, without reserialization.
+
+    planner.validate_bound(
+        plan,
+        artifacts,
+        plan_hash,
+        trusted_records,
+        trusted_semantics,
+        calibration_hash,
+        submission_hash,
+        trusted_binary_inventory,
+    )
+
+    print("Integrated planning boundary validation: PASS")
+
+    # Adversarial manifest checks against the
+    # separately retained trusted manifest hash.
+
+    rejections = []
+
+    def reject(label, candidate):
+
+        try:
+            storage["validate_manifest"](
+                candidate, manifest_hash
+            )
+        except RuntimeError:
+            rejections.append(label)
+            print("REJECTED:", label)
+        else:
+            raise RuntimeError(
+                f"Invalid manifest accepted: {label}"
+            )
+
+    for field in (
+        "calibration_sha256",
+        "submission_evidence_sha256",
+    ):
+        altered = copy.deepcopy(manifest)
+        altered[field] = digest(
+            f"replacement-{field}".encode()
+        )
+        reject(f"replacement {field}", altered)
+
+    altered = copy.deepcopy(manifest)
+    altered["plan"]["sha256"] = digest(
+        b"replacement-plan"
+    )
+    reject("replacement plan reference", altered)
+
+    altered = copy.deepcopy(manifest)
+    altered["artifacts"][0]["binary_sha256"] = digest(
+        b"replacement-binary"
+    )
+    reject("replacement binary reference", altered)
+
+    altered = copy.deepcopy(manifest)
+    altered["hardware_authorized"] = True
+    reject("hardware authorization", altered)
+
+    require(
+        len(rejections) == 5
+        and len(set(rejections)) == 5,
+        "Adversarial test inventory mismatch"
+    )
+
+    require(
+        plan == original_plan,
+        "Original plan changed"
+    )
+
+    require(
+        artifacts == original_artifacts,
+        "Original QPY artifacts changed"
+    )
+
+    require(
+        trusted_records == original_records,
+        "Original submission records changed"
+    )
+
+    require(
+        tuple(trusted_semantics) == original_semantics,
+        "Original semantic references changed"
+    )
+
+    require(
+        trusted_binary_inventory ==
+        original_binary_inventory,
+        "Original binary inventory changed"
+    )
+
+    require(
+        digest(canonical(manifest)) == manifest_hash,
+        "Original manifest changed"
+    )
+
+    print("\n=== STEP 143A.3F.10G.1 FINAL SUMMARY ===")
+    print("Pinned historical sources: 11/11 MATCH")
+    print("Pinned repository sources: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print("Validated planning candidate: MATCH")
+    print("Validated storage candidate: MATCH")
+    print("Cross-module planning binding: MATCH")
+    print("Genuine synthetic QPY artifacts: 45/45")
+    print("Independent binary references: 45/45 MATCH")
+    print("Semantic references: 45/45")
+    print("Submission record references: 45/45")
+    print("Trusted manifest validation: PASS")
+    print("Integrated planning boundary: PASS")
+    print("Adversarial manifest rejections: 5/5")
+    print("Canonical manifest round trip: PASS")
+    print("Original plan unchanged: PASS")
+    print("Original QPY artifacts unchanged: PASS")
+    print("Original trusted references unchanged: PASS")
+    print("Original manifest unchanged: PASS")
+    print("Plan bytes:", len(plan_bytes))
+    print("Plan SHA256:", plan_hash)
+    print("Total QPY bytes:", manifest["total_artifact_bytes"])
+    print("Manifest bytes:", len(manifest_bytes))
+    print("Manifest SHA256:", manifest_hash)
+    print("Hardware authorized: False")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not os.path.lexists(path),
+            f"Unexpected permanent destination: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Permanent files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nGENUINE SYNTHETIC QPY STORAGE INTEGRATION: PASS")
+'@
+
+    ($prefix + "`n" + $script) |
+        & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Synthetic QPY storage integration failed: $exitCode"
+    }
+}

@@ -1,0 +1,700 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $sources = @(
+        @{
+            Id = 221
+            Label = "integration"
+            Bytes = 14669
+            Hash = "c829fe0041d700a90c46e7069a8e3284ed15b8c14765e24a2843edd3ec1b2a02"
+            Pattern = '(?ms)^[ \t]*\$script = @''\n(.*?)\n[ \t]*''@'
+        },
+        @{
+            Id = 225
+            Label = "safeguards"
+            Bytes = 13711
+            Hash = "a94113c57913764be8d59cd31dfb7f15390ffa36790f82d84850934608af443a"
+            Pattern = '(?ms)^[ \t]*@''\n(.*?)\n[ \t]*''@ \|'
+        }
+    )
+
+    $payloads = @{}
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        foreach ($item in $sources) {
+            $entry = Get-History -Id $item.Id
+
+            $source = $entry.CommandLine.Replace(
+                "`r`n", "`n"
+            )
+
+            $bytes = [Text.Encoding]::UTF8.GetBytes(
+                $source
+            )
+
+            $actual = [BitConverter]::ToString(
+                $sha.ComputeHash($bytes)
+            ).Replace("-", "").ToLowerInvariant()
+
+            if ($bytes.Length -ne $item.Bytes -or
+                $actual -cne $item.Hash) {
+                throw "Command fingerprint mismatch: $($item.Label)"
+            }
+
+            $found = [regex]::Matches(
+                $source,
+                $item.Pattern
+            )
+
+            if ($found.Count -ne 1) {
+                throw "Source extraction mismatch: $($item.Label)"
+            }
+
+            $payloads[$item.Label] = (
+                [Convert]::ToBase64String(
+                    [Text.Encoding]::UTF8.GetBytes(
+                        $found[0].Groups[1].Value
+                    )
+                )
+            )
+
+            Write-Host "$($item.Label) command fingerprint: MATCH"
+        }
+    }
+    finally {
+        $sha.Dispose()
+    }
+
+    $extensions = @(
+        @{
+            Id = 214
+            Label = "metadata"
+            Pattern = '(?ms)^[ \t]*\$extension = @''\n(.*?)\n[ \t]*''@'
+        },
+        @{
+            Id = 215
+            Label = "binding"
+            Pattern = '(?ms)^[ \t]*\$bindingExtension = @''\n(.*?)\n[ \t]*''@'
+        }
+    )
+
+    foreach ($item in $extensions) {
+        $entry = Get-History -Id $item.Id
+
+        $found = [regex]::Matches(
+            $entry.CommandLine.Replace("`r`n", "`n"),
+            $item.Pattern
+        )
+
+        if ($found.Count -ne 1) {
+            throw "Extension extraction mismatch: $($item.Label)"
+        }
+
+        $payloads[$item.Label] = (
+            [Convert]::ToBase64String(
+                [Text.Encoding]::UTF8.GetBytes(
+                    $found[0].Groups[1].Value
+                )
+            )
+        )
+    }
+
+    $prefix = @"
+integration_payload = '$($payloads["integration"])'
+safeguard_payload = '$($payloads["safeguards"])'
+metadata_payload = '$($payloads["metadata"])'
+binding_payload = '$($payloads["binding"])'
+"@
+
+    $script = @'
+import ast
+import base64
+import contextlib
+import hashlib
+import io
+import runpy
+import types
+from pathlib import Path
+
+from qiskit.circuit import Gate
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def decode(payload):
+    return base64.b64decode(
+        payload,
+        validate=True
+    ).decode("utf-8")
+
+print("=== STEP 143A.3F.9P ===")
+
+protected_paths = [
+    Path("smartselect_v040_core.py"),
+    Path("tests/test_compiled_submission_original.py"),
+    Path("tests/test_dual_fingerprint_original.py"),
+    Path("tests/test_plan_integration_original.py"),
+]
+
+protected_paths += [
+    path.with_suffix(".sha256")
+    for path in protected_paths
+]
+
+protected = {
+    path: digest(path.read_bytes())
+    for path in protected_paths
+}
+
+destinations = (
+    Path("smartselect_v040_plan.py"),
+    Path("smartselect_v040_plan.sha256"),
+)
+
+for path in destinations:
+    require(
+        not path.exists(),
+        f"Unexpected destination: {path}"
+    )
+
+try:
+    integration_source = decode(
+        integration_payload
+    )
+
+    safeguard_source = decode(
+        safeguard_payload
+    )
+
+    require(
+        len(safeguard_source.encode("utf-8")) == 13407,
+        "Safeguard source size mismatch"
+    )
+
+    require(
+        len(safeguard_source.splitlines()) == 553,
+        "Safeguard source line count mismatch"
+    )
+
+    require(
+        digest(safeguard_source.encode("utf-8")) ==
+        "5e5c8266c5963e3ad67004a505e1a8f44697de738f910ca95fda2fa1f5454ac9",
+        "Safeguard source fingerprint mismatch"
+    )
+
+    print("Safeguard source fingerprint: MATCH")
+
+    namespace = {
+        "__name__": "__main__",
+        "metadata_payload": metadata_payload,
+        "binding_payload": binding_payload,
+    }
+
+    output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(output):
+            exec(
+                compile(
+                    integration_source,
+                    "<preserved_integration>",
+                    "exec"
+                ),
+                namespace
+            )
+    except Exception:
+        print(output.getvalue())
+        raise
+
+    require(
+        "STRENGTHENED MODULE INTEGRATION PREVIEW: PASS"
+        in output.getvalue().splitlines(),
+        "Integration completion marker missing"
+    )
+
+    candidate = namespace["integrated"]
+
+    require(
+        digest(candidate.encode("utf-8")) ==
+        "b2fc14b0a797e148e813117ce7398a9bb31095bbabe29e2ffef0f08849ba312d",
+        "Integrated candidate fingerprint mismatch"
+    )
+
+    print("Integrated candidate fingerprint: MATCH")
+
+    safeguard_tree = ast.parse(safeguard_source)
+    candidate_tree = ast.parse(candidate)
+
+    def extract_function(tree, name):
+        matches = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef)
+            and node.name == name
+        ]
+
+        require(
+            len(matches) == 1,
+            f"Unexpected function count: {name}"
+        )
+
+        return matches[0]
+
+    specifications = [
+        node for node in safeguard_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == "specifications"
+            for target in node.targets
+        )
+    ]
+
+    require(
+        len(specifications) == 1,
+        "Specification extraction mismatch"
+    )
+
+    require(
+        isinstance(specifications[0].value, ast.Dict)
+        and len(specifications[0].value.keys) == 7,
+        "Specification inventory mismatch"
+    )
+
+    operation_node = extract_function(
+        safeguard_tree,
+        "validate_operation"
+    )
+
+    strict_manifest_node = extract_function(
+        safeguard_tree,
+        "strict_semantic_manifest"
+    )
+
+    strict_fingerprint_node = extract_function(
+        safeguard_tree,
+        "strict_semantic_fingerprint"
+    )
+
+    original_manifest = extract_function(
+        candidate_tree,
+        "semantic_manifest"
+    )
+
+    original_fingerprint = extract_function(
+        candidate_tree,
+        "semantic_fingerprint"
+    )
+
+    # Preserve the original manifest under a separate
+    # internal name. Route the public semantic entry
+    # point through the tested strict validator.
+
+    preserved_manifest = ast.parse(
+        ast.unparse(original_manifest)
+    ).body[0]
+
+    preserved_manifest.name = "original_manifest"
+
+    strict_manifest = ast.parse(
+        ast.unparse(strict_manifest_node)
+    ).body[0]
+
+    strict_manifest.name = "semantic_manifest"
+
+    old_manifest_source = ast.unparse(
+        original_manifest
+    )
+
+    require(
+        candidate.count(old_manifest_source) == 1,
+        "Original manifest replacement count mismatch"
+    )
+
+    replacement = (
+        ast.unparse(preserved_manifest)
+        + "\n\n"
+        + ast.unparse(strict_manifest)
+    )
+
+    strengthened = candidate.replace(
+        old_manifest_source,
+        replacement
+    )
+
+    strengthened += '''
+
+from qiskit.circuit import Barrier, Measure
+from qiskit.circuit.library import (
+    IGate, RZGate, SXGate, XGate, CZGate
+)
+
+'''
+
+    strengthened += (
+        ast.unparse(specifications[0])
+        + "\n\n"
+        + ast.unparse(operation_node)
+        + "\n"
+    )
+
+    strengthened_tree = ast.parse(strengthened)
+
+    # Verify that the unchanged functions retain
+    # their exact original AST representations.
+
+    unchanged = []
+
+    for node in candidate_tree.body:
+        if not isinstance(node, ast.FunctionDef):
+            continue
+
+        if node.name == "semantic_manifest":
+            continue
+
+        recovered = extract_function(
+            strengthened_tree,
+            node.name
+        )
+
+        require(
+            ast.dump(
+                recovered,
+                include_attributes=False
+            ) ==
+            ast.dump(
+                node,
+                include_attributes=False
+            ),
+            f"Unexpected function change: {node.name}"
+        )
+
+        unchanged.append(node.name)
+
+    require(
+        len(unchanged) == 15,
+        "Preserved function inventory mismatch"
+    )
+
+    restored_original = extract_function(
+        strengthened_tree,
+        "original_manifest"
+    )
+
+    restored_original.name = "semantic_manifest"
+
+    require(
+        ast.dump(
+            restored_original,
+            include_attributes=False
+        ) ==
+        ast.dump(
+            original_manifest,
+            include_attributes=False
+        ),
+        "Original manifest preservation mismatch"
+    )
+
+    # Confirm the preserved fingerprint entry point
+    # now calls the strengthened manifest.
+
+    fingerprint_calls = [
+        node.func.id
+        for node in ast.walk(original_fingerprint)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+    ]
+
+    require(
+        "semantic_manifest" in fingerprint_calls,
+        "Fingerprint routing mismatch"
+    )
+
+    # Restore the AST name after comparison.
+    restored_original.name = "original_manifest"
+
+    function_names = [
+        node.name
+        for node in strengthened_tree.body
+        if isinstance(node, ast.FunctionDef)
+    ]
+
+    require(
+        len(function_names) == 18
+        and len(set(function_names)) == 18,
+        "Strengthened function inventory mismatch"
+    )
+
+    compiled = compile(
+        strengthened,
+        "<strict_planning_candidate>",
+        "exec"
+    )
+
+    module = types.ModuleType(
+        "smartselect_v040_strict_candidate"
+    )
+
+    module.__file__ = str(
+        destinations[0].resolve()
+    )
+
+    exec(compiled, module.__dict__)
+
+    for name in function_names:
+        require(
+            callable(getattr(module, name)),
+            f"Function not callable: {name}"
+        )
+
+    require(
+        len(module.specifications) == 7,
+        "Loaded operation inventory mismatch"
+    )
+
+    print("Unchanged original functions: 15/15")
+    print("Original manifest preserved: PASS")
+    print("Strict semantic routing: PASS")
+    print("Integrated functions callable: 18/18")
+
+    historical_output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(historical_output):
+            state = runpy.run_path(
+                "tests/test_compiled_submission_original.py",
+                run_name="__main__"
+            )
+    except Exception:
+        print(historical_output.getvalue())
+        raise
+
+    require(
+        len(state["checks"]) == 200,
+        "Inherited integration check count mismatch"
+    )
+
+    ordered = state["ordered"]
+
+    require(
+        len(ordered) == 45,
+        "Historical circuit inventory mismatch"
+    )
+
+    import copy
+
+    trusted_records = copy.deepcopy([
+        record for record, circuit in ordered
+    ])
+
+    trusted_semantics = tuple(
+        module.semantic_fingerprint(circuit)
+        for record, circuit in ordered
+    )
+
+    calibration_hashes = {
+        record["calibration_sha256"]
+        for record in trusted_records
+    }
+
+    require(
+        len(calibration_hashes) == 1,
+        "Calibration inventory mismatch"
+    )
+
+    calibration_hash = next(
+        iter(calibration_hashes)
+    )
+
+    submission_hash = module.digest(
+        module.canonical_json(trusted_records)
+    )
+
+    inventory = [
+        {
+            "submission_index": index,
+            "group": record["group"],
+            "setting": record["setting"],
+            "submission_record_sha256": module.digest(
+                module.canonical_json(record)
+            ),
+            "semantic_sha256": trusted_semantics[index],
+        }
+        for index, record in enumerate(trusted_records)
+    ]
+
+    require(
+        calibration_hash ==
+        "74fd2cbf15b5f3123e63d72a07dff03329a94b651a23036cb24e0c24ea07ccd4",
+        "Historical calibration fingerprint mismatch"
+    )
+
+    require(
+        submission_hash ==
+        "b04418a32ac637caa653549ede4b63919adbd297f18dd8ef981d6bca31c54c52",
+        "Historical submission fingerprint mismatch"
+    )
+
+    require(
+        module.digest(module.canonical_json(inventory)) ==
+        "1d2f25bef4d2e28be1a92fcbe9f58c6891c1588b8e1a8e4ae539cd2ce1dc55d4",
+        "Historical semantic fingerprint mismatch"
+    )
+
+    plan, artifacts = module.build_plan(ordered)
+
+    plan_hash = module.digest(
+        module.canonical_json(plan)
+    )
+
+    original_plan = copy.deepcopy(plan)
+    original_artifacts = dict(artifacts)
+
+    restored = module.validate_bound(
+        plan,
+        artifacts,
+        plan_hash,
+        trusted_records,
+        trusted_semantics,
+        calibration_hash,
+        submission_hash,
+    )
+
+    require(
+        len(restored) == 45
+        and len(artifacts) == 45,
+        "Restored artifact inventory mismatch"
+    )
+
+    require(
+        tuple(
+            module.semantic_fingerprint(circuit)
+            for circuit in restored
+        ) == trusted_semantics,
+        "Restored semantic references mismatch"
+    )
+
+    original_count = sum(
+        len(circuit.data)
+        for record, circuit in ordered
+    )
+
+    restored_count = sum(
+        len(circuit.data)
+        for circuit in restored
+    )
+
+    require(
+        original_count == restored_count == 1205,
+        "Instruction inventory mismatch"
+    )
+
+    # Verify that the public fingerprint entry point
+    # rejects a custom gate, not just the helper.
+
+    altered = ordered[0][1].copy()
+
+    altered.append(
+        Gate("x", 1, []),
+        [altered.qubits[0]]
+    )
+
+    try:
+        module.semantic_fingerprint(altered)
+    except RuntimeError as exc:
+        require(
+            "Unexpected concrete operation class" in str(exc),
+            f"Unexpected rejection reason: {exc}"
+        )
+
+        print("Public fingerprint impersonation rejection: PASS")
+    else:
+        raise RuntimeError(
+            "Public fingerprint accepted a custom gate"
+        )
+
+    require(
+        plan == original_plan,
+        "Original plan changed"
+    )
+
+    require(
+        artifacts == original_artifacts,
+        "Original artifacts changed"
+    )
+
+    require(
+        module.canonical_json([
+            record for record, circuit in ordered
+        ]) == module.canonical_json(trusted_records),
+        "Original submission records changed"
+    )
+
+    require(
+        tuple(
+            module.semantic_fingerprint(circuit)
+            for record, circuit in ordered
+        ) == trusted_semantics,
+        "Original circuit semantics changed"
+    )
+
+    candidate_bytes = strengthened.encode("utf-8")
+
+    print("\n=== STEP 143A.3F.9P FINAL SUMMARY ===")
+    print("Previous integrated candidate: MATCH")
+    print("Strict safeguard source: MATCH")
+    print("Unchanged original functions: 15/15")
+    print("Original manifest preserved: PASS")
+    print("Strict semantic routing: PASS")
+    print("Integrated functions callable: 18/18")
+    print("Inherited integration checks: 200/200")
+    print("Historical fingerprints: 3/3 MATCH")
+    print("Original circuits validated: 45/45")
+    print("Restored circuits validated: 45/45")
+    print(f"Original instructions validated: {original_count}")
+    print(f"Restored instructions validated: {restored_count}")
+    print("Public fingerprint impersonation rejection: PASS")
+    print("Original plan unchanged: PASS")
+    print("Original artifacts unchanged: PASS")
+    print("Original submission records unchanged: PASS")
+    print("Original circuit semantics unchanged: PASS")
+    print(f"Strict candidate bytes: {len(candidate_bytes)}")
+    print(f"Strict candidate lines: {len(strengthened.splitlines())}")
+    print(f"Strict candidate SHA256: {digest(candidate_bytes)}")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not path.exists(),
+            f"Unexpected destination created: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nSTRICT PLANNING INTEGRATION: PASS")
+'@
+
+    ($prefix + "`n" + $script) |
+        & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Strict planning integration failed: $exitCode"
+    }
+}

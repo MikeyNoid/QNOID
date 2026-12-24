@@ -1,0 +1,412 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $entries = @(Get-History)
+
+    $runtimeEntry = $entries |
+        Where-Object {
+            $_.CommandLine.Contains('print("=== STEP 143A.3F.9E ===")') -and
+            $_.CommandLine.Contains('import contextlib') -and
+            $_.CommandLine.Contains('candidate_bytes = candidate.encode("utf-8")') -and
+            -not $_.CommandLine.Contains('Get-History')
+        } |
+        Select-Object -Last 1
+
+    $metadataEntry = $entries |
+        Where-Object {
+            $_.CommandLine.Contains('def validate_metadata(candidate_plan):') -and
+            $_.CommandLine.Contains('def validate_strengthened(') -and
+            $_.CommandLine.Contains('STRENGTHENED METADATA VALIDATION: PASS')
+        } |
+        Select-Object -Last 1
+
+    if (-not $runtimeEntry -or -not $metadataEntry) {
+        throw "Required history commands not found"
+    }
+
+    $original = $runtimeEntry.CommandLine
+
+    $old1 = 'plan["shots"] == 1000'
+    $old2 = 'altered["shots"] = 999'
+
+    foreach ($pattern in @($old1, $old2)) {
+        if ([regex]::Matches(
+            $original,
+            [regex]::Escape($pattern)
+        ).Count -ne 1) {
+            throw "Unexpected correction count"
+        }
+    }
+
+    $corrected = $original.Replace(
+        $old1, 'plan["shots_per_circuit"] == 1000'
+    ).Replace(
+        $old2, 'altered["shots_per_circuit"] = 999'
+    )
+
+    $metadataCommand = $metadataEntry.CommandLine.Replace(
+        "`r`n", "`n"
+    )
+
+    $pattern = '(?ms)^[ \t]*\$extension = @''\n(.*?)\n[ \t]*''@'
+
+    $matches = [regex]::Matches(
+        $metadataCommand, $pattern
+    )
+
+    if ($matches.Count -ne 1) {
+        throw "Metadata extension recovery failed"
+    }
+
+    $metadataExtension = $matches[0].Groups[1].Value
+
+    if (-not $metadataExtension.Contains(
+        'STRENGTHENED METADATA VALIDATION: PASS'
+    )) {
+        throw "Recovered metadata extension incomplete"
+    }
+
+    $anchor = '    require(len(checks) == 56,'
+
+    if ([regex]::Matches(
+        $corrected,
+        [regex]::Escape($anchor)
+    ).Count -ne 1) {
+        throw "Unexpected insertion anchor count"
+    }
+
+    $bindingExtension = @'
+    print("\n=== INDEPENDENT SUBMISSION BINDING ===")
+
+    trusted_records = copy.deepcopy(
+        [record for record, circuit in ordered]
+    )
+
+    trusted_semantics = tuple(
+        module.semantic_fingerprint(circuit)
+        for record, circuit in ordered
+    )
+
+    trusted_submission_hash = module.digest(
+        module.canonical_json(trusted_records)
+    )
+
+    calibration_values = {
+        record["calibration_sha256"]
+        for record in trusted_records
+    }
+
+    require(
+        len(calibration_values) == 1,
+        "Inconsistent trusted calibration fingerprints"
+    )
+
+    trusted_calibration_hash = next(
+        iter(calibration_values)
+    )
+
+    require(
+        len(trusted_records) == 45
+        and len(trusted_semantics) == 45,
+        "Incomplete trusted submission inventory"
+    )
+
+    def validate_bound(
+        candidate_plan,
+        candidate_artifacts,
+        expected_hash
+    ):
+        restored_circuits = validate_strengthened(
+            candidate_plan,
+            candidate_artifacts,
+            expected_hash
+        )
+
+        require(
+            candidate_plan["calibration_sha256"]
+            == trusted_calibration_hash,
+            "Independent calibration binding mismatch"
+        )
+
+        require(
+            candidate_plan["submission_evidence_sha256"]
+            == trusted_submission_hash,
+            "Independent submission fingerprint mismatch"
+        )
+
+        records = candidate_plan["submission_order"]
+
+        require(
+            len(records) == len(trusted_records),
+            "Independent record inventory mismatch"
+        )
+
+        for index, record in enumerate(records):
+            actual = copy.deepcopy(record)
+
+            artifact = actual.pop("artifact")
+
+            require(
+                module.canonical_json(actual)
+                == module.canonical_json(
+                    trusted_records[index]
+                ),
+                f"Independent record mismatch: {index}"
+            )
+
+            require(
+                artifact["semantic_sha256"]
+                == trusted_semantics[index],
+                f"Independent semantic binding mismatch: {index}"
+            )
+
+            require(
+                module.semantic_fingerprint(
+                    restored_circuits[index]
+                ) == trusted_semantics[index],
+                f"Independent restored circuit mismatch: {index}"
+            )
+
+        return restored_circuits
+
+    bound_restored = validate_bound(
+        plan, artifacts, plan_hash
+    )
+
+    require(
+        len(bound_restored) == 45,
+        "Bound restoration count mismatch"
+    )
+
+    print("Independent submission records: 45/45")
+    print("Independent circuit semantics: 45/45")
+    print("Independent calibration binding: PASS")
+    print("Original plan binding: PASS")
+
+    binding_rejections = []
+
+    def expect_binding_rejection(
+        modified,
+        modified_artifacts,
+        label
+    ):
+        modified_hash = module.digest(
+            module.canonical_json(modified)
+        )
+
+        try:
+            validate_bound(
+                modified,
+                modified_artifacts,
+                modified_hash
+            )
+        except RuntimeError as exc:
+            binding_rejections.append(label)
+            print(f"REJECTED: {label} | {exc}")
+        else:
+            raise RuntimeError(
+                f"Altered evidence accepted: {label}"
+            )
+
+    def refresh_submission_hash(modified):
+        records = []
+
+        for record in modified["submission_order"]:
+            item = copy.deepcopy(record)
+            item.pop("artifact")
+            records.append(item)
+
+        modified["submission_evidence_sha256"] = (
+            module.digest(
+                module.canonical_json(records)
+            )
+        )
+
+    modified = copy.deepcopy(plan)
+    modified["calibration_sha256"] = "0" * 64
+
+    for record in modified["submission_order"]:
+        record["calibration_sha256"] = "0" * 64
+
+    refresh_submission_hash(modified)
+
+    expect_binding_rejection(
+        modified,
+        artifacts,
+        "01: Fully rehashed calibration fingerprint"
+    )
+
+    modified = copy.deepcopy(plan)
+
+    record = modified["submission_order"][0]
+    record["optimization_level"] = 99
+
+    refresh_submission_hash(modified)
+
+    expect_binding_rejection(
+        modified,
+        artifacts,
+        "02: Rehashed optimization metadata"
+    )
+
+    modified = copy.deepcopy(plan)
+
+    record = modified["submission_order"][0]
+
+    record["actual_calibrations"] = {}
+
+    refresh_submission_hash(modified)
+
+    expect_binding_rejection(
+        modified,
+        artifacts,
+        "03: Rehashed calibration evidence removal"
+    )
+
+    modified = copy.deepcopy(plan)
+    modified_artifacts = dict(artifacts)
+
+    circuit = bound_restored[0].copy()
+
+    circuit.global_phase += 0.125
+
+    payload = module.serialize(circuit)
+
+    artifact = modified["submission_order"][0]["artifact"]
+
+    filename = artifact["filename"]
+
+    artifact["bytes"] = len(payload)
+
+    artifact["binary_sha256"] = module.digest(
+        payload
+    )
+
+    artifact["semantic_sha256"] = (
+        module.semantic_fingerprint(circuit)
+    )
+
+    modified_artifacts[filename] = payload
+
+    expect_binding_rejection(
+        modified,
+        modified_artifacts,
+        "04: Fully rehashed circuit phase alteration"
+    )
+
+    modified = copy.deepcopy(plan)
+    modified_artifacts = dict(artifacts)
+
+    circuit = bound_restored[0].copy()
+
+    circuit.metadata = {
+        "unexpected": "altered"
+    }
+
+    payload = module.serialize(circuit)
+
+    artifact = modified["submission_order"][0]["artifact"]
+
+    filename = artifact["filename"]
+
+    artifact["bytes"] = len(payload)
+
+    artifact["binary_sha256"] = module.digest(
+        payload
+    )
+
+    artifact["semantic_sha256"] = (
+        module.semantic_fingerprint(circuit)
+    )
+
+    modified_artifacts[filename] = payload
+
+    expect_binding_rejection(
+        modified,
+        modified_artifacts,
+        "05: Fully rehashed circuit metadata alteration"
+    )
+
+    require(
+        len(binding_rejections) == 5,
+        "Incomplete binding rejection inventory"
+    )
+
+    require(
+        module.digest(module.canonical_json(plan))
+        == plan_hash,
+        "Original plan changed"
+    )
+
+    require(
+        tuple(
+            module.semantic_fingerprint(circuit)
+            for record, circuit in ordered
+        ) == trusted_semantics,
+        "Original circuit semantics changed"
+    )
+
+    require(
+        module.digest(
+            module.canonical_json(
+                [record for record, circuit in ordered]
+            )
+        ) == trusted_submission_hash,
+        "Original submission records changed"
+    )
+
+    print("\n=== STEP 143A.3F.9H BINDING SUMMARY ===")
+    print("Trusted submission records: 45/45")
+    print("Trusted circuit semantics: 45/45")
+    print("Independent calibration binding: PASS")
+    print("Bound circuit restoration: 45/45")
+    print("Rehashed evidence alterations rejected: 5/5")
+    print("Original plan unchanged: PASS")
+    print("Original submission records unchanged: PASS")
+    print("Original circuit semantics unchanged: PASS")
+    print(f"Trusted calibration SHA256: {trusted_calibration_hash}")
+    print(f"Trusted submission SHA256: {trusted_submission_hash}")
+    print("INDEPENDENT SUBMISSION BINDING: PASS")
+
+'@
+
+    $insertion = (
+        $metadataExtension + "`n" +
+        $bindingExtension + "`n" +
+        $anchor
+    )
+
+    $extended = $corrected.Replace(
+        $anchor, $insertion
+    )
+
+    if ($extended.Replace(
+        $insertion, $anchor
+    ) -cne $corrected) {
+        throw "Extension reversibility failed"
+    }
+
+    Write-Host "=== STEP 143A.3F.9H ==="
+    Write-Host "Runtime history ID: $($runtimeEntry.Id)"
+    Write-Host "Metadata history ID: $($metadataEntry.Id)"
+    Write-Host "Metadata extension recovered: PASS"
+    Write-Host "Combined extension reversibility: PASS"
+    Write-Host ""
+
+    & ([scriptblock]::Create($extended))
+
+    $exitCode = $LASTEXITCODE
+
+    if ($exitCode -ne 0) {
+        throw "Independent submission binding failed: $exitCode"
+    }
+
+    Write-Host ""
+    Write-Host "=== STEP 143A.3F.9H FINAL SUMMARY ==="
+    Write-Host "Metadata extension recovered: PASS"
+    Write-Host "Combined extension reversibility: PASS"
+    Write-Host "Candidate module modifications: 0"
+    Write-Host "Python exit code: $exitCode"
+    Write-Host "INDEPENDENT BINDING PROTOTYPE: PASS"
+}

@@ -1,0 +1,722 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        function Get-SourceHash([string]$value) {
+            [BitConverter]::ToString(
+                $sha.ComputeHash(
+                    [Text.Encoding]::UTF8.GetBytes($value)
+                )
+            ).Replace("-", "").ToLowerInvariant()
+        }
+
+        function Get-HereString(
+            [string]$command,
+            [string]$name
+        ) {
+            $pattern = '(?ms)^[ \t]*\$' +
+                [regex]::Escape($name) +
+                ' = @''\n(.*?)\n[ \t]*''@'
+
+            $found = [regex]::Matches(
+                $command, $pattern
+            )
+
+            if ($found.Count -ne 1) {
+                throw "Extraction mismatch: $name"
+            }
+
+            $found[0].Groups[1].Value
+        }
+
+        $original = Get-History -Id 246
+        $replay = Get-History -Id 248
+
+        if ($original.ExecutionStatus.ToString() -ne "Failed") {
+            throw "Original integration status mismatch"
+        }
+
+        if ($replay.ExecutionStatus.ToString() -ne "Completed") {
+            throw "Successful replay status mismatch"
+        }
+
+        $originalCommand = $original.CommandLine.Replace(
+            "`r`n", "`n"
+        )
+
+        $replayCommand = $replay.CommandLine.Replace(
+            "`r`n", "`n"
+        )
+
+        if ((Get-SourceHash $replayCommand) -cne
+            "4d5da579ad353361301fbee419196e6f20b8e0b584d57e9a02c87102245c4bb8") {
+            throw "Replay wrapper fingerprint mismatch"
+        }
+
+        $source = Get-HereString $originalCommand "script"
+
+        if ((Get-SourceHash $source) -cne
+            "7ef7d2d8c56b9e06d4e982305d8ed431b109f6f02cb4148fdb34d724420c6330") {
+            throw "Original source fingerprint mismatch"
+        }
+
+        $oldCheck = Get-HereString $replayCommand "oldCheck"
+        $newCheck = Get-HereString $replayCommand "newCheck"
+
+        $oldMarker = '"FINAL PLANNING INTEGRATION: PASS"'
+        $newMarker = '"INTEGRATED ARTIFACT BOUNDARY: PASS"'
+
+        foreach ($value in @($oldCheck, $oldMarker)) {
+            if ([regex]::Matches(
+                $source,
+                [regex]::Escape($value)
+            ).Count -ne 1) {
+                throw "Correction inventory mismatch"
+            }
+        }
+
+        $corrected = $source.Replace(
+            $oldMarker, $newMarker
+        ).Replace(
+            $oldCheck, $newCheck
+        )
+
+        if ((Get-SourceHash $corrected) -cne
+            "808d433919629657e90bedfb591353308edfff4d43cdee5f893bb658e5eb71a3") {
+            throw "Corrected source fingerprint mismatch"
+        }
+
+        Write-Host "Historical integration fingerprints: 3/3 MATCH"
+
+        $extension = @'
+    # Persistent synthetic evidence bundle extension.
+
+    import tempfile
+
+    print("\n=== STEP 143A.3F.10H.4 ===")
+
+    def strict_json(payload):
+
+        require(
+            type(payload) is bytes
+            and storage["valid_size"](len(payload)),
+            "Invalid JSON payload size or type"
+        )
+
+        def unique_pairs(pairs):
+            result = {}
+
+            for key, value in pairs:
+                require(
+                    key not in result,
+                    f"Duplicate JSON key: {key}"
+                )
+                result[key] = value
+
+            return result
+
+        def reject_constant(value):
+            raise RuntimeError(
+                f"Nonfinite JSON constant: {value}"
+            )
+
+        result = json.loads(
+            payload.decode("utf-8"),
+            object_pairs_hook=unique_pairs,
+            parse_constant=reject_constant,
+        )
+
+        require(
+            canonical(result) == payload,
+            "Noncanonical JSON representation"
+        )
+
+        return result
+
+    def sidecar_bytes(fingerprint, filename):
+
+        require(
+            storage["valid_hash"](fingerprint),
+            "Invalid sidecar fingerprint"
+        )
+
+        return (
+            f"{fingerprint}  {filename}\n"
+        ).encode("ascii")
+
+    def read_exact(directory, filename, expected):
+
+        path = storage["checked_path"](
+            directory, filename
+        )
+
+        require(
+            path.is_file()
+            and path.stat().st_nlink == 1,
+            f"Unsafe file or hard-link count: {filename}"
+        )
+
+        return storage["read_verified"](
+            directory,
+            filename,
+            len(expected),
+            digest(expected),
+        )
+
+    def verify_inventory(bundle, expected_names):
+
+        actual = {
+            path.name for path in bundle.iterdir()
+        }
+
+        require(
+            actual == expected_names,
+            "Bundle inventory mismatch"
+        )
+
+    trusted_manifest_hash = manifest_hash
+    trusted_manifest_size = len(manifest_bytes)
+
+    trusted_plan_hash = plan_hash
+    trusted_plan_size = len(plan_bytes)
+
+    trusted_manifest_snapshot = copy.deepcopy(
+        manifest
+    )
+
+    temp_parent = Path(
+        tempfile.gettempdir()
+    ).resolve()
+
+    require(
+        temp_parent != root
+        and not temp_parent.is_relative_to(root),
+        "Temporary storage inside repository"
+    )
+
+    temporary_path = None
+
+    with tempfile.TemporaryDirectory(
+        prefix="qnoid-qpy-roundtrip-",
+        dir=temp_parent
+    ) as temporary:
+
+        temporary_path = Path(temporary).resolve()
+
+        require(
+            not temporary_path.is_relative_to(root),
+            "Temporary directory isolation failed"
+        )
+
+        storage["checked_directory"](
+            temporary_path
+        )
+
+        bundle = temporary_path / "validation_bundle"
+        bundle.mkdir(exist_ok=False)
+
+        artifact_directory = bundle / "artifacts"
+        artifact_directory.mkdir(exist_ok=False)
+
+        storage["checked_directory"](bundle)
+        storage["checked_directory"](
+            artifact_directory
+        )
+
+        writer = storage["write_exclusive"]
+
+        writer(bundle, "plan.json", plan_bytes)
+
+        plan_sidecar = sidecar_bytes(
+            trusted_plan_hash, "plan.json"
+        )
+
+        writer(
+            bundle,
+            "plan.sha256",
+            plan_sidecar,
+        )
+
+        writer(
+            bundle,
+            "trusted_manifest.json",
+            manifest_bytes,
+        )
+
+        manifest_sidecar = sidecar_bytes(
+            trusted_manifest_hash,
+            "trusted_manifest.json",
+        )
+
+        writer(
+            bundle,
+            "trusted_manifest.sha256",
+            manifest_sidecar,
+        )
+
+        written = 0
+
+        for record in manifest_records:
+
+            filename = record["filename"]
+
+            payload = artifacts[filename]
+
+            result = writer(
+                artifact_directory,
+                filename,
+                payload,
+            )
+
+            require(
+                result == {
+                    "filename": filename,
+                    "bytes": record["bytes"],
+                    "sha256": record["binary_sha256"],
+                },
+                f"Artifact write evidence mismatch: {filename}"
+            )
+
+            written += 1
+
+        require(
+            written == 45,
+            "Written artifact count mismatch"
+        )
+
+        print("Genuine QPY files written: 45/45")
+
+        expected_controls = {
+            "plan.json",
+            "plan.sha256",
+            "trusted_manifest.json",
+            "trusted_manifest.sha256",
+            "artifacts",
+        }
+
+        verify_inventory(
+            bundle, expected_controls
+        )
+
+        verify_inventory(
+            artifact_directory,
+            set(artifacts),
+        )
+
+        require(
+            not os.path.lexists(
+                bundle / "COMPLETE.json"
+            ),
+            "Premature completion marker"
+        )
+
+        print("Completion marker absent during writes: PASS")
+
+        # Write completion marker only after all
+        # other expected files have been written.
+
+        completion_bytes = canonical({
+            "schema": "qnoid-storage-completion-v1",
+            "execution_mode": "synthetic_prototype",
+            "manifest_sha256": trusted_manifest_hash,
+        })
+
+        writer(
+            bundle,
+            "COMPLETE.json",
+            completion_bytes,
+        )
+
+        print("Completion marker written last: PASS")
+
+        def verify_bundle():
+
+            storage["checked_directory"](bundle)
+            storage["checked_directory"](
+                artifact_directory
+            )
+
+            verify_inventory(
+                bundle,
+                expected_controls | {"COMPLETE.json"},
+            )
+
+            verify_inventory(
+                artifact_directory,
+                set(artifacts),
+            )
+
+            storage["require_completion"](
+                bundle,
+                trusted_manifest_hash,
+            )
+
+            require(
+                read_exact(
+                    bundle,
+                    "COMPLETE.json",
+                    completion_bytes,
+                ) == completion_bytes,
+                "Completion bytes mismatch"
+            )
+
+            # Verify manifest bytes against a
+            # separately retained trusted hash
+            # BEFORE parsing its JSON contents.
+
+            loaded_manifest_bytes = (
+                storage["read_verified"](
+                    bundle,
+                    "trusted_manifest.json",
+                    trusted_manifest_size,
+                    trusted_manifest_hash,
+                )
+            )
+
+            require(
+                read_exact(
+                    bundle,
+                    "trusted_manifest.json",
+                    manifest_bytes,
+                ) == loaded_manifest_bytes,
+                "Manifest exact bytes mismatch"
+            )
+
+            loaded_manifest = strict_json(
+                loaded_manifest_bytes
+            )
+
+            require(
+                storage["validate_manifest"](
+                    loaded_manifest,
+                    trusted_manifest_hash,
+                ) is True,
+                "Stored manifest validation failed"
+            )
+
+            require(
+                loaded_manifest ==
+                trusted_manifest_snapshot,
+                "Stored manifest reference mismatch"
+            )
+
+            require(
+                loaded_manifest["plan"] == {
+                    "filename": "plan.json",
+                    "bytes": trusted_plan_size,
+                    "sha256": trusted_plan_hash,
+                },
+                "Stored plan binding mismatch"
+            )
+
+            require(
+                read_exact(
+                    bundle,
+                    "trusted_manifest.sha256",
+                    manifest_sidecar,
+                ) == manifest_sidecar,
+                "Manifest sidecar mismatch"
+            )
+
+            loaded_plan_bytes = storage[
+                "read_verified"
+            ](
+                bundle,
+                "plan.json",
+                trusted_plan_size,
+                trusted_plan_hash,
+            )
+
+            require(
+                read_exact(
+                    bundle,
+                    "plan.json",
+                    plan_bytes,
+                ) == loaded_plan_bytes,
+                "Plan exact bytes mismatch"
+            )
+
+            loaded_plan = strict_json(
+                loaded_plan_bytes
+            )
+
+            require(
+                loaded_plan == original_plan,
+                "Stored plan reference mismatch"
+            )
+
+            require(
+                read_exact(
+                    bundle,
+                    "plan.sha256",
+                    plan_sidecar,
+                ) == plan_sidecar,
+                "Plan sidecar mismatch"
+            )
+
+            require(
+                loaded_plan["calibration_sha256"] ==
+                loaded_manifest["calibration_sha256"]
+                == calibration_hash,
+                "Stored calibration binding mismatch"
+            )
+
+            require(
+                loaded_plan[
+                    "submission_evidence_sha256"
+                ] ==
+                loaded_manifest[
+                    "submission_evidence_sha256"
+                ] == submission_hash,
+                "Stored submission binding mismatch"
+            )
+
+            loaded_artifacts = {}
+
+            for record in loaded_manifest[
+                "artifacts"
+            ]:
+
+                index = record["submission_index"]
+                filename = record["filename"]
+
+                require(
+                    record["semantic_sha256"] ==
+                    trusted_semantics[index],
+                    "Stored semantic reference mismatch"
+                )
+
+                require(
+                    record[
+                        "submission_record_sha256"
+                    ] == digest(
+                        canonical(
+                            trusted_records[index]
+                        )
+                    ),
+                    "Stored submission record mismatch"
+                )
+
+                payload = storage["read_verified"](
+                    artifact_directory,
+                    filename,
+                    record["bytes"],
+                    record["binary_sha256"],
+                )
+
+                require(
+                    read_exact(
+                        artifact_directory,
+                        filename,
+                        artifacts[filename],
+                    ) == payload,
+                    f"Stored binary mismatch: {filename}"
+                )
+
+                loaded_artifacts[filename] = payload
+
+            require(
+                len(loaded_artifacts) == 45,
+                "Stored artifact count mismatch"
+            )
+
+            require(
+                sum(
+                    len(payload)
+                    for payload in
+                    loaded_artifacts.values()
+                ) ==
+                loaded_manifest[
+                    "total_artifact_bytes"
+                ],
+                "Stored aggregate size mismatch"
+            )
+
+            require(
+                loaded_artifacts == original_artifacts,
+                "Exact artifact round-trip mismatch"
+            )
+
+            return loaded_plan, loaded_artifacts
+
+        # Instrument QPY deserialization to prove
+        # that disk verification performs no loads.
+
+        original_qpy_load = planner.qpy.load
+        load_calls = []
+
+        def counted_load(*args, **kwargs):
+            load_calls.append(1)
+            return original_qpy_load(
+                *args, **kwargs
+            )
+
+        planner.qpy.load = counted_load
+
+        try:
+            loaded_plan, loaded_artifacts = (
+                verify_bundle()
+            )
+
+            require(
+                len(load_calls) == 0,
+                "Premature QPY deserialization"
+            )
+
+            print("Stored manifest fingerprint: MATCH")
+            print("Stored plan fingerprint: MATCH")
+            print("Stored sidecars: 2/2 MATCH")
+            print("Stored QPY artifacts: 45/45 MATCH")
+            print("Stored semantic references: 45/45 MATCH")
+            print("Stored submission references: 45/45 MATCH")
+            print("QPY loads before disk verification: 0")
+
+            planner.validate_bound(
+                loaded_plan,
+                loaded_artifacts,
+                trusted_plan_hash,
+                trusted_records,
+                trusted_semantics,
+                calibration_hash,
+                submission_hash,
+                trusted_binary_inventory,
+            )
+
+            require(
+                len(load_calls) == 45,
+                "Restored circuit load count mismatch"
+            )
+
+            print("Verified circuit restorations: 45/45")
+
+        finally:
+            planner.qpy.load = original_qpy_load
+
+        require(
+            len(list(bundle.iterdir())) == 6,
+            "Final root inventory mismatch"
+        )
+
+        require(
+            len(list(artifact_directory.iterdir())) == 45,
+            "Final artifact inventory mismatch"
+        )
+
+        print("Final bundle inventory: PASS")
+        print("Total stored files: 50")
+
+    require(
+        temporary_path is not None
+        and not os.path.lexists(temporary_path),
+        "Temporary bundle cleanup failed"
+    )
+
+    require(
+        plan == original_plan
+        and artifacts == original_artifacts,
+        "Original evidence changed"
+    )
+
+    require(
+        trusted_records == original_records
+        and tuple(trusted_semantics) ==
+        original_semantics
+        and trusted_binary_inventory ==
+        original_binary_inventory,
+        "Original trusted references changed"
+    )
+
+    require(
+        digest(canonical(manifest)) ==
+        trusted_manifest_hash,
+        "Original manifest changed"
+    )
+
+    print("\n=== STEP 143A.3F.10H.4 FINAL SUMMARY ===")
+    print("Temporary storage isolation: PASS")
+    print("Genuine QPY files written: 45/45")
+    print("Completion marker written last: PASS")
+    print("Stored manifest fingerprint: MATCH")
+    print("Stored plan fingerprint: MATCH")
+    print("Stored sidecars: 2/2 MATCH")
+    print("Exact binary round trips: 45/45")
+    print("Semantic references: 45/45 MATCH")
+    print("Submission references: 45/45 MATCH")
+    print("Premature QPY loads: 0")
+    print("Verified circuit restorations: 45/45")
+    print("Final bundle inventory: PASS")
+    print("Total stored files: 50")
+    print("Original evidence unchanged: PASS")
+    print("Original trusted references unchanged: PASS")
+    print("Temporary bundle cleanup: PASS")
+    print("Hardware authorized: False")
+    print("\nPERSISTENT QPY BUNDLE ROUND TRIP: PASS")
+
+'@
+
+        $extension = $extension.Replace(
+            "`r`n", "`n"
+        )
+
+        $anchor = '    print("\n=== STEP 143A.3F.10G.1 FINAL SUMMARY ===")'
+
+        if ([regex]::Matches(
+            $corrected,
+            [regex]::Escape($anchor)
+        ).Count -ne 1) {
+            throw "Extension insertion anchor mismatch"
+        }
+
+        $insertion = $extension + "`n" + $anchor
+
+        $extended = $corrected.Replace(
+            $anchor, $insertion
+        )
+
+        if ($extended.Replace(
+            $insertion, $anchor
+        ) -cne $corrected) {
+            throw "Extension isolation mismatch"
+        }
+
+        Write-Host "Extension insertion: 1/1"
+        Write-Host "Extension isolation: PASS"
+        Write-Host "Extension SHA256: $(Get-SourceHash $extension)"
+        Write-Host "Extended source SHA256: $(Get-SourceHash $extended)"
+
+        $extendedCommand = $originalCommand.Replace(
+            $source, $extended
+        )
+
+        if ($extendedCommand.Replace(
+            $extended, $source
+        ) -cne $originalCommand) {
+            throw "PowerShell wrapper isolation mismatch"
+        }
+
+        $scriptBlock = [ScriptBlock]::Create(
+            $extendedCommand
+        )
+
+        & $scriptBlock
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Persistent bundle integration failed"
+        }
+
+        Write-Host ""
+        Write-Host "=== STEP 143A.3F.10H.4 OUTER SUMMARY ==="
+        Write-Host "Historical integration fingerprints: 3/3 MATCH"
+        Write-Host "Extension isolation: PASS"
+        Write-Host "Extended integration execution: PASS"
+        Write-Host "Python exit code: $LASTEXITCODE"
+        Write-Host ""
+        Write-Host "FULL PERSISTENT STORAGE INTEGRATION: PASS"
+    }
+    finally {
+        $sha.Dispose()
+    }
+}

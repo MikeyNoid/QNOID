@@ -1,0 +1,884 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $sources = @(
+        @{
+            Id = 221
+            Label = "integration"
+            Bytes = 14669
+            Hash = "c829fe0041d700a90c46e7069a8e3284ed15b8c14765e24a2843edd3ec1b2a02"
+            Pattern = '(?ms)^[ \t]*\$script = @''\n(.*?)\n[ \t]*''@'
+        },
+        @{
+            Id = 225
+            Label = "safeguards"
+            Bytes = 13711
+            Hash = "a94113c57913764be8d59cd31dfb7f15390ffa36790f82d84850934608af443a"
+            Pattern = '(?ms)^[ \t]*@''\n(.*?)\n[ \t]*''@ \|'
+        },
+        @{
+            Id = 227
+            Label = "strict"
+            Bytes = 17372
+            Hash = "9a597690ef24ebd1f631a794f498f2cd4be7fdb96f95132fb5b2128b01a51824"
+            Pattern = '(?ms)^[ \t]*\$script = @''\n(.*?)\n[ \t]*''@'
+        },
+        @{
+            Id = 229
+            Label = "boundary"
+            Bytes = 21047
+            Hash = "8c5661fb2ea65f8586c7083d4ba8fd3201d0fa48a88b565424fe4db597a05953"
+            Pattern = '(?ms)^[ \t]*@''\n(.*?)\n[ \t]*''@ \|'
+        }
+    )
+
+    $payloads = @{}
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        foreach ($item in $sources) {
+            $entry = Get-History -Id $item.Id
+
+            $source = $entry.CommandLine.Replace(
+                "`r`n", "`n"
+            )
+
+            $bytes = [Text.Encoding]::UTF8.GetBytes(
+                $source
+            )
+
+            $actual = [BitConverter]::ToString(
+                $sha.ComputeHash($bytes)
+            ).Replace("-", "").ToLowerInvariant()
+
+            if ($bytes.Length -ne $item.Bytes -or
+                $actual -cne $item.Hash) {
+                throw "Command fingerprint mismatch: $($item.Label)"
+            }
+
+            $found = [regex]::Matches(
+                $source,
+                $item.Pattern
+            )
+
+            if ($found.Count -ne 1) {
+                throw "Source extraction mismatch: $($item.Label)"
+            }
+
+            $payloads[$item.Label] = (
+                [Convert]::ToBase64String(
+                    [Text.Encoding]::UTF8.GetBytes(
+                        $found[0].Groups[1].Value
+                    )
+                )
+            )
+
+            Write-Host "$($item.Label) command fingerprint: MATCH"
+        }
+    }
+    finally {
+        $sha.Dispose()
+    }
+
+    $extensions = @(
+        @{
+            Id = 214
+            Label = "metadata"
+            Pattern = '(?ms)^[ \t]*\$extension = @''\n(.*?)\n[ \t]*''@'
+        },
+        @{
+            Id = 215
+            Label = "binding"
+            Pattern = '(?ms)^[ \t]*\$bindingExtension = @''\n(.*?)\n[ \t]*''@'
+        }
+    )
+
+    foreach ($item in $extensions) {
+        $entry = Get-History -Id $item.Id
+
+        $found = [regex]::Matches(
+            $entry.CommandLine.Replace("`r`n", "`n"),
+            $item.Pattern
+        )
+
+        if ($found.Count -ne 1) {
+            throw "Extension extraction mismatch: $($item.Label)"
+        }
+
+        $payloads[$item.Label] = (
+            [Convert]::ToBase64String(
+                [Text.Encoding]::UTF8.GetBytes(
+                    $found[0].Groups[1].Value
+                )
+            )
+        )
+    }
+
+    $prefix = @"
+integration_payload = '$($payloads["integration"])'
+safeguard_payload = '$($payloads["safeguards"])'
+strict_payload = '$($payloads["strict"])'
+boundary_payload = '$($payloads["boundary"])'
+metadata_payload = '$($payloads["metadata"])'
+binding_payload = '$($payloads["binding"])'
+"@
+
+    $script = @'
+import ast
+import base64
+import contextlib
+import copy
+import hashlib
+import io
+import types
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def decode(payload):
+    return base64.b64decode(
+        payload,
+        validate=True
+    ).decode("utf-8")
+
+print("=== STEP 143A.3F.9T ===")
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = Path(name)
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+destinations = (
+    Path("smartselect_v040_plan.py"),
+    Path("smartselect_v040_plan.sha256"),
+)
+
+for path in destinations:
+    require(
+        not path.exists(),
+        f"Unexpected destination: {path}"
+    )
+
+try:
+    strict_source = decode(strict_payload)
+    boundary_source = decode(boundary_payload)
+
+    require(
+        len(strict_source.encode("utf-8")) == 14142,
+        "Strict integration source size mismatch"
+    )
+
+    require(
+        digest(strict_source.encode("utf-8")) ==
+        "fccb9fa894a29889111e77cd5ac76eee3dc4acfd2d797c9a761c965ac3449396",
+        "Strict integration source fingerprint mismatch"
+    )
+
+    require(
+        len(boundary_source.encode("utf-8")) == 20741,
+        "Boundary source size mismatch"
+    )
+
+    require(
+        len(boundary_source.splitlines()) == 822,
+        "Boundary source line count mismatch"
+    )
+
+    require(
+        digest(boundary_source.encode("utf-8")) ==
+        "2b9ea907f3263a765e18b9ad9e989593de9c4dfd6ab5139447d1ee7d360a794f",
+        "Boundary source fingerprint mismatch"
+    )
+
+    print("Strict integration source: MATCH")
+    print("Boundary source: MATCH")
+
+    namespace = {
+        "__name__": "__main__",
+        "integration_payload": integration_payload,
+        "safeguard_payload": safeguard_payload,
+        "metadata_payload": metadata_payload,
+        "binding_payload": binding_payload,
+    }
+
+    output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(output):
+            exec(
+                compile(
+                    strict_source,
+                    "<preserved_strict_integration>",
+                    "exec"
+                ),
+                namespace
+            )
+    except Exception:
+        print(output.getvalue())
+        raise
+
+    require(
+        "STRICT PLANNING INTEGRATION: PASS"
+        in output.getvalue().splitlines(),
+        "Strict integration completion marker missing"
+    )
+
+    candidate = namespace["strengthened"]
+
+    require(
+        len(candidate.encode("utf-8")) == 14360,
+        "Strict candidate size mismatch"
+    )
+
+    require(
+        len(candidate.splitlines()) == 201,
+        "Strict candidate line count mismatch"
+    )
+
+    require(
+        digest(candidate.encode("utf-8")) ==
+        "84cd7544e290fbe02d5c90e14f6496304483887c139fe26479842a0af103541f",
+        "Strict candidate fingerprint mismatch"
+    )
+
+    print("Strict candidate fingerprint: MATCH")
+
+    boundary_tree = ast.parse(boundary_source)
+    candidate_tree = ast.parse(candidate)
+
+    def extract_function(tree, name):
+        matches = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef)
+            and node.name == name
+        ]
+
+        require(
+            len(matches) == 1,
+            f"Unexpected function count: {name}"
+        )
+
+        return matches[0]
+
+    boundary_pins = {
+        "valid_hash":
+            "9b1fc6d2a124a2f918113b10e8c4f6797e2d465da13d92dce4677331d1c25b3d",
+        "validate_artifact_boundary":
+            "0fe668a4f36ef038bad99079191ab50f960788b71df4770cc0c459ad1bf0cd3c",
+    }
+
+    boundary_functions = []
+
+    for name, expected in boundary_pins.items():
+        node = extract_function(
+            boundary_tree, name
+        )
+
+        source = ast.unparse(node)
+
+        require(
+            digest(source.encode("utf-8")) == expected,
+            f"Boundary function fingerprint mismatch: {name}"
+        )
+
+        boundary_functions.append(source)
+
+        print(f"VERIFIED BOUNDARY FUNCTION: {name}")
+
+    original_bound = extract_function(
+        candidate_tree,
+        "validate_bound"
+    )
+
+    original_bound_source = ast.unparse(
+        original_bound
+    )
+
+    require(
+        candidate.count(original_bound_source) == 1,
+        "Bound validator replacement count mismatch"
+    )
+
+    preserved_bound = ast.parse(
+        original_bound_source
+    ).body[0]
+
+    preserved_bound.name = "_validate_bound_after_boundary"
+
+    # New public entry point.
+    # Validate every artifact before calling the
+    # preserved restoration and semantic validator.
+
+    wrapper_source = '''
+def validate_bound(
+    candidate_plan,
+    candidate_artifacts,
+    expected_hash,
+    trusted_records,
+    trusted_semantics,
+    trusted_calibration_hash,
+    trusted_submission_hash,
+    trusted_binary_inventory,
+):
+    validate_metadata(candidate_plan)
+
+    validate_artifact_boundary(
+        candidate_plan,
+        candidate_artifacts,
+        expected_hash,
+        trusted_records,
+        trusted_semantics,
+        trusted_calibration_hash,
+        trusted_submission_hash,
+        trusted_binary_inventory,
+    )
+
+    return _validate_bound_after_boundary(
+        candidate_plan,
+        candidate_artifacts,
+        expected_hash,
+        trusted_records,
+        trusted_semantics,
+        trusted_calibration_hash,
+        trusted_submission_hash,
+    )
+'''
+
+    wrapper = ast.parse(wrapper_source).body[0]
+
+    replacement = (
+        ast.unparse(preserved_bound)
+        + "\n\n"
+        + ast.unparse(wrapper)
+    )
+
+    final_candidate = candidate.replace(
+        original_bound_source,
+        replacement
+    )
+
+    final_candidate += (
+        "\n"
+        + "\n\n".join(boundary_functions)
+        + "\n"
+    )
+
+    final_tree = ast.parse(final_candidate)
+
+    unchanged = []
+
+    for node in candidate_tree.body:
+        if not isinstance(node, ast.FunctionDef):
+            continue
+
+        if node.name == "validate_bound":
+            continue
+
+        recovered = extract_function(
+            final_tree,
+            node.name
+        )
+
+        require(
+            ast.dump(
+                recovered,
+                include_attributes=False
+            ) ==
+            ast.dump(
+                node,
+                include_attributes=False
+            ),
+            f"Unexpected function change: {node.name}"
+        )
+
+        unchanged.append(node.name)
+
+    require(
+        len(unchanged) == 17,
+        "Unchanged function inventory mismatch"
+    )
+
+    recovered_bound = copy.deepcopy(
+        extract_function(
+            final_tree,
+            "_validate_bound_after_boundary"
+        )
+    )
+
+    recovered_bound.name = "validate_bound"
+
+    require(
+        ast.dump(
+            recovered_bound,
+            include_attributes=False
+        ) ==
+        ast.dump(
+            original_bound,
+            include_attributes=False
+        ),
+        "Original bound validator preservation mismatch"
+    )
+
+    for name in boundary_pins:
+        require(
+            ast.dump(
+                extract_function(final_tree, name),
+                include_attributes=False
+            ) ==
+            ast.dump(
+                extract_function(boundary_tree, name),
+                include_attributes=False
+            ),
+            f"Boundary function AST mismatch: {name}"
+        )
+
+    function_names = [
+        node.name
+        for node in final_tree.body
+        if isinstance(node, ast.FunctionDef)
+    ]
+
+    require(
+        len(function_names) == 21
+        and len(set(function_names)) == 21,
+        "Final function inventory mismatch"
+    )
+
+    compiled = compile(
+        final_candidate,
+        "<boundary_planning_candidate>",
+        "exec"
+    )
+
+    module = types.ModuleType(
+        "smartselect_v040_boundary_candidate"
+    )
+
+    module.__file__ = str(
+        destinations[0].resolve()
+    )
+
+    exec(compiled, module.__dict__)
+
+    for name in function_names:
+        require(
+            callable(getattr(module, name)),
+            f"Function not callable: {name}"
+        )
+
+    print("Unchanged functions: 17/17")
+    print("Original bound validator preserved: PASS")
+    print("Boundary functions preserved: 2/2")
+    print("Integrated functions callable: 21/21")
+
+    # Reuse the already verified historical circuits
+    # and reference evidence from strict integration.
+
+    ordered = namespace["ordered"]
+    trusted_records = copy.deepcopy(
+        namespace["trusted_records"]
+    )
+
+    trusted_semantics = tuple(
+        namespace["trusted_semantics"]
+    )
+
+    calibration_hash = namespace["calibration_hash"]
+    submission_hash = namespace["submission_hash"]
+
+    require(
+        len(ordered) == 45,
+        "Historical circuit inventory mismatch"
+    )
+
+    # Capture binary references independently of
+    # candidate artifact metadata, from exact bytes
+    # produced during this trusted generation step.
+
+    plan, artifacts = module.build_plan(ordered)
+
+    trusted_binary_inventory = {
+        filename: {
+            "bytes": len(payload),
+            "binary_sha256": digest(payload),
+        }
+        for filename, payload in artifacts.items()
+    }
+
+    original_plan = copy.deepcopy(plan)
+    original_artifacts = dict(artifacts)
+
+    original_binary_inventory = copy.deepcopy(
+        trusted_binary_inventory
+    )
+
+    plan_hash = module.digest(
+        module.canonical_json(plan)
+    )
+
+    # Instrument both the restoration helper and
+    # the underlying QPY loading entry point.
+
+    restore_calls = []
+    qpy_calls = []
+
+    original_restore = module.restore
+    original_qpy_load = module.qpy.load
+
+    def counted_restore(*args, **kwargs):
+        restore_calls.append(1)
+        return original_restore(*args, **kwargs)
+
+    def counted_qpy_load(*args, **kwargs):
+        qpy_calls.append(1)
+        return original_qpy_load(*args, **kwargs)
+
+    module.restore = counted_restore
+    module.qpy.load = counted_qpy_load
+
+    def validate(candidate_plan, candidate_artifacts,
+                 expected_hash):
+
+        return module.validate_bound(
+            candidate_plan,
+            candidate_artifacts,
+            expected_hash,
+            trusted_records,
+            trusted_semantics,
+            calibration_hash,
+            submission_hash,
+            trusted_binary_inventory,
+        )
+
+    try:
+        restored = validate(
+            plan,
+            artifacts,
+            plan_hash
+        )
+
+        require(
+            len(restored) == 45,
+            "Restored circuit inventory mismatch"
+        )
+
+        require(
+            len(restore_calls) == 45
+            and len(qpy_calls) == 45,
+            "Positive restoration call mismatch"
+        )
+
+        require(
+            tuple(
+                module.semantic_fingerprint(circuit)
+                for circuit in restored
+            ) == trusted_semantics,
+            "Restored semantic reference mismatch"
+        )
+
+        print("Integrated boundary validation: PASS")
+        print("Positive restoration calls: 45/45")
+        print("Positive QPY load calls: 45/45")
+
+        rejections = []
+
+        def rejected(label, mutate, expected_message,
+                     expected_hash=None):
+
+            altered = copy.deepcopy(plan)
+            altered_artifacts = dict(artifacts)
+
+            mutate(altered, altered_artifacts)
+
+            if expected_hash is None:
+                expected_hash = module.digest(
+                    module.canonical_json(altered)
+                )
+
+            before_restore = len(restore_calls)
+            before_qpy = len(qpy_calls)
+
+            try:
+                validate(
+                    altered,
+                    altered_artifacts,
+                    expected_hash
+                )
+            except RuntimeError as exc:
+                require(
+                    expected_message in str(exc),
+                    f"Unexpected rejection for {label}: {exc}"
+                )
+
+                require(
+                    len(restore_calls) == before_restore
+                    and len(qpy_calls) == before_qpy,
+                    f"Premature restoration: {label}"
+                )
+
+                rejections.append(label)
+
+                print(
+                    f"REJECTED BEFORE RESTORE: "
+                    f"{label}: {exc}"
+                )
+            else:
+                raise RuntimeError(
+                    f"Invalid evidence accepted: {label}"
+                )
+
+        rejected(
+            "incorrect plan fingerprint",
+            lambda p, a: None,
+            "Plan fingerprint mismatch",
+            "0" * 64
+        )
+
+        rejected(
+            "invalid metadata schema",
+            lambda p, a: p.update(schema="invalid"),
+            "Trusted metadata mismatch: schema"
+        )
+
+        rejected(
+            "hardware authorization",
+            lambda p, a: p.update(hardware_authorized=True),
+            "Trusted metadata mismatch: hardware_authorized"
+        )
+
+        rejected(
+            "calibration replacement",
+            lambda p, a: p.update(
+                calibration_sha256="0" * 64
+            ),
+            "Independent calibration binding mismatch"
+        )
+
+        rejected(
+            "submission fingerprint replacement",
+            lambda p, a: p.update(
+                submission_evidence_sha256="0" * 64
+            ),
+            "Independent submission fingerprint mismatch"
+        )
+
+        rejected(
+            "changed submission record",
+            lambda p, a: p["submission_order"][0].update(
+                optimization_level=99
+            ),
+            "Independent record mismatch"
+        )
+
+        rejected(
+            "missing artifact",
+            lambda p, a: a.pop("circuit_000.qpy"),
+            "Artifact inventory mismatch"
+        )
+
+        rejected(
+            "unexpected artifact",
+            lambda p, a: a.update({"extra.qpy": b"extra"}),
+            "Artifact inventory mismatch"
+        )
+
+        rejected(
+            "unexpected artifact field",
+            lambda p, a: p["submission_order"][0]["artifact"].update(
+                unexpected=True
+            ),
+            "Invalid artifact schema"
+        )
+
+        rejected(
+            "path traversal filename",
+            lambda p, a: p["submission_order"][0]["artifact"].update(
+                filename="../circuit_000.qpy"
+            ),
+            "Invalid artifact filename"
+        )
+
+        rejected(
+            "Boolean artifact size",
+            lambda p, a: p["submission_order"][0]["artifact"].update(
+                bytes=True
+            ),
+            "Invalid artifact size type"
+        )
+
+        rejected(
+            "replacement semantic fingerprint",
+            lambda p, a: p["submission_order"][0]["artifact"].update(
+                semantic_sha256="0" * 64
+            ),
+            "Independent semantic binding mismatch"
+        )
+
+        def corrupt(candidate, payloads, index):
+            filename = f"circuit_{index:03d}.qpy"
+
+            payload = bytearray(payloads[filename])
+            payload[-1] ^= 1
+
+            payloads[filename] = bytes(payload)
+
+        def replace_and_rehash(candidate, payloads, index):
+            filename = f"circuit_{index:03d}.qpy"
+
+            payload = b"synthetic invalid QPY fixture"
+
+            payloads[filename] = payload
+
+            candidate["submission_order"][index]["artifact"].update(
+                bytes=len(payload),
+                binary_sha256=digest(payload),
+            )
+
+        for index in (0, 44):
+            rejected(
+                f"binary corruption at {index}",
+                lambda p, a, i=index: corrupt(p, a, i),
+                "Artifact binary fingerprint mismatch"
+            )
+
+            rejected(
+                f"fully rehashed replacement at {index}",
+                lambda p, a, i=index: replace_and_rehash(p, a, i),
+                "Independent binary binding mismatch"
+            )
+
+        require(
+            len(rejections) == 16
+            and len(set(rejections)) == 16,
+            "Integrated rejection inventory mismatch"
+        )
+
+        require(
+            len(restore_calls) == 45
+            and len(qpy_calls) == 45,
+            "Invalid evidence triggered deserialization"
+        )
+
+    finally:
+        module.restore = original_restore
+        module.qpy.load = original_qpy_load
+
+    require(
+        plan == original_plan,
+        "Original plan changed"
+    )
+
+    require(
+        artifacts == original_artifacts,
+        "Original artifacts changed"
+    )
+
+    require(
+        trusted_binary_inventory
+        == original_binary_inventory,
+        "Trusted binary inventory changed"
+    )
+
+    require(
+        module.canonical_json([
+            record for record, circuit in ordered
+        ]) == module.canonical_json(trusted_records),
+        "Original submission records changed"
+    )
+
+    require(
+        tuple(
+            module.semantic_fingerprint(circuit)
+            for record, circuit in ordered
+        ) == trusted_semantics,
+        "Original circuit semantics changed"
+    )
+
+    final_bytes = final_candidate.encode("utf-8")
+
+    print("\n=== STEP 143A.3F.9T FINAL SUMMARY ===")
+    print("Strict candidate fingerprint: MATCH")
+    print("Boundary source fingerprint: MATCH")
+    print("Boundary function fingerprints: 2/2 MATCH")
+    print("Unchanged functions: 17/17")
+    print("Original bound validator preserved: PASS")
+    print("Integrated functions callable: 21/21")
+    print("Inherited integration checks: 200/200")
+    print("Historical fingerprints: 3/3 MATCH")
+    print("Trusted binary references: 45/45")
+    print("Valid artifacts restored: 45/45")
+    print(f"Integrated adversarial rejections: {len(rejections)}/16")
+    print("Restoration calls for invalid evidence: 0")
+    print("QPY load calls for invalid evidence: 0")
+    print("Original plan unchanged: PASS")
+    print("Original artifacts unchanged: PASS")
+    print("Trusted binary inventory unchanged: PASS")
+    print("Original submission records unchanged: PASS")
+    print("Original circuit semantics unchanged: PASS")
+    print(f"Final candidate bytes: {len(final_bytes)}")
+    print(f"Final candidate lines: {len(final_candidate.splitlines())}")
+    print(f"Final candidate SHA256: {digest(final_bytes)}")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not path.exists(),
+            f"Unexpected destination created: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nINTEGRATED ARTIFACT BOUNDARY: PASS")
+'@
+
+    ($prefix + "`n" + $script) |
+        & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Integrated artifact boundary failed: $exitCode"
+    }
+}

@@ -1,0 +1,837 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    @'
+import ast
+import contextlib
+import copy
+import hashlib
+import io
+import json
+import runpy
+from pathlib import Path
+
+from qiskit import qpy
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canonical_json(value):
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False
+    ).encode("utf-8")
+
+def valid_hash(value):
+    return (
+        type(value) is str
+        and len(value) == 64
+        and all(c in "0123456789abcdef" for c in value)
+    )
+
+print("=== STEP 143A.3F.9R ===")
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = Path(name)
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+    print(f"VERIFIED: {name}")
+
+destinations = (
+    Path("smartselect_v040_plan.py"),
+    Path("smartselect_v040_plan.sha256"),
+)
+
+for path in destinations:
+    require(
+        not path.exists(),
+        f"Unexpected destination: {path}"
+    )
+
+def validate_artifact_boundary(
+    candidate_plan,
+    candidate_artifacts,
+    expected_plan_hash,
+    trusted_records,
+    trusted_semantics,
+    trusted_calibration_hash,
+    trusted_submission_hash,
+    trusted_binary_inventory,
+):
+    require(
+        type(candidate_plan) is dict,
+        "Invalid plan type"
+    )
+
+    require(
+        valid_hash(expected_plan_hash),
+        "Invalid expected plan fingerprint"
+    )
+
+    require(
+        digest(canonical_json(candidate_plan))
+        == expected_plan_hash,
+        "Plan fingerprint mismatch"
+    )
+
+    require(
+        candidate_plan.get("execution_mode")
+        == "synthetic_prototype"
+        and candidate_plan.get("hardware_authorized")
+        is False,
+        "Invalid execution authorization"
+    )
+
+    require(
+        candidate_plan.get("calibration_sha256")
+        == trusted_calibration_hash,
+        "Independent calibration binding mismatch"
+    )
+
+    require(
+        candidate_plan.get("submission_evidence_sha256")
+        == trusted_submission_hash,
+        "Independent submission fingerprint mismatch"
+    )
+
+    records = candidate_plan.get("submission_order")
+
+    require(
+        type(records) is list and len(records) == 45,
+        "Invalid submission inventory"
+    )
+
+    require(
+        len(trusted_records) == 45
+        and len(trusted_semantics) == 45,
+        "Invalid trusted reference inventory"
+    )
+
+    expected_files = {
+        f"circuit_{i:03d}.qpy"
+        for i in range(45)
+    }
+
+    require(
+        type(candidate_artifacts) is dict
+        and set(candidate_artifacts) == expected_files,
+        "Artifact inventory mismatch"
+    )
+
+    require(
+        type(trusted_binary_inventory) is dict
+        and set(trusted_binary_inventory)
+        == expected_files,
+        "Trusted binary inventory mismatch"
+    )
+
+    for index, record in enumerate(records):
+        require(
+            type(record) is dict,
+            f"Invalid record type: {index}"
+        )
+
+        require(
+            set(record)
+            == set(trusted_records[index]) | {"artifact"},
+            f"Invalid record schema: {index}"
+        )
+
+        actual = copy.deepcopy(record)
+        artifact = actual.pop("artifact")
+
+        require(
+            canonical_json(actual)
+            == canonical_json(trusted_records[index]),
+            f"Independent record mismatch: {index}"
+        )
+
+        require(
+            type(artifact) is dict,
+            f"Invalid artifact metadata type: {index}"
+        )
+
+        require(
+            set(artifact) == {
+                "filename",
+                "bytes",
+                "binary_sha256",
+                "semantic_sha256",
+            },
+            f"Invalid artifact schema: {index}"
+        )
+
+        filename = f"circuit_{index:03d}.qpy"
+
+        require(
+            type(artifact["filename"]) is str
+            and artifact["filename"] == filename,
+            f"Invalid artifact filename: {index}"
+        )
+
+        require(
+            type(artifact["bytes"]) is int
+            and artifact["bytes"] > 0,
+            f"Invalid artifact size type: {index}"
+        )
+
+        require(
+            valid_hash(artifact["binary_sha256"]),
+            f"Invalid binary fingerprint format: {index}"
+        )
+
+        require(
+            valid_hash(artifact["semantic_sha256"]),
+            f"Invalid semantic fingerprint format: {index}"
+        )
+
+        require(
+            artifact["semantic_sha256"]
+            == trusted_semantics[index],
+            f"Independent semantic binding mismatch: {index}"
+        )
+
+        payload = candidate_artifacts[filename]
+
+        require(
+            type(payload) is bytes,
+            f"Invalid artifact payload type: {index}"
+        )
+
+        require(
+            len(payload) == artifact["bytes"],
+            f"Artifact size mismatch: {index}"
+        )
+
+        require(
+            digest(payload) == artifact["binary_sha256"],
+            f"Artifact binary fingerprint mismatch: {index}"
+        )
+
+        trusted = trusted_binary_inventory[filename]
+
+        require(
+            type(trusted) is dict
+            and set(trusted) == {
+                "bytes", "binary_sha256"
+            },
+            f"Invalid trusted binary schema: {index}"
+        )
+
+        require(
+            canonical_json(trusted) == canonical_json({
+                "bytes": artifact["bytes"],
+                "binary_sha256": artifact["binary_sha256"],
+            }),
+            f"Independent binary binding mismatch: {index}"
+        )
+
+    return True
+
+try:
+    output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(output):
+            state = runpy.run_path(
+                "tests/test_compiled_submission_original.py",
+                run_name="__main__"
+            )
+    except Exception:
+        print(output.getvalue())
+        raise
+
+    require(
+        len(state["checks"]) == 200,
+        "Inherited integration check count mismatch"
+    )
+
+    ordered = state["ordered"]
+
+    require(
+        len(ordered) == 45,
+        "Historical circuit inventory mismatch"
+    )
+
+    tree = ast.parse(
+        Path(
+            "tests/test_dual_fingerprint_original.py"
+        ).read_bytes()
+    )
+
+    import math
+
+    namespace = {
+        "ss": state["ss"],
+        "require": require,
+        "digest": digest,
+        "canonical_json": canonical_json,
+        "math": math,
+    }
+
+    for name in (
+        "finite_number",
+        "register_manifest",
+        "semantic_manifest",
+        "semantic_fingerprint",
+    ):
+        matches = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef)
+            and node.name == name
+        ]
+
+        require(
+            len(matches) == 1,
+            f"Unexpected function count: {name}"
+        )
+
+        exec(
+            compile(
+                ast.unparse(matches[0]),
+                f"<{name}>",
+                "exec"
+            ),
+            namespace
+        )
+
+    semantic_fingerprint = namespace[
+        "semantic_fingerprint"
+    ]
+
+    trusted_records = copy.deepcopy([
+        record for record, circuit in ordered
+    ])
+
+    trusted_semantics = tuple(
+        semantic_fingerprint(circuit)
+        for record, circuit in ordered
+    )
+
+    calibration_hashes = {
+        record["calibration_sha256"]
+        for record in trusted_records
+    }
+
+    require(
+        len(calibration_hashes) == 1,
+        "Historical calibration inventory mismatch"
+    )
+
+    calibration_hash = next(iter(calibration_hashes))
+
+    submission_hash = digest(
+        canonical_json(trusted_records)
+    )
+
+    inventory = [
+        {
+            "submission_index": index,
+            "group": record["group"],
+            "setting": record["setting"],
+            "submission_record_sha256": digest(
+                canonical_json(record)
+            ),
+            "semantic_sha256": trusted_semantics[index],
+        }
+        for index, record in enumerate(trusted_records)
+    ]
+
+    require(
+        calibration_hash ==
+        "74fd2cbf15b5f3123e63d72a07dff03329a94b651a23036cb24e0c24ea07ccd4",
+        "Historical calibration fingerprint mismatch"
+    )
+
+    require(
+        submission_hash ==
+        "b04418a32ac637caa653549ede4b63919adbd297f18dd8ef981d6bca31c54c52",
+        "Historical submission fingerprint mismatch"
+    )
+
+    require(
+        digest(canonical_json(inventory)) ==
+        "1d2f25bef4d2e28be1a92fcbe9f58c6891c1588b8e1a8e4ae539cd2ce1dc55d4",
+        "Historical semantic fingerprint mismatch"
+    )
+
+    print("Historical fingerprints: 3/3 MATCH")
+
+    # Capture trusted binary references at creation,
+    # before constructing candidate plan records.
+
+    trusted_binary_inventory = {}
+    artifacts = {}
+
+    for index, (record, circuit) in enumerate(ordered):
+        filename = f"circuit_{index:03d}.qpy"
+
+        buffer = io.BytesIO()
+        qpy.dump([circuit], buffer, version=18)
+        payload = buffer.getvalue()
+
+        artifacts[filename] = payload
+
+        trusted_binary_inventory[filename] = {
+            "bytes": len(payload),
+            "binary_sha256": digest(payload),
+        }
+
+    records = copy.deepcopy(trusted_records)
+
+    for index, record in enumerate(records):
+        filename = f"circuit_{index:03d}.qpy"
+
+        record["artifact"] = {
+            "filename": filename,
+            **trusted_binary_inventory[filename],
+            "semantic_sha256": trusted_semantics[index],
+        }
+
+    # Minimal boundary-test fixture.
+    # Full metadata validation remains a separate layer.
+
+    plan = {
+        "execution_mode": "synthetic_prototype",
+        "hardware_authorized": False,
+        "calibration_sha256": calibration_hash,
+        "submission_evidence_sha256": submission_hash,
+        "submission_order": records,
+    }
+
+    original_plan = copy.deepcopy(plan)
+    original_artifacts = dict(artifacts)
+
+    original_binary_inventory = copy.deepcopy(
+        trusted_binary_inventory
+    )
+
+    binary_inventory_hash = digest(
+        canonical_json(trusted_binary_inventory)
+    )
+
+    restore_calls = []
+
+    def validate(candidate_plan, candidate_artifacts,
+                 expected_hash):
+
+        validate_artifact_boundary(
+            candidate_plan,
+            candidate_artifacts,
+            expected_hash,
+            trusted_records,
+            trusted_semantics,
+            calibration_hash,
+            submission_hash,
+            trusted_binary_inventory,
+        )
+
+        restored = []
+
+        for index in range(45):
+            filename = f"circuit_{index:03d}.qpy"
+
+            restore_calls.append(filename)
+
+            circuits = qpy.load(
+                io.BytesIO(candidate_artifacts[filename])
+            )
+
+            require(
+                len(circuits) == 1,
+                f"Unexpected restored circuit count: {index}"
+            )
+
+            circuit = circuits[0]
+
+            require(
+                semantic_fingerprint(circuit)
+                == trusted_semantics[index],
+                f"Restored semantic mismatch: {index}"
+            )
+
+            restored.append(circuit)
+
+        return restored
+
+    plan_hash = digest(canonical_json(plan))
+
+    restored = validate(plan, artifacts, plan_hash)
+
+    require(
+        len(restored) == 45
+        and len(restore_calls) == 45,
+        "Positive restoration inventory mismatch"
+    )
+
+    print("Valid artifact boundary: PASS")
+    print("Positive restoration calls: 45/45")
+
+    rejections = []
+
+    def rejected(label, mutate, expected_message,
+                 expected_hash=None):
+
+        altered = copy.deepcopy(plan)
+        altered_artifacts = dict(artifacts)
+
+        mutate(altered, altered_artifacts)
+
+        if expected_hash is None:
+            expected_hash = digest(
+                canonical_json(altered)
+            )
+
+        before = len(restore_calls)
+
+        try:
+            validate(
+                altered,
+                altered_artifacts,
+                expected_hash
+            )
+        except RuntimeError as exc:
+            require(
+                expected_message in str(exc),
+                f"Unexpected rejection for {label}: {exc}"
+            )
+
+            require(
+                len(restore_calls) == before,
+                f"Premature deserialization: {label}"
+            )
+
+            rejections.append(label)
+
+            print(
+                f"REJECTED BEFORE RESTORE: {label}: {exc}"
+            )
+        else:
+            raise RuntimeError(
+                f"Invalid boundary evidence accepted: {label}"
+            )
+
+    def artifact_at(candidate, index=0):
+        return candidate["submission_order"][index]["artifact"]
+
+    rejected(
+        "incorrect plan hash",
+        lambda p, a: None,
+        "Plan fingerprint mismatch",
+        "0" * 64
+    )
+
+    rejected(
+        "hardware authorization",
+        lambda p, a: p.update(hardware_authorized=True),
+        "Invalid execution authorization"
+    )
+
+    rejected(
+        "calibration replacement",
+        lambda p, a: p.update(
+            calibration_sha256="0" * 64
+        ),
+        "Independent calibration binding mismatch"
+    )
+
+    rejected(
+        "submission fingerprint replacement",
+        lambda p, a: p.update(
+            submission_evidence_sha256="0" * 64
+        ),
+        "Independent submission fingerprint mismatch"
+    )
+
+    rejected(
+        "missing submission record",
+        lambda p, a: p["submission_order"].pop(),
+        "Invalid submission inventory"
+    )
+
+    rejected(
+        "missing artifact",
+        lambda p, a: a.pop("circuit_000.qpy"),
+        "Artifact inventory mismatch"
+    )
+
+    rejected(
+        "unexpected artifact",
+        lambda p, a: a.update({"extra.qpy": b"extra"}),
+        "Artifact inventory mismatch"
+    )
+
+    rejected(
+        "unexpected record field",
+        lambda p, a: p["submission_order"][0].update(
+            unexpected=True
+        ),
+        "Invalid record schema"
+    )
+
+    rejected(
+        "changed submission record",
+        lambda p, a: p["submission_order"][0].update(
+            optimization_level=99
+        ),
+        "Independent record mismatch"
+    )
+
+    rejected(
+        "invalid artifact metadata type",
+        lambda p, a: p["submission_order"][0].update(
+            artifact=[]
+        ),
+        "Invalid artifact metadata type"
+    )
+
+    rejected(
+        "unexpected artifact metadata field",
+        lambda p, a: artifact_at(p).update(
+            unexpected=True
+        ),
+        "Invalid artifact schema"
+    )
+
+    rejected(
+        "missing artifact metadata field",
+        lambda p, a: artifact_at(p).pop("bytes"),
+        "Invalid artifact schema"
+    )
+
+    rejected(
+        "path traversal filename",
+        lambda p, a: artifact_at(p).update(
+            filename="../circuit_000.qpy"
+        ),
+        "Invalid artifact filename"
+    )
+
+    rejected(
+        "Boolean artifact size",
+        lambda p, a: artifact_at(p).update(bytes=True),
+        "Invalid artifact size type"
+    )
+
+    rejected(
+        "floating-point artifact size",
+        lambda p, a: artifact_at(p).update(
+            bytes=float(artifact_at(p)["bytes"])
+        ),
+        "Invalid artifact size type"
+    )
+
+    rejected(
+        "negative artifact size",
+        lambda p, a: artifact_at(p).update(bytes=-1),
+        "Invalid artifact size type"
+    )
+
+    rejected(
+        "invalid binary hash",
+        lambda p, a: artifact_at(p).update(
+            binary_sha256="invalid"
+        ),
+        "Invalid binary fingerprint format"
+    )
+
+    rejected(
+        "invalid semantic hash",
+        lambda p, a: artifact_at(p).update(
+            semantic_sha256="invalid"
+        ),
+        "Invalid semantic fingerprint format"
+    )
+
+    rejected(
+        "replacement semantic hash",
+        lambda p, a: artifact_at(p).update(
+            semantic_sha256="0" * 64
+        ),
+        "Independent semantic binding mismatch"
+    )
+
+    rejected(
+        "mutable binary payload",
+        lambda p, a: a.update({
+            "circuit_000.qpy":
+                bytearray(a["circuit_000.qpy"])
+        }),
+        "Invalid artifact payload type"
+    )
+
+    rejected(
+        "incorrect payload length",
+        lambda p, a: a.update({
+            "circuit_000.qpy":
+                a["circuit_000.qpy"] + b"x"
+        }),
+        "Artifact size mismatch"
+    )
+
+    def bitflip(candidate, payloads, index):
+        filename = f"circuit_{index:03d}.qpy"
+
+        payload = bytearray(payloads[filename])
+        payload[-1] ^= 1
+
+        payloads[filename] = bytes(payload)
+
+    rejected(
+        "binary corruption",
+        lambda p, a: bitflip(p, a, 0),
+        "Artifact binary fingerprint mismatch"
+    )
+
+    def replace_and_rehash(candidate, payloads, index):
+        filename = f"circuit_{index:03d}.qpy"
+
+        replacement = b"synthetic invalid QPY fixture"
+
+        payloads[filename] = replacement
+
+        artifact_at(candidate, index).update(
+            bytes=len(replacement),
+            binary_sha256=digest(replacement),
+        )
+
+    rejected(
+        "fully rehashed binary replacement",
+        lambda p, a: replace_and_rehash(p, a, 0),
+        "Independent binary binding mismatch"
+    )
+
+    rejected(
+        "corruption in final artifact",
+        lambda p, a: bitflip(p, a, 44),
+        "Artifact binary fingerprint mismatch"
+    )
+
+    rejected(
+        "rehashed replacement in final artifact",
+        lambda p, a: replace_and_rehash(p, a, 44),
+        "Independent binary binding mismatch"
+    )
+
+    require(
+        len(rejections) == 25
+        and len(set(rejections)) == 25,
+        "Adversarial rejection inventory mismatch"
+    )
+
+    require(
+        len(restore_calls) == 45,
+        "Invalid evidence triggered restoration"
+    )
+
+    require(
+        plan == original_plan,
+        "Original plan changed"
+    )
+
+    require(
+        artifacts == original_artifacts,
+        "Original artifacts changed"
+    )
+
+    require(
+        trusted_binary_inventory
+        == original_binary_inventory,
+        "Trusted binary inventory changed"
+    )
+
+    require(
+        canonical_json([
+            record for record, circuit in ordered
+        ]) == canonical_json(trusted_records),
+        "Original submission records changed"
+    )
+
+    require(
+        tuple(
+            semantic_fingerprint(circuit)
+            for record, circuit in ordered
+        ) == trusted_semantics,
+        "Original circuit semantics changed"
+    )
+
+    print("\n=== STEP 143A.3F.9R FINAL SUMMARY ===")
+    print("Pinned sources verified: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print("Inherited integration checks: 200/200")
+    print("Historical fingerprints: 3/3 MATCH")
+    print("Trusted binary references: 45/45")
+    print("Valid artifacts restored: 45/45")
+    print("Strict nested artifact schema: PASS")
+    print(f"Adversarial rejections: {len(rejections)}/25")
+    print("Pre-deserialization rejections: 25/25")
+    print("Restoration calls for invalid evidence: 0")
+    print("Original plan unchanged: PASS")
+    print("Original artifacts unchanged: PASS")
+    print("Trusted binary inventory unchanged: PASS")
+    print("Original submission records unchanged: PASS")
+    print("Original circuit semantics unchanged: PASS")
+    print(f"Session binary inventory SHA256: {binary_inventory_hash}")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not path.exists(),
+            f"Unexpected destination created: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nPRE-DESERIALIZATION ARTIFACT BINDING: PASS")
+'@ | & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Artifact boundary validation failed: $exitCode"
+    }
+}

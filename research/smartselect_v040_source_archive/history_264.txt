@@ -1,0 +1,564 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $entry = Get-History -Id 262
+
+    if ($entry.ExecutionStatus.ToString() -ne "Completed") {
+        throw "Storage history status mismatch"
+    }
+
+    $command = $entry.CommandLine.Replace(
+        "`r`n", "`n"
+    )
+
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        function Get-SourceHash([string]$value) {
+            [BitConverter]::ToString(
+                $sha.ComputeHash(
+                    [Text.Encoding]::UTF8.GetBytes($value)
+                )
+            ).Replace("-", "").ToLowerInvariant()
+        }
+
+        if ((Get-SourceHash $command) -cne
+            "3aea0b25e8643c2bfc0e209fc8e7caaec359b0b6389973e75575779d2ba480ee") {
+            throw "Storage command fingerprint mismatch"
+        }
+
+        $pattern = '(?ms)^[ \t]*\$extension = @''\n(.*?)\n[ \t]*''@'
+
+        $found = [regex]::Matches(
+            $command, $pattern
+        )
+
+        if ($found.Count -ne 1) {
+            throw "Storage extension extraction mismatch"
+        }
+
+        $originalExtension = $found[0].Groups[1].Value
+
+        if ((Get-SourceHash $originalExtension) -cne
+            "69411b8535c95872d4bf953b26b48ee1da93eb7f26ddb895ddc486ca457d2b61") {
+            throw "Storage extension fingerprint mismatch"
+        }
+
+        Write-Host "Historical storage command: MATCH"
+        Write-Host "Historical storage extension: MATCH"
+
+        $adversarial = @'
+        print("\n=== STEP 143A.3F.10I.1 ===")
+
+        import stat
+
+        disk_rejections = []
+        json_rejections = []
+        adversarial_load_calls = []
+
+        original_adversarial_load = planner.qpy.load
+
+        def prohibited_load(*args, **kwargs):
+            adversarial_load_calls.append(1)
+            raise AssertionError(
+                "QPY deserialization during adversarial verification"
+            )
+
+        def bundle_snapshot():
+
+            snapshot = {}
+
+            for path in sorted(bundle.rglob("*")):
+
+                relative = path.relative_to(
+                    bundle
+                ).as_posix()
+
+                require(
+                    not path.is_symlink()
+                    and not path.is_junction(),
+                    "Unexpected link in snapshot"
+                )
+
+                if path.is_dir():
+                    snapshot[relative] = (
+                        "directory",
+                    )
+                else:
+                    snapshot[relative] = (
+                        "file",
+                        path.stat().st_size,
+                        digest(path.read_bytes()),
+                    )
+
+            return snapshot
+
+        baseline_snapshot = bundle_snapshot()
+
+        def reject_disk(label, mutation, restore):
+
+            before = len(adversarial_load_calls)
+
+            try:
+                mutation()
+
+                try:
+                    verify_bundle()
+                except (
+                    RuntimeError,
+                    ValueError,
+                    OSError,
+                    UnicodeError,
+                ) as error:
+                    disk_rejections.append(label)
+                    print(
+                        "DISK REJECTED:",
+                        label,
+                        "|",
+                        type(error).__name__,
+                        str(error)[:180],
+                    )
+                else:
+                    raise AssertionError(
+                        f"Invalid bundle accepted: {label}"
+                    )
+
+                require(
+                    len(adversarial_load_calls) == before,
+                    f"Premature QPY load: {label}"
+                )
+
+            finally:
+                restore()
+
+            require(
+                bundle_snapshot() ==
+                baseline_snapshot,
+                f"Bundle restoration mismatch: {label}"
+            )
+
+            verify_bundle()
+
+            require(
+                len(adversarial_load_calls) == before,
+                "Unexpected load during restored verification"
+            )
+
+        def replace_file(label, path, replacement):
+
+            original = path.read_bytes()
+
+            require(
+                replacement != original,
+                f"Mutation did not change bytes: {label}"
+            )
+
+            reject_disk(
+                label,
+                lambda: path.write_bytes(replacement),
+                lambda: path.write_bytes(original),
+            )
+
+        def remove_file(label, path):
+
+            original = path.read_bytes()
+
+            reject_disk(
+                label,
+                lambda: path.unlink(),
+                lambda: path.write_bytes(original),
+            )
+
+        def flip_byte(payload):
+
+            require(
+                len(payload) > 0,
+                "Cannot mutate empty payload"
+            )
+
+            changed = bytearray(payload)
+            index = len(changed) // 2
+            changed[index] ^= 1
+
+            return bytes(changed)
+
+        planner.qpy.load = prohibited_load
+
+        try:
+            verify_bundle()
+
+            require(
+                len(adversarial_load_calls) == 0,
+                "Baseline verification loaded QPY"
+            )
+
+            print("Adversarial baseline: PASS")
+
+            # Missing control files.
+
+            for filename in (
+                "COMPLETE.json",
+                "plan.json",
+                "plan.sha256",
+                "trusted_manifest.json",
+                "trusted_manifest.sha256",
+            ):
+                remove_file(
+                    f"missing {filename}",
+                    bundle / filename,
+                )
+
+            # Missing circuit files at both boundaries.
+
+            for index in (0, 44):
+
+                filename = f"circuit_{index:03d}.qpy"
+
+                remove_file(
+                    f"missing {filename}",
+                    artifact_directory / filename,
+                )
+
+            # Same-size corruption of control files.
+
+            for filename in (
+                "COMPLETE.json",
+                "plan.json",
+                "plan.sha256",
+                "trusted_manifest.json",
+                "trusted_manifest.sha256",
+            ):
+                path = bundle / filename
+
+                replace_file(
+                    f"same-size corruption {filename}",
+                    path,
+                    flip_byte(path.read_bytes()),
+                )
+
+            # Circuit corruption, truncation and extension.
+
+            for index in (0, 22, 44):
+
+                filename = f"circuit_{index:03d}.qpy"
+                path = artifact_directory / filename
+                payload = path.read_bytes()
+
+                replace_file(
+                    f"same-size corruption {filename}",
+                    path,
+                    flip_byte(payload),
+                )
+
+                replace_file(
+                    f"truncated {filename}",
+                    path,
+                    payload[:-1],
+                )
+
+                replace_file(
+                    f"extended {filename}",
+                    path,
+                    payload + b"\x00",
+                )
+
+            # Unexpected files and directories.
+
+            for parent, name in (
+                (bundle, "unexpected.txt"),
+                (artifact_directory, "circuit_045.qpy"),
+            ):
+                path = parent / name
+
+                require(
+                    not os.path.lexists(path),
+                    "Unexpected mutation destination"
+                )
+
+                reject_disk(
+                    f"unexpected file {name}",
+                    lambda p=path: p.write_bytes(
+                        b"unexpected"
+                    ),
+                    lambda p=path: p.unlink(),
+                )
+
+            unexpected_directory = (
+                artifact_directory / "unexpected_directory"
+            )
+
+            reject_disk(
+                "unexpected artifact directory",
+                lambda: unexpected_directory.mkdir(),
+                lambda: unexpected_directory.rmdir(),
+            )
+
+            # Coordinated replacement of a circuit,
+            # manifest, sidecar and completion marker.
+
+            first_record = manifest_records[0]
+            first_filename = first_record["filename"]
+
+            circuit_path = (
+                artifact_directory / first_filename
+            )
+
+            manifest_path = (
+                bundle / "trusted_manifest.json"
+            )
+
+            sidecar_path = (
+                bundle / "trusted_manifest.sha256"
+            )
+
+            completion_path = (
+                bundle / "COMPLETE.json"
+            )
+
+            replacement_payload = flip_byte(
+                artifacts[first_filename]
+            )
+
+            replacement_manifest = copy.deepcopy(
+                manifest
+            )
+
+            replacement_manifest["artifacts"][0][
+                "binary_sha256"
+            ] = digest(replacement_payload)
+
+            replacement_manifest_bytes = canonical(
+                replacement_manifest
+            )
+
+            replacement_manifest_hash = digest(
+                replacement_manifest_bytes
+            )
+
+            require(
+                replacement_manifest_hash !=
+                trusted_manifest_hash,
+                "Replacement manifest hash unchanged"
+            )
+
+            require(
+                storage["validate_manifest"](
+                    replacement_manifest,
+                    replacement_manifest_hash,
+                ) is True,
+                "Replacement fixture not self-consistent"
+            )
+
+            replacement_completion = canonical({
+                "schema": "qnoid-storage-completion-v1",
+                "execution_mode": "synthetic_prototype",
+                "manifest_sha256":
+                    replacement_manifest_hash,
+            })
+
+            def coordinated_mutation():
+
+                circuit_path.write_bytes(
+                    replacement_payload
+                )
+
+                manifest_path.write_bytes(
+                    replacement_manifest_bytes
+                )
+
+                sidecar_path.write_bytes(
+                    sidecar_bytes(
+                        replacement_manifest_hash,
+                        "trusted_manifest.json",
+                    )
+                )
+
+                completion_path.write_bytes(
+                    replacement_completion
+                )
+
+            def coordinated_restore():
+
+                circuit_path.write_bytes(
+                    artifacts[first_filename]
+                )
+
+                manifest_path.write_bytes(
+                    manifest_bytes
+                )
+
+                sidecar_path.write_bytes(
+                    manifest_sidecar
+                )
+
+                completion_path.write_bytes(
+                    completion_bytes
+                )
+
+            reject_disk(
+                "coordinated circuit and manifest replacement",
+                coordinated_mutation,
+                coordinated_restore,
+            )
+
+            # Strict JSON parser rejection tests.
+
+            invalid_json = (
+                ("duplicate key", b'{"a":1,"a":2}'),
+                (
+                    "nested duplicate key",
+                    b'{"a":{"b":1,"b":2}}',
+                ),
+                ("NaN", b'{"a":NaN}'),
+                ("positive infinity", b'{"a":Infinity}'),
+                ("negative infinity", b'{"a":-Infinity}'),
+                ("overflowing number", b'{"a":1e999}'),
+                ("invalid UTF-8", b'{"a":"\xff"}'),
+                ("trailing data", b'{"a":1}{}'),
+                ("noncanonical whitespace", b'{"a": 1}'),
+                ("noncanonical key order", b'{"b":2,"a":1}'),
+                ("empty payload", b''),
+                ("mutable payload", bytearray(b'{}')),
+            )
+
+            for label, payload in invalid_json:
+
+                try:
+                    strict_json(payload)
+                except (
+                    RuntimeError,
+                    ValueError,
+                    UnicodeError,
+                    TypeError,
+                ) as error:
+                    json_rejections.append(label)
+
+                    print(
+                        "JSON REJECTED:",
+                        label,
+                        "|",
+                        type(error).__name__,
+                    )
+                else:
+                    raise AssertionError(
+                        f"Invalid JSON accepted: {label}"
+                    )
+
+            require(
+                strict_json(b'{"a":1,"b":2}') ==
+                {"a": 1, "b": 2},
+                "Canonical JSON positive control failed"
+            )
+
+            require(
+                len(disk_rejections) == 25
+                and len(set(disk_rejections)) == 25,
+                "Disk rejection inventory mismatch"
+            )
+
+            require(
+                len(json_rejections) == 12
+                and len(set(json_rejections)) == 12,
+                "JSON rejection inventory mismatch"
+            )
+
+            require(
+                len(adversarial_load_calls) == 0,
+                "Adversarial QPY load count not zero"
+            )
+
+            require(
+                bundle_snapshot() ==
+                baseline_snapshot,
+                "Final adversarial restoration mismatch"
+            )
+
+            verify_bundle()
+
+            require(
+                len(adversarial_load_calls) == 0,
+                "Final verification loaded QPY"
+            )
+
+        finally:
+            planner.qpy.load = original_adversarial_load
+
+        print("\n=== STEP 143A.3F.10I.1 FINAL SUMMARY ===")
+        print("Adversarial baseline: PASS")
+        print("Missing control file rejections: 5/5")
+        print("Missing circuit rejections: 2/2")
+        print("Control corruption rejections: 5/5")
+        print("Circuit corruption and size rejections: 9/9")
+        print("Unexpected inventory rejections: 3/3")
+        print("Coordinated replacement rejection: 1/1")
+        print("Total disk rejection tests: 25/25")
+        print("Strict JSON rejection tests: 12/12")
+        print("Canonical JSON positive control: PASS")
+        print("Invalid QPY deserialization attempts: 0")
+        print("Restored bundle verification: PASS")
+        print("Original bundle snapshot unchanged: PASS")
+        print("\nADVERSARIAL DISK STORAGE VALIDATION: PASS")
+
+'@
+
+        $adversarial = $adversarial.Replace(
+            "`r`n", "`n"
+        )
+
+        $anchor = '        # Instrument QPY deserialization to prove'
+
+        if ([regex]::Matches(
+            $originalExtension,
+            [regex]::Escape($anchor)
+        ).Count -ne 1) {
+            throw "Adversarial insertion anchor mismatch"
+        }
+
+        $insertion = $adversarial + "`n" + $anchor
+
+        $extended = $originalExtension.Replace(
+            $anchor, $insertion
+        )
+
+        if ($extended.Replace(
+            $insertion, $anchor
+        ) -cne $originalExtension) {
+            throw "Adversarial extension isolation mismatch"
+        }
+
+        Write-Host "Adversarial insertion: 1/1"
+        Write-Host "Adversarial extension isolation: PASS"
+        Write-Host "Adversarial source SHA256: $(Get-SourceHash $adversarial)"
+        Write-Host "Combined extension SHA256: $(Get-SourceHash $extended)"
+
+        $extendedCommand = $command.Replace(
+            $originalExtension, $extended
+        )
+
+        if ($extendedCommand.Replace(
+            $extended, $originalExtension
+        ) -cne $command) {
+            throw "Historical wrapper isolation mismatch"
+        }
+
+        & ([ScriptBlock]::Create($extendedCommand))
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Adversarial storage integration failed"
+        }
+
+        Write-Host ""
+        Write-Host "=== STEP 143A.3F.10I.1 OUTER SUMMARY ==="
+        Write-Host "Historical storage command: MATCH"
+        Write-Host "Historical storage extension: MATCH"
+        Write-Host "Adversarial extension isolation: PASS"
+        Write-Host "Extended integration execution: PASS"
+        Write-Host "Python exit code: $LASTEXITCODE"
+        Write-Host ""
+        Write-Host "FULL ADVERSARIAL STORAGE INTEGRATION: PASS"
+    }
+    finally {
+        $sha.Dispose()
+    }
+}

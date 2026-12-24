@@ -1,0 +1,552 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $specs = @(
+        @{
+            Id = 236
+            Label = "primitives"
+            Hash = "418ea759c3902fd00a7c6094b8954c5c771b924a9d740297e41385b8727924c8"
+        },
+        @{
+            Id = 237
+            Label = "manifest"
+            Hash = "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df"
+        }
+    )
+
+    $prefixLines = @()
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        foreach ($spec in $specs) {
+
+            $entry = Get-History -Id $spec.Id
+
+            $command = $entry.CommandLine.Replace(
+                "`r`n", "`n"
+            )
+
+            $pattern = '(?ms)^[ \t]*@''\n(.*?)\n[ \t]*''@ \|'
+
+            $found = [regex]::Matches(
+                $command, $pattern
+            )
+
+            if ($found.Count -ne 1) {
+                throw "Source extraction mismatch: $($spec.Label)"
+            }
+
+            $bytes = [Text.Encoding]::UTF8.GetBytes(
+                $found[0].Groups[1].Value
+            )
+
+            $actual = [BitConverter]::ToString(
+                $sha.ComputeHash($bytes)
+            ).Replace("-", "").ToLowerInvariant()
+
+            if ($actual -cne $spec.Hash) {
+                throw "Source fingerprint mismatch: $($spec.Label)"
+            }
+
+            $payload = [Convert]::ToBase64String($bytes)
+
+            $prefixLines += "$($spec.Label)_payload = '$payload'"
+
+            Write-Host "PINNED SOURCE: $($spec.Label): MATCH"
+        }
+
+        $entries = @(
+            Get-History | Where-Object {
+                $_.CommandLine.Contains(
+                    'print("=== STEP 143A.3F.10E ===")'
+                ) -and
+                $_.CommandLine.Contains(
+                    'print("\nCOMBINED STORAGE MODULE INTEGRATION: PASS")'
+                )
+            }
+        )
+
+        if ($entries.Count -ne 1) {
+            throw "Original integration history inventory mismatch: $($entries.Count)"
+        }
+
+        $integration = $entries[0]
+
+        $command = $integration.CommandLine.Replace(
+            "`r`n", "`n"
+        )
+
+        $pattern = '(?ms)^[ \t]*\$script = @''\n(.*?)\n[ \t]*''@'
+
+        $found = [regex]::Matches(
+            $command, $pattern
+        )
+
+        if ($found.Count -ne 1) {
+            throw "Integration source extraction mismatch"
+        }
+
+        $bytes = [Text.Encoding]::UTF8.GetBytes(
+            $found[0].Groups[1].Value
+        )
+
+        $integrationHash = [BitConverter]::ToString(
+            $sha.ComputeHash($bytes)
+        ).Replace("-", "").ToLowerInvariant()
+
+        $payload = [Convert]::ToBase64String($bytes)
+
+        $prefixLines += "integration_payload = '$payload'"
+
+        Write-Host "Original integration history ID: $($integration.Id)"
+        Write-Host "Original integration source SHA256: $integrationHash"
+    }
+    finally {
+        $sha.Dispose()
+    }
+
+    $prefix = $prefixLines -join "`n"
+
+    $script = @'
+import ast
+import base64
+import copy
+import contextlib
+import hashlib
+import io
+import os
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def structural(node):
+    return ast.dump(node, include_attributes=False)
+
+print("=== STEP 143A.3F.10E.3 ===")
+
+root = Path.cwd().resolve()
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = root / name
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+destinations = tuple(
+    root / name for name in (
+        "smartselect_v040_plan.py",
+        "smartselect_v040_plan.sha256",
+        "smartselect_v040_storage.py",
+        "smartselect_v040_storage.sha256",
+        "tests/test_artifact_storage_original.py",
+        "tests/test_artifact_storage_original.sha256",
+        "synthetic_storage_validation",
+    )
+)
+
+require(
+    all(not os.path.lexists(p) for p in destinations),
+    "Unexpected permanent destination"
+)
+
+try:
+    primitives = base64.b64decode(
+        primitives_payload, validate=True
+    )
+
+    original_manifest = base64.b64decode(
+        manifest_payload, validate=True
+    )
+
+    original_integration = base64.b64decode(
+        integration_payload, validate=True
+    )
+
+    require(
+        len(primitives) == 15560
+        and digest(primitives) ==
+        "418ea759c3902fd00a7c6094b8954c5c771b924a9d740297e41385b8727924c8",
+        "Primitives source mismatch"
+    )
+
+    require(
+        len(original_manifest) == 19242
+        and digest(original_manifest) ==
+        "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df",
+        "Manifest source mismatch"
+    )
+
+    print("Original prototype fingerprints: 2/2 MATCH")
+
+    old_hash = "d0afad8bd8432bd64fc5dd41f4b53d7cded91653997f381d7ea677cc66b7db"
+
+    correct_hash = "d0afad8bd8432bd64fc5dd41f4f4b53d7cded91653997f381d7ea677cc66b7db"
+
+    manifest_tree = ast.parse(
+        original_manifest.decode("utf-8")
+    )
+
+    corrected_tree = copy.deepcopy(manifest_tree)
+
+    assignments = [
+        node for node in corrected_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == "PLANNING_SOURCE_HASH"
+            for target in node.targets
+        )
+    ]
+
+    require(
+        len(assignments) == 1,
+        "Planning constant inventory mismatch"
+    )
+
+    require(
+        ast.literal_eval(assignments[0].value)
+        == old_hash,
+        "Historical planning constant mismatch"
+    )
+
+    assignments[0].value = ast.Constant(
+        value=correct_hash
+    )
+
+    ast.fix_missing_locations(corrected_tree)
+
+    corrected_manifest = (
+        ast.unparse(corrected_tree) + "\n"
+    ).encode("utf-8")
+
+    require(
+        len(corrected_manifest) == 14836
+        and digest(corrected_manifest) ==
+        "ee77313ebf593d22f0174e32730800e26052d12c1aba08effa760a9e65bbd54b",
+        "Corrected manifest source mismatch"
+    )
+
+    print("Corrected manifest source fingerprint: MATCH")
+
+    integration_source = original_integration.decode(
+        "utf-8"
+    )
+
+    integration_tree = ast.parse(
+        integration_source
+    )
+
+    # Update only the corrected manifest source
+    # reference and corrected historical fixture.
+
+    replacements = (
+        (
+            19242,
+            14836,
+        ),
+        (
+            "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df",
+            "ee77313ebf593d22f0174e32730800e26052d12c1aba08effa760a9e65bbd54b",
+        ),
+        (
+            15369,
+            15371,
+        ),
+        (
+            "43e9395ad8ece5d92fab64cb86a1559608057c1a82eea8dc574203f98a65bf38",
+            "faee60cf66cbdd77fae5b714f47302e52872784e847eb1a0d415408e3ddf7259",
+        ),
+    )
+
+    patched_tree = copy.deepcopy(
+        integration_tree
+    )
+
+    for old, new in replacements:
+
+        matches = [
+            node for node in ast.walk(patched_tree)
+            if isinstance(node, ast.Constant)
+            and type(node.value) is type(old)
+            and node.value == old
+        ]
+
+        require(
+            len(matches) == 1,
+            f"Integration replacement inventory mismatch: {old}"
+        )
+
+        matches[0].value = new
+
+        print("CONTROLLED REPLACEMENT:", old, "->", new)
+
+    # Confirm no other AST structures changed.
+
+    reversed_tree = copy.deepcopy(patched_tree)
+
+    for old, new in replacements:
+
+        matches = [
+            node for node in ast.walk(reversed_tree)
+            if isinstance(node, ast.Constant)
+            and type(node.value) is type(new)
+            and node.value == new
+        ]
+
+        require(
+            len(matches) == 1,
+            "Reverse replacement inventory mismatch"
+        )
+
+        matches[0].value = old
+
+    require(
+        structural(reversed_tree) ==
+        structural(integration_tree),
+        "Unexpected integration source changes"
+    )
+
+    print("Integration correction isolation: PASS")
+
+    patched_source = ast.unparse(
+        patched_tree
+    ) + "\n"
+
+    namespace = {
+        "__name__": "__main__",
+        "primitives_payload": primitives_payload,
+        "manifest_payload": base64.b64encode(
+            corrected_manifest
+        ).decode("ascii"),
+    }
+
+    output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(output):
+            exec(
+                compile(
+                    patched_source,
+                    "<corrected_storage_integration>",
+                    "exec"
+                ),
+                namespace
+            )
+    finally:
+        print(output.getvalue(), end="")
+
+    require(
+        output.getvalue().splitlines().count(
+            "COMBINED STORAGE MODULE INTEGRATION: PASS"
+        ) == 1,
+        "Corrected integration completion mismatch"
+    )
+
+    candidate = namespace["candidate"]
+    module = namespace["module"]
+
+    require(
+        module.PLANNING_SOURCE_HASH == correct_hash
+        and module.valid_hash(correct_hash),
+        "Corrected planning source binding mismatch"
+    )
+
+    require(
+        namespace["fixture_hash"] ==
+        "faee60cf66cbdd77fae5b714f47302e52872784e847eb1a0d415408e3ddf7259",
+        "Corrected fixture fingerprint mismatch"
+    )
+
+    # Add an explicit module-load format safeguard.
+    # Existing function implementations remain unchanged.
+
+    safeguard = (
+        "\nrequire("
+        "valid_hash(PLANNING_SOURCE_HASH), "
+        "'Invalid planning source fingerprint format'"
+        ")\n"
+    )
+
+    final_candidate = candidate + safeguard
+
+    candidate_tree = ast.parse(candidate)
+
+    final_tree = ast.parse(final_candidate)
+
+    require(
+        len(final_tree.body) ==
+        len(candidate_tree.body) + 1,
+        "Final candidate statement inventory mismatch"
+    )
+
+    require(
+        all(
+            structural(a) == structural(b)
+            for a, b in zip(
+                candidate_tree.body,
+                final_tree.body[:-1]
+            )
+        ),
+        "Existing candidate statements changed"
+    )
+
+    final_ns = {
+        "__name__": "storage_candidate_corrected"
+    }
+
+    exec(
+        compile(
+            final_candidate,
+            "<storage_candidate_corrected>",
+            "exec"
+        ),
+        final_ns
+    )
+
+    require(
+        final_ns["PLANNING_SOURCE_HASH"]
+        == correct_hash,
+        "Final candidate planning binding mismatch"
+    )
+
+    print("Final module-load fingerprint safeguard: PASS")
+
+    # Verify that the safeguard rejects the original
+    # malformed constant during module loading.
+
+    malformed_tree = copy.deepcopy(final_tree)
+
+    matches = [
+        node for node in malformed_tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == "PLANNING_SOURCE_HASH"
+            for target in node.targets
+        )
+    ]
+
+    require(
+        len(matches) == 1,
+        "Malformed candidate constant inventory mismatch"
+    )
+
+    matches[0].value = ast.Constant(
+        value=old_hash
+    )
+
+    ast.fix_missing_locations(malformed_tree)
+
+    try:
+        exec(
+            compile(
+                malformed_tree,
+                "<malformed_storage_candidate>",
+                "exec"
+            ),
+            {"__name__": "malformed_candidate"}
+        )
+
+    except RuntimeError as exc:
+        require(
+            str(exc) ==
+            "Invalid planning source fingerprint format",
+            f"Unexpected safeguard rejection: {exc}"
+        )
+
+        print("REJECTED: malformed planning fingerprint at module load")
+
+    else:
+        raise RuntimeError(
+            "Malformed planning fingerprint accepted"
+        )
+
+    final_bytes = final_candidate.encode("utf-8")
+
+    require(
+        digest(original_manifest) ==
+        "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df",
+        "Original manifest source changed"
+    )
+
+    print("\n=== STEP 143A.3F.10E.3 FINAL SUMMARY ===")
+    print("Pinned sources verified: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print("Original prototype fingerprints: 2/2 MATCH")
+    print("Corrected manifest source fingerprint: MATCH")
+    print("Controlled integration replacements: 4/4")
+    print("Integration correction isolation: PASS")
+    print("Corrected combined integration: PASS")
+    print("Unique functions preserved: 15/15")
+    print("Unique constants preserved: 7/7")
+    print("Corrected historical fixture fingerprint: MATCH")
+    print("Planning source binding: MATCH")
+    print("Module-load fingerprint safeguard: PASS")
+    print("Malformed module-load rejection: 1/1")
+    print("Final candidate bytes:", len(final_bytes))
+    print("Final candidate lines:", len(final_candidate.splitlines()))
+    print("Final candidate SHA256:", digest(final_bytes))
+    print("Original manifest source unchanged: PASS")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not os.path.lexists(path),
+            f"Unexpected permanent destination: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Permanent files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nCORRECTED STORAGE MODULE REINTEGRATION: PASS")
+'@
+
+    ($prefix + "`n" + $script) |
+        & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Corrected storage module reintegration failed: $exitCode"
+    }
+}

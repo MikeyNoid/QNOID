@@ -1,0 +1,568 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    @'
+import ast
+import contextlib
+import hashlib
+import io
+import json
+import math
+import runpy
+from collections import Counter
+from pathlib import Path
+
+import qiskit
+
+from qiskit import qpy
+from qiskit.circuit import Barrier, Measure, Gate
+from qiskit.circuit.library import (
+    IGate, RZGate, SXGate, XGate, CZGate
+)
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canonical_json(value):
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False
+    ).encode("utf-8")
+
+print("=== STEP 143A.3F.9N ===")
+
+require(
+    qiskit.__version__ == "2.6.3",
+    "Unexpected Qiskit version"
+)
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = Path(name)
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+    print(f"VERIFIED: {name}")
+
+destinations = (
+    Path("smartselect_v040_plan.py"),
+    Path("smartselect_v040_plan.sha256"),
+)
+
+for path in destinations:
+    require(
+        not path.exists(),
+        f"Unexpected destination: {path}"
+    )
+
+# Standard classes and their legitimate singleton types.
+# Each tuple contains:
+# class, reference instance, qubits, clbits, parameters.
+
+specifications = {
+    "id": (IGate, IGate(), 1, 0, 0),
+    "rz": (RZGate, RZGate(0.0), 1, 0, 1),
+    "sx": (SXGate, SXGate(), 1, 0, 0),
+    "x": (XGate, XGate(), 1, 0, 0),
+    "cz": (CZGate, CZGate(), 2, 0, 0),
+    "barrier": (Barrier, Barrier(3), 3, 0, 0),
+    "measure": (Measure, Measure(), 1, 1, 0),
+}
+
+def validate_operation(operation, qargs, cargs):
+    name = operation.name
+
+    require(
+        name in specifications,
+        f"Unsupported operation: {name}"
+    )
+
+    cls, reference, nq, nc, np = specifications[name]
+
+    require(
+        type(operation) in {cls, type(reference)},
+        f"Unexpected concrete operation class: {name}"
+    )
+
+    require(
+        operation.base_class is cls,
+        f"Unexpected operation base class: {name}"
+    )
+
+    require(
+        operation.num_qubits == nq
+        and operation.num_clbits == nc,
+        f"Invalid declared operation dimensions: {name}"
+    )
+
+    require(
+        len(qargs) == nq and len(cargs) == nc,
+        f"Invalid instruction dimensions: {name}"
+    )
+
+    require(
+        len(set(qargs)) == nq
+        and len(set(cargs)) == nc,
+        f"Duplicate instruction operands: {name}"
+    )
+
+    require(
+        getattr(operation, "condition", None) is None,
+        f"Conditional operation unsupported: {name}"
+    )
+
+    require(
+        getattr(operation, "label", None) is None,
+        f"Labelled operation unsupported: {name}"
+    )
+
+    require(
+        len(operation.params) == np,
+        f"Invalid operation parameter count: {name}"
+    )
+
+    for value in operation.params:
+        require(
+            type(value) is float,
+            f"Invalid operation parameter type: {name}"
+        )
+
+        require(
+            math.isfinite(value),
+            f"Nonfinite operation parameter: {name}"
+        )
+
+    return True
+
+try:
+    output = io.StringIO()
+
+    try:
+        with contextlib.redirect_stdout(output):
+            state = runpy.run_path(
+                "tests/test_compiled_submission_original.py",
+                run_name="__main__"
+            )
+    except Exception:
+        print(output.getvalue())
+        raise
+
+    require(
+        len(state["checks"]) == 200,
+        "Inherited integration check count mismatch"
+    )
+
+    ordered = state["ordered"]
+
+    require(
+        len(ordered) == 45,
+        "Historical circuit inventory mismatch"
+    )
+
+    tree = ast.parse(
+        Path(
+            "tests/test_dual_fingerprint_original.py"
+        ).read_bytes()
+    )
+
+    namespace = {
+        "ss": state["ss"],
+        "require": require,
+        "digest": digest,
+        "canonical_json": canonical_json,
+        "math": math,
+    }
+
+    names = (
+        "finite_number",
+        "register_manifest",
+        "semantic_manifest",
+        "semantic_fingerprint",
+    )
+
+    for name in names:
+        matches = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef)
+            and node.name == name
+        ]
+
+        require(
+            len(matches) == 1,
+            f"Unexpected function count: {name}"
+        )
+
+        exec(
+            compile(
+                ast.unparse(matches[0]),
+                f"<{name}>",
+                "exec"
+            ),
+            namespace
+        )
+
+    original_manifest = namespace["semantic_manifest"]
+    original_fingerprint = namespace["semantic_fingerprint"]
+
+    def strict_semantic_manifest(circuit):
+        require(
+            circuit.layout is not None,
+            "Missing physical layout"
+        )
+
+        require(
+            not circuit.parameters,
+            "Unbound circuit parameters"
+        )
+
+        for item in circuit.data:
+            validate_operation(
+                item.operation,
+                item.qubits,
+                item.clbits
+            )
+
+        return original_manifest(circuit)
+
+    def strict_semantic_fingerprint(circuit):
+        return digest(
+            canonical_json(
+                strict_semantic_manifest(circuit)
+            )
+        )
+
+    original_hashes = [
+        original_fingerprint(circuit)
+        for record, circuit in ordered
+    ]
+
+    counts = Counter()
+    restored_counts = Counter()
+    inventory = []
+
+    for index, (record, circuit) in enumerate(ordered):
+        semantic_hash = strict_semantic_fingerprint(
+            circuit
+        )
+
+        require(
+            semantic_hash == original_hashes[index],
+            f"Historical semantic change: {index}"
+        )
+
+        counts.update(
+            item.operation.name
+            for item in circuit.data
+        )
+
+        buffer = io.BytesIO()
+
+        qpy.dump(
+            [circuit],
+            buffer,
+            version=18
+        )
+
+        buffer.seek(0)
+        restored = qpy.load(buffer)
+
+        require(
+            len(restored) == 1,
+            "Unexpected restored circuit inventory"
+        )
+
+        restored_circuit = restored[0]
+
+        require(
+            strict_semantic_fingerprint(
+                restored_circuit
+            ) == semantic_hash,
+            f"Restored semantic mismatch: {index}"
+        )
+
+        restored_counts.update(
+            item.operation.name
+            for item in restored_circuit.data
+        )
+
+        inventory.append({
+            "submission_index": index,
+            "group": record["group"],
+            "setting": record["setting"],
+            "submission_record_sha256": digest(
+                canonical_json(record)
+            ),
+            "semantic_sha256": semantic_hash,
+        })
+
+    expected_counts = {
+        "barrier": 45,
+        "cz": 90,
+        "measure": 135,
+        "rz": 602,
+        "sx": 333,
+    }
+
+    require(
+        dict(counts) == expected_counts,
+        "Historical instruction inventory mismatch"
+    )
+
+    require(
+        restored_counts == counts,
+        "Restored instruction inventory mismatch"
+    )
+
+    inventory_hash = digest(
+        canonical_json(inventory)
+    )
+
+    require(
+        inventory_hash ==
+        "1d2f25bef4d2e28be1a92fcbe9f58c6891c1588b8e1a8e4ae539cd2ce1dc55d4",
+        "Historical semantic inventory mismatch"
+    )
+
+    print("Historical semantic fingerprint: MATCH")
+    print("Original circuits validated: 45/45")
+    print("Restored circuits validated: 45/45")
+
+    # Positive controls for all supported operations.
+
+    positives = []
+
+    for name, spec in specifications.items():
+        cls, operation, nq, nc, np = spec
+
+        validate_operation(
+            operation,
+            tuple(range(nq)),
+            tuple(range(nc))
+        )
+
+        positives.append(name)
+        print(f"ACCEPTED STANDARD OPERATION: {name}")
+
+    require(
+        len(positives) == len(specifications),
+        "Positive control inventory mismatch"
+    )
+
+    rejections = []
+
+    def rejected(label, action, expected):
+        try:
+            action()
+        except RuntimeError as exc:
+            require(
+                expected in str(exc),
+                f"Unexpected rejection for {label}: {exc}"
+            )
+
+            rejections.append(label)
+            print(f"REJECTED: {label}: {exc}")
+        else:
+            raise RuntimeError(
+                f"Invalid operation accepted: {label}"
+            )
+
+    # Custom operation using a legitimate gate name.
+
+    fake_x = Gate("x", 1, [])
+
+    rejected(
+        "custom X impersonation",
+        lambda: validate_operation(fake_x, (0,), ()),
+        "Unexpected concrete operation class"
+    )
+
+    fake_rz = Gate("rz", 1, [0.5])
+
+    rejected(
+        "custom RZ impersonation",
+        lambda: validate_operation(fake_rz, (0,), ()),
+        "Unexpected concrete operation class"
+    )
+
+    class ImpersonatedX(XGate):
+        @property
+        def base_class(self):
+            return XGate
+
+    fake_subclass = ImpersonatedX()
+
+    rejected(
+        "spoofed standard base class",
+        lambda: validate_operation(
+            fake_subclass, (0,), ()
+        ),
+        "Unexpected concrete operation class"
+    )
+
+    rejected(
+        "unsupported gate name",
+        lambda: validate_operation(
+            Gate("unknown", 1, []), (0,), ()
+        ),
+        "Unsupported operation"
+    )
+
+    rejected(
+        "incorrect barrier dimensions",
+        lambda: validate_operation(
+            Barrier(2), (0, 1), ()
+        ),
+        "Invalid declared operation dimensions"
+    )
+
+    rejected(
+        "missing quantum operand",
+        lambda: validate_operation(
+            CZGate(), (0,), ()
+        ),
+        "Invalid instruction dimensions"
+    )
+
+    rejected(
+        "missing classical operand",
+        lambda: validate_operation(
+            Measure(), (0,), ()
+        ),
+        "Invalid instruction dimensions"
+    )
+
+    rejected(
+        "unexpected classical operand",
+        lambda: validate_operation(
+            SXGate(), (0,), (0,)
+        ),
+        "Invalid instruction dimensions"
+    )
+
+    rejected(
+        "duplicate quantum operands",
+        lambda: validate_operation(
+            CZGate(), (0, 0), ()
+        ),
+        "Duplicate instruction operands"
+    )
+
+    rejected(
+        "labelled standard operation",
+        lambda: validate_operation(
+            RZGate(0.5, label="unexpected"),
+            (0,), ()
+        ),
+        "Labelled operation unsupported"
+    )
+
+    rejected(
+        "nonfinite RZ parameter",
+        lambda: validate_operation(
+            RZGate(float("inf")), (0,), ()
+        ),
+        "Nonfinite operation parameter"
+    )
+
+    # Full semantic entry-point rejection.
+    # Work on a disposable circuit copy.
+
+    altered = ordered[0][1].copy()
+    altered.append(
+        Gate("x", 1, []),
+        [altered.qubits[0]]
+    )
+
+    rejected(
+        "custom gate in complete circuit",
+        lambda: strict_semantic_fingerprint(altered),
+        "Unexpected concrete operation class"
+    )
+
+    require(
+        len(rejections) == 12
+        and len(set(rejections)) == 12,
+        "Adversarial rejection inventory mismatch"
+    )
+
+    require(
+        [
+            original_fingerprint(circuit)
+            for record, circuit in ordered
+        ] == original_hashes,
+        "Original circuit semantics changed"
+    )
+
+    print("\n=== STEP 143A.3F.9N FINAL SUMMARY ===")
+    print("Pinned sources verified: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print("Inherited integration checks: 200/200")
+    print("Original circuits validated: 45/45")
+    print("Restored circuits validated: 45/45")
+    print(f"Original instructions validated: {sum(counts.values())}")
+    print(f"Restored instructions validated: {sum(restored_counts.values())}")
+    print(f"Standard operation controls: {len(positives)}/7")
+    print(f"Adversarial rejections: {len(rejections)}/12")
+    print("Historical semantic fingerprint: MATCH")
+    print("Original circuit semantics unchanged: PASS")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not path.exists(),
+            f"Unexpected destination created: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nSTRICT SEMANTIC SAFEGUARDS: PASS")
+'@ | & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Strict semantic validation failed: $exitCode"
+    }
+}

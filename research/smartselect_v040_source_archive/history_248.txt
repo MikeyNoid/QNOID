@@ -1,0 +1,174 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $entries = @(
+        Get-History | Where-Object {
+            $_.CommandLine.Contains(
+                'print("=== STEP 143A.3F.10G.1 ===")'
+            ) -and
+            $_.CommandLine.Contains(
+                'print("\nGENUINE SYNTHETIC QPY STORAGE INTEGRATION: PASS")'
+            ) -and
+            -not $_.CommandLine.Contains("Get-History | Where-Object")
+        }
+    )
+
+    if ($entries.Count -ne 1) {
+        throw "Integration history inventory mismatch: $($entries.Count)"
+    }
+
+    $entry = $entries[0]
+
+    if ($entry.ExecutionStatus.ToString() -ne "Failed") {
+        throw "Unexpected original integration history status"
+    }
+
+    $original = $entry.CommandLine.Replace(
+        "`r`n", "`n"
+    )
+
+    $pattern = '(?ms)^[ \t]*\$script = @''\n(.*?)\n[ \t]*''@'
+
+    $found = [regex]::Matches(
+        $original, $pattern
+    )
+
+    if ($found.Count -ne 1) {
+        throw "Integration source extraction mismatch"
+    }
+
+    $source = $found[0].Groups[1].Value
+
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        $originalHash = [BitConverter]::ToString(
+            $sha.ComputeHash(
+                [Text.Encoding]::UTF8.GetBytes($source)
+            )
+        ).Replace("-", "").ToLowerInvariant()
+
+        Write-Host "Original integration history ID: $($entry.Id)"
+        Write-Host "Original integration source SHA256: $originalHash"
+
+        $oldMarker = '"FINAL PLANNING INTEGRATION: PASS"'
+        $newMarker = '"INTEGRATED ARTIFACT BOUNDARY: PASS"'
+
+        if (
+            [regex]::Matches(
+                $source,
+                [regex]::Escape($oldMarker)
+            ).Count -ne 1
+        ) {
+            throw "Completion marker replacement inventory mismatch"
+        }
+
+        $oldCheck = @'
+    require(
+        output.getvalue().splitlines().count(marker) == 1,
+        f"Recovery completion mismatch: {label}"
+    )
+'@
+
+        $newCheck = @'
+    lines = output.getvalue().splitlines()
+
+    nonempty = [
+        line.strip()
+        for line in lines
+        if line.strip()
+    ]
+
+    if (
+        lines.count(marker) != 1
+        or not nonempty
+        or nonempty[-1] != marker
+    ):
+        print(output.getvalue(), end="")
+        raise RuntimeError(
+            f"Recovery completion mismatch: {label}; "
+            f"expected={marker!r}; "
+            f"occurrences={lines.count(marker)}; "
+            f"last_line={nonempty[-1] if nonempty else None!r}"
+        )
+'@
+
+        $oldCheck = $oldCheck.Replace("`r`n", "`n")
+        $newCheck = $newCheck.Replace("`r`n", "`n")
+
+        if (
+            [regex]::Matches(
+                $source,
+                [regex]::Escape($oldCheck)
+            ).Count -ne 1
+        ) {
+            throw "Recovery diagnostic replacement inventory mismatch"
+        }
+
+        $corrected = $source.Replace(
+            $oldMarker, $newMarker
+        ).Replace(
+            $oldCheck, $newCheck
+        )
+
+        $reversed = $corrected.Replace(
+            $newMarker, $oldMarker
+        ).Replace(
+            $newCheck, $oldCheck
+        )
+
+        if ($reversed -cne $source) {
+            throw "Unexpected integration source changes"
+        }
+
+        $correctedHash = [BitConverter]::ToString(
+            $sha.ComputeHash(
+                [Text.Encoding]::UTF8.GetBytes($corrected)
+            )
+        ).Replace("-", "").ToLowerInvariant()
+
+        Write-Host "Corrected integration source SHA256: $correctedHash"
+        Write-Host "Controlled replacements: 2/2"
+        Write-Host "Source correction isolation: PASS"
+
+        $correctedCommand = $original.Replace(
+            $source, $corrected
+        )
+
+        if (
+            $correctedCommand.Replace(
+                $corrected, $source
+            ) -cne $original
+        ) {
+            throw "Unexpected PowerShell wrapper changes"
+        }
+
+        $scriptBlock = [ScriptBlock]::Create(
+            $correctedCommand
+        )
+
+        Write-Host ""
+        Write-Host "=== STEP 143A.3F.10G.3 REPLAY ==="
+
+        & $scriptBlock
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Corrected integration replay failed"
+        }
+
+        Write-Host ""
+        Write-Host "=== STEP 143A.3F.10G.3 FINAL SUMMARY ==="
+        Write-Host "Original integration source preserved: PASS"
+        Write-Host "Completion marker correction: PASS"
+        Write-Host "Improved recovery diagnostics: PASS"
+        Write-Host "Controlled source replacements: 2/2"
+        Write-Host "Original integration replay: PASS"
+        Write-Host "Python exit code: $LASTEXITCODE"
+        Write-Host ""
+        Write-Host "CORRECTED QPY INTEGRATION REPLAY: PASS"
+    }
+    finally {
+        $sha.Dispose()
+    }
+}

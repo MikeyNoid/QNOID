@@ -1,0 +1,736 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    @'
+import copy
+import json
+import hashlib
+import re
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canonical_json(value):
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("utf-8")
+
+print("=== STEP 143A.3F.10C ===")
+
+root = Path.cwd().resolve()
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = root / name
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+    print("VERIFIED:", name)
+
+destinations = (
+    root / "smartselect_v040_plan.py",
+    root / "smartselect_v040_plan.sha256",
+    root / "smartselect_v040_storage.py",
+    root / "smartselect_v040_storage.sha256",
+    root / "synthetic_storage_validation",
+)
+
+require(
+    all(
+        not p.exists() and not p.is_symlink()
+        for p in destinations
+    ),
+    "Unexpected permanent destination"
+)
+
+MAX_FILE_BYTES = 16 * 1024 * 1024
+MAX_BUNDLE_BYTES = 64 * 1024 * 1024
+CIRCUIT_COUNT = 45
+
+PLANNING_SOURCE_HASH = (
+    "d0afad8bd8432bd64fc5dd41f4b53d7cd"
+    "ed91653997f381d7ea677cc66b7db"
+)
+
+MANIFEST_FIELDS = {
+    "schema",
+    "experiment",
+    "software_version",
+    "execution_mode",
+    "hardware_authorized",
+    "planning_source_sha256",
+    "plan",
+    "calibration_sha256",
+    "submission_evidence_sha256",
+    "semantic_inventory_sha256",
+    "circuit_count",
+    "total_artifact_bytes",
+    "artifacts",
+}
+
+ARTIFACT_FIELDS = {
+    "submission_index",
+    "filename",
+    "bytes",
+    "binary_sha256",
+    "semantic_sha256",
+    "submission_record_sha256",
+}
+
+def valid_hash(value):
+    return (
+        type(value) is str
+        and re.fullmatch(r"[0-9a-f]{64}", value)
+        is not None
+    )
+
+def valid_size(value):
+    return (
+        type(value) is int
+        and 0 < value <= MAX_FILE_BYTES
+    )
+
+def semantic_inventory(records):
+    return [
+        {
+            "submission_index": record["submission_index"],
+            "submission_record_sha256":
+                record["submission_record_sha256"],
+            "semantic_sha256":
+                record["semantic_sha256"],
+        }
+        for record in records
+    ]
+
+def build_manifest(
+    plan_bytes,
+    artifact_records,
+    calibration_hash,
+    submission_hash,
+):
+    require(
+        type(plan_bytes) is bytes
+        and valid_size(len(plan_bytes)),
+        "Invalid plan payload"
+    )
+
+    require(
+        type(artifact_records) is list,
+        "Invalid artifact inventory type"
+    )
+
+    records = copy.deepcopy(artifact_records)
+
+    manifest = {
+        "schema": "qnoid-trusted-storage-manifest-v1",
+        "experiment": "012",
+        "software_version": "0.4.0",
+        "execution_mode": "synthetic_prototype",
+        "hardware_authorized": False,
+        "planning_source_sha256": PLANNING_SOURCE_HASH,
+        "plan": {
+            "filename": "plan.json",
+            "bytes": len(plan_bytes),
+            "sha256": digest(plan_bytes),
+        },
+        "calibration_sha256": calibration_hash,
+        "submission_evidence_sha256": submission_hash,
+        "semantic_inventory_sha256": digest(
+            canonical_json(semantic_inventory(records))
+        ),
+        "circuit_count": CIRCUIT_COUNT,
+        "total_artifact_bytes": sum(
+            record["bytes"] for record in records
+        ),
+        "artifacts": records,
+    }
+
+    validate_manifest_schema(manifest)
+
+    return manifest
+
+def validate_manifest_schema(manifest):
+    require(
+        type(manifest) is dict,
+        "Invalid manifest type"
+    )
+
+    require(
+        set(manifest) == MANIFEST_FIELDS,
+        "Invalid manifest schema fields"
+    )
+
+    fixed = {
+        "schema": "qnoid-trusted-storage-manifest-v1",
+        "experiment": "012",
+        "software_version": "0.4.0",
+        "execution_mode": "synthetic_prototype",
+        "hardware_authorized": False,
+        "planning_source_sha256": PLANNING_SOURCE_HASH,
+        "circuit_count": CIRCUIT_COUNT,
+    }
+
+    for field, expected in fixed.items():
+        require(
+            type(manifest[field]) is type(expected)
+            and manifest[field] == expected,
+            f"Invalid fixed manifest field: {field}"
+        )
+
+    for field in (
+        "calibration_sha256",
+        "submission_evidence_sha256",
+        "semantic_inventory_sha256",
+    ):
+        require(
+            valid_hash(manifest[field]),
+            f"Invalid manifest fingerprint: {field}"
+        )
+
+    plan = manifest["plan"]
+
+    require(
+        type(plan) is dict
+        and set(plan) == {"filename", "bytes", "sha256"},
+        "Invalid plan reference schema"
+    )
+
+    require(
+        type(plan["filename"]) is str
+        and plan["filename"] == "plan.json",
+        "Invalid plan filename"
+    )
+
+    require(
+        valid_size(plan["bytes"]),
+        "Invalid plan size"
+    )
+
+    require(
+        valid_hash(plan["sha256"]),
+        "Invalid plan fingerprint"
+    )
+
+    records = manifest["artifacts"]
+
+    require(
+        type(records) is list
+        and len(records) == CIRCUIT_COUNT,
+        "Invalid artifact inventory"
+    )
+
+    total = 0
+
+    for index, record in enumerate(records):
+
+        require(
+            type(record) is dict
+            and set(record) == ARTIFACT_FIELDS,
+            f"Invalid artifact record schema: {index}"
+        )
+
+        require(
+            type(record["submission_index"]) is int
+            and record["submission_index"] == index,
+            f"Invalid submission index: {index}"
+        )
+
+        require(
+            type(record["filename"]) is str
+            and record["filename"] ==
+                f"circuit_{index:03d}.qpy",
+            f"Invalid artifact filename: {index}"
+        )
+
+        require(
+            valid_size(record["bytes"]),
+            f"Invalid artifact size: {index}"
+        )
+
+        for field in (
+            "binary_sha256",
+            "semantic_sha256",
+            "submission_record_sha256",
+        ):
+            require(
+                valid_hash(record[field]),
+                f"Invalid artifact fingerprint: {index}: {field}"
+            )
+
+        total += record["bytes"]
+
+    require(
+        type(manifest["total_artifact_bytes"]) is int
+        and manifest["total_artifact_bytes"] == total,
+        "Invalid total artifact size"
+    )
+
+    require(
+        total + plan["bytes"] <= MAX_BUNDLE_BYTES,
+        "Bundle payload size limit exceeded"
+    )
+
+    require(
+        manifest["semantic_inventory_sha256"] ==
+        digest(canonical_json(semantic_inventory(records))),
+        "Semantic inventory fingerprint mismatch"
+    )
+
+    return True
+
+def validate_manifest(
+    manifest,
+    expected_manifest_hash,
+):
+    require(
+        valid_hash(expected_manifest_hash),
+        "Invalid trusted manifest fingerprint"
+    )
+
+    validate_manifest_schema(manifest)
+
+    require(
+        digest(canonical_json(manifest)) ==
+        expected_manifest_hash,
+        "Trusted manifest fingerprint mismatch"
+    )
+
+    return True
+
+checks = []
+rejections = []
+
+def check(label, condition):
+    require(condition, f"Check failed: {label}")
+    checks.append(label)
+    print("PASS:", label)
+
+try:
+    # Synthetic fixtures only.
+    # No QPY deserialization or quantum execution.
+
+    plan_bytes = canonical_json({
+        "schema": "qnoid-storage-test-fixture-v1",
+        "experiment": "012",
+        "execution_mode": "synthetic_prototype",
+        "hardware_authorized": False,
+    })
+
+    payloads = {
+        f"circuit_{i:03d}.qpy":
+            f"synthetic-binary-fixture-{i:03d}".encode("ascii")
+        for i in range(CIRCUIT_COUNT)
+    }
+
+    records = [
+        {
+            "submission_index": i,
+            "filename": filename,
+            "bytes": len(payload),
+            "binary_sha256": digest(payload),
+            "semantic_sha256": digest(
+                f"synthetic-semantics-{i}".encode()
+            ),
+            "submission_record_sha256": digest(
+                f"synthetic-record-{i}".encode()
+            ),
+        }
+        for i, (filename, payload)
+        in enumerate(payloads.items())
+    ]
+
+    original_records = copy.deepcopy(records)
+    original_payloads = dict(payloads)
+
+    calibration_hash = digest(b"synthetic-calibration")
+    submission_hash = digest(b"synthetic-submission")
+
+    manifest = build_manifest(
+        plan_bytes,
+        records,
+        calibration_hash,
+        submission_hash,
+    )
+
+    original_manifest = copy.deepcopy(manifest)
+
+    manifest_bytes = canonical_json(manifest)
+    manifest_hash = digest(manifest_bytes)
+
+    check(
+        "positive manifest validation",
+        validate_manifest(manifest, manifest_hash)
+    )
+
+    check(
+        "exact manifest field inventory",
+        set(manifest) == MANIFEST_FIELDS
+        and len(manifest) == 13
+    )
+
+    check(
+        "complete artifact inventory",
+        len(manifest["artifacts"]) == 45
+    )
+
+    check(
+        "canonical JSON round trip",
+        canonical_json(json.loads(manifest_bytes))
+        == manifest_bytes
+    )
+
+    check(
+        "deterministic manifest construction",
+        canonical_json(build_manifest(
+            plan_bytes,
+            records,
+            calibration_hash,
+            submission_hash,
+        )) == manifest_bytes
+    )
+
+    check(
+        "plan reference binding",
+        manifest["plan"]["sha256"] == digest(plan_bytes)
+    )
+
+    check(
+        "all binary references match",
+        all(
+            record["binary_sha256"] ==
+                digest(payloads[record["filename"]])
+            and record["bytes"] ==
+                len(payloads[record["filename"]])
+            for record in manifest["artifacts"]
+        )
+    )
+
+    check(
+        "total artifact size matches",
+        manifest["total_artifact_bytes"] ==
+        sum(len(p) for p in payloads.values())
+    )
+
+    def rejected(
+        label,
+        mutate,
+        expected_message,
+        rehash=True,
+    ):
+        altered = copy.deepcopy(manifest)
+        mutate(altered)
+
+        expected_hash = (
+            digest(canonical_json(altered))
+            if rehash else manifest_hash
+        )
+
+        try:
+            validate_manifest(altered, expected_hash)
+
+        except RuntimeError as exc:
+            require(
+                expected_message in str(exc),
+                f"Unexpected rejection: {label}: {exc}"
+            )
+
+            rejections.append(label)
+            print(f"REJECTED: {label}: {exc}")
+
+        else:
+            raise RuntimeError(
+                f"Invalid manifest accepted: {label}"
+            )
+
+    cases = [
+        (
+            "unexpected manifest field",
+            lambda m: m.update(unexpected=True),
+            "Invalid manifest schema fields",
+        ),
+        (
+            "missing manifest field",
+            lambda m: m.pop("schema"),
+            "Invalid manifest schema fields",
+        ),
+        (
+            "wrong schema",
+            lambda m: m.update(schema="invalid"),
+            "Invalid fixed manifest field: schema",
+        ),
+        (
+            "wrong experiment",
+            lambda m: m.update(experiment="013"),
+            "Invalid fixed manifest field: experiment",
+        ),
+        (
+            "wrong software version",
+            lambda m: m.update(software_version="9.9.9"),
+            "Invalid fixed manifest field: software_version",
+        ),
+        (
+            "hardware execution mode",
+            lambda m: m.update(execution_mode="hardware"),
+            "Invalid fixed manifest field: execution_mode",
+        ),
+        (
+            "hardware authorization",
+            lambda m: m.update(hardware_authorized=True),
+            "Invalid fixed manifest field: hardware_authorized",
+        ),
+        (
+            "Boolean authorization substitute",
+            lambda m: m.update(hardware_authorized=0),
+            "Invalid fixed manifest field: hardware_authorized",
+        ),
+        (
+            "replacement planning source",
+            lambda m: m.update(planning_source_sha256="0"*64),
+            "Invalid fixed manifest field: planning_source_sha256",
+        ),
+        (
+            "wrong circuit count",
+            lambda m: m.update(circuit_count=44),
+            "Invalid fixed manifest field: circuit_count",
+        ),
+        (
+            "floating-point circuit count",
+            lambda m: m.update(circuit_count=45.0),
+            "Invalid fixed manifest field: circuit_count",
+        ),
+        (
+            "invalid calibration fingerprint",
+            lambda m: m.update(calibration_sha256="invalid"),
+            "Invalid manifest fingerprint: calibration_sha256",
+        ),
+        (
+            "invalid submission fingerprint",
+            lambda m: m.update(submission_evidence_sha256="invalid"),
+            "Invalid manifest fingerprint: submission_evidence_sha256",
+        ),
+        (
+            "invalid plan schema",
+            lambda m: m["plan"].update(extra=True),
+            "Invalid plan reference schema",
+        ),
+        (
+            "unsafe plan filename",
+            lambda m: m["plan"].update(filename="../plan.json"),
+            "Invalid plan filename",
+        ),
+        (
+            "Boolean plan size",
+            lambda m: m["plan"].update(bytes=True),
+            "Invalid plan size",
+        ),
+        (
+            "invalid plan fingerprint",
+            lambda m: m["plan"].update(sha256="invalid"),
+            "Invalid plan fingerprint",
+        ),
+        (
+            "missing artifact",
+            lambda m: m["artifacts"].pop(),
+            "Invalid artifact inventory",
+        ),
+        (
+            "unexpected artifact field",
+            lambda m: m["artifacts"][0].update(extra=True),
+            "Invalid artifact record schema",
+        ),
+        (
+            "duplicate submission index",
+            lambda m: m["artifacts"][1].update(submission_index=0),
+            "Invalid submission index",
+        ),
+        (
+            "Boolean submission index",
+            lambda m: m["artifacts"][0].update(submission_index=False),
+            "Invalid submission index",
+        ),
+        (
+            "unsafe artifact filename",
+            lambda m: m["artifacts"][0].update(
+                filename="../circuit_000.qpy"
+            ),
+            "Invalid artifact filename",
+        ),
+        (
+            "oversized artifact",
+            lambda m: m["artifacts"][0].update(
+                bytes=MAX_FILE_BYTES+1
+            ),
+            "Invalid artifact size",
+        ),
+        (
+            "invalid binary fingerprint",
+            lambda m: m["artifacts"][0].update(binary_sha256="invalid"),
+            "Invalid artifact fingerprint",
+        ),
+        (
+            "invalid semantic fingerprint",
+            lambda m: m["artifacts"][0].update(semantic_sha256="invalid"),
+            "Invalid artifact fingerprint",
+        ),
+        (
+            "invalid record fingerprint",
+            lambda m: m["artifacts"][0].update(
+                submission_record_sha256="invalid"
+            ),
+            "Invalid artifact fingerprint",
+        ),
+        (
+            "incorrect total size",
+            lambda m: m.update(total_artifact_bytes=1),
+            "Invalid total artifact size",
+        ),
+        (
+            "changed semantic inventory",
+            lambda m: m["artifacts"][0].update(semantic_sha256="0"*64),
+            "Semantic inventory fingerprint mismatch",
+        ),
+    ]
+
+    require(
+        len(cases) == 28,
+        "Schema test definition count mismatch"
+    )
+
+    for label, mutate, message in cases:
+        rejected(label, mutate, message)
+
+    def oversized_bundle(m):
+        for record in m["artifacts"]:
+            record["bytes"] = MAX_FILE_BYTES
+
+        m["total_artifact_bytes"] = sum(
+            record["bytes"] for record in m["artifacts"]
+        )
+
+    rejected(
+        "aggregate bundle size limit",
+        oversized_bundle,
+        "Bundle payload size limit exceeded"
+    )
+
+    rejected(
+        "replacement calibration reference",
+        lambda m: m.update(calibration_sha256="0"*64),
+        "Trusted manifest fingerprint mismatch",
+        rehash=False
+    )
+
+    rejected(
+        "replacement binary reference",
+        lambda m: m["artifacts"][44].update(binary_sha256="0"*64),
+        "Trusted manifest fingerprint mismatch",
+        rehash=False
+    )
+
+    check(
+        "original manifest unchanged",
+        manifest == original_manifest
+    )
+
+    check(
+        "original artifact records unchanged",
+        records == original_records
+    )
+
+    check(
+        "original binary payloads unchanged",
+        payloads == original_payloads
+    )
+
+    require(
+        len(checks) == 11
+        and len(set(checks)) == 11,
+        "Positive check inventory mismatch"
+    )
+
+    require(
+        len(rejections) == 31
+        and len(set(rejections)) == 31,
+        "Adversarial inventory mismatch"
+    )
+
+    print("\n=== STEP 143A.3F.10C FINAL SUMMARY ===")
+    print("Pinned sources verified: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print("Manifest schema fields: 13/13")
+    print("Artifact record schema fields: 6/6")
+    print("Synthetic artifact references: 45/45")
+    print(f"Positive manifest checks: {len(checks)}/11")
+    print(f"Adversarial rejections: {len(rejections)}/31")
+    print("Deterministic canonical manifest: PASS")
+    print("Separate trusted fingerprint validation: PASS")
+    print("Aggregate bundle size restriction: PASS")
+    print("Original manifest unchanged: PASS")
+    print("Original artifact records unchanged: PASS")
+    print("Original binary payloads unchanged: PASS")
+    print("Fixture manifest bytes:", len(manifest_bytes))
+    print("Fixture manifest SHA256:", manifest_hash)
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not path.exists() and not path.is_symlink(),
+            f"Unexpected permanent destination: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Permanent files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nTRUSTED MANIFEST SCHEMA PROTOTYPE: PASS")
+'@ | & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Trusted manifest schema prototype failed: $exitCode"
+    }
+}

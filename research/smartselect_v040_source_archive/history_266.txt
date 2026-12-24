@@ -1,0 +1,396 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $entry = Get-History -Id 264
+
+    if ($entry.ExecutionStatus.ToString() -ne "Completed") {
+        throw "Adversarial history status mismatch"
+    }
+
+    $command = $entry.CommandLine.Replace(
+        "`r`n", "`n"
+    )
+
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        function Get-SourceHash([string]$value) {
+            [BitConverter]::ToString(
+                $sha.ComputeHash(
+                    [Text.Encoding]::UTF8.GetBytes($value)
+                )
+            ).Replace("-", "").ToLowerInvariant()
+        }
+
+        if ((Get-SourceHash $command) -cne
+            "35940850d654ca6054adb195e3489d133e6e1ff6f9d7f54ac62ead2773cb2c48") {
+            throw "Adversarial command fingerprint mismatch"
+        }
+
+        $pattern = '(?ms)^[ \t]*\$adversarial = @''\n(.*?)\n[ \t]*''@'
+
+        $found = [regex]::Matches(
+            $command, $pattern
+        )
+
+        if ($found.Count -ne 1) {
+            throw "Adversarial source extraction mismatch"
+        }
+
+        $source = $found[0].Groups[1].Value
+
+        if ((Get-SourceHash $source) -cne
+            "0de960ae4a22df0126cb46c6b2484321a95f4276efbc5cffbb986ab1dadbb441") {
+            throw "Adversarial source fingerprint mismatch"
+        }
+
+        Write-Host "Historical adversarial command: MATCH"
+        Write-Host "Historical adversarial source: MATCH"
+
+        $filesystem = @'
+            print("\n=== STEP 143A.3F.10I.3 ===")
+
+            filesystem_rejections = []
+
+            def reject_filesystem(
+                label, mutation, restore
+            ):
+
+                before = len(disk_rejections)
+
+                reject_disk(
+                    label, mutation, restore
+                )
+
+                require(
+                    len(disk_rejections) == before + 1,
+                    "Filesystem rejection count mismatch"
+                )
+
+                filesystem_rejections.append(
+                    disk_rejections.pop()
+                )
+
+            control_order = [
+                bundle / "plan.json",
+                bundle / "plan.sha256",
+                bundle / "trusted_manifest.json",
+                bundle / "trusted_manifest.sha256",
+            ]
+
+            circuit_order = [
+                artifact_directory /
+                f"circuit_{index:03d}.qpy"
+                for index in range(45)
+            ]
+
+            write_order = (
+                control_order + circuit_order
+            )
+
+            completion_file = (
+                bundle / "COMPLETE.json"
+            )
+
+            require(
+                len(write_order) == 49,
+                "Write sequence inventory mismatch"
+            )
+
+            # Simulate incomplete write stages.
+
+            interrupted_stages = (
+                0, 1, 4, 5, 26, 49
+            )
+
+            for completed in interrupted_stages:
+
+                removed = (
+                    write_order[completed:] +
+                    [completion_file]
+                )
+
+                saved = {
+                    path: path.read_bytes()
+                    for path in removed
+                }
+
+                def interrupt_write(
+                    paths=removed
+                ):
+                    for path in paths:
+                        path.unlink()
+
+                def restore_write(
+                    payloads=saved
+                ):
+                    for path, payload in payloads.items():
+                        storage["write_exclusive"](
+                            path.parent,
+                            path.name,
+                            payload,
+                        )
+
+                reject_filesystem(
+                    f"interrupted after {completed} writes",
+                    interrupt_write,
+                    restore_write,
+                )
+
+            require(
+                len(filesystem_rejections) == 6,
+                "Interrupted-write inventory mismatch"
+            )
+
+            print("Interrupted-write rejections: 6/6")
+
+            # A valid completion marker must not
+            # override an incomplete inventory.
+
+            for index in (0, 22, 44):
+
+                path = circuit_order[index]
+                payload = path.read_bytes()
+
+                reject_filesystem(
+                    f"premature completion circuit {index}",
+                    lambda p=path: p.unlink(),
+                    lambda p=path, data=payload:
+                        storage["write_exclusive"](
+                            p.parent, p.name, data
+                        ),
+                )
+
+            print("Premature completion rejections: 3/3")
+
+            # Substitute directories for expected files.
+
+            for path in (
+                bundle / "plan.json",
+                bundle / "trusted_manifest.json",
+                bundle / "COMPLETE.json",
+                circuit_order[0],
+                circuit_order[44],
+            ):
+
+                payload = path.read_bytes()
+
+                def substitute_directory(p=path):
+                    p.unlink()
+                    p.mkdir(exist_ok=False)
+
+                def restore_file(
+                    p=path, data=payload
+                ):
+                    p.rmdir()
+
+                    storage["write_exclusive"](
+                        p.parent,
+                        p.name,
+                        data,
+                    )
+
+                reject_filesystem(
+                    f"directory substitution {path.name}",
+                    substitute_directory,
+                    restore_file,
+                )
+
+            print("Directory substitution rejections: 5/5")
+
+            # Create hard links to disposable files
+            # outside the bundle but inside its
+            # isolated temporary parent.
+
+            for index, path in enumerate((
+                bundle / "plan.json",
+                bundle / "trusted_manifest.json",
+                bundle / "COMPLETE.json",
+                circuit_order[0],
+                circuit_order[44],
+            )):
+
+                payload = path.read_bytes()
+
+                link_target = (
+                    temporary_path /
+                    f"hardlink_fixture_{index:03d}"
+                )
+
+                require(
+                    not os.path.lexists(link_target),
+                    "Hard-link fixture already exists"
+                )
+
+                def substitute_hardlink(
+                    p=path,
+                    target=link_target,
+                    data=payload,
+                ):
+
+                    with target.open("xb") as handle:
+                        require(
+                            handle.write(data) == len(data),
+                            "Incomplete hard-link fixture"
+                        )
+
+                    p.unlink()
+                    os.link(target, p)
+
+                    require(
+                        p.stat().st_nlink == 2,
+                        "Hard-link fixture count mismatch"
+                    )
+
+                    require(
+                        p.read_bytes() == data,
+                        "Hard-link fixture bytes mismatch"
+                    )
+
+                def restore_hardlink(
+                    p=path,
+                    target=link_target,
+                    data=payload,
+                ):
+
+                    if os.path.lexists(target):
+                        if os.path.lexists(p):
+                            p.unlink()
+
+                        target.unlink()
+
+                    if not os.path.lexists(p):
+                        storage["write_exclusive"](
+                            p.parent,
+                            p.name,
+                            data,
+                        )
+
+                    require(
+                        p.stat().st_nlink == 1,
+                        "Hard-link restoration mismatch"
+                    )
+
+                reject_filesystem(
+                    f"hard-link substitution {path.name}",
+                    substitute_hardlink,
+                    restore_hardlink,
+                )
+
+                require(
+                    not os.path.lexists(link_target),
+                    "Hard-link fixture cleanup failed"
+                )
+
+            print("Hard-link substitution rejections: 5/5")
+
+            require(
+                len(filesystem_rejections) == 19
+                and len(set(filesystem_rejections)) == 19,
+                "Filesystem rejection inventory mismatch"
+            )
+
+            require(
+                len(disk_rejections) == 25,
+                "Original disk rejection inventory changed"
+            )
+
+            require(
+                len(adversarial_load_calls) == 0,
+                "Filesystem tests attempted QPY loading"
+            )
+
+            require(
+                bundle_snapshot() == baseline_snapshot,
+                "Filesystem restoration mismatch"
+            )
+
+            verify_bundle()
+
+            require(
+                len(adversarial_load_calls) == 0,
+                "Restored filesystem verification loaded QPY"
+            )
+
+            require(
+                {p.name for p in temporary_path.iterdir()}
+                == {"validation_bundle"},
+                "Unexpected temporary filesystem inventory"
+            )
+
+            print("\n=== STEP 143A.3F.10I.3 FINAL SUMMARY ===")
+            print("Interrupted-write rejections: 6/6")
+            print("Premature completion rejections: 3/3")
+            print("Directory substitution rejections: 5/5")
+            print("Hard-link substitution rejections: 5/5")
+            print("Filesystem rejection tests: 19/19")
+            print("Original disk rejection inventory: 25/25")
+            print("Invalid QPY deserialization attempts: 0")
+            print("Original bundle snapshot unchanged: PASS")
+            print("Hard-link fixture cleanup: PASS")
+            print("Restored bundle verification: PASS")
+            print("\nFILESYSTEM BOUNDARY VALIDATION: PASS")
+
+'@
+
+        $filesystem = $filesystem.Replace(
+            "`r`n", "`n"
+        )
+
+        $anchor = '            # Strict JSON parser rejection tests.'
+
+        if ([regex]::Matches(
+            $source,
+            [regex]::Escape($anchor)
+        ).Count -ne 1) {
+            throw "Filesystem insertion anchor mismatch"
+        }
+
+        $insertion = $filesystem + "`n" + $anchor
+
+        $extended = $source.Replace(
+            $anchor, $insertion
+        )
+
+        if ($extended.Replace(
+            $insertion, $anchor
+        ) -cne $source) {
+            throw "Filesystem extension isolation mismatch"
+        }
+
+        Write-Host "Filesystem insertion: 1/1"
+        Write-Host "Filesystem extension isolation: PASS"
+        Write-Host "Filesystem source SHA256: $(Get-SourceHash $filesystem)"
+        Write-Host "Combined adversarial source SHA256: $(Get-SourceHash $extended)"
+
+        $extendedCommand = $command.Replace(
+            $source, $extended
+        )
+
+        if ($extendedCommand.Replace(
+            $extended, $source
+        ) -cne $command) {
+            throw "Historical wrapper isolation mismatch"
+        }
+
+        & ([ScriptBlock]::Create($extendedCommand))
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Filesystem boundary integration failed"
+        }
+
+        Write-Host ""
+        Write-Host "=== STEP 143A.3F.10I.3 OUTER SUMMARY ==="
+        Write-Host "Historical adversarial command: MATCH"
+        Write-Host "Historical adversarial source: MATCH"
+        Write-Host "Filesystem extension isolation: PASS"
+        Write-Host "Extended integration execution: PASS"
+        Write-Host "Python exit code: $LASTEXITCODE"
+        Write-Host ""
+        Write-Host "FULL FILESYSTEM BOUNDARY INTEGRATION: PASS"
+    }
+    finally {
+        $sha.Dispose()
+    }
+}

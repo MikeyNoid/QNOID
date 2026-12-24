@@ -1,0 +1,658 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    @'
+import os
+import re
+import json
+import hashlib
+import tempfile
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canonical_json(value):
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("utf-8")
+
+print("=== STEP 143A.3F.10B ===")
+
+root = Path.cwd().resolve()
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = root / name
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+    print("VERIFIED:", name)
+
+destinations = (
+    root / "smartselect_v040_plan.py",
+    root / "smartselect_v040_plan.sha256",
+    root / "smartselect_v040_storage.py",
+    root / "smartselect_v040_storage.sha256",
+    root / "tests/test_artifact_storage_original.py",
+    root / "tests/test_artifact_storage_original.sha256",
+    root / "synthetic_storage_validation",
+)
+
+require(
+    all(not os.path.lexists(p) for p in destinations),
+    "Unexpected permanent destination"
+)
+
+MAX_FILE_BYTES = 16 * 1024 * 1024
+
+CONTROL_FILES = {
+    "plan.json",
+    "plan.sha256",
+    "trusted_manifest.json",
+    "trusted_manifest.sha256",
+    "COMPLETE.json",
+}
+
+def valid_hash(value):
+    return (
+        type(value) is str
+        and re.fullmatch(r"[0-9a-f]{64}", value)
+        is not None
+    )
+
+def valid_filename(name):
+    if type(name) is not str:
+        return False
+
+    if name in CONTROL_FILES:
+        return True
+
+    match = re.fullmatch(
+        r"circuit_([0-9]{3})\.qpy",
+        name
+    )
+
+    return (
+        match is not None
+        and 0 <= int(match.group(1)) < 45
+    )
+
+def checked_directory(directory):
+    directory = Path(directory)
+
+    require(
+        directory.is_absolute(),
+        "Directory must be absolute"
+    )
+
+    for path in (
+        directory,
+        *directory.parents
+    ):
+        require(
+            not path.is_symlink()
+            and not path.is_junction(),
+            "Linked directory unsupported"
+        )
+
+    require(
+        directory.is_dir(),
+        "Directory does not exist"
+    )
+
+    return directory
+
+def checked_path(directory, filename):
+    require(
+        valid_filename(filename),
+        "Invalid storage filename"
+    )
+
+    directory = checked_directory(directory)
+
+    path = directory / filename
+
+    require(
+        not path.is_symlink()
+        and not path.is_junction(),
+        "Linked storage path unsupported"
+    )
+
+    return path
+
+def write_exclusive(directory, filename, payload):
+    require(
+        type(payload) is bytes,
+        "Invalid storage payload type"
+    )
+
+    require(
+        0 < len(payload) <= MAX_FILE_BYTES,
+        "Invalid storage payload size"
+    )
+
+    path = checked_path(directory, filename)
+
+    try:
+        with path.open("xb") as stream:
+            written = stream.write(payload)
+
+            require(
+                written == len(payload),
+                "Incomplete file write"
+            )
+
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    except FileExistsError as exc:
+        raise RuntimeError(
+            "Storage destination already exists"
+        ) from exc
+
+    return {
+        "filename": filename,
+        "bytes": len(payload),
+        "sha256": digest(payload),
+    }
+
+def read_verified(
+    directory,
+    filename,
+    expected_size,
+    expected_hash,
+):
+    require(
+        type(expected_size) is int
+        and 0 < expected_size <= MAX_FILE_BYTES,
+        "Invalid expected file size"
+    )
+
+    require(
+        valid_hash(expected_hash),
+        "Invalid expected fingerprint"
+    )
+
+    path = checked_path(directory, filename)
+
+    require(
+        path.is_file(),
+        "Storage file missing"
+    )
+
+    with path.open("rb") as stream:
+        require(
+            os.fstat(stream.fileno()).st_size
+            == expected_size,
+            "Stored file size mismatch"
+        )
+
+        payload = stream.read(expected_size + 1)
+
+    require(
+        len(payload) == expected_size,
+        "Stored file size mismatch"
+    )
+
+    require(
+        digest(payload) == expected_hash,
+        "Stored file fingerprint mismatch"
+    )
+
+    return payload
+
+def require_completion(
+    directory,
+    expected_manifest_hash,
+):
+    require(
+        valid_hash(expected_manifest_hash),
+        "Invalid trusted manifest fingerprint"
+    )
+
+    path = checked_path(
+        directory,
+        "COMPLETE.json"
+    )
+
+    require(
+        path.is_file(),
+        "Completion marker missing"
+    )
+
+    expected = canonical_json({
+        "schema": "qnoid-storage-completion-v1",
+        "execution_mode": "synthetic_prototype",
+        "manifest_sha256": expected_manifest_hash,
+    })
+
+    return read_verified(
+        directory,
+        "COMPLETE.json",
+        len(expected),
+        digest(expected),
+    )
+
+checks = []
+rejections = []
+
+def check(label, condition):
+    require(condition, f"Check failed: {label}")
+    checks.append(label)
+    print("PASS:", label)
+
+def rejected(label, action, expected_message):
+    try:
+        action()
+    except RuntimeError as exc:
+        require(
+            expected_message in str(exc),
+            f"Unexpected rejection: {label}: {exc}"
+        )
+
+        rejections.append(label)
+        print(f"REJECTED: {label}: {exc}")
+
+    else:
+        raise RuntimeError(
+            f"Invalid storage operation accepted: {label}"
+        )
+
+try:
+    with tempfile.TemporaryDirectory(
+        prefix="qnoid-storage-prototype-"
+    ) as temporary:
+
+        sandbox = Path(temporary).resolve()
+
+        require(
+            not sandbox.is_relative_to(root),
+            "Temporary directory inside repository"
+        )
+
+        bundle = sandbox / "validation_bundle"
+        bundle.mkdir()
+
+        artifacts = bundle / "artifacts"
+        artifacts.mkdir()
+
+        print("Temporary sandbox:", sandbox)
+
+        # Deliberately synthetic binary fixture.
+        # This is not a genuine QPY circuit.
+
+        payload = bytes(range(256)) * 8
+
+        metadata = write_exclusive(
+            artifacts,
+            "circuit_000.qpy",
+            payload
+        )
+
+        check(
+            "exclusive binary creation",
+            (artifacts / "circuit_000.qpy").is_file()
+        )
+
+        check(
+            "binary size preserved",
+            metadata["bytes"] == len(payload)
+        )
+
+        check(
+            "binary fingerprint preserved",
+            metadata["sha256"] == digest(payload)
+        )
+
+        restored = read_verified(
+            artifacts,
+            "circuit_000.qpy",
+            metadata["bytes"],
+            metadata["sha256"]
+        )
+
+        check(
+            "exact binary round trip",
+            restored == payload
+        )
+
+        rejected(
+            "overwrite existing artifact",
+            lambda: write_exclusive(
+                artifacts,
+                "circuit_000.qpy",
+                b"replacement"
+            ),
+            "Storage destination already exists"
+        )
+
+        check(
+            "original binary unchanged",
+            (artifacts / "circuit_000.qpy").read_bytes()
+            == payload
+        )
+
+        invalid_names = (
+            "../circuit_000.qpy",
+            r"..\circuit_000.qpy",
+            r"C:\circuit_000.qpy",
+            "/circuit_000.qpy",
+            "circuit_045.qpy",
+            "circuit_000.qpy:alternate",
+            "circuit_000.qpy.",
+            "circuit_000.qpy ",
+            "CON",
+            "CIRCUIT_000.QPY",
+        )
+
+        for name in invalid_names:
+            rejected(
+                f"unsafe filename: {name}",
+                lambda n=name: write_exclusive(
+                    artifacts, n, payload
+                ),
+                "Invalid storage filename"
+            )
+
+        rejected(
+            "mutable binary payload",
+            lambda: write_exclusive(
+                artifacts,
+                "circuit_001.qpy",
+                bytearray(payload)
+            ),
+            "Invalid storage payload type"
+        )
+
+        rejected(
+            "empty payload",
+            lambda: write_exclusive(
+                artifacts,
+                "circuit_001.qpy",
+                b""
+            ),
+            "Invalid storage payload size"
+        )
+
+        rejected(
+            "oversized payload",
+            lambda: write_exclusive(
+                artifacts,
+                "circuit_001.qpy",
+                b"x" * (MAX_FILE_BYTES + 1)
+            ),
+            "Invalid storage payload size"
+        )
+
+        for label, size in (
+            ("Boolean expected size", True),
+            ("floating-point expected size", 2048.0),
+            ("negative expected size", -1),
+            ("oversized expected size", MAX_FILE_BYTES + 1),
+        ):
+            rejected(
+                label,
+                lambda n=size: read_verified(
+                    artifacts,
+                    "circuit_000.qpy",
+                    n,
+                    digest(payload)
+                ),
+                "Invalid expected file size"
+            )
+
+        rejected(
+            "malformed expected fingerprint",
+            lambda: read_verified(
+                artifacts,
+                "circuit_000.qpy",
+                len(payload),
+                "invalid"
+            ),
+            "Invalid expected fingerprint"
+        )
+
+        rejected(
+            "incorrect expected fingerprint",
+            lambda: read_verified(
+                artifacts,
+                "circuit_000.qpy",
+                len(payload),
+                "0" * 64
+            ),
+            "Stored file fingerprint mismatch"
+        )
+
+        rejected(
+            "incorrect expected size",
+            lambda: read_verified(
+                artifacts,
+                "circuit_000.qpy",
+                len(payload) + 1,
+                digest(payload)
+            ),
+            "Stored file size mismatch"
+        )
+
+        rejected(
+            "missing artifact",
+            lambda: read_verified(
+                artifacts,
+                "circuit_001.qpy",
+                len(payload),
+                digest(payload)
+            ),
+            "Storage file missing"
+        )
+
+        # Test corruption using a disposable fixture.
+
+        write_exclusive(
+            artifacts,
+            "circuit_002.qpy",
+            payload
+        )
+
+        corrupted = bytearray(payload)
+        corrupted[-1] ^= 1
+
+        (artifacts / "circuit_002.qpy").write_bytes(
+            bytes(corrupted)
+        )
+
+        rejected(
+            "same-size binary corruption",
+            lambda: read_verified(
+                artifacts,
+                "circuit_002.qpy",
+                len(payload),
+                digest(payload)
+            ),
+            "Stored file fingerprint mismatch"
+        )
+
+        manifest = canonical_json({
+            "schema": "qnoid-storage-fixture-v1",
+            "execution_mode": "synthetic_prototype",
+            "hardware_authorized": False,
+            "artifact": metadata,
+        })
+
+        manifest_hash = digest(manifest)
+
+        manifest_record = write_exclusive(
+            bundle,
+            "trusted_manifest.json",
+            manifest
+        )
+
+        check(
+            "manifest binary round trip",
+            read_verified(
+                bundle,
+                "trusted_manifest.json",
+                manifest_record["bytes"],
+                manifest_hash
+            ) == manifest
+        )
+
+        rejected(
+            "incomplete bundle",
+            lambda: require_completion(
+                bundle, manifest_hash
+            ),
+            "Completion marker missing"
+        )
+
+        completion = canonical_json({
+            "schema": "qnoid-storage-completion-v1",
+            "execution_mode": "synthetic_prototype",
+            "manifest_sha256": manifest_hash,
+        })
+
+        write_exclusive(
+            bundle,
+            "COMPLETE.json",
+            completion
+        )
+
+        check(
+            "completion marker verified",
+            require_completion(
+                bundle, manifest_hash
+            ) == completion
+        )
+
+        rejected(
+            "completion marker overwrite",
+            lambda: write_exclusive(
+                bundle,
+                "COMPLETE.json",
+                b"replacement"
+            ),
+            "Storage destination already exists"
+        )
+
+        rejected(
+            "replacement trusted manifest fingerprint",
+            lambda: require_completion(
+                bundle, "0" * 64
+            ),
+            "Stored file fingerprint mismatch"
+        )
+
+        check(
+            "original manifest unchanged",
+            (bundle / "trusted_manifest.json").read_bytes()
+            == manifest
+        )
+
+        check(
+            "original completion marker unchanged",
+            (bundle / "COMPLETE.json").read_bytes()
+            == completion
+        )
+
+        check(
+            "rejected writes created no extra artifact",
+            sorted(p.name for p in artifacts.iterdir())
+            == [
+                "circuit_000.qpy",
+                "circuit_002.qpy",
+            ]
+        )
+
+    check(
+        "temporary sandbox removed",
+        not sandbox.exists()
+    )
+
+    require(
+        len(checks) == 11
+        and len(set(checks)) == 11,
+        "Positive check inventory mismatch"
+    )
+
+    require(
+        len(rejections) == 26
+        and len(set(rejections)) == 26,
+        "Rejection inventory mismatch"
+    )
+
+    print("\n=== STEP 143A.3F.10B FINAL SUMMARY ===")
+    print("Pinned sources verified: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print(f"Positive storage checks: {len(checks)}/11")
+    print(f"Adversarial rejections: {len(rejections)}/26")
+    print("Exclusive file creation: PASS")
+    print("Exact binary preservation: PASS")
+    print("Filename restrictions: PASS")
+    print("File size restrictions: PASS")
+    print("Fingerprint verification: PASS")
+    print("Incomplete bundle rejection: PASS")
+    print("Completion marker verification: PASS")
+    print("Temporary sandbox cleanup: PASS")
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not os.path.lexists(path),
+            f"Unexpected permanent destination: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Permanent files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nSTORAGE PRIMITIVES PROTOTYPE: PASS")
+'@ | & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Storage primitives prototype failed: $exitCode"
+    }
+}

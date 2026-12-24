@@ -1,0 +1,604 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $specs = @(
+        @{
+            Id = 236
+            Label = "primitives"
+            CommandBytes = 15866
+            CommandHash = "b6d6f1b0ef529eb2c38779699f922f4d0d9a8d8be6a9693e02d91b8c8294a71b"
+            SourceBytes = 15560
+            SourceHash = "418ea759c3902fd00a7c6094b8954c5c771b924a9d740297e41385b8727924c8"
+        },
+        @{
+            Id = 237
+            Label = "manifest"
+            CommandBytes = 19553
+            CommandHash = "707eafc92f6e76ca288d355e9eee92e446e3fbac345d3f3c402514bdcce0233f"
+            SourceBytes = 19242
+            SourceHash = "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df"
+        }
+    )
+
+    $prefixLines = @()
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+
+    try {
+        foreach ($spec in $specs) {
+
+            $entry = Get-History -Id $spec.Id
+
+            if ($entry.ExecutionStatus.ToString() -ne "Completed") {
+                throw "History status mismatch: $($spec.Label)"
+            }
+
+            $command = $entry.CommandLine.Replace(
+                "`r`n", "`n"
+            )
+
+            $bytes = [Text.Encoding]::UTF8.GetBytes(
+                $command
+            )
+
+            $actual = [BitConverter]::ToString(
+                $sha.ComputeHash($bytes)
+            ).Replace("-", "").ToLowerInvariant()
+
+            if ($bytes.Length -ne $spec.CommandBytes -or
+                $actual -cne $spec.CommandHash) {
+                throw "Command fingerprint mismatch: $($spec.Label)"
+            }
+
+            $pattern = '(?ms)^[ \t]*@''\n(.*?)\n[ \t]*''@ \|'
+
+            $found = [regex]::Matches(
+                $command, $pattern
+            )
+
+            if ($found.Count -ne 1) {
+                throw "Source extraction mismatch: $($spec.Label)"
+            }
+
+            $sourceBytes = [Text.Encoding]::UTF8.GetBytes(
+                $found[0].Groups[1].Value
+            )
+
+            $sourceHash = [BitConverter]::ToString(
+                $sha.ComputeHash($sourceBytes)
+            ).Replace("-", "").ToLowerInvariant()
+
+            if ($sourceBytes.Length -ne $spec.SourceBytes -or
+                $sourceHash -cne $spec.SourceHash) {
+                throw "Python source fingerprint mismatch: $($spec.Label)"
+            }
+
+            $payload = [Convert]::ToBase64String(
+                $sourceBytes
+            )
+
+            $prefixLines += "$($spec.Label)_payload = '$payload'"
+
+            Write-Host "PINNED SOURCE: $($spec.Label): MATCH"
+        }
+    }
+    finally {
+        $sha.Dispose()
+    }
+
+    $prefix = $prefixLines -join "`n"
+
+    $script = @'
+import ast
+import base64
+import builtins
+import hashlib
+import os
+import symtable
+import types
+from pathlib import Path
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+print("=== STEP 143A.3F.10E ===")
+
+root = Path.cwd().resolve()
+
+pins = {
+    "smartselect_v040_core.py":
+        "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+    "tests/test_compiled_submission_original.py":
+        "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+    "tests/test_dual_fingerprint_original.py":
+        "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+    "tests/test_plan_integration_original.py":
+        "cd5d0cf763df99c04e7083def62db716d1e86293c8400b032b33222c6885bb94",
+}
+
+protected = {}
+
+for name, expected in pins.items():
+    path = root / name
+    sidecar = path.with_suffix(".sha256")
+
+    require(
+        digest(path.read_bytes()) == expected,
+        f"Source fingerprint mismatch: {name}"
+    )
+
+    require(
+        sidecar.read_bytes() ==
+        f"{expected}  {path.name}\n".encode("ascii"),
+        f"Sidecar mismatch: {name}"
+    )
+
+    protected[path] = expected
+    protected[sidecar] = digest(sidecar.read_bytes())
+
+destinations = tuple(
+    root / name for name in (
+        "smartselect_v040_plan.py",
+        "smartselect_v040_plan.sha256",
+        "smartselect_v040_storage.py",
+        "smartselect_v040_storage.sha256",
+        "tests/test_artifact_storage_original.py",
+        "tests/test_artifact_storage_original.sha256",
+        "synthetic_storage_validation",
+    )
+)
+
+require(
+    all(not os.path.lexists(p) for p in destinations),
+    "Unexpected permanent destination"
+)
+
+source_specs = (
+    (
+        "primitives",
+        primitives_payload,
+        15560,
+        "418ea759c3902fd00a7c6094b8954c5c771b924a9d740297e41385b8727924c8",
+    ),
+    (
+        "manifest",
+        manifest_payload,
+        19242,
+        "106a5175ead6a5f26d2024222948c1a049c90260ef279a744e24e55cc6a953df",
+    ),
+)
+
+trees = {}
+
+def structural(node):
+    return ast.dump(
+        node,
+        include_attributes=False
+    )
+
+def extract_function(tree, name):
+    matches = [
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef)
+        and node.name == name
+    ]
+
+    require(
+        len(matches) == 1,
+        f"Function inventory mismatch: {name}"
+    )
+
+    return matches[0]
+
+def extract_constant(tree, name):
+    matches = [
+        node for node in tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name)
+            and target.id == name
+            for target in node.targets
+        )
+    ]
+
+    require(
+        len(matches) == 1,
+        f"Constant inventory mismatch: {name}"
+    )
+
+    return matches[0]
+
+try:
+    for label, payload, size, expected in source_specs:
+
+        data = base64.b64decode(
+            payload,
+            validate=True
+        )
+
+        require(
+            len(data) == size,
+            f"Source size mismatch: {label}"
+        )
+
+        require(
+            digest(data) == expected,
+            f"Source fingerprint mismatch: {label}"
+        )
+
+        source = data.decode("utf-8")
+
+        trees[label] = ast.parse(source)
+
+        compile(
+            source,
+            f"<original:{label}>",
+            "exec"
+        )
+
+        print("VERIFIED PROTOTYPE:", label)
+
+    primitives = trees["primitives"]
+    manifest = trees["manifest"]
+
+    shared_names = (
+        "require",
+        "digest",
+        "canonical_json",
+        "valid_hash",
+    )
+
+    for name in shared_names:
+        require(
+            structural(extract_function(primitives, name))
+            ==
+            structural(extract_function(manifest, name)),
+            f"Shared helper mismatch: {name}"
+        )
+
+        print("SHARED HELPER MATCH:", name)
+
+    require(
+        structural(extract_constant(
+            primitives, "MAX_FILE_BYTES"
+        ))
+        ==
+        structural(extract_constant(
+            manifest, "MAX_FILE_BYTES"
+        )),
+        "Shared file size constant mismatch"
+    )
+
+    print("SHARED CONSTANT MATCH: MAX_FILE_BYTES")
+
+    constant_specs = (
+        ("primitives", "MAX_FILE_BYTES"),
+        ("primitives", "CONTROL_FILES"),
+        ("manifest", "MAX_BUNDLE_BYTES"),
+        ("manifest", "CIRCUIT_COUNT"),
+        ("manifest", "PLANNING_SOURCE_HASH"),
+        ("manifest", "MANIFEST_FIELDS"),
+        ("manifest", "ARTIFACT_FIELDS"),
+    )
+
+    function_specs = (
+        ("primitives", "require"),
+        ("primitives", "digest"),
+        ("primitives", "canonical_json"),
+        ("primitives", "valid_hash"),
+        ("primitives", "valid_filename"),
+        ("primitives", "checked_directory"),
+        ("primitives", "checked_path"),
+        ("primitives", "write_exclusive"),
+        ("primitives", "read_verified"),
+        ("primitives", "require_completion"),
+        ("manifest", "valid_size"),
+        ("manifest", "semantic_inventory"),
+        ("manifest", "build_manifest"),
+        ("manifest", "validate_manifest_schema"),
+        ("manifest", "validate_manifest"),
+    )
+
+    constants = {
+        name: extract_constant(trees[label], name)
+        for label, name in constant_specs
+    }
+
+    functions = {
+        name: extract_function(trees[label], name)
+        for label, name in function_specs
+    }
+
+    require(
+        len(constants) == 7,
+        "Unique constant inventory mismatch"
+    )
+
+    require(
+        len(functions) == 15,
+        "Unique function inventory mismatch"
+    )
+
+    header = (
+        '"""QNOID SmartSelect v0.4.0 synthetic storage prototype."""\n'
+        "\n"
+        "import copy\n"
+        "import hashlib\n"
+        "import json\n"
+        "import os\n"
+        "import re\n"
+        "from pathlib import Path\n"
+    )
+
+    candidate = (
+        header
+        + "\n"
+        + "\n\n".join(
+            ast.unparse(node)
+            for node in constants.values()
+        )
+        + "\n\n"
+        + "\n\n".join(
+            ast.unparse(node)
+            for node in functions.values()
+        )
+        + "\n"
+    )
+
+    candidate_bytes = candidate.encode("utf-8")
+    candidate_hash = digest(candidate_bytes)
+
+    candidate_tree = ast.parse(candidate)
+
+    for name, original in constants.items():
+        require(
+            structural(extract_constant(
+                candidate_tree, name
+            )) == structural(original),
+            f"Constant changed during integration: {name}"
+        )
+
+        print("PRESERVED CONSTANT:", name)
+
+    for name, original in functions.items():
+        require(
+            structural(extract_function(
+                candidate_tree, name
+            )) == structural(original),
+            f"Function changed during integration: {name}"
+        )
+
+        print("PRESERVED FUNCTION:", name)
+
+    compiled = compile(
+        candidate,
+        "<smartselect_v040_storage_candidate>",
+        "exec"
+    )
+
+    table = symtable.symtable(
+        candidate,
+        "<storage_candidate>",
+        "exec"
+    )
+
+    available = set(dir(builtins)) | {
+        symbol.get_name()
+        for symbol in table.get_symbols()
+        if symbol.is_assigned()
+        or symbol.is_imported()
+        or symbol.is_namespace()
+    }
+
+    unresolved = set()
+
+    def inspect_scope(scope):
+        for symbol in scope.get_symbols():
+            if (
+                symbol.is_referenced()
+                and symbol.is_global()
+                and symbol.get_name() not in available
+            ):
+                unresolved.add(symbol.get_name())
+
+        for child in scope.get_children():
+            inspect_scope(child)
+
+    inspect_scope(table)
+
+    require(
+        not unresolved,
+        f"Unresolved dependencies: {sorted(unresolved)}"
+    )
+
+    print("Dependency inspection: PASS")
+
+    module = types.ModuleType(
+        "smartselect_v040_storage_candidate"
+    )
+
+    module.__file__ = str(
+        root / "smartselect_v040_storage.py"
+    )
+
+    exec(compiled, module.__dict__)
+
+    callable_names = [
+        name for name in functions
+        if callable(getattr(module, name, None))
+    ]
+
+    require(
+        len(callable_names) == 15,
+        "Callable function inventory mismatch"
+    )
+
+    require(
+        module.MAX_FILE_BYTES == 16 * 1024 * 1024,
+        "Individual file limit mismatch"
+    )
+
+    require(
+        module.MAX_BUNDLE_BYTES == 64 * 1024 * 1024,
+        "Aggregate bundle limit mismatch"
+    )
+
+    require(
+        module.CIRCUIT_COUNT == 45,
+        "Circuit count mismatch"
+    )
+
+    require(
+        module.PLANNING_SOURCE_HASH ==
+        "d0afad8bd8432bd64fc5dd41f4f4b53d7cded91653997f381d7ea677cc66b7db",
+        "Planning source binding mismatch"
+    )
+
+    require(
+        len(module.MANIFEST_FIELDS) == 13
+        and len(module.ARTIFACT_FIELDS) == 6
+        and len(module.CONTROL_FILES) == 5,
+        "Storage schema inventory mismatch"
+    )
+
+    print("Independent module load: PASS")
+
+    # Small integration smoke test.
+    # No filesystem writes or QPY restoration.
+
+    plan_bytes = module.canonical_json({
+        "schema": "qnoid-storage-test-fixture-v1",
+        "experiment": "012",
+        "execution_mode": "synthetic_prototype",
+        "hardware_authorized": False,
+    })
+
+    payloads = {
+        f"circuit_{i:03d}.qpy":
+            f"synthetic-binary-fixture-{i:03d}".encode("ascii")
+        for i in range(module.CIRCUIT_COUNT)
+    }
+
+    records = [
+        {
+            "submission_index": i,
+            "filename": filename,
+            "bytes": len(payload),
+            "binary_sha256": module.digest(payload),
+            "semantic_sha256": module.digest(
+                f"synthetic-semantics-{i}".encode()
+            ),
+            "submission_record_sha256": module.digest(
+                f"synthetic-record-{i}".encode()
+            ),
+        }
+        for i, (filename, payload)
+        in enumerate(payloads.items())
+    ]
+
+    fixture = module.build_manifest(
+        plan_bytes,
+        records,
+        module.digest(b"synthetic-calibration"),
+        module.digest(b"synthetic-submission"),
+    )
+
+    fixture_bytes = module.canonical_json(fixture)
+    fixture_hash = module.digest(fixture_bytes)
+
+    require(
+        len(fixture_bytes) == 15369,
+        "Historical fixture size mismatch"
+    )
+
+    require(
+        fixture_hash ==
+        "43e9395ad8ece5d92fab64cb86a1559608057c1a82eea8dc574203f98a65bf38",
+        "Historical fixture fingerprint mismatch"
+    )
+
+    require(
+        module.validate_manifest(
+            fixture, fixture_hash
+        ) is True,
+        "Integrated manifest validation failed"
+    )
+
+    require(
+        all(
+            module.valid_filename(name)
+            for name in payloads
+        ),
+        "Integrated artifact filename validation failed"
+    )
+
+    require(
+        not module.valid_filename(
+            "../circuit_000.qpy"
+        ),
+        "Unsafe filename accepted"
+    )
+
+    require(
+        digest(candidate.encode("utf-8"))
+        == candidate_hash,
+        "Candidate source changed"
+    )
+
+    print("Historical fixture fingerprint: MATCH")
+
+    print("\n=== STEP 143A.3F.10E FINAL SUMMARY ===")
+    print("Pinned sources verified: 4/4")
+    print("SHA256 sidecars verified: 4/4")
+    print("Prototype source fingerprints: 2/2 MATCH")
+    print("Shared helper implementations: 4/4 MATCH")
+    print("Shared constant implementation: MATCH")
+    print("Unique constants preserved: 7/7")
+    print("Unique functions preserved: 15/15")
+    print("Unresolved dependencies:", len(unresolved))
+    print("Candidate compilation: PASS")
+    print("Independent module load: PASS")
+    print("Callable functions: 15/15")
+    print("Planning source binding: MATCH")
+    print("Historical fixture fingerprint: MATCH")
+    print("Integrated manifest validation: PASS")
+    print("Integrated filename validation: PASS")
+    print("Candidate bytes:", len(candidate_bytes))
+    print("Candidate lines:", len(candidate.splitlines()))
+    print("Candidate SHA256:", candidate_hash)
+
+finally:
+    for path, expected in protected.items():
+        require(
+            digest(path.read_bytes()) == expected,
+            f"Protected file changed: {path}"
+        )
+
+    for path in destinations:
+        require(
+            not os.path.lexists(path),
+            f"Unexpected permanent destination: {path}"
+        )
+
+    print("Scoped protected files unchanged: 8/8")
+    print("Permanent files intentionally created: 0")
+    print("Hardware jobs submitted: 0")
+
+print("\nCOMBINED STORAGE MODULE INTEGRATION: PASS")
+'@
+
+    ($prefix + "`n" + $script) |
+        & ".\.venv\Scripts\python.exe" -B -X utf8 -
+
+    $exitCode = $LASTEXITCODE
+
+    Write-Host "`nPython exit code: $exitCode"
+
+    if ($exitCode -ne 0) {
+        throw "Storage module integration failed: $exitCode"
+    }
+}

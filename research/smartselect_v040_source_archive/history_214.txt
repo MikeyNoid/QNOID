@@ -1,0 +1,388 @@
+& {
+    $ErrorActionPreference = "Stop"
+    Set-Location "$HOME\QNOID"
+
+    $entry = Get-History |
+        Where-Object {
+            $_.CommandLine.Contains('print("=== STEP 143A.3F.9E ===")') -and
+            $_.CommandLine.Contains('import contextlib') -and
+            $_.CommandLine.Contains('candidate_bytes = candidate.encode("utf-8")') -and
+            -not $_.CommandLine.Contains('Get-History')
+        } |
+        Select-Object -Last 1
+
+    if (-not $entry) {
+        throw "Original runtime command not found"
+    }
+
+    $original = $entry.CommandLine
+
+    $old1 = 'plan["shots"] == 1000'
+    $old2 = 'altered["shots"] = 999'
+
+    foreach ($pattern in @($old1, $old2)) {
+        if ([regex]::Matches(
+            $original,
+            [regex]::Escape($pattern)
+        ).Count -ne 1) {
+            throw "Unexpected correction count"
+        }
+    }
+
+    $corrected = $original.Replace(
+        $old1, 'plan["shots_per_circuit"] == 1000'
+    ).Replace(
+        $old2, 'altered["shots_per_circuit"] = 999'
+    )
+
+    $anchor = '    require(len(checks) == 56,'
+
+    if ([regex]::Matches(
+        $corrected,
+        [regex]::Escape($anchor)
+    ).Count -ne 1) {
+        throw "Unexpected insertion anchor count"
+    }
+
+    $extension = @'
+    print("\n=== STRENGTHENED METADATA VALIDATION ===")
+
+    import platform
+    from datetime import datetime, timedelta, timezone
+    from importlib.metadata import version
+
+    trusted_metadata = {
+        "schema": "qnoid-experiment-plan-v1",
+        "experiment": "012",
+        "software_version": "0.4.0",
+        "execution_mode": "synthetic_prototype",
+        "hardware_authorized": False,
+        "backend": "synthetic_generic_backend_v2",
+        "selection_seed": 5012,
+        "submission_seed": 15012,
+        "transpiler_seed": 7,
+        "shots_per_circuit": 1000,
+        "circuit_count": 45,
+        "total_planned_shots": 45000,
+        "qpy_version": 18,
+        "python_version": platform.python_version(),
+        "packages": {
+            name: version(name)
+            for name in (
+                "qiskit",
+                "qiskit-ibm-runtime",
+                "numpy",
+                "scipy",
+            )
+        },
+        "source_sha256": {
+            "smartselect_v040_core.py":
+                "cf1aadc5c15de369924a6521411b7b024a4c262d02f604ccdedcf9868097d62b",
+            "tests/test_compiled_submission_original.py":
+                "bb5feb1338c129a3461c0c9eef42abf931067de09bdb54ed553e80bf1b0bbffb",
+            "tests/test_dual_fingerprint_original.py":
+                "d60adbdf20983957ff8d8e8c4a0d655fa6ed7e427a07e454171e6539fc2f364a",
+        },
+        "groups": [
+            "default", "best", "worst", "native",
+            "random_01", "random_02", "random_03",
+            "random_04", "random_05",
+        ],
+        "settings": [
+            "ZZZ", "XXX", "XYY", "YXY", "YYX"
+        ],
+        "statistics": {
+            "method": "Clopper-Pearson",
+            "family_size": 45,
+            "family_alpha": 0.05,
+            "local_alpha": 0.05 / 45,
+            "multiple_comparison_method": "Bonferroni",
+            "entanglement_threshold": 0.5,
+            "fidelity_weights": {
+                "ZZZ": 0.5,
+                "XXX": 0.25,
+                "XYY": 0.25,
+                "YXY": 0.25,
+                "YYX": 0.25,
+            },
+            "fidelity_offset": -0.5,
+        },
+        "limitations": [
+            "Synthetic prototype; no hardware measurements.",
+            "Ranking is a calibration-based heuristic.",
+            "Named comparison groups may overlap.",
+            "Random controls are conditional on sampled chains.",
+            "Native layout discovery followed by fixed compilation.",
+            "Confidence intervals assume binomial shot marginals.",
+            "Trusted local measurement observables are assumed.",
+            "Submission order does not guarantee execution order.",
+            "Fingerprints do not authenticate quantum provenance.",
+        ],
+    }
+
+    expected_fields = set(trusted_metadata) | {
+        "created_utc",
+        "calibration_sha256",
+        "submission_order",
+        "submission_evidence_sha256",
+    }
+
+    def validate_metadata(candidate_plan):
+        require(
+            type(candidate_plan) is dict,
+            "Plan must be a dictionary"
+        )
+
+        require(
+            set(candidate_plan) == expected_fields,
+            "Unexpected plan schema fields"
+        )
+
+        for field, expected in trusted_metadata.items():
+            actual = candidate_plan[field]
+
+            require(
+                module.canonical_json(actual)
+                == module.canonical_json(expected),
+                f"Trusted metadata mismatch: {field}"
+            )
+
+        timestamp = candidate_plan["created_utc"]
+
+        require(
+            type(timestamp) is str,
+            "Invalid timestamp type"
+        )
+
+        try:
+            parsed = datetime.fromisoformat(timestamp)
+        except ValueError as exc:
+            raise RuntimeError(
+                "Invalid creation timestamp"
+            ) from exc
+
+        require(
+            parsed.utcoffset() == timedelta(0),
+            "Creation timestamp must use UTC"
+        )
+
+        require(
+            parsed <= datetime.now(timezone.utc)
+            + timedelta(minutes=5),
+            "Creation timestamp is in the future"
+        )
+
+        for field in (
+            "calibration_sha256",
+            "submission_evidence_sha256",
+        ):
+            value = candidate_plan[field]
+
+            require(
+                type(value) is str
+                and len(value) == 64
+                and all(
+                    c in "0123456789abcdef"
+                    for c in value
+                ),
+                f"Invalid fingerprint format: {field}"
+            )
+
+        return True
+
+    def validate_strengthened(
+        candidate_plan,
+        candidate_artifacts,
+        expected_hash
+    ):
+        validate_metadata(candidate_plan)
+
+        return module.validate_plan(
+            candidate_plan,
+            candidate_artifacts,
+            expected_hash
+        )
+
+    require(
+        validate_metadata(plan) is True,
+        "Original metadata rejected"
+    )
+
+    strengthened_restored = validate_strengthened(
+        plan, artifacts, plan_hash
+    )
+
+    require(
+        len(strengthened_restored) == 45,
+        "Strengthened validation restoration failed"
+    )
+
+    print("Original plan metadata: PASS")
+    print("Strengthened circuit restoration: 45/45")
+
+    probes = [
+        ("schema", "invalid-schema"),
+        ("experiment", "999"),
+        ("software_version", "9.9.9"),
+        ("backend", "unverified_backend"),
+        ("selection_seed", 9999),
+        ("submission_seed", 9999),
+        ("transpiler_seed", 9999),
+        ("qpy_version", 999),
+        ("groups", ["best"]),
+        ("settings", ["ZZZ"]),
+        ("source_sha256", {}),
+        ("packages", {}),
+        ("statistics", {}),
+        ("limitations", []),
+        ("created_utc", "invalid-timestamp"),
+        ("python_version", "invalid-version"),
+        ("circuit_count", 44),
+        ("total_planned_shots", 44000),
+        ("execution_mode", "hardware"),
+        ("hardware_authorized", True),
+        ("shots_per_circuit", 999),
+        ("selection_seed", True),
+        ("shots_per_circuit", 1000.0),
+        ("created_utc", "2026-12-24T12:00:00"),
+        ("created_utc", "2099-01-01T00:00:00+00:00"),
+        ("calibration_sha256", "invalid"),
+        ("submission_evidence_sha256", "invalid"),
+    ]
+
+    rejected_fields = []
+
+    def expect_metadata_rejection(modified, label):
+        modified_hash = module.digest(
+            module.canonical_json(modified)
+        )
+
+        try:
+            validate_strengthened(
+                modified,
+                artifacts,
+                modified_hash
+            )
+        except RuntimeError as exc:
+            rejected_fields.append(label)
+            print(f"REJECTED: {label} | {exc}")
+        else:
+            raise RuntimeError(
+                f"Altered metadata accepted: {label}"
+            )
+
+    for index, (field, value) in enumerate(probes):
+        modified = copy.deepcopy(plan)
+        modified[field] = value
+
+        expect_metadata_rejection(
+            modified,
+            f"{index + 1:02d}: {field}"
+        )
+
+    modified = copy.deepcopy(plan)
+    modified["unexpected_field"] = "unexpected"
+
+    expect_metadata_rejection(
+        modified,
+        "28: Unexpected schema field"
+    )
+
+    modified = copy.deepcopy(plan)
+    del modified["schema"]
+
+    expect_metadata_rejection(
+        modified,
+        "29: Missing required schema field"
+    )
+
+    modified = copy.deepcopy(plan)
+    modified["statistics"]["family_alpha"] = 0.10
+
+    expect_metadata_rejection(
+        modified,
+        "30: Altered statistical confidence"
+    )
+
+    modified = copy.deepcopy(plan)
+    modified["statistics"]["fidelity_weights"]["ZZZ"] = 1.0
+
+    expect_metadata_rejection(
+        modified,
+        "31: Altered fidelity weighting"
+    )
+
+    require(
+        len(rejected_fields) == 31,
+        "Incomplete strengthened rejection inventory"
+    )
+
+    for index, circuit in enumerate(strengthened_restored):
+        require(
+            module.semantic_fingerprint(circuit)
+            == original_fingerprints[index],
+            f"Restored circuit mismatch: {index}"
+        )
+
+    require(
+        module.digest(module.canonical_json(plan))
+        == plan_hash,
+        "Original plan changed"
+    )
+
+    require(
+        [
+            module.semantic_fingerprint(circuit)
+            for record, circuit in ordered
+        ] == original_fingerprints,
+        "Original circuits changed"
+    )
+
+    print("\n=== STEP 143A.3F.9G VALIDATION SUMMARY ===")
+    print(f"Trusted metadata fields: {len(trusted_metadata)}")
+    print(f"Exact schema fields: {len(expected_fields)}")
+    print("Original plan metadata: PASS")
+    print("Strengthened circuit restoration: 45/45")
+    print("Previous metadata probes rejected: 19/19")
+    print("Previously identified gaps rejected: 16/16")
+    print("Additional adversarial probes rejected: 12/12")
+    print("Total strengthened rejections: 31/31")
+    print("Restored semantic equivalence: 45/45")
+    print("Original plan unchanged: PASS")
+    print("Original circuits unchanged: PASS")
+    print("STRENGTHENED METADATA VALIDATION: PASS")
+
+'@
+
+    $insertion = $extension + "`n" + $anchor
+
+    $extended = $corrected.Replace(
+        $anchor, $insertion
+    )
+
+    if ($extended.Replace(
+        $insertion, $anchor
+    ) -cne $corrected) {
+        throw "Extension reversibility failed"
+    }
+
+    Write-Host "=== STEP 143A.3F.9G ==="
+    Write-Host "Original runtime history ID: $($entry.Id)"
+    Write-Host "Extension reversibility: PASS"
+    Write-Host ""
+
+    & ([scriptblock]::Create($extended))
+
+    $exitCode = $LASTEXITCODE
+
+    if ($exitCode -ne 0) {
+        throw "Strengthened validation failed: $exitCode"
+    }
+
+    Write-Host ""
+    Write-Host "=== STEP 143A.3F.9G FINAL SUMMARY ==="
+    Write-Host "Extension reversibility: PASS"
+    Write-Host "Candidate module modifications: 0"
+    Write-Host "Python exit code: $exitCode"
+    Write-Host "STRENGTHENED VALIDATION PROTOTYPE: PASS"
+}

@@ -1,0 +1,147 @@
+{
+    "schema":  "qnoid-historical-source-archive-v1",
+    "project":  "QNOID",
+    "component":  "SmartSelect",
+    "software_version":  "0.4.0",
+    "experiment":  "012",
+    "created_utc":  "2026-12-24T17:59:38.6697523Z",
+    "source_origin":  "PowerShell session history",
+    "encoding":  "UTF-8 without BOM",
+    "newline_normalization":  "CRLF to LF",
+    "historical_commands":  16,
+    "completed_commands":  14,
+    "failed_commands":  2,
+    "total_command_bytes":  247102,
+    "hardware_authorized":  false,
+    "publication_review":  "pending",
+    "records":  [
+                    {
+                        "history_id":  214,
+                        "execution_status":  "Completed",
+                        "filename":  "history_214.txt",
+                        "bytes":  11299,
+                        "sha256":  "6c7edaf37917e5fcbabb7ae6e397381dd1a65ed7928674b604543798a800f914",
+                        "sidecar":  "history_214.sha256"
+                    },
+                    {
+                        "history_id":  215,
+                        "execution_status":  "Completed",
+                        "filename":  "history_215.txt",
+                        "bytes":  10711,
+                        "sha256":  "01dda88fe900c01697d0c3ac3a720a544ff2062baf57851dcc9bd23303678964",
+                        "sidecar":  "history_215.sha256"
+                    },
+                    {
+                        "history_id":  221,
+                        "execution_status":  "Completed",
+                        "filename":  "history_221.txt",
+                        "bytes":  14669,
+                        "sha256":  "c829fe0041d700a90c46e7069a8e3284ed15b8c14765e24a2843edd3ec1b2a02",
+                        "sidecar":  "history_221.sha256"
+                    },
+                    {
+                        "history_id":  225,
+                        "execution_status":  "Completed",
+                        "filename":  "history_225.txt",
+                        "bytes":  13711,
+                        "sha256":  "a94113c57913764be8d59cd31dfb7f15390ffa36790f82d84850934608af443a",
+                        "sidecar":  "history_225.sha256"
+                    },
+                    {
+                        "history_id":  227,
+                        "execution_status":  "Completed",
+                        "filename":  "history_227.txt",
+                        "bytes":  17372,
+                        "sha256":  "9a597690ef24ebd1f631a794f498f2cd4be7fdb96f95132fb5b2128b01a51824",
+                        "sidecar":  "history_227.sha256"
+                    },
+                    {
+                        "history_id":  229,
+                        "execution_status":  "Completed",
+                        "filename":  "history_229.txt",
+                        "bytes":  21047,
+                        "sha256":  "8c5661fb2ea65f8586c7083d4ba8fd3201d0fa48a88b565424fe4db597a05953",
+                        "sidecar":  "history_229.sha256"
+                    },
+                    {
+                        "history_id":  231,
+                        "execution_status":  "Completed",
+                        "filename":  "history_231.txt",
+                        "bytes":  23534,
+                        "sha256":  "3d4d8b08e9378ae2106b3ca23867b34471a6fecdfe7029ab4974ed13da4bde3c",
+                        "sidecar":  "history_231.sha256"
+                    },
+                    {
+                        "history_id":  236,
+                        "execution_status":  "Completed",
+                        "filename":  "history_236.txt",
+                        "bytes":  15866,
+                        "sha256":  "b6d6f1b0ef529eb2c38779699f922f4d0d9a8d8be6a9693e02d91b8c8294a71b",
+                        "sidecar":  "history_236.sha256"
+                    },
+                    {
+                        "history_id":  237,
+                        "execution_status":  "Completed",
+                        "filename":  "history_237.txt",
+                        "bytes":  19553,
+                        "sha256":  "707eafc92f6e76ca288d355e9eee92e446e3fbac345d3f3c402514bdcce0233f",
+                        "sidecar":  "history_237.sha256"
+                    },
+                    {
+                        "history_id":  239,
+                        "execution_status":  "Failed",
+                        "filename":  "history_239.txt",
+                        "bytes":  15605,
+                        "sha256":  "f3180165d57d04b7ca93a905a73b98c8d1f7c94406ea5a72a34d8e8e5f272fe5",
+                        "sidecar":  "history_239.sha256"
+                    },
+                    {
+                        "history_id":  242,
+                        "execution_status":  "Completed",
+                        "filename":  "history_242.txt",
+                        "bytes":  14522,
+                        "sha256":  "bf14e19b617dfe0c0cce4b02d9c96b4c6e442a0f1d9707781d1295f2acf9a9fe",
+                        "sidecar":  "history_242.sha256"
+                    },
+                    {
+                        "history_id":  246,
+                        "execution_status":  "Failed",
+                        "filename":  "history_246.txt",
+                        "bytes":  16565,
+                        "sha256":  "e61a78468a0481f332c37139eb38492db9f678f5c39a98a00b6bee1116fca165",
+                        "sidecar":  "history_246.sha256"
+                    },
+                    {
+                        "history_id":  248,
+                        "execution_status":  "Completed",
+                        "filename":  "history_248.txt",
+                        "bytes":  4762,
+                        "sha256":  "4d5da579ad353361301fbee419196e6f20b8e0b584d57e9a02c87102245c4bb8",
+                        "sidecar":  "history_248.sha256"
+                    },
+                    {
+                        "history_id":  262,
+                        "execution_status":  "Completed",
+                        "filename":  "history_262.txt",
+                        "bytes":  19587,
+                        "sha256":  "3aea0b25e8643c2bfc0e209fc8e7caaec359b0b6389973e75575779d2ba480ee",
+                        "sidecar":  "history_262.sha256"
+                    },
+                    {
+                        "history_id":  264,
+                        "execution_status":  "Completed",
+                        "filename":  "history_264.txt",
+                        "bytes":  16404,
+                        "sha256":  "35940850d654ca6054adb195e3489d133e6e1ff6f9d7f54ac62ead2773cb2c48",
+                        "sidecar":  "history_264.sha256"
+                    },
+                    {
+                        "history_id":  266,
+                        "execution_status":  "Completed",
+                        "filename":  "history_266.txt",
+                        "bytes":  11895,
+                        "sha256":  "502e52ac2ea9276a1ed40b184c04bd7a235757b1eb5542167219780369772eef",
+                        "sidecar":  "history_266.sha256"
+                    }
+                ]
+}
