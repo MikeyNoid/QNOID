@@ -1,0 +1,97 @@
+{
+  "schema": "qnoid-experiment-012-five-replication-manifest-v1",
+  "replications": 5,
+  "evidence_files": 15,
+  "records": [
+    {
+      "replication": "R1",
+      "file": "RESULTS.json",
+      "bytes": 282485,
+      "sha256": "c09ea203d4ddbc187f4dec02edb87d8c887aee1511ed2e2a3b922d1601771198"
+    },
+    {
+      "replication": "R1",
+      "file": "JOB.json",
+      "bytes": 400,
+      "sha256": "9e6a5e9a79de415b505e9bac57c5053e758d61e7d7ec324f7fa5aa1c7305ff5b"
+    },
+    {
+      "replication": "R1",
+      "file": "SUBMISSION_INTENT.json",
+      "bytes": 716,
+      "sha256": "76416e1973ae0cdbc29239bfb04e9d0adcbc9817d9ea59d647c1aaffb9610357"
+    },
+    {
+      "replication": "R2",
+      "file": "RESULTS.json",
+      "bytes": 282467,
+      "sha256": "34941b5c00b17fec9a4778ced0d79446732a44b7d76895377b02fb8c19ca6566"
+    },
+    {
+      "replication": "R2",
+      "file": "JOB.json",
+      "bytes": 400,
+      "sha256": "fcc30d71c959bc0e097116436685d93d553d77dd9e087d96e060209ae9fcc7f9"
+    },
+    {
+      "replication": "R2",
+      "file": "SUBMISSION_INTENT.json",
+      "bytes": 716,
+      "sha256": "c0700f3b9f4cba9558884239ebc7ea42e5d2e4dd0c3bcf43d8cb3ce83f9385a0"
+    },
+    {
+      "replication": "R3",
+      "file": "RESULTS.json",
+      "bytes": 282514,
+      "sha256": "fbeda31052b89210e9bf520a249f16c96f5abff59b74e573603140fa47a9baef"
+    },
+    {
+      "replication": "R3",
+      "file": "JOB.json",
+      "bytes": 400,
+      "sha256": "a2a853843c9be0df58af6a65d7e4ba4a158a93f699111135c4e7b8af73073a32"
+    },
+    {
+      "replication": "R3",
+      "file": "SUBMISSION_INTENT.json",
+      "bytes": 716,
+      "sha256": "9f60f2000bac5038a187161678001cbea15efc0f4f317260dc1d0d2ad070aaba"
+    },
+    {
+      "replication": "R4",
+      "file": "RESULTS.json",
+      "bytes": 282496,
+      "sha256": "9dab860469e7ded4d2550a337a70d15473d6255408b535d38e42355fd1271655"
+    },
+    {
+      "replication": "R4",
+      "file": "JOB.json",
+      "bytes": 400,
+      "sha256": "65838884c634073621dd3d967633abee3fd1db53ff65eb14380d26de4b281017"
+    },
+    {
+      "replication": "R4",
+      "file": "SUBMISSION_INTENT.json",
+      "bytes": 716,
+      "sha256": "90d149e30b338e8eaa7c8dfeee57e1cf13e3bba3b20911bd803fc1d8248a4e4a"
+    },
+    {
+      "replication": "R5",
+      "file": "RESULTS.json",
+      "bytes": 282488,
+      "sha256": "c2197f6fcbaa823246ea97263d719cfb65611e2e43cf08b984740f1aed921229"
+    },
+    {
+      "replication": "R5",
+      "file": "JOB.json",
+      "bytes": 400,
+      "sha256": "f8c5fdc89569578ae78cc70ab41436ffa5e4788804deb6617928c2e8752487d9"
+    },
+    {
+      "replication": "R5",
+      "file": "SUBMISSION_INTENT.json",
+      "bytes": 716,
+      "sha256": "2f89df97eeb6072e902a3822076511f868f2d446525d01732c06e8fb8efb0176"
+    }
+  ]
+}
