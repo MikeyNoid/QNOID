@@ -1,0 +1,53 @@
+﻿# QS-002 EXP-003 – Larger Elliptic Curve Quantum Attack Model
+
+## Objective
+
+Establish a larger elliptic-curve discrete logarithm
+test case as preparation for a reduced quantum experiment.
+
+## Curve parameters
+
+Prime field: 127
+Curve equation: y² = x³ + 2x + 3 mod 127
+Generator: (67,75)
+Generator order: 53
+
+## Test
+
+Private scalar: 17
+Public point: (86,56)
+
+## Method
+
+The public point is generated using Q = dG.
+
+A classical exhaustive search is then used to recover
+the known private scalar from the public point.
+
+## Scientific distinction
+
+This experiment demonstrates the classical reference
+solution to the elliptic-curve discrete logarithm problem.
+
+It does not implement Shor's algorithm or perform
+a quantum Fourier transform.
+
+## Relevance to Ethereum
+
+Ethereum's secp256k1 signature system relies on the
+same general elliptic-curve discrete logarithm problem.
+
+This smaller example allows us to develop and test
+the mathematics before investigating quantum circuits.
+
+## Limitations
+
+The field size and generator order are extremely small
+compared with production Ethereum cryptography.
+
+No production keys or wallets are involved.
+
+## Next stage
+
+Build a reduced quantum discrete-logarithm circuit
+and investigate execution on IBM Quantum hardware.
