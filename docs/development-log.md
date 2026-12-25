@@ -1743,3 +1743,92 @@ and GitHub synchronisation remain pending.
 
 The original Phase 5 roadmap is retained, including the
 planned QuantumShield research module.
+
+
+<!-- QNOID_DECEMBER_2026_RESEARCH_UPDATE_V100 -->
+
+## 2026-12-25 - SmartSelect replication and research extensions
+
+### Completed work
+
+- Native Selection Audit research assessment preserved.
+- Extended Calibration Collector v0.1.0 research assessment
+  and selected software preserved.
+- Five-run statistical protocol committed before R2.
+- Experiment 012-R2 executed on IBM Fez.
+- R2 results recovered without additional submission.
+- R2 scientific statistics independently recalculated
+  using binomial tail inversion.
+- R2 hardware evidence and assessment preserved.
+- R2 historical command sources recovered and archived.
+- Engineering amendments AM15-AM18 documented.
+- Versioned research snapshot prepared and verified.
+
+### Scientific progress
+
+Three completed runs comprise 135,000 measurements
+across 135 circuits.
+
+| Run | SmartSelect | Default | Native Qiskit | Random mean | Worst |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 012 | 95.425% | 89.750% | 94.125% | 88.495% | 17.375% |
+| 012-R1 | 94.100% | 89.150% | 94.350% | 92.770% | 18.625% |
+| 012-R2 | 95.025% | 89.650% | 94.275% | 87.560% | 19.175% |
+| Mean | 94.850% | 89.517% | 94.250% | 89.608% | 18.392% |
+
+
+R2 independent verification reported:
+
+- 45,000 of 45,000 measurement bitstrings validated.
+- 45 of 45 binomial intervals reconstructed.
+- 90 binomial tail equations checked.
+- Nine group fidelity assessments verified.
+- Four comparison intervals verified.
+
+These checks establish consistency of the preserved
+scientific calculations, not independent authentication
+of hardware origin.
+
+### Engineering amendments
+
+- AM15: Interactive authentication input isolation.
+- AM16: Schema-first evidence interpretation.
+- AM17: Production interface contract verification.
+- AM18: Native Windows PowerShell argument isolation.
+
+Corrective validation results are recorded as reported.
+Complete AM18 historical source preservation remains
+outstanding.
+
+### Repository preparation
+
+The local research snapshot contains 61 files and
+59 manifest payload commitments.
+
+Research snapshot manifest SHA-256:
+
+`f26d6cb5720837bd505dc69353782b10d76117e01e917c7896454d974495501d`
+
+The original 38-file staging package remains preserved.
+
+The R2 assessment derivative excludes the private job
+identifier. Original scientific evidence remains unchanged.
+
+The original 403-file protected project inventory
+was verified before preparing this documentation update.
+
+### Outstanding limitations
+
+- Experiments R3 and R4 remain pending.
+- Five-run consolidated statistical analysis is incomplete.
+- ECC runtime dependency closure and cross-platform
+  portability remain unverified.
+- Complete historical execution transcripts are unavailable
+  in the current research snapshot.
+- Full privacy clearance and repository history review
+  remain outstanding.
+- Encrypted off-device preservation remains outstanding.
+- No new blockchain anchor is claimed for this update.
+
+No SmartSelect algorithm or statistical protocol changes
+were made during research snapshot preparation.

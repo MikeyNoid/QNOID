@@ -1,0 +1,174 @@
+{
+  "assessment": {
+    "algorithm": "SmartSelect",
+    "backend": "ibm_fez",
+    "best_observed_rank": 1,
+    "blockchain_transaction_submitted": false,
+    "circuit_count": 45,
+    "comparisons": {
+      "best_vs_default": {
+        "difference": 0.053749999999999964,
+        "lower": -0.015197999248366845,
+        "negative": false,
+        "positive": false,
+        "upper": 0.121787703638506
+      },
+      "best_vs_native": {
+        "difference": 0.007500000000000062,
+        "lower": -0.051522330192594445,
+        "negative": false,
+        "positive": false,
+        "upper": 0.06638924099068522
+      },
+      "best_vs_random_mean": {
+        "difference": 0.07465,
+        "lower": 0.0037653021688415222,
+        "negative": false,
+        "positive": true,
+        "upper": 0.14431136480218654
+      },
+      "best_vs_worst": {
+        "difference": 0.7585000000000001,
+        "lower": 0.6495026344375907,
+        "negative": false,
+        "positive": true,
+        "upper": 0.8559044921949094
+      }
+    },
+    "created_utc": "2026-12-25T11:29:22.807843+00:00",
+    "descriptor_sha256": "edb9eb44f45a59b82ba9b46fa4c9aa551de0c9542e539a39d66382fa0e8fc67f",
+    "entanglement_threshold_groups": 8,
+    "external_experiment": "012-R2",
+    "groups": {
+      "best": {
+        "entanglement": true,
+        "fidelity": 0.95025,
+        "lower": 0.9163319380378303,
+        "upper": 0.9734501295078077,
+        "variance": 1.6139326826826842e-05
+      },
+      "default": {
+        "entanglement": true,
+        "fidelity": 0.8965000000000001,
+        "lower": 0.8516624258693017,
+        "upper": 0.9315299372861972,
+        "variance": 3.1262137137137136e-05
+      },
+      "native": {
+        "entanglement": true,
+        "fidelity": 0.94275,
+        "lower": 0.9070608885171225,
+        "upper": 0.9678542682304248,
+        "variance": 1.763532282282284e-05
+      },
+      "random01": {
+        "entanglement": true,
+        "fidelity": 0.9239999999999999,
+        "lower": 0.8845222528454433,
+        "upper": 0.9532090983362751,
+        "variance": 2.59044044044044e-05
+      },
+      "random02": {
+        "entanglement": true,
+        "fidelity": 0.8685,
+        "lower": 0.8198566134963339,
+        "upper": 0.9077760591591457,
+        "variance": 3.64177927927928e-05
+      },
+      "random03": {
+        "entanglement": true,
+        "fidelity": 0.754,
+        "lower": 0.6926837351132762,
+        "upper": 0.8077240288983876,
+        "variance": 6.457870370370371e-05
+      },
+      "random04": {
+        "entanglement": true,
+        "fidelity": 0.9159999999999999,
+        "lower": 0.8746289107545828,
+        "upper": 0.9472442307151934,
+        "variance": 2.753691191191191e-05
+      },
+      "random05": {
+        "entanglement": true,
+        "fidelity": 0.9155,
+        "lower": 0.8740023113184701,
+        "upper": 0.946879762235942,
+        "variance": 2.5998373373373388e-05
+      },
+      "worst": {
+        "entanglement": false,
+        "fidelity": 0.19174999999999998,
+        "lower": 0.11754563731289835,
+        "upper": 0.2668293036002396,
+        "variance": 0.00011215584334334333
+      }
+    },
+    "independent_hardware_origin_authenticated": false,
+    "internal_experiment": "012",
+    "limitations": [
+      "Statistical verification outcomes are recorded from the reported step output.",
+      "Confidence bounds assume binomial shot marginals.",
+      "Trusted measurement observables are assumed.",
+      "Entanglement certification is not device-independent.",
+      "Random comparisons are conditional on sampled chains.",
+      "Best and native groups may use overlapping physical qubits.",
+      "Native and SmartSelect compilation policies differ.",
+      "Superiority over default and native is not established by R2 intervals.",
+      "Fingerprints establish local integrity, not independently authenticated hardware origin.",
+      "Five-run statistical analysis remains incomplete.",
+      "Full historical verification scripts and transcripts are not included by this preservation step.",
+      "Archive contains private IBM instance metadata."
+    ],
+    "preparation_receipt_sha256": "e1dbf2d5cf7c55d132798f305cfa1f112626d14ee1cd7e39fef93b233b46974f",
+    "publication_authorized": false,
+    "random_mean": {
+      "fidelity": 0.8756,
+      "lower": 0.8291387647056212,
+      "upper": 0.9125666358689888
+    },
+    "reported_independent_verification": {
+      "binomial_intervals": 45,
+      "binomial_tail_equations": 90,
+      "comparison_classification_flags": 8,
+      "comparison_intervals": 4,
+      "entanglement_classifications": 9,
+      "group_confidence_intervals": 9,
+      "group_fidelities": 9,
+      "group_variances": 9,
+      "maximum_statistic_absolute_difference": 1.1102230246251565e-15,
+      "maximum_tail_residual": 4.842046902320263e-16,
+      "method": "Independent binomial tail inversion",
+      "numerical_self_tests": 4,
+      "production_modules_imported": false,
+      "random_mean_statistics": 3,
+      "raw_bitstrings_checked": 45000,
+      "status": "PASS",
+      "step": "143A.3G.35C.21",
+      "verification_reexecuted_by_preservation_script": false
+    },
+    "results_sha256": "34941b5c00b17fec9a4778ced0d79446732a44b7d76895377b02fb8c19ca6566",
+    "schema": "qnoid-r2-scientific-assessment-v1",
+    "shots_per_circuit": 1000,
+    "software_version": "0.4.0",
+    "statistical_protocol_sha256": "afa280bab78137d1b2737d0eaedc251659b65cfc4b864dd1276f5d8a6553a119",
+    "statistics": {
+      "entanglement_threshold": 0.5,
+      "family_alpha": 0.05,
+      "family_size": 45,
+      "joint_five_run_coverage_claimed": false,
+      "local_alpha": 0.0011111111111111111,
+      "method": "Clopper-Pearson with Bonferroni correction"
+    },
+    "submission_sha256": "4034778cc4957d625da9fd0717d24832260f40d7fe9999710d872b601cb7dc07",
+    "total_shots": 45000,
+    "trust_sha256": "10c7ffb758c8aab9ac7b50413c7b3e66f3fb8f6261ac3b34f1430d097db709b9"
+  },
+  "publication_authorized": false,
+  "removed_fields": [
+    "job_id"
+  ],
+  "schema": "qnoid-r2-scientific-assessment-derivative-v1",
+  "scientific_content_modified": false,
+  "source_assessment_sha256": "8ad7013c1304b24dfc01f7bf3e15ff42f1629db1715834d157cfe17a1728b1c1"
+}

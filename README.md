@@ -1396,3 +1396,99 @@ publication review and GitHub synchronisation remain
 outstanding at this checkpoint.
 
 The existing Phase 5 research roadmap remains unchanged.
+
+
+<!-- QNOID_DECEMBER_2026_RESEARCH_UPDATE_V100 -->
+
+## Research progress - 25 December 2026
+
+QNOID is developing calibration-aware quantum computing
+research and tamper-evident scientific evidence verification
+for integration with the Parano1d blockchain.
+
+### SmartSelect v0.4.0 replication programme
+
+Three of five planned IBM Fez experiments have been completed,
+scientifically checked and preserved.
+
+- Completed measurements: 135,000 of 225,000.
+- Completed circuits: 135 of 225.
+- Completed hardware runs: 3 of 5.
+- Measurements per run: 45,000.
+- Experimental groups per run: 9.
+- Measurement settings per group: 5.
+- Shots per circuit: 1,000.
+
+The following figures are GHZ fidelity estimates:
+
+| Run | SmartSelect | Default | Native Qiskit | Random mean | Worst |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 012 | 95.425% | 89.750% | 94.125% | 88.495% | 17.375% |
+| 012-R1 | 94.100% | 89.150% | 94.350% | 92.770% | 18.625% |
+| 012-R2 | 95.025% | 89.650% | 94.275% | 87.560% | 19.175% |
+| Mean | 94.850% | 89.517% | 94.250% | 89.608% | 18.392% |
+
+
+SmartSelect exceeded the default selection point estimate
+in all three completed runs, with a mean paired advantage
+of 5.333 percentage points.
+
+The mean paired advantage over native Qiskit selection
+was 0.600 percentage points.
+
+Statistically established superiority over default or native
+Qiskit selection has not yet been demonstrated.
+
+The completed runs are not independent evidence of
+performance across different quantum processors.
+
+### Research extensions
+
+The Native Selection Audit examines selected Qiskit
+layout-selection mechanisms and historical calibration
+relationships.
+
+The Extended Calibration Collector v0.1.0 captures and
+compares additional calibration information relevant to
+future circuit-specific selection research.
+
+ECC is currently a research software snapshot rather than
+a validated portable standalone release.
+
+The five-run statistical protocol is partially prospective:
+it was committed after the original experiment and R1,
+before R2, R3 and R4.
+
+The SmartSelect v0.4.0 algorithm and committed statistical
+protocol remain unchanged.
+
+### Research evidence
+
+See the proposed versioned research update:
+
+[December 2026 research snapshot](research/december_2026_update_v100/README.md)
+
+Research snapshot manifest SHA-256:
+
+`f26d6cb5720837bd505dc69353782b10d76117e01e917c7896454d974495501d`
+
+The R2 assessment derivative excludes its private job
+identifier while preserving the remaining scientific fields.
+
+Private hardware archives and historical command archives
+are excluded from this repository update.
+
+SHA-256 commitments support evidence integrity. They do
+not independently prove hardware origin, scientific
+correctness or the time of evidence creation.
+
+### Next research milestones
+
+- Complete experiments 012-R3 and 012-R4.
+- Perform the committed five-run statistical analysis.
+- Consolidate and verify the scientific evidence.
+- Continue QuantumShield development.
+- Continue planned Parano1d evidence integration.
+
+The original eight-phase development roadmap remains
+in place.

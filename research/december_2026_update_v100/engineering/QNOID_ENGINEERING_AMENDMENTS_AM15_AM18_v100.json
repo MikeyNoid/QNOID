@@ -1,0 +1,148 @@
+{
+  "all_corrective_validations_independently_reexecuted": false,
+  "am18_historical_source_preservation_completed": false,
+  "amendment_count": 4,
+  "amendments": [
+    {
+      "affected_step": "143A.3G.35C.4B",
+      "corrective_step": "143A.3G.35C.4B.1",
+      "engineering_rules": [
+        "Do not consume stdin with Python source when interactive authentication requires stdin.",
+        "Use an exclusively created temporary UTF-8 script.",
+        "Verify temporary script bytes before execution.",
+        "Use hidden credential input where supported.",
+        "Remove temporary scripts in a finally block.",
+        "Do not persist or print authentication credentials."
+      ],
+      "id": "AM15",
+      "reported_corrective_validation": "PASS",
+      "reported_failure": "EOFError during interactive authentication when Python source was supplied through stdin.",
+      "source_references": [
+        {
+          "history_id": 99,
+          "source_bytes": 14462,
+          "source_sha256": "cbd01919dc20c5389dcda3d32019505a76b313a54aa20b3aeb2d27dcdd66c79e",
+          "step": "143A.3G.35C.4B"
+        },
+        {
+          "history_id": 100,
+          "source_bytes": 3291,
+          "source_sha256": "14821b54fcf8f57325e0566b38a1cea49facc5a64cd479c6c98ae2fdbb5a019a",
+          "step": "143A.3G.35C.4B.1"
+        }
+      ],
+      "title": "Interactive authentication input isolation",
+      "validation_reexecuted_here": false
+    },
+    {
+      "affected_step": "143A.3G.35C.10",
+      "corrective_step": "143A.3G.35C.10A",
+      "engineering_rules": [
+        "Authenticate evidence before interpreting its structure.",
+        "Inspect actual JSON field names and value types.",
+        "Distinguish direct digest mappings from structured file records.",
+        "Reject unexpected schemas explicitly.",
+        "Do not silently coerce incompatible evidence structures."
+      ],
+      "id": "AM16",
+      "reported_corrective_validation": "PASS",
+      "reported_failure": "Incorrect assumption about software inventory record structure.",
+      "source_references": [
+        {
+          "history_id": 105,
+          "source_bytes": 10207,
+          "source_sha256": "33924f53d5359d1845a1d1c93cee7bed1800d7def1b9b6a6fb501f32de84de1b",
+          "step": "143A.3G.35C.10"
+        },
+        {
+          "history_id": 106,
+          "source_bytes": 9062,
+          "source_sha256": "9adacb6e8188c90137c0ba96c830167f126238d9f3a56d661086335e07dfec80",
+          "step": "143A.3G.35C.10A"
+        }
+      ],
+      "title": "Schema-first evidence interpretation",
+      "validation_reexecuted_here": false
+    },
+    {
+      "affected_step": "143A.3G.35C.15",
+      "corrective_step": "143A.3G.35C.15B",
+      "engineering_rules": [
+        "Inspect authenticated production interfaces before constructing launchers.",
+        "Verify actual argument parser requirements offline.",
+        "Distinguish console-only information from persisted evidence.",
+        "Validate backend and instance bindings explicitly.",
+        "Require explicit hardware submission authorization.",
+        "Never automatically retry a potentially submitted quantum job."
+      ],
+      "id": "AM17",
+      "reported_corrective_validation": "PASS",
+      "reported_failure": "KeyError for an instance field assumed to exist in persisted preview evidence.",
+      "source_references": [
+        {
+          "history_id": 111,
+          "source_bytes": 10775,
+          "source_sha256": "6f876760552a899c4cf52d3f2829982485c5e7695d1b887ace2a6af9879603d4",
+          "step": "143A.3G.35C.15"
+        },
+        {
+          "history_id": 112,
+          "source_bytes": 6459,
+          "source_sha256": "c2efaf281f8b5c5c19496fecb40374c04f02ad69bdd480cbe3a3ffd8c3ec57c9",
+          "step": "143A.3G.35C.15A"
+        },
+        {
+          "history_id": 113,
+          "source_bytes": 11132,
+          "source_sha256": "4e8486f09524cddf78b60b48411269aa51dad9ba0d103fbb00a649431969de86",
+          "step": "143A.3G.35C.15B"
+        }
+      ],
+      "title": "Production interface contract verification",
+      "validation_reexecuted_here": false
+    },
+    {
+      "affected_step": "143A.3G.35C.24B",
+      "corrective_step": "143A.3G.35C.24B.1",
+      "engineering_rules": [
+        "Avoid multiline native -c arguments containing complex quotation.",
+        "Use exclusively created temporary UTF-8 validator scripts when stdin carries separate data.",
+        "Compare temporary script bytes before execution.",
+        "Perform syntax preflight without executing research sources.",
+        "Use explicit UTF-8 encoding for native stdin data.",
+        "Restore original PowerShell output encoding after use.",
+        "Verify temporary file cleanup and native process exit codes."
+      ],
+      "id": "AM18",
+      "reported_corrective_validation": {
+        "historical_source_fingerprints": 31,
+        "powershell_syntax_passed": 31,
+        "python_syntax_failed": 0,
+        "python_syntax_passed": 36,
+        "temporary_validator_cleanup": "PASS"
+      },
+      "reported_failure": "Python SyntaxError consistent with quotation loss during multiline native -c argument passing.",
+      "source_preservation_status": "Recent validator and correction commands not included in the existing 31-source archive.",
+      "source_references": [],
+      "title": "Native Windows PowerShell argument isolation",
+      "validation_reexecuted_here": false
+    }
+  ],
+  "authenticated_historical_source_references": 7,
+  "created_utc": "2026-12-25T11:37:08.593312+00:00",
+  "development_context": "Experiment 012-R2",
+  "full_privacy_clearance": false,
+  "github_synchronised": false,
+  "historical_commands_reexecuted": false,
+  "historical_recovery_manifest_sha256": "8c93d3165bd63f1405bebda11aed38c64c822d3c46c8dba1b731d31c6ed98cb9",
+  "historical_source_archive_sha256": "19cdc60eb8a46281d1074391633313f192a9b40badd45244fb7ae35b3b238c55",
+  "historical_transcripts_recovered": false,
+  "project": "QNOID",
+  "protected_project_inventory_sha256": "644cff5742d45eff70d2ccb549dba4e4bf1d16c2f301d9ac3c41964b56852a74",
+  "publication_authorized": false,
+  "schema": "qnoid-engineering-amendment-register-v1",
+  "smartselect_algorithm_modified": false,
+  "statistical_protocol_modified": false,
+  "statistical_protocol_sha256": "afa280bab78137d1b2737d0eaedc251659b65cfc4b864dd1276f5d8a6553a119",
+  "version": "1.0.0"
+}

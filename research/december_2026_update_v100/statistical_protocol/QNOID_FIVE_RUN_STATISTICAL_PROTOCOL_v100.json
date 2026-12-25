@@ -1,0 +1,179 @@
+{
+  "authorization": {
+    "R2_submission_authorized": false,
+    "R3_submission_authorized": false,
+    "R4_submission_authorized": false,
+    "blockchain_transaction_authorized": false,
+    "publication_authorized": false
+  },
+  "between_run_analysis": {
+    "equal_run_weights": true,
+    "exact_sign_test": {
+      "alternative": "two_sided",
+      "exploratory_only": true,
+      "independence_assumption_required": true,
+      "minimum_two_sided_p_for_five_nonzero_runs": 0.0625,
+      "null_positive_probability": 0.5,
+      "zero_differences": "exclude_and_report"
+    },
+    "exploratory_interval": {
+      "assumptions": "Independent approximately normal run differences. These assumptions cannot be reliably established with five runs.",
+      "confidence": 0.95,
+      "confirmatory_inference": false,
+      "formula": "mean +/- t_(0.975,n-1)*sample_sd/sqrt(n)",
+      "method": "paired_student_t"
+    },
+    "paired_differences": true,
+    "pool_individual_shots_as_independent_runs": false,
+    "primary_effect_estimator": "arithmetic_mean_paired_difference",
+    "separate_within_and_between_run_uncertainty": true,
+    "statistical_unit": "hardware_run",
+    "summaries": [
+      "individual_run_differences",
+      "arithmetic_mean",
+      "sample_standard_deviation_ddof_1",
+      "median",
+      "minimum",
+      "maximum",
+      "positive_run_count",
+      "zero_run_count",
+      "negative_run_count"
+    ]
+  },
+  "calibration_policy": {
+    "claim_independent_full_recalibration_without_evidence": false,
+    "compare_with_previous_run": true,
+    "record_available_calibration_changes": true,
+    "record_backend_calibration_timestamp": true,
+    "record_selected_physical_layouts": true,
+    "use_ECC_to_change_v040_selection": false
+  },
+  "comparisons": {
+    "native_comparison_limitation": "Historical optimization and layout procedures differ. The comparison does not isolate layout selection alone.",
+    "primary": {
+      "direction": "SmartSelect_best_minus_default",
+      "name": "best_minus_default"
+    },
+    "random_mean_definition": "Arithmetic mean of the five predefined random groups within each run, with equal group weights.",
+    "secondary": [
+      "best_minus_native",
+      "best_minus_random_mean",
+      "best_minus_worst"
+    ],
+    "secondary_comparisons_confirmatory": false
+  },
+  "created_utc": "2026-12-25T10:51:20.906520+00:00",
+  "existing_master_evidence_sha256": "503ed9a694c58b1d95164c812f6b353f94be37f8c6ce6b4b654e3c51a3e604eb",
+  "experimental_design": {
+    "algorithm": "SmartSelect",
+    "algorithm_changes_permitted": false,
+    "algorithm_version": "0.4.0",
+    "backend": "ibm_fez",
+    "calibration_timestamp_alone_proves_full_recalibration": false,
+    "circuits_per_run": 45,
+    "groups_per_run": 9,
+    "newer_calibration_required_between_runs": true,
+    "planned_runs": [
+      "012",
+      "012-R1",
+      "012-R2",
+      "012-R3",
+      "012-R4"
+    ],
+    "planned_total_circuits": 225,
+    "planned_total_shots": 225000,
+    "random_selection_seed": 5012,
+    "settings": [
+      "ZZZ",
+      "XXX",
+      "XYY",
+      "YXY",
+      "YYX"
+    ],
+    "settings_per_group": 5,
+    "shots_per_circuit": 1000,
+    "shots_per_run": 45000,
+    "submission_order_seed": 15012,
+    "transpiler_seed": 7
+  },
+  "fully_preregistered": false,
+  "interpretation_limits": [
+    "First two hardware outcomes were known before this protocol.",
+    "Five hardware runs do not establish broad hardware generalization.",
+    "Runs on one backend may exhibit temporal dependence.",
+    "Shot count is not the number of independent hardware replications.",
+    "Secondary comparisons are exploratory.",
+    "Native Qiskit superiority has not been established.",
+    "Calibration associations do not establish causal improvement.",
+    "Blockchain anchoring establishes evidence integrity, not scientific correctness."
+  ],
+  "observed_runs_before_commitment": {
+    "012": {
+      "circuits": 45,
+      "outcome_observed_before_protocol": true,
+      "results_bytes": 282458,
+      "results_sha256": "9ec52158e9556248a0cef91a0c32646a311d6bc7fe27049a7b7d3980e8f0a51f",
+      "shots": 45000
+    },
+    "012-R1": {
+      "circuits": 45,
+      "outcome_observed_before_protocol": true,
+      "results_bytes": 282485,
+      "results_sha256": "c09ea203d4ddbc187f4dec02edb87d8c887aee1511ed2e2a3b922d1601771198",
+      "shots": 45000
+    }
+  },
+  "primary_outcome": {
+    "clip_fidelity_estimates": false,
+    "formula": "0.5*p_ZZZ + 0.25*(p_XXX+p_XYY+p_YXY+p_YYX)-0.5",
+    "name": "positive_GHZ_state_fidelity",
+    "reported_difference_units": "percentage_points",
+    "success_definitions": {
+      "XXX": "even_parity",
+      "XYY": "odd_parity",
+      "YXY": "odd_parity",
+      "YYX": "odd_parity",
+      "ZZZ": "000_or_111"
+    },
+    "units": "fidelity_fraction"
+  },
+  "prospective_runs": [
+    "012-R2",
+    "012-R3",
+    "012-R4"
+  ],
+  "protected_project_inventory_sha256": "644cff5742d45eff70d2ccb549dba4e4bf1d16c2f301d9ac3c41964b56852a74",
+  "protocol_version": "1.0.0",
+  "schema": "qnoid-five-run-statistical-protocol-v1",
+  "sensitivity_analysis": {
+    "leave_one_run_out_mean": true,
+    "outcome_dependent_exclusion_permitted": false,
+    "prospective_subset": [
+      "012-R2",
+      "012-R3",
+      "012-R4"
+    ],
+    "report_prospective_subset_separately": true,
+    "same_effect_estimators": true,
+    "secondary_results_exploratory": true
+  },
+  "status": "partially_prospective_analysis_commitment",
+  "stopping_and_missing_data": {
+    "fixed_planned_run_count": 5,
+    "impute_missing_hardware_results": false,
+    "incomplete_programme_policy": "Report all available valid runs and missing runs. Do not describe an incomplete programme as five-run evidence.",
+    "operational_failure_policy": "Preserve all failed attempts and document the reason. An operational retry requires explicit approval and must not be motivated by observed fidelity.",
+    "preserve_all_observed_outcomes": true,
+    "result_dependent_replacement_permitted": false,
+    "result_dependent_stopping_permitted": false
+  },
+  "within_run_analysis": {
+    "bonferroni_measurement_count": 45,
+    "comparison_bounds": "A_lower_minus_B_upper, A_upper_minus_B_lower",
+    "familywise_confidence": 0.95,
+    "joint_five_run_coverage_claimed": false,
+    "measurement_uncertainty": "Retain the existing per-run exact binomial interval and fidelity-bound methodology.",
+    "reconstruct_from_preserved_bitstrings": true,
+    "verify_counts_and_shots": true
+  }
+}

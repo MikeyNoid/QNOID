@@ -1,0 +1,266 @@
+{
+  "completed_measurements": 135000,
+  "completed_quantum_runs": 3,
+  "created_utc": "2026-12-25T11:44:25.789864+00:00",
+  "ecc_original_software_sidecars_added": 13,
+  "ecc_software_module_count": 13,
+  "ecc_standalone_release": false,
+  "ecc_support_documents_added": 3,
+  "files": {
+    "QNOID_RESEARCH_UPDATE_MANIFEST_v100.json": {
+      "bytes": 15461,
+      "sha256": "d1afbc4eb2007aad43437f9acaabf40ec9e3eb9f12a50a84cd2dd1ac2d3ca57b"
+    },
+    "QNOID_RESEARCH_UPDATE_MANIFEST_v100.json.sha256": {
+      "bytes": 107,
+      "sha256": "f4d29742ad7838df6abda9dfce1a5abf22de44bef3add75e190775dbaffd9c5e"
+    },
+    "README.md": {
+      "bytes": 3252,
+      "sha256": "6c852ce80db58ae5c196bef9549158a1582e162bb25c0ada604f7552a1a78e35"
+    },
+    "README.md.sha256": {
+      "bytes": 76,
+      "sha256": "d48579fa05cc73bd152fe29710769dcada31bbd4405b03462d8ea415f856f6ba"
+    },
+    "engineering/QNOID_ENGINEERING_AMENDMENTS_AM15_AM18_v100.json": {
+      "bytes": 6404,
+      "sha256": "3610eaa4e57c7b400f42fe244cbac098359ee82bb2e2da09f96e1278b376aba8"
+    },
+    "engineering/QNOID_ENGINEERING_AMENDMENTS_AM15_AM18_v100.json.sha256": {
+      "bytes": 115,
+      "sha256": "32f8684fa8a921e37c6c36174c6bcca691a26d84a88821e0e25faf5aafa0bdd3"
+    },
+    "experiment_012_r2/R2_SCIENTIFIC_ASSESSMENT_DERIVATIVE_v100.json": {
+      "bytes": 6226,
+      "sha256": "198b67608e3acfd6c845804a1ed0a8f91f9ba56c299b1e0b4f7fdb67e45f6a60"
+    },
+    "experiment_012_r2/R2_SCIENTIFIC_ASSESSMENT_DERIVATIVE_v100.json.sha256": {
+      "bytes": 112,
+      "sha256": "29cbd843a1491e0eca78e5c38accf5958eecbb1ce28ca77219bee185bf47a27a"
+    },
+    "extended_calibration/ECC_FINAL_SCIENTIFIC_ASSESSMENT_v010.json": {
+      "bytes": 30853,
+      "sha256": "b1e489dc6725af1b4d51a2e293e361c8dd6806a9c665a3d7624c69961a62d3cf"
+    },
+    "extended_calibration/ECC_FINAL_SCIENTIFIC_ASSESSMENT_v010.json.sha256": {
+      "bytes": 108,
+      "sha256": "f3059aa62618a5fdc168ce1845338b04d961490c763b1ba3d08dc7247b67b174"
+    },
+    "extended_calibration/original_software_sidecars/ecc_collect_v010.py.sha256": {
+      "bytes": 86,
+      "sha256": "976ee562be813b55f0670b71d86cf0340be8bebbf4ba3dacdd2f8acac22e81d5"
+    },
+    "extended_calibration/original_software_sidecars/ecc_compare_v010.py.sha256": {
+      "bytes": 86,
+      "sha256": "19499e882fb990259b5cc96d84a3efc6103acfa76bd9b326cb5cfd4cb515d6de"
+    },
+    "extended_calibration/original_software_sidecars/ecc_core_v010.py.sha256": {
+      "bytes": 83,
+      "sha256": "d22cf725dfc78d7d7d0207a9bf13556690c74ef3ef40fc3746f2b35a0768097f"
+    },
+    "extended_calibration/original_software_sidecars/ecc_ibm_v010.py.sha256": {
+      "bytes": 82,
+      "sha256": "c0e2536a9fc1c59e296f03651897407f0bf3dd8b35d65e0c03edd6365b784e3e"
+    },
+    "extended_calibration/original_software_sidecars/ecc_properties_v010.py.sha256": {
+      "bytes": 89,
+      "sha256": "8b460c78e0fd88bd572dfbbcdb62eb42c09c53275f051fefc75edf7c2b85c940"
+    },
+    "extended_calibration/original_software_sidecars/ecc_science_compare_v010.py.sha256": {
+      "bytes": 94,
+      "sha256": "2d05520225bafc1bfb08e85c7a6e5b106f6f8a79ec58ae03595fe6747f26ac7d"
+    },
+    "extended_calibration/original_software_sidecars/ecc_science_numeric_v010.py.sha256": {
+      "bytes": 94,
+      "sha256": "b4ce81157ba50ac20e116e8b22b8f68d11d1f8fedbc4a37c5407c2b7230610cc"
+    },
+    "extended_calibration/original_software_sidecars/ecc_science_properties_v010.py.sha256": {
+      "bytes": 97,
+      "sha256": "c459b1ee4250c4cf374fa3b81eaf1a8146a25346a5b54ca100b9ce3f2981186e"
+    },
+    "extended_calibration/original_software_sidecars/ecc_science_target_v010.py.sha256": {
+      "bytes": 93,
+      "sha256": "8bff3faceb7ae6215c3949d16846714341a99c0db547db8c37149eb8bb1a7cdc"
+    },
+    "extended_calibration/original_software_sidecars/ecc_secure_launcher_v010.py.sha256": {
+      "bytes": 94,
+      "sha256": "1cfb2b9221ecdd6015d1fcbb487eb6e1e8f0462a394d7f5c4a353f8aa3c017e8"
+    },
+    "extended_calibration/original_software_sidecars/ecc_target_v010.py.sha256": {
+      "bytes": 85,
+      "sha256": "d8bb6c359f78129c71618a8b29a7a6d3533869db751e51e2e07a31f4fb0687f9"
+    },
+    "extended_calibration/original_software_sidecars/ecc_verify_integrity_v010.py.sha256": {
+      "bytes": 95,
+      "sha256": "259e107d9065593519fbb85c3d28cbba78a8d172e1688bd663b974bd228328a5"
+    },
+    "extended_calibration/original_software_sidecars/ecc_verify_science_v010.py.sha256": {
+      "bytes": 93,
+      "sha256": "a0c2fb65a414d73386c5f1eb67a3caf785e5d57a1ca482818d245bb90bf26f40"
+    },
+    "extended_calibration/software/AM13_ENGINEERING_AMENDMENT.json": {
+      "bytes": 1214,
+      "sha256": "d565ce121bda99cb521f5aa6712f761b22c4d2f12e585e6c82d194731dbf4f86"
+    },
+    "extended_calibration/software/AM13_ENGINEERING_AMENDMENT.json.sha256": {
+      "bytes": 98,
+      "sha256": "a994ee379fcd705a5be29154c8cadc3c3f797f5edb0a79dc1c1e6b4fe2e24bc8"
+    },
+    "extended_calibration/software/ECC_OFFLINE_REGRESSION_ASSESSMENT_v010.json": {
+      "bytes": 8109,
+      "sha256": "5ee9473ecb71074b97ca029b557f2cdb4c82d53da159b1fdfef70d8e0f0c5896"
+    },
+    "extended_calibration/software/ECC_OFFLINE_REGRESSION_ASSESSMENT_v010.json.sha256": {
+      "bytes": 110,
+      "sha256": "9304771eca5292e7542fd9b0106ccdca3d44df1a46067b8b433b6403d8a30c71"
+    },
+    "extended_calibration/software/ECC_SPECIFICATION_v010.json": {
+      "bytes": 6281,
+      "sha256": "95bb45a4b231b7101c789a36ec02429b4336b42d1ec205c75d1fdc39b530c806"
+    },
+    "extended_calibration/software/ECC_SPECIFICATION_v010.json.sha256": {
+      "bytes": 94,
+      "sha256": "8a85f3e6a7786a71249a34eb0ff31797e43f5ded9891f2c7bf705525bd43d898"
+    },
+    "extended_calibration/software/ecc_collect_v010.py": {
+      "bytes": 7954,
+      "sha256": "2a947954dca69f98398eb8e6a9cafb6b269cd974bd8031064b32da9e9bb564aa"
+    },
+    "extended_calibration/software/ecc_collect_v010.py.sha256": {
+      "bytes": 86,
+      "sha256": "976ee562be813b55f0670b71d86cf0340be8bebbf4ba3dacdd2f8acac22e81d5"
+    },
+    "extended_calibration/software/ecc_compare_v010.py": {
+      "bytes": 7678,
+      "sha256": "cb14cdec9c3febdc1b0312d3eeccd8654a8e7d9a8106917bd6871c04bcf698ac"
+    },
+    "extended_calibration/software/ecc_compare_v010.py.sha256": {
+      "bytes": 86,
+      "sha256": "19499e882fb990259b5cc96d84a3efc6103acfa76bd9b326cb5cfd4cb515d6de"
+    },
+    "extended_calibration/software/ecc_core_v010.py": {
+      "bytes": 7921,
+      "sha256": "826ee1f99a32d56772cf4bca9fcf8204e6cb2573b2cd0969986e344dbf3dbb1a"
+    },
+    "extended_calibration/software/ecc_core_v010.py.sha256": {
+      "bytes": 83,
+      "sha256": "d22cf725dfc78d7d7d0207a9bf13556690c74ef3ef40fc3746f2b35a0768097f"
+    },
+    "extended_calibration/software/ecc_ibm_v010.py": {
+      "bytes": 8128,
+      "sha256": "10ed674e33159cbec43a4764e62c8cdf5f6e1385c9b05723575e1c9d72b64326"
+    },
+    "extended_calibration/software/ecc_ibm_v010.py.sha256": {
+      "bytes": 82,
+      "sha256": "c0e2536a9fc1c59e296f03651897407f0bf3dd8b35d65e0c03edd6365b784e3e"
+    },
+    "extended_calibration/software/ecc_properties_v010.py": {
+      "bytes": 9510,
+      "sha256": "42164c9c56205ba8968802eda7b7799785a1ba35f5a7625598b11232000ae147"
+    },
+    "extended_calibration/software/ecc_properties_v010.py.sha256": {
+      "bytes": 89,
+      "sha256": "8b460c78e0fd88bd572dfbbcdb62eb42c09c53275f051fefc75edf7c2b85c940"
+    },
+    "extended_calibration/software/ecc_science_compare_v010.py": {
+      "bytes": 7335,
+      "sha256": "d378c8168a97fe44d7f9224555fbf5f4ee1dcc91af9453dfdce370efeaaddf67"
+    },
+    "extended_calibration/software/ecc_science_compare_v010.py.sha256": {
+      "bytes": 94,
+      "sha256": "2d05520225bafc1bfb08e85c7a6e5b106f6f8a79ec58ae03595fe6747f26ac7d"
+    },
+    "extended_calibration/software/ecc_science_numeric_v010.py": {
+      "bytes": 7221,
+      "sha256": "bdc6610e57929117b9f14ce94c3d75ac435887534efbb5e801cfc86a8a2aad0a"
+    },
+    "extended_calibration/software/ecc_science_numeric_v010.py.sha256": {
+      "bytes": 94,
+      "sha256": "b4ce81157ba50ac20e116e8b22b8f68d11d1f8fedbc4a37c5407c2b7230610cc"
+    },
+    "extended_calibration/software/ecc_science_properties_v010.py": {
+      "bytes": 10218,
+      "sha256": "2fcb74167b6934be50c593a09ac6693372aae25b10cdf1874289cb7de9da8e53"
+    },
+    "extended_calibration/software/ecc_science_properties_v010.py.sha256": {
+      "bytes": 97,
+      "sha256": "c459b1ee4250c4cf374fa3b81eaf1a8146a25346a5b54ca100b9ce3f2981186e"
+    },
+    "extended_calibration/software/ecc_science_target_v010.py": {
+      "bytes": 8729,
+      "sha256": "fb7032b149e184113b785699ed23ec7e390a269a483dc75b24288087da1b2c5f"
+    },
+    "extended_calibration/software/ecc_science_target_v010.py.sha256": {
+      "bytes": 93,
+      "sha256": "8bff3faceb7ae6215c3949d16846714341a99c0db547db8c37149eb8bb1a7cdc"
+    },
+    "extended_calibration/software/ecc_secure_launcher_v010.py": {
+      "bytes": 7942,
+      "sha256": "3864192246056e41208171abd9f11a24629dd1aa19377b3107b21cca7ed64415"
+    },
+    "extended_calibration/software/ecc_secure_launcher_v010.py.sha256": {
+      "bytes": 94,
+      "sha256": "1cfb2b9221ecdd6015d1fcbb487eb6e1e8f0462a394d7f5c4a353f8aa3c017e8"
+    },
+    "extended_calibration/software/ecc_target_v010.py": {
+      "bytes": 10980,
+      "sha256": "aa24ee18160ab498c17a99330e71338a0ddf897b2c558cc5bbabfd2aa25f9a46"
+    },
+    "extended_calibration/software/ecc_target_v010.py.sha256": {
+      "bytes": 85,
+      "sha256": "d8bb6c359f78129c71618a8b29a7a6d3533869db751e51e2e07a31f4fb0687f9"
+    },
+    "extended_calibration/software/ecc_verify_integrity_v010.py": {
+      "bytes": 12106,
+      "sha256": "469f844a9605cd373b703b3cdaffe839e072d4cee348d12cbf4531ea9aaa2bfc"
+    },
+    "extended_calibration/software/ecc_verify_integrity_v010.py.sha256": {
+      "bytes": 95,
+      "sha256": "259e107d9065593519fbb85c3d28cbba78a8d172e1688bd663b974bd228328a5"
+    },
+    "extended_calibration/software/ecc_verify_science_v010.py": {
+      "bytes": 8316,
+      "sha256": "3207f95d867ec5aec486987484e35593a4125411e8816a0a0feefc2017082252"
+    },
+    "extended_calibration/software/ecc_verify_science_v010.py.sha256": {
+      "bytes": 93,
+      "sha256": "a0c2fb65a414d73386c5f1eb67a3caf785e5d57a1ca482818d245bb90bf26f40"
+    },
+    "native_selection/NSA_RESEARCH_ASSESSMENT_DRAFT.json": {
+      "bytes": 4746,
+      "sha256": "7a18b9fc246bb3657396a53821780e676d5cb110eab087026469bebe9651ad66"
+    },
+    "native_selection/NSA_RESEARCH_ASSESSMENT_DRAFT.json.sha256": {
+      "bytes": 101,
+      "sha256": "aa037f9e89540e14b9f83f3c2bf0ba7935cf73c0edeb31aff04cba0c77c14c49"
+    },
+    "statistical_protocol/QNOID_FIVE_RUN_STATISTICAL_PROTOCOL_v100.json": {
+      "bytes": 6514,
+      "sha256": "afa280bab78137d1b2737d0eaedc251659b65cfc4b864dd1276f5d8a6553a119"
+    },
+    "statistical_protocol/QNOID_FIVE_RUN_STATISTICAL_PROTOCOL_v100.json.sha256": {
+      "bytes": 112,
+      "sha256": "b1991850e37ae70163a741abda47516b6bebcd3e4054ed58298761d41b53bf84"
+    }
+  },
+  "full_privacy_clearance": false,
+  "github_synchronised": false,
+  "heuristic_privacy_findings": 0,
+  "original_staging_files_preserved": 38,
+  "original_staging_manifest_sha256": "d1afbc4eb2007aad43437f9acaabf40ec9e3eb9f12a50a84cd2dd1ac2d3ca57b",
+  "payload_file_count": 59,
+  "planned_measurements": 225000,
+  "planned_quantum_runs": 5,
+  "private_archives_included": false,
+  "private_r2_identifier_included": false,
+  "project": "QNOID",
+  "proposed_repository_path": "research/december_2026_update_v100",
+  "protected_inventory_sha256": "644cff5742d45eff70d2ccb549dba4e4bf1d16c2f301d9ac3c41964b56852a74",
+  "protected_live_inventory_included": false,
+  "publication_authorized": false,
+  "runtime_dependency_closure_verified": false,
+  "schema": "qnoid-finalised-research-snapshot-v1",
+  "status": "local_snapshot_pending_repository_review",
+  "version": "1.0.0"
+}
