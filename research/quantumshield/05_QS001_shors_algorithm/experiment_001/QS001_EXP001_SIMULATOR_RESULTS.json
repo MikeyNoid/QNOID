@@ -1,0 +1,42 @@
+{
+  "experiment": "QS-001-EXP001",
+  "algorithm": "Shor order-finding",
+  "modulus": 15,
+  "base": 2,
+  "counting_qubits": 4,
+  "work_qubits": 4,
+  "shots": 4096,
+  "seed": 2026,
+  "backend": "Qiskit Statevector simulator",
+  "qiskit_version": "2.6.3",
+  "phase_counts": {
+    "0": 986,
+    "4": 467,
+    "5": 74,
+    "6": 82,
+    "7": 432,
+    "8": 855,
+    "9": 27,
+    "10": 57,
+    "11": 111,
+    "12": 97,
+    "13": 49,
+    "14": 32,
+    "15": 827
+  },
+  "candidate_orders": [
+    4,
+    8
+  ],
+  "recovered_factors": [
+    3,
+    5
+  ],
+  "factorisation_success": true,
+  "hardware_execution": false,
+  "limitations": [
+    "Ideal noiseless simulation",
+    "Reduced mathematical example N=15",
+    "Not a demonstration of breaking production signatures"
+  ]
+}
