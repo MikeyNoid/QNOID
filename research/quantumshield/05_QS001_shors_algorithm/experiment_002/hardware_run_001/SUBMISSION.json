@@ -1,0 +1,11 @@
+{
+  "experiment": "QS-001-EXP002",
+  "backend": "ibm_fez",
+  "job_id": "dcnb4v1kg2os73eqjrkg",
+  "shots": 4096,
+  "optimization_level": 2,
+  "transpiler_seed": 0,
+  "compiled_depth": 99,
+  "two_qubit_gates": 28,
+  "hardware_submitted": true
+}

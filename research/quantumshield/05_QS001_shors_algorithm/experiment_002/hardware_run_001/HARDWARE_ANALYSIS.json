@@ -1,0 +1,233 @@
+{
+  "experiment": "QS-001-EXP002",
+  "job_id": "dcnb4v1kg2os73eqjrkg",
+  "backend": "ibm_fez",
+  "shots": 4096,
+  "modulus": 15,
+  "base": 2,
+  "hardware_factorisation_success": true,
+  "recovered_factors": [
+    3,
+    5
+  ],
+  "actual_multiplicative_order": 4,
+  "candidate_orders_by_measurement": {
+    "4": 2399,
+    "8": 273
+  },
+  "factor_supporting_shots": 2399,
+  "factor_supporting_percentage": 58.5693,
+  "ideal_phase_peak_values": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "hardware_ideal_peak_shots": 2399,
+  "simulator_ideal_peak_shots": 2405,
+  "hardware_peak_percentage": 58.5693,
+  "simulator_peak_percentage": 58.7158,
+  "measurement_analysis": [
+    {
+      "measurement": "0000",
+      "integer": 0,
+      "frequency": 1105,
+      "phase": "0",
+      "continued_fraction": "0",
+      "denominator": 1,
+      "valid_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "0001",
+      "integer": 1,
+      "frequency": 26,
+      "phase": "1/16",
+      "continued_fraction": "1/15",
+      "denominator": 15,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0010",
+      "integer": 2,
+      "frequency": 13,
+      "phase": "1/8",
+      "continued_fraction": "1/8",
+      "denominator": 8,
+      "valid_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0011",
+      "integer": 3,
+      "frequency": 20,
+      "phase": "3/16",
+      "continued_fraction": "2/11",
+      "denominator": 11,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0100",
+      "integer": 4,
+      "frequency": 458,
+      "phase": "1/4",
+      "continued_fraction": "1/4",
+      "denominator": 4,
+      "valid_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "0101",
+      "integer": 5,
+      "frequency": 90,
+      "phase": "5/16",
+      "continued_fraction": "4/13",
+      "denominator": 13,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0110",
+      "integer": 6,
+      "frequency": 118,
+      "phase": "3/8",
+      "continued_fraction": "3/8",
+      "denominator": 8,
+      "valid_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0111",
+      "integer": 7,
+      "frequency": 404,
+      "phase": "7/16",
+      "continued_fraction": "4/9",
+      "denominator": 9,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1000",
+      "integer": 8,
+      "frequency": 708,
+      "phase": "1/2",
+      "continued_fraction": "1/2",
+      "denominator": 2,
+      "valid_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "1001",
+      "integer": 9,
+      "frequency": 42,
+      "phase": "9/16",
+      "continued_fraction": "5/9",
+      "denominator": 9,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1010",
+      "integer": 10,
+      "frequency": 68,
+      "phase": "5/8",
+      "continued_fraction": "5/8",
+      "denominator": 8,
+      "valid_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1011",
+      "integer": 11,
+      "frequency": 104,
+      "phase": "11/16",
+      "continued_fraction": "9/13",
+      "denominator": 13,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1100",
+      "integer": 12,
+      "frequency": 128,
+      "phase": "3/4",
+      "continued_fraction": "3/4",
+      "denominator": 4,
+      "valid_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "1101",
+      "integer": 13,
+      "frequency": 52,
+      "phase": "13/16",
+      "continued_fraction": "9/11",
+      "denominator": 11,
+      "valid_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1110",
+      "integer": 14,
+      "frequency": 74,
+      "phase": "7/8",
+      "continued_fraction": "7/8",
+      "denominator": 8,
+      "valid_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1111",
+      "integer": 15,
+      "frequency": 686,
+      "phase": "15/16",
+      "continued_fraction": "14/15",
+      "denominator": 15,
+      "valid_orders": [],
+      "recovered_factors": []
+    }
+  ],
+  "limitations": [
+    "N=15 is a reduced educational example",
+    "Hardware results include noise",
+    "A successful small-number factorisation does not demonstrate a production blockchain attack"
+  ]
+}

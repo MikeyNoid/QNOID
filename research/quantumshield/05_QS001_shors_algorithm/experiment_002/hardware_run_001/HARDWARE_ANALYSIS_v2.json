@@ -1,0 +1,180 @@
+{
+  "experiment": "QS-001-EXP002",
+  "analysis_version": "2.0",
+  "job_id": "dcnb4v1kg2os73eqjrkg",
+  "total_measurements": 4096,
+  "zero_phase_shots_excluded": 1105,
+  "order_8_shots": 273,
+  "factor_supporting_shots": 1294,
+  "factor_supporting_percentage": 31.5918,
+  "recovered_factors": [
+    3,
+    5
+  ],
+  "factorisation_success": true,
+  "actual_order": 4,
+  "measurement_analysis": [
+    {
+      "measurement": "0000",
+      "shots": 1105,
+      "classification": "UNINFORMATIVE_ZERO_PHASE"
+    },
+    {
+      "measurement": "0001",
+      "shots": 26,
+      "phase": "1/16",
+      "denominator": 15,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0010",
+      "shots": 13,
+      "phase": "1/8",
+      "denominator": 8,
+      "candidate_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0011",
+      "shots": 20,
+      "phase": "3/16",
+      "denominator": 11,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0100",
+      "shots": 458,
+      "phase": "1/4",
+      "denominator": 4,
+      "candidate_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "0101",
+      "shots": 90,
+      "phase": "5/16",
+      "denominator": 13,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0110",
+      "shots": 118,
+      "phase": "3/8",
+      "denominator": 8,
+      "candidate_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "0111",
+      "shots": 404,
+      "phase": "7/16",
+      "denominator": 9,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1000",
+      "shots": 708,
+      "phase": "1/2",
+      "denominator": 2,
+      "candidate_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "1001",
+      "shots": 42,
+      "phase": "9/16",
+      "denominator": 9,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1010",
+      "shots": 68,
+      "phase": "5/8",
+      "denominator": 8,
+      "candidate_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1011",
+      "shots": 104,
+      "phase": "11/16",
+      "denominator": 13,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1100",
+      "shots": 128,
+      "phase": "3/4",
+      "denominator": 4,
+      "candidate_orders": [
+        4,
+        8,
+        12
+      ],
+      "recovered_factors": [
+        3,
+        5
+      ]
+    },
+    {
+      "measurement": "1101",
+      "shots": 52,
+      "phase": "13/16",
+      "denominator": 11,
+      "candidate_orders": [],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1110",
+      "shots": 74,
+      "phase": "7/8",
+      "denominator": 8,
+      "candidate_orders": [
+        8
+      ],
+      "recovered_factors": []
+    },
+    {
+      "measurement": "1111",
+      "shots": 686,
+      "phase": "15/16",
+      "denominator": 15,
+      "candidate_orders": [],
+      "recovered_factors": []
+    }
+  ],
+  "raw_evidence_sha256": "19305ddeb27167a4b8613c326d3caacdb747ed00d97a5dabdf4dc504b48381b1",
+  "simulator_evidence_sha256": "e016375b42e2bc2ce147b928a763f3940e1ac608ec1ac58be5eb754b08522e3d",
+  "limitations": [
+    "Reduced educational modulus N=15",
+    "Zero phase excluded from factor recovery",
+    "Ideal simulator and noisy hardware are not directly equivalent",
+    "No production blockchain cryptography attacked"
+  ]
+}

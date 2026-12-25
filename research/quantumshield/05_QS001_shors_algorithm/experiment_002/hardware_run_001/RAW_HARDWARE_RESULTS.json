@@ -1,0 +1,27 @@
+{
+  "experiment": "QS-001-EXP002",
+  "job_id": "dcnb4v1kg2os73eqjrkg",
+  "backend": "ibm_fez",
+  "shots": 4096,
+  "raw_counts": {
+    "0100": 458,
+    "0111": 404,
+    "0110": 118,
+    "1010": 68,
+    "0000": 1105,
+    "1000": 708,
+    "1111": 686,
+    "0101": 90,
+    "1110": 74,
+    "1100": 128,
+    "1011": 104,
+    "1001": 42,
+    "0001": 26,
+    "0011": 20,
+    "1101": 52,
+    "0010": 13
+  },
+  "total_measurements": 4096,
+  "hardware_execution": true,
+  "result_metadata": "{'circuit_metadata': {}}"
+}
