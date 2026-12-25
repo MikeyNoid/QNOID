@@ -1,0 +1,148 @@
+﻿import sys
+import json
+import numpy as np
+
+from pathlib import Path
+from qiskit import QuantumCircuit, qpy
+from qiskit.quantum_info import Statevector
+
+base = Path(sys.argv[1])
+output = Path(sys.argv[2])
+
+sys.path.insert(0, str(base))
+
+from arithmetic.modular_power2 import (
+    build_modular_adder,
+    build_modular_subtractor
+)
+
+WIDTH = 4
+MODULUS = 2**WIDTH
+MASK = MODULUS-1
+
+adder = build_modular_adder(WIDTH)
+subtractor = build_modular_subtractor(WIDTH)
+
+def prepare(a, b):
+    circuit = QuantumCircuit(2*WIDTH)
+
+    for bit in range(WIDTH):
+        if (a >> bit) & 1:
+            circuit.x(bit)
+
+        if (b >> bit) & 1:
+            circuit.x(WIDTH+bit)
+
+    return circuit
+
+def measure(circuit):
+    state = Statevector.from_instruction(circuit)
+    probabilities = np.abs(state.data)**2
+
+    if not np.isclose(probabilities.sum(), 1.0):
+        raise RuntimeError("Statevector normalisation failed.")
+
+    index = int(np.argmax(probabilities))
+
+    if not np.isclose(probabilities[index], 1.0):
+        raise RuntimeError("Expected deterministic basis output.")
+
+    a = index & MASK
+    b = (index >> WIDTH) & MASK
+
+    return a, b
+
+addition_tests = 0
+subtraction_tests = 0
+roundtrip_tests = 0
+
+for a in range(MODULUS):
+    for b in range(MODULUS):
+
+        # Addition: preserve a, transform b.
+        circuit = prepare(a, b)
+        circuit.append(adder, list(range(2*WIDTH)))
+
+        observed = measure(circuit)
+        expected = (a, (a+b) % MODULUS)
+
+        if observed != expected:
+            raise RuntimeError(
+                f"Addition failure: {a}, {b}, {observed}, {expected}"
+            )
+
+        addition_tests += 1
+
+        # Subtraction: preserve a, transform b.
+        circuit = prepare(a, b)
+        circuit.append(subtractor, list(range(2*WIDTH)))
+
+        observed = measure(circuit)
+        expected = (a, (b-a) % MODULUS)
+
+        if observed != expected:
+            raise RuntimeError(
+                f"Subtraction failure: {a}, {b}, {observed}, {expected}"
+            )
+
+        subtraction_tests += 1
+
+        # Addition followed by its exact inverse.
+        circuit = prepare(a, b)
+        circuit.append(adder, list(range(2*WIDTH)))
+        circuit.append(subtractor, list(range(2*WIDTH)))
+
+        observed = measure(circuit)
+
+        if observed != (a, b):
+            raise RuntimeError("Uncomputation failure.")
+
+        roundtrip_tests += 1
+
+# Save reusable gate circuit.
+saved = QuantumCircuit(2*WIDTH, name="QS006A_MODULAR_ADDITION")
+saved.append(adder, list(range(2*WIDTH)))
+
+with (output / "QS006A_MODULAR_ADDER.qpy").open("wb") as f:
+    qpy.dump(saved, f)
+
+report = {
+    "experiment": "QS-002-EXP-006A",
+    "status": "PASS",
+    "gate": "ModularAdderGate",
+    "inverse_gate": "ModularAdderGate.inverse()",
+    "register_width": WIDTH,
+    "total_qubits": 2*WIDTH,
+    "modulus": MODULUS,
+    "addition_tests": addition_tests,
+    "subtraction_tests": subtraction_tests,
+    "roundtrip_tests": roundtrip_tests,
+    "total_tests": addition_tests + subtraction_tests + roundtrip_tests,
+    "addition_operation": "b = (a+b) mod 16",
+    "subtraction_operation": "b = (b-a) mod 16",
+    "reversibility": True,
+    "statevector_simulation": True,
+    "arbitrary_prime_modulus": False,
+    "ibm_hardware_execution": False,
+    "production_ecdsa_attack": False
+}
+
+(output / "QS006A_RESULTS.json").write_text(
+    json.dumps(report, indent=2),
+    encoding="utf-8"
+)
+
+print("QS-002 EXP-006A: REVERSIBLE MODULAR ADDITION")
+print("QISKIT GATE: ModularAdderGate")
+print("REGISTER WIDTH:", WIDTH)
+print("TOTAL QUBITS:", 2*WIDTH)
+print("MODULUS:", MODULUS)
+print("ADDITION TESTS:", addition_tests)
+print("SUBTRACTION TESTS:", subtraction_tests)
+print("REVERSIBILITY TESTS:", roundtrip_tests)
+print("TOTAL TESTS:", report["total_tests"])
+print("ALL TESTS: PASS")
+print("QPY CIRCUIT: SAVED")
+print("ARBITRARY PRIME MODULUS: NOT YET IMPLEMENTED")
+print("IBM HARDWARE: NOT USED")
+print("OVERALL: PASS")
