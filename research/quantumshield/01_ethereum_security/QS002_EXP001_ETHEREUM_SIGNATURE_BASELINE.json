@@ -1,0 +1,16 @@
+﻿{
+  "experiment": "QS-002-EXP001",
+  "title": "Ethereum Quantum Security Baseline",
+  "network": "Ethereum",
+  "scope": "Externally owned accounts",
+  "signature_scheme": "ECDSA",
+  "curve": "secp256k1",
+  "public_key_relation": "Q = dG",
+  "quantum_algorithm": "Shor's algorithm",
+  "vulnerability": "Elliptic-curve discrete logarithm problem",
+  "hardware_execution": false,
+  "production_attack": false,
+  "status": "DOCUMENTED",
+  "next_experiment": "QS-002-EXP002",
+  "next_objective": "secp256k1 implementation and validation"
+}
