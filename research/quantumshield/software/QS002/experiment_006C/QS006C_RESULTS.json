@@ -1,0 +1,22 @@
+{
+  "experiment": "QS-002-EXP-006C",
+  "status": "PASS",
+  "implementation": "CDKMRippleCarryAdder",
+  "register_width": 4,
+  "logical_qubits": 9,
+  "addition_tests": 256,
+  "inverse_tests": 256,
+  "workspace_restoration": true,
+  "transpilation_basis": [
+    "u",
+    "cx"
+  ],
+  "transpiled_gates": 127,
+  "transpiled_depth": 94,
+  "gate_breakdown": {
+    "cx": 64,
+    "u": 63
+  },
+  "hardware_execution": false,
+  "arbitrary_prime_modulus": false
+}
