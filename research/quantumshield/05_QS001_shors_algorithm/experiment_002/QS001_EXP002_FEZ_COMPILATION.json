@@ -1,0 +1,87 @@
+{
+  "experiment": "QS-001-EXP002",
+  "backend": "ibm_fez",
+  "qiskit_version": "2.6.3",
+  "logical_qubits": 6,
+  "logical_depth": 12,
+  "logical_gates": 23,
+  "previous_best_two_qubit_gates": 664,
+  "hardware_jobs_submitted": 0,
+  "compilations": [
+    {
+      "optimization_level": 2,
+      "seed": 0,
+      "physical_width": 156,
+      "depth": 99,
+      "total_gates": 133,
+      "two_qubit_gates": 28,
+      "gate_breakdown": {
+        "sx": 56,
+        "rz": 44,
+        "cz": 28,
+        "measure": 4,
+        "x": 1
+      }
+    },
+    {
+      "optimization_level": 3,
+      "seed": 11,
+      "physical_width": 156,
+      "depth": 99,
+      "total_gates": 133,
+      "two_qubit_gates": 28,
+      "gate_breakdown": {
+        "sx": 56,
+        "rz": 44,
+        "cz": 28,
+        "measure": 4,
+        "x": 1
+      }
+    },
+    {
+      "optimization_level": 3,
+      "seed": 33,
+      "physical_width": 156,
+      "depth": 99,
+      "total_gates": 133,
+      "two_qubit_gates": 28,
+      "gate_breakdown": {
+        "sx": 56,
+        "rz": 44,
+        "cz": 28,
+        "measure": 4,
+        "x": 1
+      }
+    },
+    {
+      "optimization_level": 3,
+      "seed": 55,
+      "physical_width": 156,
+      "depth": 99,
+      "total_gates": 133,
+      "two_qubit_gates": 28,
+      "gate_breakdown": {
+        "sx": 56,
+        "rz": 44,
+        "cz": 28,
+        "measure": 4,
+        "x": 1
+      }
+    }
+  ],
+  "best_compilation": {
+    "optimization_level": 2,
+    "seed": 0,
+    "physical_width": 156,
+    "depth": 99,
+    "total_gates": 133,
+    "two_qubit_gates": 28,
+    "gate_breakdown": {
+      "sx": 56,
+      "rz": 44,
+      "cz": 28,
+      "measure": 4,
+      "x": 1
+    }
+  }
+}
