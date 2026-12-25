@@ -1,0 +1,303 @@
+{
+  "experiment": "QS-002-EXP004",
+  "title": "Quantum ECDLP Fourier Sampling Simulation",
+  "curve": "y^2 = x^3 + 2x + 3 mod 127",
+  "generator": [
+    67,
+    75
+  ],
+  "generator_order": 53,
+  "public_key": [
+    86,
+    56
+  ],
+  "reference_private_key": 17,
+  "fourier_registers": [
+    6,
+    6
+  ],
+  "oracle_output_register_qubits": 6,
+  "total_logical_qubits_before_output_measurement": 18,
+  "simulator_shots": 4096,
+  "oracle_measurement": [
+    3,
+    6
+  ],
+  "oracle_superposition_states": 76,
+  "fourier_distribution_normalised": true,
+  "ranked_candidates": [
+    {
+      "candidate": 17,
+      "mean_circular_residual": 6.28076171875,
+      "samples_within_2": 1156
+    },
+    {
+      "candidate": 28,
+      "mean_circular_residual": 10.595703125,
+      "samples_within_2": 620
+    },
+    {
+      "candidate": 42,
+      "mean_circular_residual": 14.47802734375,
+      "samples_within_2": 1275
+    },
+    {
+      "candidate": 8,
+      "mean_circular_residual": 15.65087890625,
+      "samples_within_2": 312
+    },
+    {
+      "candidate": 32,
+      "mean_circular_residual": 15.66552734375,
+      "samples_within_2": 565
+    },
+    {
+      "candidate": 26,
+      "mean_circular_residual": 15.763671875,
+      "samples_within_2": 323
+    },
+    {
+      "candidate": 19,
+      "mean_circular_residual": 15.783203125,
+      "samples_within_2": 319
+    },
+    {
+      "candidate": 47,
+      "mean_circular_residual": 15.79052734375,
+      "samples_within_2": 666
+    },
+    {
+      "candidate": 36,
+      "mean_circular_residual": 15.79150390625,
+      "samples_within_2": 328
+    },
+    {
+      "candidate": 20,
+      "mean_circular_residual": 15.79931640625,
+      "samples_within_2": 364
+    },
+    {
+      "candidate": 11,
+      "mean_circular_residual": 15.85009765625,
+      "samples_within_2": 508
+    },
+    {
+      "candidate": 9,
+      "mean_circular_residual": 15.85400390625,
+      "samples_within_2": 298
+    },
+    {
+      "candidate": 30,
+      "mean_circular_residual": 15.85888671875,
+      "samples_within_2": 296
+    },
+    {
+      "candidate": 14,
+      "mean_circular_residual": 15.861328125,
+      "samples_within_2": 310
+    },
+    {
+      "candidate": 25,
+      "mean_circular_residual": 15.8623046875,
+      "samples_within_2": 346
+    },
+    {
+      "candidate": 45,
+      "mean_circular_residual": 15.869140625,
+      "samples_within_2": 342
+    },
+    {
+      "candidate": 34,
+      "mean_circular_residual": 15.87060546875,
+      "samples_within_2": 271
+    },
+    {
+      "candidate": 21,
+      "mean_circular_residual": 15.87451171875,
+      "samples_within_2": 361
+    },
+    {
+      "candidate": 3,
+      "mean_circular_residual": 15.87548828125,
+      "samples_within_2": 410
+    },
+    {
+      "candidate": 37,
+      "mean_circular_residual": 15.89404296875,
+      "samples_within_2": 278
+    },
+    {
+      "candidate": 35,
+      "mean_circular_residual": 15.90283203125,
+      "samples_within_2": 389
+    },
+    {
+      "candidate": 13,
+      "mean_circular_residual": 15.91015625,
+      "samples_within_2": 336
+    },
+    {
+      "candidate": 39,
+      "mean_circular_residual": 15.92041015625,
+      "samples_within_2": 348
+    },
+    {
+      "candidate": 48,
+      "mean_circular_residual": 15.931640625,
+      "samples_within_2": 318
+    },
+    {
+      "candidate": 31,
+      "mean_circular_residual": 15.93603515625,
+      "samples_within_2": 281
+    },
+    {
+      "candidate": 29,
+      "mean_circular_residual": 15.9365234375,
+      "samples_within_2": 339
+    },
+    {
+      "candidate": 41,
+      "mean_circular_residual": 15.94677734375,
+      "samples_within_2": 293
+    },
+    {
+      "candidate": 51,
+      "mean_circular_residual": 15.97265625,
+      "samples_within_2": 271
+    },
+    {
+      "candidate": 50,
+      "mean_circular_residual": 15.97314453125,
+      "samples_within_2": 272
+    },
+    {
+      "candidate": 23,
+      "mean_circular_residual": 15.990234375,
+      "samples_within_2": 350
+    },
+    {
+      "candidate": 24,
+      "mean_circular_residual": 15.9921875,
+      "samples_within_2": 248
+    },
+    {
+      "candidate": 7,
+      "mean_circular_residual": 15.99462890625,
+      "samples_within_2": 250
+    },
+    {
+      "candidate": 15,
+      "mean_circular_residual": 15.99462890625,
+      "samples_within_2": 347
+    },
+    {
+      "candidate": 12,
+      "mean_circular_residual": 15.9970703125,
+      "samples_within_2": 283
+    },
+    {
+      "candidate": 4,
+      "mean_circular_residual": 16.00146484375,
+      "samples_within_2": 349
+    },
+    {
+      "candidate": 33,
+      "mean_circular_residual": 16.00927734375,
+      "samples_within_2": 285
+    },
+    {
+      "candidate": 27,
+      "mean_circular_residual": 16.0146484375,
+      "samples_within_2": 321
+    },
+    {
+      "candidate": 40,
+      "mean_circular_residual": 16.01513671875,
+      "samples_within_2": 438
+    },
+    {
+      "candidate": 2,
+      "mean_circular_residual": 16.03955078125,
+      "samples_within_2": 263
+    },
+    {
+      "candidate": 5,
+      "mean_circular_residual": 16.04150390625,
+      "samples_within_2": 317
+    },
+    {
+      "candidate": 6,
+      "mean_circular_residual": 16.04150390625,
+      "samples_within_2": 314
+    },
+    {
+      "candidate": 43,
+      "mean_circular_residual": 16.04150390625,
+      "samples_within_2": 293
+    },
+    {
+      "candidate": 16,
+      "mean_circular_residual": 16.05078125,
+      "samples_within_2": 376
+    },
+    {
+      "candidate": 46,
+      "mean_circular_residual": 16.0537109375,
+      "samples_within_2": 303
+    },
+    {
+      "candidate": 22,
+      "mean_circular_residual": 16.09375,
+      "samples_within_2": 343
+    },
+    {
+      "candidate": 18,
+      "mean_circular_residual": 16.11962890625,
+      "samples_within_2": 279
+    },
+    {
+      "candidate": 38,
+      "mean_circular_residual": 16.12060546875,
+      "samples_within_2": 300
+    },
+    {
+      "candidate": 10,
+      "mean_circular_residual": 16.12353515625,
+      "samples_within_2": 621
+    },
+    {
+      "candidate": 44,
+      "mean_circular_residual": 16.1328125,
+      "samples_within_2": 311
+    },
+    {
+      "candidate": 1,
+      "mean_circular_residual": 16.19482421875,
+      "samples_within_2": 276
+    },
+    {
+      "candidate": 52,
+      "mean_circular_residual": 16.26025390625,
+      "samples_within_2": 321
+    },
+    {
+      "candidate": 49,
+      "mean_circular_residual": 16.39111328125,
+      "samples_within_2": 571
+    }
+  ],
+  "best_candidate": 17,
+  "candidate_matches_reference": true,
+  "simulation_method": "NumPy ideal statevector and Fourier transform",
+  "gate_level_qiskit_circuit": false,
+  "ibm_hardware_execution": false,
+  "production_ethereum_attack": false,
+  "limitations": [
+    "Idealised elliptic-curve group oracle",
+    "Oracle evaluated using classical preprocessing",
+    "No reversible gate-level oracle constructed",
+    "Finite register size introduces Fourier approximation",
+    "No production cryptography attacked"
+  ]
+}
