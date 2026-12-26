@@ -1,0 +1,19 @@
+{
+    "project": "QuantumShield Heron Mathematics",
+    "version": "0.1.0",
+    "architecture": "Heron",
+    "topology": "heavy-hex",
+    "backend": "ibm_fez",
+    "use_fractional_gates": true,
+    "optimization_level": 3,
+    "native_entangling_gates": ["cz", "rzz"],
+    "native_fractional_rotation": "rx",
+    "initial_prime_field": 17,
+    "topology_aware_synthesis": true,
+    "relative_phase_compute_uncompute": true,
+    "legacy_arithmetic_dependencies": false,
+    "legacy_optimizer_dependencies": false,
+    "precomputed_arithmetic_lookup_tables": false,
+    "hardware_selection": "QSmartSelect",
+    "mathematical_execution": "QuantumShield"
+}
