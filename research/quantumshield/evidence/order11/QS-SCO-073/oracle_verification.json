@@ -1,0 +1,24 @@
+{
+  "experiment": "QS-SCO-073",
+  "timestamp_utc": "2026-12-26T10:08:44.995826+00:00",
+  "curve": "educational_order11",
+  "prime": 17,
+  "generator": [
+    3,
+    6
+  ],
+  "generator_order": 11,
+  "reference_private_key": 7,
+  "reference_public_key": [
+    14,
+    15
+  ],
+  "logical_qubits": 12,
+  "input_pairs_tested": 256,
+  "passed": 256,
+  "failed": 0,
+  "input_registers_preserved": true,
+  "oracle_self_inverse": true,
+  "simulation_method": "single full-register Qiskit Statevector",
+  "hardware_jobs_submitted": 0
+}

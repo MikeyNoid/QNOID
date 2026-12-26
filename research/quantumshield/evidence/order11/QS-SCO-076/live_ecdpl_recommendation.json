@@ -1,0 +1,443 @@
+{
+  "experiment": "QS-SCO-076",
+  "timestamp_utc": "2026-12-26T10:17:09.430508+00:00",
+  "curve": "educational_order11",
+  "generator_order": 11,
+  "backend": "ibm_fez",
+  "calibration_is_live": true,
+  "calibration_source": "IBMBackend.target:ibm_fez:2026-12-26T10:14:23.398747+00:00",
+  "selected_implementation": "synth_mcx_n_dirty_m15",
+  "objective": "balanced_hardware_aware_duration",
+  "logical_width": 15,
+  "compiled_width": 156,
+  "workspace_qubits": 3,
+  "logical_input_mapping": {
+    "0": 127,
+    "1": 147,
+    "2": 137,
+    "3": 145,
+    "4": 144,
+    "5": 136,
+    "6": 122,
+    "7": 123,
+    "8": 126,
+    "9": 121,
+    "10": 128,
+    "11": 125,
+    "12": 146,
+    "13": 143,
+    "14": 124
+  },
+  "physical_qubit_mapping": {
+    "<Qubit register=(12, \"q\"), index=0>": 127,
+    "<Qubit register=(12, \"q\"), index=1>": 147,
+    "<Qubit register=(12, \"q\"), index=2>": 137,
+    "<Qubit register=(12, \"q\"), index=3>": 145,
+    "<Qubit register=(12, \"q\"), index=4>": 144,
+    "<Qubit register=(12, \"q\"), index=5>": 136,
+    "<Qubit register=(12, \"q\"), index=6>": 122,
+    "<Qubit register=(12, \"q\"), index=7>": 123,
+    "<Qubit register=(12, \"q\"), index=8>": 126,
+    "<Qubit register=(12, \"q\"), index=9>": 121,
+    "<Qubit register=(12, \"q\"), index=10>": 128,
+    "<Qubit register=(12, \"q\"), index=11>": 125,
+    "<Qubit register=(3, \"smartselect_workspace\"), index=0>": 146,
+    "<Qubit register=(3, \"smartselect_workspace\"), index=1>": 143,
+    "<Qubit register=(3, \"smartselect_workspace\"), index=2>": 124,
+    "<Qubit register=(141, \"ancilla\"), index=0>": 22,
+    "<Qubit register=(141, \"ancilla\"), index=1>": 58,
+    "<Qubit register=(141, \"ancilla\"), index=2>": 50,
+    "<Qubit register=(141, \"ancilla\"), index=3>": 132,
+    "<Qubit register=(141, \"ancilla\"), index=4>": 6,
+    "<Qubit register=(141, \"ancilla\"), index=5>": 14,
+    "<Qubit register=(141, \"ancilla\"), index=6>": 154,
+    "<Qubit register=(141, \"ancilla\"), index=7>": 4,
+    "<Qubit register=(141, \"ancilla\"), index=8>": 2,
+    "<Qubit register=(141, \"ancilla\"), index=9>": 82,
+    "<Qubit register=(141, \"ancilla\"), index=10>": 64,
+    "<Qubit register=(141, \"ancilla\"), index=11>": 10,
+    "<Qubit register=(141, \"ancilla\"), index=12>": 138,
+    "<Qubit register=(141, \"ancilla\"), index=13>": 86,
+    "<Qubit register=(141, \"ancilla\"), index=14>": 134,
+    "<Qubit register=(141, \"ancilla\"), index=15>": 98,
+    "<Qubit register=(141, \"ancilla\"), index=16>": 18,
+    "<Qubit register=(141, \"ancilla\"), index=17>": 108,
+    "<Qubit register=(141, \"ancilla\"), index=18>": 70,
+    "<Qubit register=(141, \"ancilla\"), index=19>": 28,
+    "<Qubit register=(141, \"ancilla\"), index=20>": 94,
+    "<Qubit register=(141, \"ancilla\"), index=21>": 26,
+    "<Qubit register=(141, \"ancilla\"), index=22>": 48,
+    "<Qubit register=(141, \"ancilla\"), index=23>": 150,
+    "<Qubit register=(141, \"ancilla\"), index=24>": 17,
+    "<Qubit register=(141, \"ancilla\"), index=25>": 84,
+    "<Qubit register=(141, \"ancilla\"), index=26>": 8,
+    "<Qubit register=(141, \"ancilla\"), index=27>": 56,
+    "<Qubit register=(141, \"ancilla\"), index=28>": 97,
+    "<Qubit register=(141, \"ancilla\"), index=29>": 118,
+    "<Qubit register=(141, \"ancilla\"), index=30>": 68,
+    "<Qubit register=(141, \"ancilla\"), index=31>": 24,
+    "<Qubit register=(141, \"ancilla\"), index=32>": 66,
+    "<Qubit register=(141, \"ancilla\"), index=33>": 114,
+    "<Qubit register=(141, \"ancilla\"), index=34>": 112,
+    "<Qubit register=(141, \"ancilla\"), index=35>": 110,
+    "<Qubit register=(141, \"ancilla\"), index=36>": 106,
+    "<Qubit register=(141, \"ancilla\"), index=37>": 142,
+    "<Qubit register=(141, \"ancilla\"), index=38>": 36,
+    "<Qubit register=(141, \"ancilla\"), index=39>": 139,
+    "<Qubit register=(141, \"ancilla\"), index=40>": 20,
+    "<Qubit register=(141, \"ancilla\"), index=41>": 54,
+    "<Qubit register=(141, \"ancilla\"), index=42>": 88,
+    "<Qubit register=(141, \"ancilla\"), index=43>": 71,
+    "<Qubit register=(141, \"ancilla\"), index=44>": 46,
+    "<Qubit register=(141, \"ancilla\"), index=45>": 74,
+    "<Qubit register=(141, \"ancilla\"), index=46>": 140,
+    "<Qubit register=(141, \"ancilla\"), index=47>": 38,
+    "<Qubit register=(141, \"ancilla\"), index=48>": 5,
+    "<Qubit register=(141, \"ancilla\"), index=49>": 92,
+    "<Qubit register=(141, \"ancilla\"), index=50>": 37,
+    "<Qubit register=(141, \"ancilla\"), index=51>": 130,
+    "<Qubit register=(141, \"ancilla\"), index=52>": 23,
+    "<Qubit register=(141, \"ancilla\"), index=53>": 85,
+    "<Qubit register=(141, \"ancilla\"), index=54>": 57,
+    "<Qubit register=(141, \"ancilla\"), index=55>": 59,
+    "<Qubit register=(141, \"ancilla\"), index=56>": 44,
+    "<Qubit register=(141, \"ancilla\"), index=57>": 152,
+    "<Qubit register=(141, \"ancilla\"), index=58>": 104,
+    "<Qubit register=(141, \"ancilla\"), index=59>": 30,
+    "<Qubit register=(141, \"ancilla\"), index=60>": 39,
+    "<Qubit register=(141, \"ancilla\"), index=61>": 103,
+    "<Qubit register=(141, \"ancilla\"), index=62>": 111,
+    "<Qubit register=(141, \"ancilla\"), index=63>": 116,
+    "<Qubit register=(141, \"ancilla\"), index=64>": 42,
+    "<Qubit register=(141, \"ancilla\"), index=65>": 119,
+    "<Qubit register=(141, \"ancilla\"), index=66>": 40,
+    "<Qubit register=(141, \"ancilla\"), index=67>": 34,
+    "<Qubit register=(141, \"ancilla\"), index=68>": 117,
+    "<Qubit register=(141, \"ancilla\"), index=69>": 95,
+    "<Qubit register=(141, \"ancilla\"), index=70>": 100,
+    "<Qubit register=(141, \"ancilla\"), index=71>": 120,
+    "<Qubit register=(141, \"ancilla\"), index=72>": 96,
+    "<Qubit register=(141, \"ancilla\"), index=73>": 69,
+    "<Qubit register=(141, \"ancilla\"), index=74>": 80,
+    "<Qubit register=(141, \"ancilla\"), index=75>": 109,
+    "<Qubit register=(141, \"ancilla\"), index=76>": 9,
+    "<Qubit register=(141, \"ancilla\"), index=77>": 99,
+    "<Qubit register=(141, \"ancilla\"), index=78>": 78,
+    "<Qubit register=(141, \"ancilla\"), index=79>": 115,
+    "<Qubit register=(141, \"ancilla\"), index=80>": 75,
+    "<Qubit register=(141, \"ancilla\"), index=81>": 25,
+    "<Qubit register=(141, \"ancilla\"), index=82>": 1,
+    "<Qubit register=(141, \"ancilla\"), index=83>": 89,
+    "<Qubit register=(141, \"ancilla\"), index=84>": 155,
+    "<Qubit register=(141, \"ancilla\"), index=85>": 141,
+    "<Qubit register=(141, \"ancilla\"), index=86>": 0,
+    "<Qubit register=(141, \"ancilla\"), index=87>": 107,
+    "<Qubit register=(141, \"ancilla\"), index=88>": 19,
+    "<Qubit register=(141, \"ancilla\"), index=89>": 79,
+    "<Qubit register=(141, \"ancilla\"), index=90>": 16,
+    "<Qubit register=(141, \"ancilla\"), index=91>": 32,
+    "<Qubit register=(141, \"ancilla\"), index=92>": 29,
+    "<Qubit register=(141, \"ancilla\"), index=93>": 105,
+    "<Qubit register=(141, \"ancilla\"), index=94>": 153,
+    "<Qubit register=(141, \"ancilla\"), index=95>": 47,
+    "<Qubit register=(141, \"ancilla\"), index=96>": 52,
+    "<Qubit register=(141, \"ancilla\"), index=97>": 49,
+    "<Qubit register=(141, \"ancilla\"), index=98>": 62,
+    "<Qubit register=(141, \"ancilla\"), index=99>": 33,
+    "<Qubit register=(141, \"ancilla\"), index=100>": 133,
+    "<Qubit register=(141, \"ancilla\"), index=101>": 60,
+    "<Qubit register=(141, \"ancilla\"), index=102>": 7,
+    "<Qubit register=(141, \"ancilla\"), index=103>": 91,
+    "<Qubit register=(141, \"ancilla\"), index=104>": 31,
+    "<Qubit register=(141, \"ancilla\"), index=105>": 12,
+    "<Qubit register=(141, \"ancilla\"), index=106>": 11,
+    "<Qubit register=(141, \"ancilla\"), index=107>": 35,
+    "<Qubit register=(141, \"ancilla\"), index=108>": 15,
+    "<Qubit register=(141, \"ancilla\"), index=109>": 45,
+    "<Qubit register=(141, \"ancilla\"), index=110>": 129,
+    "<Qubit register=(141, \"ancilla\"), index=111>": 21,
+    "<Qubit register=(141, \"ancilla\"), index=112>": 13,
+    "<Qubit register=(141, \"ancilla\"), index=113>": 76,
+    "<Qubit register=(141, \"ancilla\"), index=114>": 27,
+    "<Qubit register=(141, \"ancilla\"), index=115>": 73,
+    "<Qubit register=(141, \"ancilla\"), index=116>": 61,
+    "<Qubit register=(141, \"ancilla\"), index=117>": 63,
+    "<Qubit register=(141, \"ancilla\"), index=118>": 93,
+    "<Qubit register=(141, \"ancilla\"), index=119>": 81,
+    "<Qubit register=(141, \"ancilla\"), index=120>": 151,
+    "<Qubit register=(141, \"ancilla\"), index=121>": 51,
+    "<Qubit register=(141, \"ancilla\"), index=122>": 3,
+    "<Qubit register=(141, \"ancilla\"), index=123>": 77,
+    "<Qubit register=(141, \"ancilla\"), index=124>": 67,
+    "<Qubit register=(141, \"ancilla\"), index=125>": 41,
+    "<Qubit register=(141, \"ancilla\"), index=126>": 135,
+    "<Qubit register=(141, \"ancilla\"), index=127>": 101,
+    "<Qubit register=(141, \"ancilla\"), index=128>": 131,
+    "<Qubit register=(141, \"ancilla\"), index=129>": 102,
+    "<Qubit register=(141, \"ancilla\"), index=130>": 53,
+    "<Qubit register=(141, \"ancilla\"), index=131>": 87,
+    "<Qubit register=(141, \"ancilla\"), index=132>": 65,
+    "<Qubit register=(141, \"ancilla\"), index=133>": 43,
+    "<Qubit register=(141, \"ancilla\"), index=134>": 113,
+    "<Qubit register=(141, \"ancilla\"), index=135>": 55,
+    "<Qubit register=(141, \"ancilla\"), index=136>": 83,
+    "<Qubit register=(141, \"ancilla\"), index=137>": 90,
+    "<Qubit register=(141, \"ancilla\"), index=138>": 148,
+    "<Qubit register=(141, \"ancilla\"), index=139>": 149,
+    "<Qubit register=(141, \"ancilla\"), index=140>": 72
+  },
+  "physical_edges": [
+    {
+      "qubits": [
+        121,
+        122
+      ],
+      "uses": 1380,
+      "gate_error": 0.0029291173957539385
+    },
+    {
+      "qubits": [
+        122,
+        123
+      ],
+      "uses": 2033,
+      "gate_error": 0.0029080393985813635
+    },
+    {
+      "qubits": [
+        123,
+        124
+      ],
+      "uses": 3796,
+      "gate_error": 0.002207766076882084
+    },
+    {
+      "qubits": [
+        123,
+        136
+      ],
+      "uses": 6296,
+      "gate_error": 0.002230395778214156
+    },
+    {
+      "qubits": [
+        124,
+        125
+      ],
+      "uses": 1112,
+      "gate_error": 0.001687358539084416
+    },
+    {
+      "qubits": [
+        125,
+        126
+      ],
+      "uses": 696,
+      "gate_error": 0.002632003724335946
+    },
+    {
+      "qubits": [
+        126,
+        127
+      ],
+      "uses": 402,
+      "gate_error": 0.006031604643957245
+    },
+    {
+      "qubits": [
+        127,
+        128
+      ],
+      "uses": 804,
+      "gate_error": 0.0029693445571838673
+    },
+    {
+      "qubits": [
+        127,
+        137
+      ],
+      "uses": 4720,
+      "gate_error": 0.0017294233649617907
+    },
+    {
+      "qubits": [
+        136,
+        143
+      ],
+      "uses": 3151,
+      "gate_error": 0.0019232920993362268
+    },
+    {
+      "qubits": [
+        137,
+        147
+      ],
+      "uses": 3153,
+      "gate_error": 0.0024245474710499204
+    },
+    {
+      "qubits": [
+        143,
+        144
+      ],
+      "uses": 3147,
+      "gate_error": 0.0030344850587332717
+    },
+    {
+      "qubits": [
+        144,
+        145
+      ],
+      "uses": 6288,
+      "gate_error": 0.001849610619813702
+    },
+    {
+      "qubits": [
+        145,
+        146
+      ],
+      "uses": 3147,
+      "gate_error": 0.0017180413785089499
+    },
+    {
+      "qubits": [
+        146,
+        147
+      ],
+      "uses": 6293,
+      "gate_error": 0.008648339300240004
+    }
+  ],
+  "candidate_ranking": [
+    {
+      "implementation": "synth_mcx_n_dirty_m15",
+      "total_gates": 183928,
+      "depth": 137553,
+      "two_qubit_gates": 46418,
+      "cx_gates": 0,
+      "cz_gates": 46418,
+      "swap_gates": 0,
+      "physical_qubits_used": 15,
+      "gate_breakdown": {
+        "sx": 91397,
+        "cz": 46418,
+        "rz": 45321,
+        "x": 792
+      },
+      "weighted_cz_error": 143.77607468503206,
+      "scheduled_duration_dt": 1100598,
+      "scheduled_duration_us": 4402.392000000001,
+      "score": 1.00974329
+    },
+    {
+      "implementation": "synth_mcx_n_dirty_i15",
+      "total_gates": 237577,
+      "depth": 171423,
+      "two_qubit_gates": 58957,
+      "cx_gates": 0,
+      "cz_gates": 58957,
+      "swap_gates": 0,
+      "physical_qubits_used": 18,
+      "gate_breakdown": {
+        "sx": 114886,
+        "rz": 62181,
+        "cz": 58957,
+        "x": 1553
+      },
+      "weighted_cz_error": 137.0971892854188,
+      "scheduled_duration_dt": 1355620,
+      "scheduled_duration_us": 5422.4800000000005,
+      "score": 1.20795233
+    },
+    {
+      "implementation": "synth_mcx_2_dirty_kg24",
+      "total_gates": 322335,
+      "depth": 138432,
+      "two_qubit_gates": 73706,
+      "cx_gates": 0,
+      "cz_gates": 73706,
+      "swap_gates": 0,
+      "physical_qubits_used": 17,
+      "gate_breakdown": {
+        "sx": 156020,
+        "rz": 89762,
+        "cz": 73706,
+        "x": 2847
+      },
+      "weighted_cz_error": 162.083505029748,
+      "scheduled_duration_dt": 1125261,
+      "scheduled_duration_us": 4501.044,
+      "score": 1.31028667
+    },
+    {
+      "implementation": "synth_mcx_1_dirty_kg24",
+      "total_gates": 328450,
+      "depth": 190938,
+      "two_qubit_gates": 77321,
+      "cx_gates": 0,
+      "cz_gates": 77321,
+      "swap_gates": 0,
+      "physical_qubits_used": 13,
+      "gate_breakdown": {
+        "sx": 166388,
+        "rz": 82169,
+        "cz": 77321,
+        "x": 2572
+      },
+      "weighted_cz_error": 177.2940297477516,
+      "scheduled_duration_dt": 1530501,
+      "scheduled_duration_us": 6122.004,
+      "score": 1.50468418
+    },
+    {
+      "implementation": "synth_mcx_noaux_sp22",
+      "total_gates": 831570,
+      "depth": 366497,
+      "two_qubit_gates": 199189,
+      "cx_gates": 0,
+      "cz_gates": 199189,
+      "swap_gates": 0,
+      "physical_qubits_used": 16,
+      "gate_breakdown": {
+        "sx": 424463,
+        "rz": 203954,
+        "cz": 199189,
+        "x": 3964
+      },
+      "weighted_cz_error": 409.71211133050457,
+      "scheduled_duration_dt": 2981875,
+      "scheduled_duration_us": 11927.5,
+      "score": 3.43491612
+    },
+    {
+      "implementation": "synth_mcx_gray_code",
+      "total_gates": 2223017,
+      "depth": 1160840,
+      "two_qubit_gates": 542741,
+      "cx_gates": 0,
+      "cz_gates": 542741,
+      "swap_gates": 0,
+      "physical_qubits_used": 12,
+      "gate_breakdown": {
+        "sx": 1141182,
+        "cz": 542741,
+        "rz": 539037,
+        "x": 57
+      },
+      "weighted_cz_error": 1070.8933353559098,
+      "scheduled_duration_dt": 9429192,
+      "scheduled_duration_us": 37716.768000000004,
+      "score": 9.71931307
+    }
+  ],
+  "compiled_depth": 137553,
+  "compiled_operations": 183928,
+  "previous_QS_SCO_075_sha256": "40629985e295a267015a75eba8f9bb5a89a33d60623bb02e299c06d6f5067e14",
+  "source_sha256": {
+    "C:\\Users\\Owner\\QNOID_Research_Upload\\research\\smartselect_circuit_optimizer\\integration\\quantumshield_selector.py": "8505b8b840654baf2d0bed9cf5470c8f366fb3ce829ae6893e9e12287c499a48",
+    "C:\\Users\\Owner\\QNOID_Research_Upload\\research\\quantumshield\\software\\QS002\\ecdlp_framework\\integration\\smartselect_bridge.py": "8cfd323bbc89fdf48368409750849b16794e17983ca43f91e81c4be6afbcc68a",
+    "C:\\Users\\Owner\\QNOID_Research_Upload\\research\\quantumshield\\software\\QS002\\ecdlp_framework\\quantum\\ecdlp_circuit.py": "3362bfca093e3be6405bb6739e6f0192fa5559c831b2c61ef4ebbcdfd781e600",
+    "C:\\Users\\Owner\\QNOID_Research_Upload\\research\\quantumshield\\software\\QS002\\ecdlp_framework\\oracles\\lookup_oracle.py": "40a28f179f61fb954e2f909209471419545454f5021cba00c16067695cf29eb4"
+  },
+  "hardware_jobs_submitted": 0
+}

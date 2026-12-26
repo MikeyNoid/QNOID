@@ -1,0 +1,499 @@
+[
+  {
+    "width": 4,
+    "candidates": [
+      {
+        "architecture": "DRAPER_QFT",
+        "width": 4,
+        "logical_qubits": 8,
+        "compiled_qubits": 8,
+        "gates": 102,
+        "depth": 57,
+        "cx": 40
+      },
+      {
+        "architecture": "CDK_RIPPLE",
+        "width": 4,
+        "logical_qubits": 9,
+        "compiled_qubits": 9,
+        "gates": 127,
+        "depth": 94,
+        "cx": 64
+      },
+      {
+        "architecture": "VBE_RIPPLE",
+        "width": 4,
+        "logical_qubits": 13,
+        "compiled_qubits": 13,
+        "gates": 186,
+        "depth": 102,
+        "cx": 82
+      }
+    ],
+    "pareto_frontier": [
+      "DRAPER_QFT"
+    ],
+    "rankings": {
+      "MIN_GATES": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 4,
+          "logical_qubits": 8,
+          "compiled_qubits": 8,
+          "gates": 102,
+          "depth": 57,
+          "cx": 40,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 4,
+          "logical_qubits": 9,
+          "compiled_qubits": 9,
+          "gates": 127,
+          "depth": 94,
+          "cx": 64,
+          "score": 1.24509804
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 4,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 186,
+          "depth": 102,
+          "cx": 82,
+          "score": 1.82352941
+        }
+      ],
+      "MIN_DEPTH": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 4,
+          "logical_qubits": 8,
+          "compiled_qubits": 8,
+          "gates": 102,
+          "depth": 57,
+          "cx": 40,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 4,
+          "logical_qubits": 9,
+          "compiled_qubits": 9,
+          "gates": 127,
+          "depth": 94,
+          "cx": 64,
+          "score": 1.64912281
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 4,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 186,
+          "depth": 102,
+          "cx": 82,
+          "score": 1.78947368
+        }
+      ],
+      "MIN_QUBITS": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 4,
+          "logical_qubits": 8,
+          "compiled_qubits": 8,
+          "gates": 102,
+          "depth": 57,
+          "cx": 40,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 4,
+          "logical_qubits": 9,
+          "compiled_qubits": 9,
+          "gates": 127,
+          "depth": 94,
+          "cx": 64,
+          "score": 1.125
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 4,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 186,
+          "depth": 102,
+          "cx": 82,
+          "score": 1.625
+        }
+      ],
+      "BALANCED": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 4,
+          "logical_qubits": 8,
+          "compiled_qubits": 8,
+          "gates": 102,
+          "depth": 57,
+          "cx": 40,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 4,
+          "logical_qubits": 9,
+          "compiled_qubits": 9,
+          "gates": 127,
+          "depth": 94,
+          "cx": 64,
+          "score": 1.33027606
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 4,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 186,
+          "depth": 102,
+          "cx": 82,
+          "score": 1.75375387
+        }
+      ]
+    }
+  },
+  {
+    "width": 6,
+    "candidates": [
+      {
+        "architecture": "DRAPER_QFT",
+        "width": 6,
+        "logical_qubits": 12,
+        "compiled_qubits": 12,
+        "gates": 241,
+        "depth": 97,
+        "cx": 96
+      },
+      {
+        "architecture": "CDK_RIPPLE",
+        "width": 6,
+        "logical_qubits": 13,
+        "compiled_qubits": 13,
+        "gates": 191,
+        "depth": 140,
+        "cx": 96
+      },
+      {
+        "architecture": "VBE_RIPPLE",
+        "width": 6,
+        "logical_qubits": 19,
+        "compiled_qubits": 19,
+        "gates": 294,
+        "depth": 158,
+        "cx": 130
+      }
+    ],
+    "pareto_frontier": [
+      "DRAPER_QFT",
+      "CDK_RIPPLE"
+    ],
+    "rankings": {
+      "MIN_GATES": [
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 6,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 191,
+          "depth": 140,
+          "cx": 96,
+          "score": 1.0
+        },
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 6,
+          "logical_qubits": 12,
+          "compiled_qubits": 12,
+          "gates": 241,
+          "depth": 97,
+          "cx": 96,
+          "score": 1.2617801
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 6,
+          "logical_qubits": 19,
+          "compiled_qubits": 19,
+          "gates": 294,
+          "depth": 158,
+          "cx": 130,
+          "score": 1.53926702
+        }
+      ],
+      "MIN_DEPTH": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 6,
+          "logical_qubits": 12,
+          "compiled_qubits": 12,
+          "gates": 241,
+          "depth": 97,
+          "cx": 96,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 6,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 191,
+          "depth": 140,
+          "cx": 96,
+          "score": 1.44329897
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 6,
+          "logical_qubits": 19,
+          "compiled_qubits": 19,
+          "gates": 294,
+          "depth": 158,
+          "cx": 130,
+          "score": 1.62886598
+        }
+      ],
+      "MIN_QUBITS": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 6,
+          "logical_qubits": 12,
+          "compiled_qubits": 12,
+          "gates": 241,
+          "depth": 97,
+          "cx": 96,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 6,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 191,
+          "depth": 140,
+          "cx": 96,
+          "score": 1.08333333
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 6,
+          "logical_qubits": 19,
+          "compiled_qubits": 19,
+          "gates": 294,
+          "depth": 158,
+          "cx": 130,
+          "score": 1.58333333
+        }
+      ],
+      "BALANCED": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 6,
+          "logical_qubits": 12,
+          "compiled_qubits": 12,
+          "gates": 241,
+          "depth": 97,
+          "cx": 96,
+          "score": 1.10471204
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 6,
+          "logical_qubits": 13,
+          "compiled_qubits": 13,
+          "gates": 191,
+          "depth": 140,
+          "cx": 96,
+          "score": 1.15798969
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 6,
+          "logical_qubits": 19,
+          "compiled_qubits": 19,
+          "gates": 294,
+          "depth": 158,
+          "cx": 130,
+          "score": 1.5793666
+        }
+      ]
+    }
+  },
+  {
+    "width": 8,
+    "candidates": [
+      {
+        "architecture": "DRAPER_QFT",
+        "width": 8,
+        "logical_qubits": 16,
+        "compiled_qubits": 16,
+        "gates": 440,
+        "depth": 137,
+        "cx": 176
+      },
+      {
+        "architecture": "CDK_RIPPLE",
+        "width": 8,
+        "logical_qubits": 17,
+        "compiled_qubits": 17,
+        "gates": 255,
+        "depth": 186,
+        "cx": 128
+      },
+      {
+        "architecture": "VBE_RIPPLE",
+        "width": 8,
+        "logical_qubits": 25,
+        "compiled_qubits": 25,
+        "gates": 402,
+        "depth": 214,
+        "cx": 178
+      }
+    ],
+    "pareto_frontier": [
+      "DRAPER_QFT",
+      "CDK_RIPPLE"
+    ],
+    "rankings": {
+      "MIN_GATES": [
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 8,
+          "logical_qubits": 17,
+          "compiled_qubits": 17,
+          "gates": 255,
+          "depth": 186,
+          "cx": 128,
+          "score": 1.0
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 8,
+          "logical_qubits": 25,
+          "compiled_qubits": 25,
+          "gates": 402,
+          "depth": 214,
+          "cx": 178,
+          "score": 1.57647059
+        },
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 8,
+          "logical_qubits": 16,
+          "compiled_qubits": 16,
+          "gates": 440,
+          "depth": 137,
+          "cx": 176,
+          "score": 1.7254902
+        }
+      ],
+      "MIN_DEPTH": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 8,
+          "logical_qubits": 16,
+          "compiled_qubits": 16,
+          "gates": 440,
+          "depth": 137,
+          "cx": 176,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 8,
+          "logical_qubits": 17,
+          "compiled_qubits": 17,
+          "gates": 255,
+          "depth": 186,
+          "cx": 128,
+          "score": 1.35766423
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 8,
+          "logical_qubits": 25,
+          "compiled_qubits": 25,
+          "gates": 402,
+          "depth": 214,
+          "cx": 178,
+          "score": 1.5620438
+        }
+      ],
+      "MIN_QUBITS": [
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 8,
+          "logical_qubits": 16,
+          "compiled_qubits": 16,
+          "gates": 440,
+          "depth": 137,
+          "cx": 176,
+          "score": 1.0
+        },
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 8,
+          "logical_qubits": 17,
+          "compiled_qubits": 17,
+          "gates": 255,
+          "depth": 186,
+          "cx": 128,
+          "score": 1.0625
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 8,
+          "logical_qubits": 25,
+          "compiled_qubits": 25,
+          "gates": 402,
+          "depth": 214,
+          "cx": 178,
+          "score": 1.5625
+        }
+      ],
+      "BALANCED": [
+        {
+          "architecture": "CDK_RIPPLE",
+          "width": 8,
+          "logical_qubits": 17,
+          "compiled_qubits": 17,
+          "gates": 255,
+          "depth": 186,
+          "cx": 128,
+          "score": 1.12604927
+        },
+        {
+          "architecture": "DRAPER_QFT",
+          "width": 8,
+          "logical_qubits": 16,
+          "compiled_qubits": 16,
+          "gates": 440,
+          "depth": 137,
+          "cx": 176,
+          "score": 1.29019608
+        },
+        {
+          "architecture": "VBE_RIPPLE",
+          "width": 8,
+          "logical_qubits": 25,
+          "compiled_qubits": 25,
+          "gates": 402,
+          "depth": 214,
+          "cx": 178,
+          "score": 1.56795137
+        }
+      ]
+    }
+  }
+]

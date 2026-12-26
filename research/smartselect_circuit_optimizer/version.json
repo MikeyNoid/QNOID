@@ -1,0 +1,8 @@
+﻿{
+  "name": "SmartSelect Circuit Optimizer",
+  "version": "0.1.0",
+  "status": "foundation",
+  "parent": "QNOID SmartSelect",
+  "independent_module": true,
+  "hardware_jobs_submitted": 0
+}

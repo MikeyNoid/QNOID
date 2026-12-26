@@ -1,0 +1,554 @@
+{
+  "backends": [
+    "FakeFez",
+    "FakeKingston"
+  ],
+  "candidate_count": 32,
+  "experiment": "QS-SCO-023",
+  "methods": [
+    "DIRTY_1_CLEAN",
+    "DIRTY_2_CLEAN",
+    "DIRTY_N_I15",
+    "DIRTY_N_M15"
+  ],
+  "optimization_level": 2,
+  "qiskit_version": "2.6.3",
+  "recorded_utc": "2026-12-25T21:10:48.742145+00:00",
+  "results": [
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 91,
+      "gate_breakdown": {
+        "cz": 28,
+        "rz": 41,
+        "sx": 59,
+        "x": 1
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 5,
+      "swaps": 0,
+      "total_gates": 129,
+      "two_qubit_gates": 28,
+      "width": 3
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 91,
+      "gate_breakdown": {
+        "cz": 28,
+        "rz": 41,
+        "sx": 59,
+        "x": 1
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 6,
+      "swaps": 0,
+      "total_gates": 129,
+      "two_qubit_gates": 28,
+      "width": 3
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 64,
+      "gate_breakdown": {
+        "cz": 18,
+        "rz": 26,
+        "sx": 35,
+        "x": 3
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 4,
+      "swaps": 0,
+      "total_gates": 82,
+      "two_qubit_gates": 18,
+      "width": 3
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 72,
+      "gate_breakdown": {
+        "cz": 23,
+        "rz": 31,
+        "sx": 47
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 5,
+      "swaps": 0,
+      "total_gates": 101,
+      "two_qubit_gates": 23,
+      "width": 3
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 141,
+      "gate_breakdown": {
+        "cz": 44,
+        "rz": 58,
+        "sx": 95
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 6,
+      "swaps": 0,
+      "total_gates": 197,
+      "two_qubit_gates": 44,
+      "width": 4
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 141,
+      "gate_breakdown": {
+        "cz": 44,
+        "rz": 58,
+        "sx": 95,
+        "x": 1
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 7,
+      "swaps": 0,
+      "total_gates": 198,
+      "two_qubit_gates": 44,
+      "width": 4
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 123,
+      "gate_breakdown": {
+        "cz": 35,
+        "rz": 57,
+        "sx": 73
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 7,
+      "swaps": 0,
+      "total_gates": 165,
+      "two_qubit_gates": 35,
+      "width": 4
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 134,
+      "gate_breakdown": {
+        "cz": 37,
+        "rz": 51,
+        "sx": 78
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 6,
+      "swaps": 0,
+      "total_gates": 166,
+      "two_qubit_gates": 37,
+      "width": 4
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 247,
+      "gate_breakdown": {
+        "cz": 74,
+        "rz": 95,
+        "sx": 161
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 7,
+      "swaps": 0,
+      "total_gates": 330,
+      "two_qubit_gates": 74,
+      "width": 5
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 217,
+      "gate_breakdown": {
+        "cz": 74,
+        "rz": 94,
+        "sx": 158,
+        "x": 2
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 8,
+      "swaps": 0,
+      "total_gates": 328,
+      "two_qubit_gates": 74,
+      "width": 5
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 202,
+      "gate_breakdown": {
+        "cz": 63,
+        "rz": 65,
+        "sx": 124
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 9,
+      "swaps": 0,
+      "total_gates": 252,
+      "two_qubit_gates": 63,
+      "width": 5
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 189,
+      "gate_breakdown": {
+        "cz": 55,
+        "rz": 64,
+        "sx": 114
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 8,
+      "swaps": 0,
+      "total_gates": 233,
+      "two_qubit_gates": 55,
+      "width": 5
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 313,
+      "gate_breakdown": {
+        "cz": 91,
+        "rz": 164,
+        "sx": 216,
+        "x": 2
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 8,
+      "swaps": 0,
+      "total_gates": 473,
+      "two_qubit_gates": 91,
+      "width": 6
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 297,
+      "gate_breakdown": {
+        "cz": 101,
+        "rz": 132,
+        "sx": 222,
+        "x": 3
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 9,
+      "swaps": 0,
+      "total_gates": 458,
+      "two_qubit_gates": 101,
+      "width": 6
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 304,
+      "gate_breakdown": {
+        "cz": 93,
+        "rz": 112,
+        "sx": 186
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 11,
+      "swaps": 0,
+      "total_gates": 391,
+      "two_qubit_gates": 93,
+      "width": 6
+    },
+    {
+      "backend": "FakeFez",
+      "compiled_qubits": 156,
+      "depth": 247,
+      "gate_breakdown": {
+        "cz": 60,
+        "rz": 127,
+        "sx": 149,
+        "x": 1
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 9,
+      "swaps": 0,
+      "total_gates": 337,
+      "two_qubit_gates": 60,
+      "width": 6
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 91,
+      "gate_breakdown": {
+        "cz": 28,
+        "rz": 41,
+        "sx": 59,
+        "x": 1
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 5,
+      "swaps": 0,
+      "total_gates": 129,
+      "two_qubit_gates": 28,
+      "width": 3
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 91,
+      "gate_breakdown": {
+        "cz": 28,
+        "rz": 41,
+        "sx": 59,
+        "x": 1
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 6,
+      "swaps": 0,
+      "total_gates": 129,
+      "two_qubit_gates": 28,
+      "width": 3
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 65,
+      "gate_breakdown": {
+        "cz": 18,
+        "rz": 26,
+        "sx": 35,
+        "x": 2
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 4,
+      "swaps": 0,
+      "total_gates": 81,
+      "two_qubit_gates": 18,
+      "width": 3
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 70,
+      "gate_breakdown": {
+        "cz": 23,
+        "rz": 25,
+        "sx": 47
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 5,
+      "swaps": 0,
+      "total_gates": 95,
+      "two_qubit_gates": 23,
+      "width": 3
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 141,
+      "gate_breakdown": {
+        "cz": 44,
+        "rz": 58,
+        "sx": 95
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 6,
+      "swaps": 0,
+      "total_gates": 197,
+      "two_qubit_gates": 44,
+      "width": 4
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 142,
+      "gate_breakdown": {
+        "cz": 44,
+        "rz": 59,
+        "sx": 95,
+        "x": 1
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 7,
+      "swaps": 0,
+      "total_gates": 199,
+      "two_qubit_gates": 44,
+      "width": 4
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 123,
+      "gate_breakdown": {
+        "cz": 35,
+        "rz": 57,
+        "sx": 73
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 7,
+      "swaps": 0,
+      "total_gates": 165,
+      "two_qubit_gates": 35,
+      "width": 4
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 133,
+      "gate_breakdown": {
+        "cz": 37,
+        "rz": 52,
+        "sx": 76
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 6,
+      "swaps": 0,
+      "total_gates": 165,
+      "two_qubit_gates": 37,
+      "width": 4
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 242,
+      "gate_breakdown": {
+        "cz": 74,
+        "rz": 87,
+        "sx": 161
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 7,
+      "swaps": 0,
+      "total_gates": 322,
+      "two_qubit_gates": 74,
+      "width": 5
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 217,
+      "gate_breakdown": {
+        "cz": 74,
+        "rz": 92,
+        "sx": 161
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 8,
+      "swaps": 0,
+      "total_gates": 327,
+      "two_qubit_gates": 74,
+      "width": 5
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 200,
+      "gate_breakdown": {
+        "cz": 63,
+        "rz": 67,
+        "sx": 122
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 9,
+      "swaps": 0,
+      "total_gates": 252,
+      "two_qubit_gates": 63,
+      "width": 5
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 189,
+      "gate_breakdown": {
+        "cz": 55,
+        "rz": 64,
+        "sx": 114
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 8,
+      "swaps": 0,
+      "total_gates": 233,
+      "two_qubit_gates": 55,
+      "width": 5
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 313,
+      "gate_breakdown": {
+        "cz": 91,
+        "rz": 164,
+        "sx": 216,
+        "x": 2
+      },
+      "method": "DIRTY_1_CLEAN",
+      "raw_qubits": 8,
+      "swaps": 0,
+      "total_gates": 473,
+      "two_qubit_gates": 91,
+      "width": 6
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 297,
+      "gate_breakdown": {
+        "cz": 101,
+        "rz": 132,
+        "sx": 222,
+        "x": 3
+      },
+      "method": "DIRTY_2_CLEAN",
+      "raw_qubits": 9,
+      "swaps": 0,
+      "total_gates": 458,
+      "two_qubit_gates": 101,
+      "width": 6
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 304,
+      "gate_breakdown": {
+        "cz": 93,
+        "rz": 114,
+        "sx": 184,
+        "x": 1
+      },
+      "method": "DIRTY_N_I15",
+      "raw_qubits": 11,
+      "swaps": 0,
+      "total_gates": 392,
+      "two_qubit_gates": 93,
+      "width": 6
+    },
+    {
+      "backend": "FakeKingston",
+      "compiled_qubits": 156,
+      "depth": 247,
+      "gate_breakdown": {
+        "cz": 60,
+        "rz": 127,
+        "sx": 149,
+        "x": 1
+      },
+      "method": "DIRTY_N_M15",
+      "raw_qubits": 9,
+      "swaps": 0,
+      "total_gates": 337,
+      "two_qubit_gates": 60,
+      "width": 6
+    }
+  ],
+  "transpiler_seed": 7,
+  "widths": [
+    3,
+    4,
+    5,
+    6
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "experiment": "QS-SCO-075",
+  "timestamp_utc": "2026-12-26T10:13:01.221943+00:00",
+  "curve": "educational_order11",
+  "original_width": 12,
+  "selected_width": 15,
+  "workspace_qubits": 3,
+  "selected_method": "synth_mcx_n_dirty_m15",
+  "state_fidelity": 0.9999999999971825,
+  "workspace_zero_probability": 0.9999999999964474,
+  "original_depth": 857,
+  "selected_depth": 857,
+  "hardware_jobs_submitted": 0
+}

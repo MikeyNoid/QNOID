@@ -1492,3 +1492,20 @@ correctness or the time of evidence creation.
 
 The original eight-phase development roadmap remains
 in place.
+
+## QuantumShield order-11 integration checkpoint
+
+Research update: 26 December 2026.
+
+SmartSelect and QuantumShield integration work has progressed
+through QS-SCO-076.
+
+The order-11 research log records oracle verification,
+circuit equivalence and live IBM calibration-aware optimisation.
+
+See [QuantumShield Order-11 Development Log](research/quantumshield/ORDER11_DEVELOPMENT_LOG.md).
+
+The public-key-only ECDLP recovery experiment and classical
+performance comparison remain outstanding.
+
+No claim of practical blockchain key recovery is made.

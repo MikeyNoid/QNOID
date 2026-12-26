@@ -1,0 +1,517 @@
+{
+  "experiment": "QS-SCO-024",
+  "groups_tested": 8,
+  "objectives": [
+    "gates",
+    "depth",
+    "two_qubit_gates",
+    "ancillas"
+  ],
+  "results": [
+    {
+      "backend": "FakeFez",
+      "balanced_score": 0.75,
+      "balanced_winner": "DIRTY_N_I15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 0,
+          "winner": "DIRTY_N_I15"
+        },
+        "depth": {
+          "value": 64,
+          "winner": "DIRTY_N_I15"
+        },
+        "gates": {
+          "value": 82,
+          "winner": "DIRTY_N_I15"
+        },
+        "two_qubit_gates": {
+          "value": 18,
+          "winner": "DIRTY_N_I15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_N_I15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 0,
+          "depth": 64,
+          "gates": 82,
+          "method": "DIRTY_N_I15",
+          "score": 0.75,
+          "two_qubit_gates": 18
+        },
+        {
+          "ancillas": 1,
+          "depth": 72,
+          "gates": 101,
+          "method": "DIRTY_N_M15",
+          "score": 1.15862127,
+          "two_qubit_gates": 23
+        },
+        {
+          "ancillas": 1,
+          "depth": 91,
+          "gates": 129,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.38765032,
+          "two_qubit_gates": 28
+        },
+        {
+          "ancillas": 2,
+          "depth": 91,
+          "gates": 129,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.63765032,
+          "two_qubit_gates": 28
+        }
+      ],
+      "width": 3
+    },
+    {
+      "backend": "FakeFez",
+      "balanced_score": 1.03815859,
+      "balanced_winner": "DIRTY_N_M15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 1,
+          "winner": "DIRTY_1_CLEAN"
+        },
+        "depth": {
+          "value": 123,
+          "winner": "DIRTY_N_I15"
+        },
+        "gates": {
+          "value": 165,
+          "winner": "DIRTY_N_I15"
+        },
+        "two_qubit_gates": {
+          "value": 35,
+          "winner": "DIRTY_N_I15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_N_I15",
+        "DIRTY_N_M15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 1,
+          "depth": 134,
+          "gates": 166,
+          "method": "DIRTY_N_M15",
+          "score": 1.03815859,
+          "two_qubit_gates": 37
+        },
+        {
+          "ancillas": 1,
+          "depth": 141,
+          "gates": 197,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.14935593,
+          "two_qubit_gates": 44
+        },
+        {
+          "ancillas": 2,
+          "depth": 123,
+          "gates": 165,
+          "method": "DIRTY_N_I15",
+          "score": 1.25,
+          "two_qubit_gates": 35
+        },
+        {
+          "ancillas": 2,
+          "depth": 141,
+          "gates": 198,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.40087108,
+          "two_qubit_gates": 44
+        }
+      ],
+      "width": 4
+    },
+    {
+      "backend": "FakeFez",
+      "balanced_score": 1.25,
+      "balanced_winner": "DIRTY_N_M15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 1,
+          "winner": "DIRTY_1_CLEAN"
+        },
+        "depth": {
+          "value": 189,
+          "winner": "DIRTY_N_M15"
+        },
+        "gates": {
+          "value": 233,
+          "winner": "DIRTY_N_M15"
+        },
+        "two_qubit_gates": {
+          "value": 55,
+          "winner": "DIRTY_N_M15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_1_CLEAN",
+        "DIRTY_N_M15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 2,
+          "depth": 189,
+          "gates": 233,
+          "method": "DIRTY_N_M15",
+          "score": 1.25,
+          "two_qubit_gates": 55
+        },
+        {
+          "ancillas": 1,
+          "depth": 247,
+          "gates": 330,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.26716047,
+          "two_qubit_gates": 74
+        },
+        {
+          "ancillas": 2,
+          "depth": 217,
+          "gates": 328,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.475332,
+          "two_qubit_gates": 74
+        },
+        {
+          "ancillas": 3,
+          "depth": 202,
+          "gates": 252,
+          "method": "DIRTY_N_I15",
+          "score": 1.57394567,
+          "two_qubit_gates": 63
+        }
+      ],
+      "width": 5
+    },
+    {
+      "backend": "FakeFez",
+      "balanced_score": 1.25,
+      "balanced_winner": "DIRTY_N_M15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 1,
+          "winner": "DIRTY_1_CLEAN"
+        },
+        "depth": {
+          "value": 247,
+          "winner": "DIRTY_N_M15"
+        },
+        "gates": {
+          "value": 337,
+          "winner": "DIRTY_N_M15"
+        },
+        "two_qubit_gates": {
+          "value": 60,
+          "winner": "DIRTY_N_M15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_1_CLEAN",
+        "DIRTY_N_M15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 2,
+          "depth": 247,
+          "gates": 337,
+          "method": "DIRTY_N_M15",
+          "score": 1.25,
+          "two_qubit_gates": 60
+        },
+        {
+          "ancillas": 1,
+          "depth": 313,
+          "gates": 473,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.29685849,
+          "two_qubit_gates": 91
+        },
+        {
+          "ancillas": 2,
+          "depth": 297,
+          "gates": 458,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.56120323,
+          "two_qubit_gates": 101
+        },
+        {
+          "ancillas": 4,
+          "depth": 304,
+          "gates": 391,
+          "method": "DIRTY_N_I15",
+          "score": 1.98525165,
+          "two_qubit_gates": 93
+        }
+      ],
+      "width": 6
+    },
+    {
+      "backend": "FakeKingston",
+      "balanced_score": 0.75,
+      "balanced_winner": "DIRTY_N_I15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 0,
+          "winner": "DIRTY_N_I15"
+        },
+        "depth": {
+          "value": 65,
+          "winner": "DIRTY_N_I15"
+        },
+        "gates": {
+          "value": 81,
+          "winner": "DIRTY_N_I15"
+        },
+        "two_qubit_gates": {
+          "value": 18,
+          "winner": "DIRTY_N_I15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_N_I15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 0,
+          "depth": 65,
+          "gates": 81,
+          "method": "DIRTY_N_I15",
+          "score": 0.75,
+          "two_qubit_gates": 18
+        },
+        {
+          "ancillas": 1,
+          "depth": 70,
+          "gates": 95,
+          "method": "DIRTY_N_M15",
+          "score": 1.13188509,
+          "two_qubit_gates": 23
+        },
+        {
+          "ancillas": 1,
+          "depth": 91,
+          "gates": 129,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.38703704,
+          "two_qubit_gates": 28
+        },
+        {
+          "ancillas": 2,
+          "depth": 91,
+          "gates": 129,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.63703704,
+          "two_qubit_gates": 28
+        }
+      ],
+      "width": 3
+    },
+    {
+      "backend": "FakeKingston",
+      "balanced_score": 1.03461092,
+      "balanced_winner": "DIRTY_N_M15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 1,
+          "winner": "DIRTY_1_CLEAN"
+        },
+        "depth": {
+          "value": 123,
+          "winner": "DIRTY_N_I15"
+        },
+        "gates": {
+          "value": 165,
+          "winner": "DIRTY_N_I15"
+        },
+        "two_qubit_gates": {
+          "value": 35,
+          "winner": "DIRTY_N_I15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_N_I15",
+        "DIRTY_N_M15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 1,
+          "depth": 133,
+          "gates": 165,
+          "method": "DIRTY_N_M15",
+          "score": 1.03461092,
+          "two_qubit_gates": 37
+        },
+        {
+          "ancillas": 1,
+          "depth": 141,
+          "gates": 197,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.14935593,
+          "two_qubit_gates": 44
+        },
+        {
+          "ancillas": 2,
+          "depth": 123,
+          "gates": 165,
+          "method": "DIRTY_N_I15",
+          "score": 1.25,
+          "two_qubit_gates": 35
+        },
+        {
+          "ancillas": 2,
+          "depth": 142,
+          "gates": 199,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.40441875,
+          "two_qubit_gates": 44
+        }
+      ],
+      "width": 4
+    },
+    {
+      "backend": "FakeKingston",
+      "balanced_score": 1.25,
+      "balanced_winner": "DIRTY_N_M15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 1,
+          "winner": "DIRTY_1_CLEAN"
+        },
+        "depth": {
+          "value": 189,
+          "winner": "DIRTY_N_M15"
+        },
+        "gates": {
+          "value": 233,
+          "winner": "DIRTY_N_M15"
+        },
+        "two_qubit_gates": {
+          "value": 55,
+          "winner": "DIRTY_N_M15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_1_CLEAN",
+        "DIRTY_N_M15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 2,
+          "depth": 189,
+          "gates": 233,
+          "method": "DIRTY_N_M15",
+          "score": 1.25,
+          "two_qubit_gates": 55
+        },
+        {
+          "ancillas": 1,
+          "depth": 242,
+          "gates": 322,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.25196302,
+          "two_qubit_gates": 74
+        },
+        {
+          "ancillas": 2,
+          "depth": 217,
+          "gates": 327,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.47425904,
+          "two_qubit_gates": 74
+        },
+        {
+          "ancillas": 3,
+          "depth": 200,
+          "gates": 252,
+          "method": "DIRTY_N_I15",
+          "score": 1.57130017,
+          "two_qubit_gates": 63
+        }
+      ],
+      "width": 5
+    },
+    {
+      "backend": "FakeKingston",
+      "balanced_score": 1.25,
+      "balanced_winner": "DIRTY_N_M15",
+      "candidate_count": 4,
+      "objective_winners": {
+        "ancillas": {
+          "value": 1,
+          "winner": "DIRTY_1_CLEAN"
+        },
+        "depth": {
+          "value": 247,
+          "winner": "DIRTY_N_M15"
+        },
+        "gates": {
+          "value": 337,
+          "winner": "DIRTY_N_M15"
+        },
+        "two_qubit_gates": {
+          "value": 60,
+          "winner": "DIRTY_N_M15"
+        }
+      },
+      "pareto_frontier": [
+        "DIRTY_1_CLEAN",
+        "DIRTY_N_M15"
+      ],
+      "ranked_candidates": [
+        {
+          "ancillas": 2,
+          "depth": 247,
+          "gates": 337,
+          "method": "DIRTY_N_M15",
+          "score": 1.25,
+          "two_qubit_gates": 60
+        },
+        {
+          "ancillas": 1,
+          "depth": 313,
+          "gates": 473,
+          "method": "DIRTY_1_CLEAN",
+          "score": 1.29685849,
+          "two_qubit_gates": 91
+        },
+        {
+          "ancillas": 2,
+          "depth": 297,
+          "gates": 458,
+          "method": "DIRTY_2_CLEAN",
+          "score": 1.56120323,
+          "two_qubit_gates": 101
+        },
+        {
+          "ancillas": 4,
+          "depth": 304,
+          "gates": 392,
+          "method": "DIRTY_N_I15",
+          "score": 1.98599349,
+          "two_qubit_gates": 93
+        }
+      ],
+      "width": 6
+    }
+  ],
+  "scoring": "Equal-weight normalised arithmetic mean",
+  "source_sha256": "c4442089d1b76a348529e9623ae8f7d8fc9d6fc1741576a3b0bb958718266780",
+  "version": "0.1.0"
+}

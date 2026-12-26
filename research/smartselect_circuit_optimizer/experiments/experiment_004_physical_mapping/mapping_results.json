@@ -1,0 +1,54 @@
+﻿{
+    "calibration_source_sha256":  "61fb31295c868bc01d98adf75360969ea103d6f7784cc52386eb5863c6f04ee6",
+    "results":  [
+                    {
+                        "width":  3,
+                        "cz_operations":  18,
+                        "method":  "DIRTY_N_I15",
+                        "backend":  "FakeFez",
+                        "calibrated_edges":  3,
+                        "mean_cz_error":  0.0029149860108056889,
+                        "max_cz_error":  0.0037297887499038729,
+                        "unique_edges":  3,
+                        "summed_cz_error":  0.0524697481945024
+                    },
+                    {
+                        "width":  6,
+                        "cz_operations":  93,
+                        "method":  "DIRTY_N_I15",
+                        "backend":  "FakeFez",
+                        "calibrated_edges":  10,
+                        "mean_cz_error":  0.0031594866279579157,
+                        "max_cz_error":  0.004046006358762122,
+                        "unique_edges":  10,
+                        "summed_cz_error":  0.29383225640008614
+                    },
+                    {
+                        "width":  3,
+                        "cz_operations":  18,
+                        "method":  "DIRTY_N_I15",
+                        "backend":  "FakeKingston",
+                        "calibrated_edges":  3,
+                        "mean_cz_error":  0.0012188742012413472,
+                        "max_cz_error":  0.0016376981678472013,
+                        "unique_edges":  3,
+                        "summed_cz_error":  0.021939735622344247
+                    },
+                    {
+                        "width":  6,
+                        "cz_operations":  93,
+                        "method":  "DIRTY_N_I15",
+                        "backend":  "FakeKingston",
+                        "calibrated_edges":  10,
+                        "mean_cz_error":  0.0017663704191087639,
+                        "max_cz_error":  0.0036209603387050426,
+                        "unique_edges":  10,
+                        "summed_cz_error":  0.16427244897711504
+                    }
+                ],
+    "hardware_jobs_submitted":  0,
+    "calibration_mapping_complete":  true,
+    "qiskit_version":  "2.6.3",
+    "experiment":  "QS-SCO-028",
+    "title":  "Physical Mapping Proof"
+}
