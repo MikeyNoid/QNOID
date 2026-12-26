@@ -1,0 +1,17 @@
+{
+    "project":  "QSmartSelect",
+    "version":  "0.1.0",
+    "backend":  "ibm_fez",
+    "architecture":  "Heron",
+    "topology":  "heavy-hex",
+    "use_fractional_gates":  true,
+    "optimization_level":  3,
+    "seed_transpiler":  7,
+    "entangling_gates":  [
+                             "cz",
+                             "rzz"
+                         ],
+    "native_fractional_rotation":  "rx",
+    "layout_strategy":  "calibration_aware_connected_chain",
+    "mathematical_execution":  "QuantumShield"
+}
