@@ -1832,3 +1832,369 @@ was verified before preparing this documentation update.
 
 No SmartSelect algorithm or statistical protocol changes
 were made during research snapshot preparation.
+
+
+---
+
+## 26 December 2026 - QNOID Dashboard and Scientific Publication Framework
+
+### Development milestone
+
+QNOID established a modular local dashboard using React,
+TypeScript and Vite.
+
+The dashboard provides a shared presentation framework for
+scientific research, quantum computing applications and
+verifiable evidence.
+
+The original eight-phase QNOID roadmap remains unchanged.
+
+### Approved six-product architecture
+
+| Product | Purpose |
+| --- | --- |
+| QNOID Random | Quantum randomness applications |
+| QNOID Lab | Scientific experiments and verification |
+| QNOID Optimise | Quantum-assisted optimisation |
+| QNOID Shield | Quantum security and experimental quantum intelligence |
+| QNOID Compute | Future quantum computing services |
+| QNOID SmartSelect | Calibration-aware quantum hardware selection |
+
+The product portfolio distinguishes established research,
+experimental development and planned capabilities.
+
+QuantumShield remains the underlying cryptographic
+research engine within QNOID Shield.
+
+QSmartSelect is the upgraded Heron-native hardware
+selection engine within QNOID SmartSelect.
+
+The original SmartSelect implementation and historical
+scientific evidence remain preserved.
+
+### Dashboard engineering
+
+- Modular product navigation.
+- Responsive desktop and mobile interfaces.
+- Independent QNOID visual identity.
+- Parano1d-inspired colour palette.
+- Animated homepage background.
+- Scientific Research Library.
+- Shared evidence infrastructure presentation.
+- Original scientific document downloads.
+- Interactive scientific analysis.
+- Scientific terminology definitions.
+- Responsive publication navigation.
+
+The evidence infrastructure illustrates the relationship
+between IBM Quantum experiments, QNOID scientific
+evidence, SHA-256 fingerprints and Parano1d anchoring.
+
+The interface does not establish live service integration
+or blockchain authentication.
+
+### Dual-layer scientific communication standard
+
+QNOID adopted a mandatory dual-layer communication
+standard for scientific experiments, individual tests,
+research findings and scientific analyses.
+
+Each publication should provide both rigorous scientific
+explanations and accessible plain-language explanations.
+
+Both layers must communicate the same evidence,
+limitations, uncertainty and conclusions.
+
+The standard applies to:
+
+- Research objectives.
+- Methodology.
+- Results.
+- Scientific analysis.
+- Limitations.
+- Conclusions.
+- Evidence verification.
+
+Interactive graphs, terminology definitions, diagrams,
+mathematical explanations and original evidence should
+be included where appropriate.
+
+Historical scientific evidence must not be rewritten
+to accommodate presentation changes.
+
+### Scientific publication framework v1.0
+
+The framework was approved at STEP 010C.14.
+
+A reference snapshot containing 37 verified files was
+preserved at:
+
+dashboard/baseline/scientific-framework-v1.0
+
+Framework manifest SHA-256:
+
+9c26015c92ef0887d2776527324aa3c3234476ead3c01bc5640fc6a54982a086
+
+Framework approval document SHA-256:
+
+6eab3cf0385d878e98df8c0d50ef72ca2736f080ebbf86c15324b6bfcdb39b13
+
+Both fingerprints were reconfirmed during STEP 010E.1A.
+
+The snapshot is a controlled reference baseline rather
+than physically immutable storage.
+
+### Experiment 012 scientific publication
+
+Calibration-aware quantum hardware selection was
+integrated as the first scientific publication.
+
+The publication presents five independent IBM Fez
+hardware replications, R1 through R5.
+
+- Replications: 5
+- Circuits: 225
+- Measurements: 225,000
+- Fidelity records: 45
+- Comparison records: 20
+- Evidence records: 15
+
+The separate original Experiment 012 hardware run
+is excluded from this five-replication dataset.
+
+Mean fidelity across the five replications:
+
+| Selection group | Mean fidelity |
+| --- | --- |
+| Best | 94.515% |
+| Native | 94.635% |
+| Default | 89.735% |
+| Random controls | 88.798% |
+| Worst | 16.990% |
+
+The best-versus-worst comparison was significant
+in all five individual replications.
+
+Best-versus-default and best-versus-native comparisons
+were not significant in the individual replications.
+
+Best-versus-random-mean was significant in R2 only.
+
+No pooled statistical significance or universal
+hardware performance claim is made.
+
+The publication includes interactive fidelity graphs,
+replication selection, confidence intervals, trend
+analysis, comparison plots and evidence provenance.
+
+Reported evidence verification:
+
+- Original research files: 3/3 MATCH.
+- Dashboard publication copies: 3/3 MATCH.
+- Browser downloads: 3/3 MATCH.
+- Combined fingerprint verification: 9/9 MATCH.
+
+The comparison file download predates the latest
+framework build. Production-hosted download testing
+remains outstanding.
+
+### QuantumShield comparative blockchain security
+
+The comparative blockchain security baseline was
+integrated into QNOID Shield and the Research Library.
+
+The publication covers Ethereum, Solana and Parano1d.
+
+It preserves the original research index and comparative
+baseline report, including historical research identifiers.
+
+The publication includes:
+
+- Comparative cryptographic architecture.
+- Quantum threat models.
+- Research methodology.
+- Four research hypotheses.
+- Scientific limitations.
+- Historical migration context.
+- Ten original reference links.
+- Scientific terminology.
+- Original research document downloads.
+
+The publication is classified as initial research.
+
+External references were not independently reverified
+during dashboard integration.
+
+Historical research identifier differences require
+separate reconciliation.
+
+No new hardware measurements were performed for
+this comparative publication.
+
+No overall quantum-security superiority is established.
+
+Reported browser acceptance: 16/16 PASS.
+
+STEP 010D.6 evidence verification:
+
+- Original research documents: 2/2 MATCH.
+- Dashboard publication copies: 2/2 MATCH.
+- Browser downloads: 2/2 MATCH.
+- Combined fingerprint verification: 6/6 MATCH.
+- File size verification: 6/6 MATCH.
+- Downloaded evidence: 8,594 bytes.
+
+### Approved research maturity presentation
+
+At STEP 010D.5D, QNOID approved enhanced scientific
+research status indicators.
+
+Completed research:
+
+- Mint-green visual presentation.
+- Prominent completed research label.
+- Descriptive validation subtitle.
+
+Initial research:
+
+- Lavender visual presentation.
+- Initial research only label.
+- Further investigation required subtitle.
+
+Status descriptions must reflect the actual evidence
+and scientific maturity of each publication.
+
+Completed research does not imply independent peer
+review or universal scientific validity.
+
+Reported visual acceptance: 4/4 PASS.
+
+### Dashboard acceptance and security
+
+Reported real-device mobile acceptance:
+
+- Navigation: 7/7 PASS.
+- Mobile menu behaviour: 5/5 PASS.
+- Scientific interface: 11/11 PASS.
+- Total mobile acceptance: 23/23 PASS.
+
+Temporary local-network access was removed after testing.
+
+The temporary firewall rule was removed, the original
+Public network profile restored, and the development
+server returned to the loopback interface.
+
+Latest reported dashboard software validation:
+
+- Lint: zero warnings and zero errors.
+- Production build: PASS.
+- Transformed modules: 47.
+
+### Preservation and publication governance
+
+The GitHub repository MikeyNoid/QNOID was confirmed
+public by the repository owner.
+
+The repository screenshot showed the main branch,
+81 commits and abbreviated latest commit a2cb32e.
+
+Dashboard source publication remains subject to
+explicit public-release approval.
+
+Local dashboard development is not equivalent to
+public deployment.
+
+Credentials, sensitive information, third-party
+branding and unpublished research must be reviewed
+before any public release.
+
+Existing repository history and historical scientific
+evidence must be preserved.
+
+### Development checkpoint
+
+Last completed dashboard development checkpoint:
+
+STEP 010D.6 - QuantumShield download integrity PASS.
+
+Dashboard development is paused by user instruction.
+
+Next dashboard development checkpoint:
+
+STEP 010D.7A - Ethereum signature security research
+retrieval and subsequent publication integration.
+
+No new scientific experiments are required merely
+to integrate preserved research into the dashboard.
+
+Current preservation objective:
+
+- Update development documentation.
+- Create a consolidated local dashboard backup.
+- Review the proposed public-release inventory.
+- Obtain explicit approval before GitHub publication.
+- Verify local and remote preservation.
+
+This entry records reported local validation results.
+It does not claim independent scientific replication,
+live blockchain authentication or production deployment.
+
+
+## 2026-12-27 - Scientific Evidence Series and public website preparation
+
+- Registered qnoid.org for two years with automatic renewal.
+- Enabled registrar account two-factor authentication and registrar lock.
+- Configured authoritative DNS and verified domain ownership with GitHub.
+- User confirmed permission for Parano1d branding.
+- Created the QNOID Scientific Evidence Series collection on Parano1d.
+- Collection creation confirmed at block 431432.
+- Minted QNOID 001 - Experiment 012 R1-R5, collection serial 1.
+- NFT confirmation block: 431488.
+- Preserved evidence commitment, original artwork and wallet receipts.
+- Verified 19 committed evidence payload files.
+- Preserved a separate 28-file local NFT archive.
+- Integrated the NFT evidence into the scientific publication dashboard.
+- Established a permanent production publication route.
+- Local production HTTP verification: 5/5 matched.
+- Desktop visual inspection completed.
+- Dashboard lint and production build passed.
+- Clarified that automated QNOID blockchain verification remains planned.
+
+### Blockchain provenance
+
+Collection ID:
+
+`14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae`
+
+NFT transaction:
+
+`1841770c8b5c3053211cd8c42662c4a3da3671ebbfbb00fd1c39958413dccec8`
+
+Evidence commitment SHA-256:
+
+`4a6fd7a5e566bfe66bdb8f5ed5e8edce2cdbe313631b2031a1c20d77a5032013`
+
+Anchor record SHA-256:
+
+`3f98f3c4a321d4fd65dbe74490966c406b2c9fd82bb0673fb87c2157b1de4ad4`
+
+Permanent publication address:
+
+https://qnoid.org/research/experiment-012-r1-r5
+
+Wallet confirmation and receipt verification were reported as successful.
+Independent automated verification within QNOID remains planned.
+Blockchain anchoring commits to evidence integrity, not scientific
+correctness or independently authenticated quantum hardware origin.
+
+### Outstanding work
+
+- Public-domain website deployment and HTTPS validation.
+- Production-hosted browser download testing.
+- Mobile acceptance testing for the new NFT evidence panel.
+- Independent blockchain verification integration.
+- Off-device evidence preservation.
+- Resume QuantumShield publication development at STEP 010D.7A.
+
+No original scientific evidence was modified and no additional
+quantum hardware jobs were requested.

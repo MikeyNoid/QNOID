@@ -1,0 +1,178 @@
+.publication-contents {
+  background: #0C1916;
+  border: 1px solid #365448;
+  border-radius: 14px;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.publication-contents-label {
+  color: #73FEC4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.publication-contents h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.publication-contents p {
+  margin: 0;
+  color: #91AAA2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.publication-contents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.publication-contents-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  text-align: left;
+  background: #07110E;
+  color: #73FEC4;
+  border: 1px solid #20392F;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.publication-contents-grid button:hover {
+  background: #132820;
+  border-color: #73FEC4;
+}
+
+.publication-section-anchor {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+
+.publication-section-anchor:focus-visible {
+  outline: 2px solid #73FEC4;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.publication-back-top {
+  position: fixed;
+  right: 26px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  background: #132820;
+  color: #73FEC4;
+  border: 1px solid #365448;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px #0008;
+}
+
+.publication-back-top:hover {
+  border-color: #73FEC4;
+}
+
+.formatted-scientific-report {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: #F0FEF7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.formatted-scientific-report h3 {
+  color: #73FEC4;
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.formatted-scientific-report h4 {
+  color: #BBA5F5;
+  font-size: 16px;
+  margin: 14px 0 0;
+}
+
+.formatted-scientific-report p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.formatted-scientific-report ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.formatted-scientific-report li {
+  padding: 3px 0;
+}
+
+.report-table-scroll {
+  overflow-x: auto;
+  border: 1px solid #20392F;
+  border-radius: 8px;
+}
+
+.report-table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.report-table-scroll th,
+.report-table-scroll td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #20392F;
+  overflow-wrap: anywhere;
+}
+
+.report-table-scroll th {
+  background: #132820;
+  color: #73FEC4;
+  font-weight: 600;
+}
+
+.report-table-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.report-table-scroll tbody tr:nth-child(even) {
+  background: #0C1916;
+}
+
+@media (max-width: 760px) {
+  .publication-contents {
+    padding: 16px;
+  }
+
+  .publication-contents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .publication-back-top {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+  }
+
+  .publication-section-anchor {
+    scroll-margin-top: 76px;
+  }
+}

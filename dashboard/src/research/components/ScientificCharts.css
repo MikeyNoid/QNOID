@@ -1,0 +1,213 @@
+.science-chart {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.science-chart h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.science-chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.science-chart-tabs button,
+.science-chart-controls select {
+  background: #07110E;
+  color: #91AAA2;
+  border: 1px solid #365448;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.science-chart-tabs button.active {
+  color: #73FEC4;
+  border-color: #73FEC4;
+  background: #73FEC410;
+}
+
+.science-chart-tabs button:hover {
+  color: #F0FEF7;
+}
+
+.science-bar-row {
+  display: grid;
+  gap: 8px;
+}
+
+.science-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.science-bar-label strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.science-bar-track {
+  position: relative;
+  height: 20px;
+  border-radius: 5px;
+  background: #20392F;
+}
+
+.science-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 300ms ease;
+}
+
+.science-bar-interval {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  background: #F0FEF7;
+}
+
+.science-bar-interval::before,
+.science-bar-interval::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 12px;
+  background: #F0FEF7;
+}
+
+.science-bar-interval::before {
+  left: 0;
+}
+
+.science-bar-interval::after {
+  right: 0;
+}
+
+.science-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 18px;
+}
+
+.science-chart-controls label {
+  display: grid;
+  gap: 8px;
+  color: #91AAA2;
+  font-size: 13px;
+}
+
+.science-chart-controls .science-chart-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.science-chart-checkbox input {
+  accent-color: #73FEC4;
+}
+
+.science-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  background: #07110E;
+  border: 1px solid #20392F;
+  border-radius: 10px;
+}
+
+.science-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.science-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #91AAA2;
+}
+
+.science-chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.science-chart-note {
+  color: #91AAA2;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.science-chart-details {
+  border: 1px solid #20392F;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.science-chart-details summary {
+  color: #BBA5F5;
+  cursor: pointer;
+}
+
+.science-table-scroll {
+  overflow-x: auto;
+}
+
+.science-chart-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.science-chart-table th,
+.science-chart-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #20392F;
+  white-space: nowrap;
+}
+
+.science-chart-table th {
+  color: #91AAA2;
+}
+
+.science-statistical-summary {
+  color: #73FEC4;
+  padding: 14px;
+  border: 1px solid #365448;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .science-chart-tabs button {
+    flex: 1 1 40%;
+    font-size: 12px;
+  }
+
+  .science-chart-table th,
+  .science-chart-table td {
+    padding: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .science-bar-fill {
+    transition: none;
+  }
+}

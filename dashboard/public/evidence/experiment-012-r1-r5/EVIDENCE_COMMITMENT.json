@@ -1,0 +1,141 @@
+{
+    "schema":  "qnoid-scientific-evidence-commitment-v1",
+    "collection":  "QNOID Scientific Evidence Series",
+    "collection_id":  "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+    "series_entry":  "001",
+    "experiment":  "012-R1-R5",
+    "title":  "Calibration-aware quantum hardware selection",
+    "publication_url":  "https://qnoid.org/research/experiment-012-r1-r5",
+    "experimental_design":  {
+                                "backend":  "ibm_fez",
+                                "independent_replications":  5,
+                                "circuits_per_replication":  45,
+                                "shots_per_circuit":  1000,
+                                "total_circuits":  225,
+                                "total_measurements":  225000,
+                                "separate_original_run_included":  false
+                            },
+    "findings":  {
+                     "mean_fidelity_percent":  {
+                                                   "best":  94.515,
+                                                   "native":  94.635,
+                                                   "default":  89.735,
+                                                   "random_controls":  88.798,
+                                                   "worst":  16.99
+                                               },
+                     "significant_comparisons_out_of_five":  {
+                                                                 "best_vs_worst":  5,
+                                                                 "best_vs_default":  0,
+                                                                 "best_vs_native":  0,
+                                                                 "best_vs_random_mean":  1
+                                                             },
+                     "pooled_significance_claim":  false
+                 },
+    "scientific_explanation":  "Calibration-aware hardware selection was evaluated across five independent IBM Fez replications. Group means are descriptive. The best selection consistently differed significantly from the worst, but consistent superiority over native or default selection was not established.",
+    "plain_english_explanation":  "Choosing poor-quality qubits produced much worse results. Carefully selecting qubits helped avoid poor outcomes, but the experiment did not prove that SmartSelect consistently beats IBM\u0027s native selection or default selection.",
+    "limitations":  [
+                        "Five independent replications on one backend.",
+                        "No pooled statistical significance claim.",
+                        "No universal performance claim across quantum processors.",
+                        "Blockchain anchoring commits to evidence fingerprints, not scientific correctness or independently authenticated hardware origin."
+                    ],
+    "fingerprint_algorithm":  "SHA-256",
+    "payload_file_count":  19,
+    "files":  [
+                  {
+                      "path":  "evidence/FIVE_RUN_SCIENTIFIC_REPORT.md",
+                      "bytes":  2373,
+                      "sha256":  "d57f502bd7f4db56b9833a578e70b3e135e40772aef3e03ebabf6dd3fc233148"
+                  },
+                  {
+                      "path":  "evidence/FIVE_RUN_COMPARISON.json",
+                      "bytes":  22153,
+                      "sha256":  "4e5ec7b266a2f0b8815a4f3f715406d87709d7e0cab258c34aaec2670bab850d"
+                  },
+                  {
+                      "path":  "evidence/MANIFEST.json",
+                      "bytes":  2869,
+                      "sha256":  "9cc7269da5053a76259d7348589179b1c84efbd30221ad81c3b06afff2e7d986"
+                  },
+                  {
+                      "path":  "evidence/R1/RESULTS.json",
+                      "bytes":  282485,
+                      "sha256":  "c09ea203d4ddbc187f4dec02edb87d8c887aee1511ed2e2a3b922d1601771198"
+                  },
+                  {
+                      "path":  "evidence/R1/JOB.json",
+                      "bytes":  400,
+                      "sha256":  "9e6a5e9a79de415b505e9bac57c5053e758d61e7d7ec324f7fa5aa1c7305ff5b"
+                  },
+                  {
+                      "path":  "evidence/R1/SUBMISSION_INTENT.json",
+                      "bytes":  716,
+                      "sha256":  "76416e1973ae0cdbc29239bfb04e9d0adcbc9817d9ea59d647c1aaffb9610357"
+                  },
+                  {
+                      "path":  "evidence/R2/RESULTS.json",
+                      "bytes":  282467,
+                      "sha256":  "34941b5c00b17fec9a4778ced0d79446732a44b7d76895377b02fb8c19ca6566"
+                  },
+                  {
+                      "path":  "evidence/R2/JOB.json",
+                      "bytes":  400,
+                      "sha256":  "fcc30d71c959bc0e097116436685d93d553d77dd9e087d96e060209ae9fcc7f9"
+                  },
+                  {
+                      "path":  "evidence/R2/SUBMISSION_INTENT.json",
+                      "bytes":  716,
+                      "sha256":  "c0700f3b9f4cba9558884239ebc7ea42e5d2e4dd0c3bcf43d8cb3ce83f9385a0"
+                  },
+                  {
+                      "path":  "evidence/R3/RESULTS.json",
+                      "bytes":  282514,
+                      "sha256":  "fbeda31052b89210e9bf520a249f16c96f5abff59b74e573603140fa47a9baef"
+                  },
+                  {
+                      "path":  "evidence/R3/JOB.json",
+                      "bytes":  400,
+                      "sha256":  "a2a853843c9be0df58af6a65d7e4ba4a158a93f699111135c4e7b8af73073a32"
+                  },
+                  {
+                      "path":  "evidence/R3/SUBMISSION_INTENT.json",
+                      "bytes":  716,
+                      "sha256":  "9f60f2000bac5038a187161678001cbea15efc0f4f317260dc1d0d2ad070aaba"
+                  },
+                  {
+                      "path":  "evidence/R4/RESULTS.json",
+                      "bytes":  282496,
+                      "sha256":  "9dab860469e7ded4d2550a337a70d15473d6255408b535d38e42355fd1271655"
+                  },
+                  {
+                      "path":  "evidence/R4/JOB.json",
+                      "bytes":  400,
+                      "sha256":  "65838884c634073621dd3d967633abee3fd1db53ff65eb14380d26de4b281017"
+                  },
+                  {
+                      "path":  "evidence/R4/SUBMISSION_INTENT.json",
+                      "bytes":  716,
+                      "sha256":  "90d149e30b338e8eaa7c8dfeee57e1cf13e3bba3b20911bd803fc1d8248a4e4a"
+                  },
+                  {
+                      "path":  "evidence/R5/RESULTS.json",
+                      "bytes":  282488,
+                      "sha256":  "c2197f6fcbaa823246ea97263d719cfb65611e2e43cf08b984740f1aed921229"
+                  },
+                  {
+                      "path":  "evidence/R5/JOB.json",
+                      "bytes":  400,
+                      "sha256":  "f8c5fdc89569578ae78cc70ab41436ffa5e4788804deb6617928c2e8752487d9"
+                  },
+                  {
+                      "path":  "evidence/R5/SUBMISSION_INTENT.json",
+                      "bytes":  716,
+                      "sha256":  "2f89df97eeb6072e902a3822076511f868f2d446525d01732c06e8fb8efb0176"
+                  },
+                  {
+                      "path":  "QNOID_Experiment_012_R1-R5.png",
+                      "bytes":  389133,
+                      "sha256":  "bbe3be00ad331ae03205f7e3192d1472f88e8a015a3528a831f7e278ec3f6ce9"
+                  }
+              ]
+}

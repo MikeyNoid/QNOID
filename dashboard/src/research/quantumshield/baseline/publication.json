@@ -1,0 +1,41 @@
+{
+    "schema":  "qnoid-dashboard-publication-v1",
+    "id":  "quantumshield-comparative-baseline",
+    "title":  "Comparative Blockchain Quantum Security",
+    "product":  "shield",
+    "engine":  "QuantumShield",
+    "source_version":  "0.1",
+    "source_date":  "2026-12-25",
+    "research_status":  "initial-research",
+    "publication_status":  "local-development",
+    "research_type":  "comparative-cryptographic-analysis",
+    "networks":  [
+                     "Ethereum",
+                     "Solana",
+                     "Parano1d"
+                 ],
+    "framework_version":  "1.0",
+    "communication_standard":  "dual-layer",
+    "source_fingerprints_matched":  true,
+    "historical_documents_preserved":  true,
+    "external_references_reverified":  false,
+    "hardware_measurements_in_this_publication":  0,
+    "blockchain_anchor_status":  "not_verified_in_dashboard",
+    "overall_quantum_superiority_established":  false,
+    "historical_status_warning":  true,
+    "research_identifier_reconciliation_required":  true,
+    "sources":  [
+                    {
+                        "original":  "QUANTUMSHIELD_RESEARCH_INDEX.md",
+                        "publication_file":  "research-index.md",
+                        "bytes":  2277,
+                        "sha256":  "3704a7394368dfd5c2522d17ec26cbeb40c1c5669c7bb3c3ca67544a6f0908fb"
+                    },
+                    {
+                        "original":  "00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md",
+                        "publication_file":  "comparative-baseline.md",
+                        "bytes":  6317,
+                        "sha256":  "46971d9f883051abf615b9bcf096ff033072206c3923824d876d365df13b688d"
+                    }
+                ]
+}

@@ -1,0 +1,35 @@
+{
+    "schema":  "qnoid-scientific-anchor-record-v1",
+    "network":  "Parano1d",
+    "collection":  "QNOID Scientific Evidence Series",
+    "collection_id":  "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+    "serial":  1,
+    "experiment":  "012-R1-R5",
+    "transaction_id":  "1841770c8b5c3053211cd8c42662c4a3da3671ebbfbb00fd1c39958413dccec8",
+    "block_height":  431488,
+    "transaction_position":  "2/2",
+    "wallet_metadata_hash":  "01371f43c11c4768c7470f15280556164e508ddfddeb8e89bfb430f825973357",
+    "evidence_commitment_sha256":  "4a6fd7a5e566bfe66bdb8f5ed5e8edce2cdbe313631b2031a1c20d77a5032013",
+    "receipt":  {
+                    "file":  "NFT001_MINT_RECEIPT.hex",
+                    "decoded_payload_bytes":  2428,
+                    "hex_file_sha256":  "627a6d6d5ed10e149d09873747709516fdd18737e48eaa1b1292d2ba55071edf",
+                    "merkle_verification":  "PASS",
+                    "canonical_verification":  "PASS",
+                    "verification_basis":  "User wallet confirmation"
+                },
+    "scientific_evidence":  {
+                                "replications":  5,
+                                "circuits":  225,
+                                "measurements":  225000,
+                                "payload_files":  19
+                            },
+    "fees_noid":  {
+                      "collection_creation":  0.009,
+                      "nft_minting":  0.0098,
+                      "combined":  0.0188
+                  },
+    "publication_url":  "https://qnoid.org/research/experiment-012-r1-r5",
+    "publication_status_at_anchoring":  "Deployment pending",
+    "limitation":  "Anchors evidence integrity, not scientific correctness or independently authenticated hardware origin."
+}

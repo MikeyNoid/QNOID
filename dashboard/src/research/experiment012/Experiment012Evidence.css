@@ -1,0 +1,237 @@
+.experiment-evidence {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.experiment-evidence-intro {
+  color: #91AAA2;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.experiment-evidence-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.experiment-evidence-metrics > div {
+  background: #07110E;
+  border: 1px solid #20392F;
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.experiment-evidence-metrics strong {
+  color: #73FEC4;
+  font-size: 26px;
+}
+
+.experiment-evidence-metrics span {
+  color: #91AAA2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.experiment-evidence-status,
+.experiment-evidence-block {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.experiment-evidence-status h3,
+.experiment-evidence-block h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.experiment-evidence-status > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  background: #07110E;
+  border: 1px solid #20392F;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.experiment-evidence-status strong {
+  font-size: 12px;
+  color: #91AAA2;
+}
+
+.experiment-evidence-status .evidence-matched {
+  color: #73FEC4;
+}
+
+.experiment-evidence-status .evidence-pending {
+  color: #BBA5F5;
+}
+
+.experiment-evidence-download {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #20392F;
+  border-radius: 9px;
+  background: #07110E;
+  text-decoration: none;
+  color: #F0FEF7;
+}
+
+.experiment-evidence-download:hover {
+  border-color: #73FEC4;
+  background: #132820;
+}
+
+.experiment-evidence-download > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.experiment-evidence-download strong {
+  font-size: 14px;
+}
+
+.experiment-evidence-download span {
+  color: #91AAA2;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.experiment-evidence-download .evidence-download-label {
+  color: #73FEC4;
+  flex-shrink: 0;
+}
+
+.experiment-evidence-details {
+  border: 1px solid #20392F;
+  border-radius: 9px;
+  background: #07110E;
+  padding: 16px;
+  min-width: 0;
+}
+
+.experiment-evidence-details summary {
+  color: #BBA5F5;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.experiment-evidence-details[open] summary {
+  margin-bottom: 16px;
+}
+
+.experiment-original-report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #F0FEF7;
+  margin: 0;
+}
+
+.experiment-evidence-notice {
+  border-left: 3px solid #BBA5F5;
+  padding: 16px;
+  background: #07110E;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.experiment-evidence-notice strong {
+  color: #BBA5F5;
+}
+
+.experiment-evidence-notice p {
+  margin: 8px 0 0;
+  color: #91AAA2;
+}
+
+@media (max-width: 1150px) {
+  .experiment-evidence-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .experiment-evidence-metrics > div {
+    padding: 12px;
+  }
+
+  .experiment-evidence-download {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+.experiment-anchor-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid #20392F;
+  border-radius: 10px;
+  background: #07110E;
+}
+
+.experiment-anchor-summary img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.experiment-anchor-summary p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.experiment-anchor-summary .anchor-confirmed {
+  color: #73FEC4;
+}
+
+.experiment-anchor dl {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 12px 0;
+}
+
+.experiment-anchor dt {
+  color: #91AAA2;
+  font-size: 12px;
+}
+
+.experiment-anchor dd {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.experiment-anchor-identifiers {
+  padding: 16px;
+  border: 1px solid #20392F;
+  border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+  .experiment-anchor-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experiment-anchor-summary img {
+    max-width: 260px;
+  }
+}

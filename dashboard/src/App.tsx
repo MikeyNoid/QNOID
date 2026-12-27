@@ -1,0 +1,496 @@
+import EvidenceInfrastructure from './EvidenceInfrastructure'
+import Parano1dBackground from './Parano1dBackground'
+import { useEffect, useState } from 'react'
+import './App.css'
+import QnoidIcon from './QnoidIcon'
+import Experiment012Publication from './research/experiment012/Experiment012Publication'
+import Experiment012Card from './research/experiment012/Experiment012Card'
+import QuantumShieldBaselinePublication from './research/quantumshield/baseline/QuantumShieldBaselinePublication'
+import QuantumShieldBaselineCard from './research/quantumshield/baseline/QuantumShieldBaselineCard'
+
+const products = [
+  {
+    id: 'random',
+    name: 'Random',
+    symbol: '◇',
+    colour: '#BBA5F5',
+    status: 'Planned',
+    description: 'Quantum-generated randomness.',
+    detail: 'Research into quantum measurement, entropy and random number generation.'
+  },
+  {
+    id: 'lab',
+    name: 'Lab',
+    symbol: '⚗',
+    colour: '#73FEC4',
+    status: 'Research established',
+    description: 'Quantum experiments and scientific verification.',
+    detail: 'Explore experimental methodology, hardware measurements and independently validated results.'
+  },
+  {
+    id: 'optimise',
+    name: 'Optimise',
+    symbol: '◎',
+    colour: '#34d399',
+    status: 'Planned',
+    description: 'Quantum-assisted optimisation.',
+    detail: 'Future research into quantum and hybrid approaches to complex optimisation problems.'
+  },
+  {
+    id: 'shield',
+    name: 'Shield',
+    symbol: '⬡',
+    colour: '#91C9B9',
+    status: 'In development',
+    description: 'Quantum security and intelligence.',
+    detail: 'QuantumShield cryptographic research and future experimental quantum machine learning.'
+  },
+  {
+    id: 'compute',
+    name: 'Compute',
+    symbol: '▦',
+    colour: '#fbbf24',
+    status: 'Planned',
+    description: 'Future quantum computing services.',
+    detail: 'A proposed service environment for managing and executing quantum workloads.'
+  },
+  {
+    id: 'smartselect',
+    name: 'SmartSelect',
+    symbol: '⌘',
+    colour: '#f472b6',
+    status: 'In development',
+    description: 'Calibration-aware quantum hardware selection.',
+    detail: 'Original SmartSelect research and the upgraded Heron-native QSmartSelect engine.'
+  }
+]
+
+const experimentPath = '/research/experiment-012-r1-r5'
+
+function isExperimentRoute() {
+  return window.location.pathname.replace(/\/+$/, '') === experimentPath
+}
+
+function App() {
+  const [page, setPage] = useState(
+    () => isExperimentRoute() ? 'experiment-012' : 'overview'
+  )
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [publicationOrigin, setPublicationOrigin] = useState(
+    () => isExperimentRoute() ? 'research' : 'lab'
+  )
+
+  useEffect(() => {
+    function restorePage() {
+      const state = window.history.state
+      setPage(isExperimentRoute()
+        ? 'experiment-012'
+        : state?.qnoidPage ?? 'overview')
+      setPublicationOrigin(state?.qnoidOrigin ?? 'research')
+      setMenuOpen(false)
+    }
+
+    window.addEventListener('popstate', restorePage)
+    return () => window.removeEventListener('popstate', restorePage)
+  }, [])
+
+  const selected = products.find(product => product.id === page)
+
+  function navigate(destination: string) {
+    const nextPath = destination === 'experiment-012' ? experimentPath : '/'
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
+    const origin = destination === 'experiment-012'
+      ? page
+      : publicationOrigin
+
+    if (nextPath !== currentPath) {
+      window.history.replaceState(
+        { qnoidPage: page, qnoidOrigin: publicationOrigin },
+        '',
+        window.location.href
+      )
+
+      window.history.pushState(
+        { qnoidPage: destination, qnoidOrigin: origin },
+        '',
+        nextPath
+      )
+    }
+
+    setPage(destination)
+    setMenuOpen(false)
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    })
+  }
+
+  return (
+    <div className="platform">
+      <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
+        <button className="brand" onClick={() => navigate('overview')}>
+          <span className="brand-mark">
+            <img
+              className="qnoid-brand-logo"
+              src={`${import.meta.env.BASE_URL}qnoid-logo.svg`}
+              alt=""
+              aria-hidden="true"
+            />
+          </span>
+          <span>
+            <strong>QNOID</strong>
+            <small>QUANTUM TECHNOLOGY</small>
+          </span>
+        </button>
+
+        <nav aria-label="Main navigation">
+          <div className="nav-heading">WORKSPACE</div>
+          <button
+            className={`nav-item ${page === 'overview' ? 'active' : ''}`}
+            onClick={() => navigate('overview')}
+          >
+            <span><QnoidIcon name="overview" /></span> Command Centre
+          </button>
+
+          <div className="nav-heading">PRODUCTS</div>
+
+          {products.map(product => (
+            <button
+              key={product.id}
+              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline') && publicationOrigin === product.id)) ? 'active' : ''}`}
+              onClick={() => navigate(product.id)}
+            >
+              <span style={{ color: product.colour }}>
+                <QnoidIcon name={product.id} />
+              </span>
+              {product.name}
+            </button>
+          ))}
+
+          <div className="nav-heading">INFRASTRUCTURE</div>
+
+          <button
+            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline') && publicationOrigin === 'research')) ? 'active' : ''}`}
+            onClick={() => navigate('research')}
+          >
+            <span><QnoidIcon name="research" /></span> Research Library
+          </button>
+
+          <button
+            className={`nav-item ${page === 'verification' ? 'active' : ''}`}
+            onClick={() => navigate('verification')}
+          >
+            <span><QnoidIcon name="verification" /></span> Verification
+          </button>
+        </nav>
+
+        <div className="sidebar-footer">
+          <span className="status-dot" />
+          Local development
+          <small>QNOID Dashboard v0.1.0</small>
+        </div>
+      </aside>
+
+      <main className="main">
+        <header className="topbar">
+          <button
+            className="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            ☰
+          </button>
+
+          <span className="breadcrumb">
+            QNOID / {selected?.name ?? (
+              page === 'overview' ? 'Command Centre' :
+              page === 'research' ? 'Research Library' :
+              page === 'experiment-012' ? 'Experiment 012' :
+              page === 'quantumshield-baseline' ? 'QuantumShield Baseline' : 'Verification'
+            )}
+          </span>
+
+          <span className="environment">LOCAL WORKSPACE</span>
+        </header>
+
+        <div className="content">
+          {page === 'overview' && (
+            <>
+              <Parano1dBackground />
+              <section className="hero">
+                <div className="eyebrow">QUANTUM TECHNOLOGY PLATFORM</div>
+                <h1>Quantum research.<br />
+                  <span>Verifiable innovation.</span>
+                </h1>
+                <p>
+                  An integrated platform for quantum computing,
+                  scientific research and blockchain-backed evidence.
+                </p>
+                <div className="hero-tags">
+                  <span>IBM Quantum</span>
+                  <span>Parano1d</span>
+                  <span>Scientific verification</span>
+                </div>
+              </section>
+
+              <div className="section-heading">
+                <div>
+                  <div className="eyebrow">THE ECOSYSTEM</div>
+                  <h2>Explore QNOID</h2>
+                </div>
+                <span className="muted">6 product environments</span>
+              </div>
+
+              <div className="product-grid">
+                {products.map(product => (
+                  <button
+                    key={product.id}
+                    className="product-card"
+                    onClick={() => navigate(product.id)}
+                  >
+                    <span
+                      className="product-symbol"
+                      style={{ color: product.colour }}
+                    >
+                      <QnoidIcon name={product.id} />
+                    </span>
+                    <span className="product-status">
+                      {product.status}
+                    </span>
+                    <h3>QNOID {product.name}</h3>
+                    <p>{product.description}</p>
+                    <span className="explore">Explore module →</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="section-heading">
+                <div>
+                  <div className="eyebrow">SCIENTIFIC KNOWLEDGE</div>
+                  <h2>Research Library</h2>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="panel link-panel research-library-card"
+                onClick={() => navigate('research')}
+              >
+                <span className="research-library-icon">
+                  <QnoidIcon name="research" size={36} />
+                </span>
+
+                <span className="research-library-content">
+                  <strong>Scientific Research Library</strong>
+                  <span className="research-library-description">
+                    Explore quantum experiments, scientific methodology,
+                    results, independent analysis and reproducible evidence.
+                  </span>
+                  <span className="explore">
+                    Explore research &rarr;
+                  </span>
+                </span>
+              </button>
+              <EvidenceInfrastructure
+                onExplore={() => navigate('verification')}
+              />
+            </>
+          )}
+
+          {selected && (
+            <>
+              <section className="hero module-hero">
+                <div className="eyebrow">QNOID PRODUCT ENVIRONMENT</div>
+                <div className="large-symbol"
+                  style={{ color: selected.colour }}>
+                  <QnoidIcon name={selected.id} size={48} />
+                </div>
+                <h1>QNOID {selected.name}</h1>
+                <p>{selected.description}</p>
+                <span className="product-status">{selected.status}</span>
+              </section>
+
+              <section className="panel">
+                <h2>Research and capabilities</h2>
+                <p>{selected.detail}</p>
+                <div className="notice">
+                  This product environment is under construction.
+                  Live software integration has not yet been enabled.
+                </div>
+              </section>
+
+              {selected.id === 'lab' && (
+                <Experiment012Card
+                  heading="Completed scientific experiments"
+                  onOpen={() => {
+                    setPublicationOrigin('lab')
+                    navigate('experiment-012')
+                  }}
+                />
+              )}
+
+              {selected.id === 'shield' && (
+                <div className="infrastructure-grid">
+                  <section className="panel">
+                    <h3>Quantum Security</h3>
+                    <p>Powered by the QuantumShield research engine.</p>
+                  </section>
+                  <section className="panel">
+                    <h3>Quantum Intelligence</h3>
+                    <p>Future experimental quantum machine learning.</p>
+                  </section>
+                </div>
+              )}
+
+              {selected.id === 'shield' && (
+                <QuantumShieldBaselineCard
+                  heading="QuantumShield scientific research"
+                  onOpen={() => {
+                    setPublicationOrigin('shield')
+                    navigate('quantumshield-baseline')
+                  }}
+                />
+              )}
+
+              {selected.id === 'smartselect' && (
+                <section className="panel">
+                  <h3>QSmartSelect</h3>
+                  <p>Heron-native calibration-aware hardware selection.</p>
+                  <p className="muted">Existing SmartSelect research
+                    remains independently preserved.</p>
+                </section>
+              )}
+            </>
+          )}
+
+          {page === 'research' && (
+            <>
+              <section className="hero">
+                <div className="eyebrow">SCIENTIFIC KNOWLEDGE</div>
+                <h1>Research Library</h1>
+                <p>Rigorous science, accessible explanations
+                  and reproducible research.</p>
+              </section>
+              <Experiment012Card
+                heading="Available scientific publications"
+                onOpen={() => {
+                  setPublicationOrigin('research')
+                  navigate('experiment-012')
+                }}
+              />
+
+
+              <QuantumShieldBaselineCard
+                heading="Quantum security research"
+                onOpen={() => {
+                  setPublicationOrigin('research')
+                  navigate('quantumshield-baseline')
+                }}
+              />
+
+              <section className="panel">
+                <h2>Dual-Layer Scientific Communication</h2>
+                <p>Every published experiment will include both
+                  scientific and plain-English explanations.</p>
+
+                {[
+                  'Objective', 'Methodology', 'Results',
+                  'Analysis', 'Limitations', 'Conclusion',
+                  'Verification'
+                ].map(section => (
+                  <div className="research-section" key={section}>
+                    <h3>{section}</h3>
+                    <div className="infrastructure-grid">
+                      <div className="explanation">
+                        <h4>Scientific explanation</h4>
+                        <p>Awaiting verified research integration.</p>
+                      </div>
+                      <div className="explanation plain">
+                        <h4>Plain-English explanation</h4>
+                        <p>Awaiting corresponding interpretation.</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            </>
+          )}
+
+          {page === 'experiment-012' && (
+            <>
+              <div className="experiment-publication-navigation">
+                <button
+                  type="button"
+                  onClick={() => navigate(publicationOrigin)}
+                >
+                  &larr; Back to {publicationOrigin === 'lab'
+                    ? 'QNOID Lab'
+                    : 'Research Library'}
+                </button>
+              </div>
+
+              <Experiment012Publication />
+            </>
+          )}
+
+          {page === 'quantumshield-baseline' && (
+            <>
+              <div className="experiment-publication-navigation">
+                <button
+                  type="button"
+                  onClick={() => navigate(publicationOrigin)}
+                >
+                  &larr; Back to {publicationOrigin === 'shield'
+                    ? 'QNOID Shield'
+                    : 'Research Library'}
+                </button>
+              </div>
+
+              <QuantumShieldBaselinePublication />
+            </>
+          )}
+
+          {page === 'verification' && (
+            <>
+              <section className="hero">
+                <div className="eyebrow">EVIDENCE INTEGRITY</div>
+                <h1>Verification</h1>
+                <p>Transparent research and tamper-evident records.</p>
+              </section>
+              <div className="infrastructure-grid">
+                <section className="panel">
+                  <h3>Scientific verification</h3>
+                  <p>Independent analysis of experimental data.</p>
+                </section>
+                <section className="panel">
+                  <h3>SHA-256 fingerprints</h3>
+                  <p>Cryptographic integrity checks for evidence files.</p>
+                </section>
+                <section className="panel">
+                  <h3>Parano1d integration</h3>
+                  <p>Blockchain anchoring of research evidence.</p>
+                </section>
+                <section className="panel">
+                  <h3>Evidence provenance</h3>
+                  <p>Traceable experimental records and methodology.</p>
+                </section>
+              </div>
+              <div className="notice">
+                Verification services are not yet connected
+                to this dashboard. No blockchain transactions
+                can be submitted from this interface.
+              </div>
+            </>
+          )}
+
+          <footer className="footer">
+            <span>QNOID · Quantum Technology Platform</span>
+            <span>Development preview</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+export default App

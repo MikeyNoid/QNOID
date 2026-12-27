@@ -1,0 +1,214 @@
+.experiment-entry {
+  margin: 26px 0;
+}
+
+.experiment-entry-card {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 26px;
+  color: #F0FEF7;
+  background: #0C1916;
+  border: 1px solid #365448;
+  border-radius: 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.experiment-entry-card:hover {
+  background: #132820;
+  border-color: #73FEC4;
+}
+
+.experiment-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.experiment-entry-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: #73FEC4;
+  background: #73FEC410;
+  border-radius: 10px;
+}
+
+.experiment-entry-status {
+  color: #73FEC4;
+  border: 1px solid #365448;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.experiment-entry-label {
+  color: #73FEC4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.experiment-entry-card h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.4;
+}
+
+.experiment-entry-card p {
+  color: #91AAA2;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.experiment-entry-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.experiment-entry-metrics > div {
+  display: grid;
+  gap: 7px;
+  background: #07110E;
+  border: 1px solid #20392F;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.experiment-entry-metrics strong {
+  color: #73FEC4;
+  font-size: clamp(17px, 2.2vw, 26px);
+  font-variant-numeric: tabular-nums;
+}
+
+.experiment-entry-metrics span {
+  color: #91AAA2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.experiment-entry-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #73FEC4;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid #20392F;
+  padding-top: 16px;
+}
+
+.experiment-publication-navigation {
+  margin-bottom: 20px;
+}
+
+.experiment-publication-navigation button {
+  background: #0C1916;
+  color: #73FEC4;
+  border: 1px solid #365448;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.experiment-publication-navigation button:hover {
+  border-color: #73FEC4;
+  background: #132820;
+}
+
+@media (max-width: 760px) {
+  .experiment-entry-card {
+    padding: 18px;
+  }
+
+  .experiment-entry-metrics {
+    gap: 6px;
+  }
+
+  .experiment-entry-metrics > div {
+    padding: 9px;
+  }
+
+  .experiment-entry-metrics span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experiment-entry-card {
+    transition: none;
+  }
+}
+
+/* QNOID research maturity indicators */
+
+.experiment-entry-status.research-status-completed,
+.experiment-entry-status.research-status-initial {
+  display: grid;
+  gap: 5px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border-width: 1px;
+  line-height: 1.4;
+  text-align: left;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.experiment-entry-status strong {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+}
+
+.experiment-entry-status small {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.experiment-entry-status.research-status-completed {
+  color: #73FEC4;
+  background: #15382A;
+  border-color: #73FEC4;
+}
+
+.research-status-completed small {
+  color: #B8E8D2;
+}
+
+.experiment-entry-status.research-status-initial {
+  color: #BBA5F5;
+  background: #25213A;
+  border-color: #BBA5F5;
+}
+
+.research-status-initial small {
+  color: #D4C8F5;
+}
+
+@media (max-width: 760px) {
+  .experiment-entry-status.research-status-completed,
+  .experiment-entry-status.research-status-initial {
+    padding: 10px 12px;
+  }
+
+  .experiment-entry-status strong {
+    font-size: 13px;
+  }
+
+  .experiment-entry-status small {
+    font-size: 11px;
+  }
+}

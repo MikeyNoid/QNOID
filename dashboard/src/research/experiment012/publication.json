@@ -1,0 +1,43 @@
+{
+    "schema":  "qnoid-dashboard-publication-v1",
+    "id":  "experiment-012-five-replications",
+    "experiment":  "012",
+    "title":  "Calibration-aware quantum hardware selection",
+    "product":  "lab",
+    "related_products":  [
+                             "smartselect"
+                         ],
+    "backend":  "ibm_fez",
+    "dataset_scope":  "R1-R5",
+    "separate_original_run_included":  false,
+    "replications":  5,
+    "circuits":  225,
+    "measurements":  225000,
+    "fidelity_records":  45,
+    "comparison_records":  20,
+    "evidence_records":  15,
+    "source_fingerprints_matched":  true,
+    "evidence_reference_consistency":  true,
+    "raw_evidence_reverified_in_this_step":  false,
+    "blockchain_anchor_status":  "confirmed_by_wallet_independent_verification_pending",
+    "pooled_significance_claim":  false,
+    "communication_standard":  "dual-layer",
+    "publication_status":  "local-development",
+    "sources":  [
+                    {
+                        "original":  "FIVE_RUN_COMPARISON.json",
+                        "publication_file":  "comparison.json",
+                        "sha256":  "4e5ec7b266a2f0b8815a4f3f715406d87709d7e0cab258c34aaec2670bab850d"
+                    },
+                    {
+                        "original":  "MANIFEST.json",
+                        "publication_file":  "manifest.json",
+                        "sha256":  "9cc7269da5053a76259d7348589179b1c84efbd30221ad81c3b06afff2e7d986"
+                    },
+                    {
+                        "original":  "FIVE_RUN_SCIENTIFIC_REPORT.md",
+                        "publication_file":  "scientific-report.md",
+                        "sha256":  "d57f502bd7f4db56b9833a578e70b3e135e40772aef3e03ebabf6dd3fc233148"
+                    }
+                ]
+}
