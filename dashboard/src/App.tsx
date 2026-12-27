@@ -1,4 +1,5 @@
 import EvidenceInfrastructure from './EvidenceInfrastructure'
+import EvidenceNFTGallery from './EvidenceNFTGallery'
 import Parano1dBackground from './Parano1dBackground'
 import { useEffect, useState } from 'react'
 import './App.css'
@@ -189,6 +190,13 @@ function App() {
           </button>
 
           <button
+            className={`nav-item ${(page === 'evidence-nfts' || ((page === 'experiment-012' || page === 'quantumshield-f11') && publicationOrigin === 'evidence-nfts')) ? 'active' : ''}`}
+            onClick={() => navigate('evidence-nfts')}
+          >
+            <span><QnoidIcon name="nfts" /></span> Evidence NFTs
+          </button>
+
+          <button
             className={`nav-item ${page === 'verification' ? 'active' : ''}`}
             onClick={() => navigate('verification')}
           >
@@ -220,7 +228,8 @@ function App() {
               page === 'research' ? 'Research Library' :
               page === 'experiment-012' ? 'Experiment 012' :
               page === 'quantumshield-baseline' ? 'QuantumShield Baseline' :
-              page === 'quantumshield-f11' ? 'QuantumShield F11' : 'Verification'
+              page === 'quantumshield-f11' ? 'QuantumShield F11' :
+              page === 'evidence-nfts' ? 'Evidence NFTs' : 'Verification'
             )}
           </span>
 
@@ -236,6 +245,10 @@ function App() {
                 <h1>Quantum research.<br />
                   <span>Verifiable innovation.</span>
                 </h1>
+                <p className="home-catchphrase">
+                  <span>Stay Parano1d</span>
+                  <span>Verify Everything</span>
+                </p>
                 <p>
                   An integrated platform for quantum computing,
                   scientific research and blockchain-backed evidence.
@@ -457,7 +470,9 @@ function App() {
                 >
                   &larr; Back to {publicationOrigin === 'lab'
                     ? 'QNOID Lab'
-                    : 'Research Library'}
+                    : publicationOrigin === 'evidence-nfts'
+                      ? 'Evidence NFTs'
+                      : 'Research Library'}
                 </button>
               </div>
 
@@ -491,12 +506,23 @@ function App() {
                 >
                   &larr; Back to {publicationOrigin === 'shield'
                     ? 'QNOID Shield'
-                    : 'Research Library'}
+                    : publicationOrigin === 'evidence-nfts'
+                      ? 'Evidence NFTs'
+                      : 'Research Library'}
                 </button>
               </div>
 
               <F11ResearchPublication />
             </>
+          )}
+
+          {page === 'evidence-nfts' && (
+            <EvidenceNFTGallery
+              onOpenResearch={destination => {
+                setPublicationOrigin('evidence-nfts')
+                navigate(destination)
+              }}
+            />
           )}
 
           {page === 'verification' && (

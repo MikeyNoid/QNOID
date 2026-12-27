@@ -69,6 +69,14 @@ export default function QnoidIcon({
         <path d="M12 5v15" />
       </>
     ),
+    nfts: (
+      <>
+        <rect x="3" y="3" width="14" height="14" rx="2" />
+        <path d="M7 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
+        <circle cx="8" cy="8" r="1.5" />
+        <path d="m4 14 4-4 3 3 3-3 3 3" />
+      </>
+    ),
     verification: (
       <>
         <path d="M12 2 21 7v10l-9 5-9-5V7z" />

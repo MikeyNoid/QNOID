@@ -1,0 +1,143 @@
+/* QNOID scientific evidence NFT gallery */
+
+.hero .home-catchphrase {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 22px 0;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.4px;
+  line-height: 1.25;
+}
+
+.home-catchphrase span:first-child {
+  color: #BBA5F5;
+}
+
+.home-catchphrase span:last-child {
+  color: #73FEC4;
+}
+
+.evidence-nft-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+}
+
+.evidence-nft-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  border-color: #20392F;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.evidence-nft-card:hover,
+.evidence-nft-card:focus-visible {
+  border-color: #73FEC4;
+  background: #132820;
+}
+
+.evidence-nft-card h3 {
+  color: #F0FEF7;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.3;
+  min-height: 2.6em;
+  margin: 0;
+}
+
+.evidence-nft-reference {
+  color: #91AAA2;
+  font-size: 13px;
+  min-height: 2.6em;
+}
+
+.evidence-nft-card img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  align-self: center;
+  border-radius: 10px;
+  border: 1px solid #365448;
+}
+
+.evidence-nft-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #91AAA2;
+}
+
+.evidence-nft-result {
+  font-size: 17px;
+  color: #F0FEF7;
+}
+
+.evidence-nft-card p {
+  line-height: 1.6;
+}
+
+.evidence-nft-status {
+  color: #73FEC4;
+  font-size: 12px;
+  margin-top: auto;
+}
+
+.evidence-nft-card .explore {
+  margin-top: 5px;
+}
+
+.evidence-nft-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.evidence-nft-detail > .evidence-explore {
+  margin: 20px 0 24px;
+}
+
+.evidence-nft-limitation {
+  margin-top: 24px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .evidence-nft-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .evidence-nft-card {
+    padding: 18px;
+  }
+
+  .evidence-nft-card h3,
+  .evidence-nft-reference {
+    min-height: 0;
+  }
+
+  .hero .home-catchphrase {
+    margin: 18px 0;
+  }
+
+  .evidence-nft-detail {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evidence-nft-card {
+    transition: none;
+  }
+}
