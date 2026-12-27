@@ -1,3 +1,4 @@
+import F11ResearchAnchor from './F11ResearchAnchor'
 import PublicationNavigation from '../../components/PublicationNavigation'
 import '../../experiment012/Experiment012Evidence.css'
 
@@ -320,8 +321,10 @@ export default function F11ResearchPublication() {
               GitHub repository.
             </p>
             <p>
-              Parano1d evidence NFT minting has not been
-              performed for this F11 publication.
+              The F11 scientific evidence commitment is associated
+              with NFT002 in the QNOID Scientific Evidence
+              Series on Parano1d. Confirmation and receipt
+              verification were reported by the QNOID wallet.
               File integrity does not independently prove
               scientific correctness.
             </p>
@@ -329,8 +332,10 @@ export default function F11ResearchPublication() {
           accessible={<p>
             Anyone can download our original research
             and compare its digital fingerprints.
-            A future Parano1d evidence NFT can provide
-            an additional tamper-evident blockchain record.
+            Our second scientific evidence NFT provides a
+            blockchain reference to the preserved research
+            commitment. The NFT records evidence integrity;
+            it does not prove scientific correctness.
           </p>}
         />
       </div>
@@ -338,6 +343,7 @@ export default function F11ResearchPublication() {
       <div id="evidence" className="publication-section-anchor" tabIndex={-1}>
         <ScientificPanel title="Original research documents">
           <div className="experiment-evidence">
+            <F11ResearchAnchor />
             <div className="experiment-evidence-block">
               {documents.map(document => (
                 <a

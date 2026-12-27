@@ -1,0 +1,226 @@
+{
+  "schema": "qnoid-scientific-evidence-commitment-v1",
+  "collection": "QNOID Scientific Evidence Series",
+  "collection_id": "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+  "series_entry": "002",
+  "experiment": "QuantumShield-F11",
+  "title": "Reversible elliptic curve arithmetic",
+  "publication_url": "https://qnoid.org/research/quantumshield/f11/",
+  "research_version": "1.0.0",
+  "research_design": {
+    "field_modulus": 11,
+    "curve": {
+      "equation": "y^2 = x^3 + 2x + 7 mod 11",
+      "generator": [
+        6,
+        2
+      ],
+      "group_order": 7
+    },
+    "validation_method": "Classical mathematical validation and ideal quantum circuit simulation",
+    "mathematical_milestones": 17,
+    "hardware_jobs_submitted": 0,
+    "physical_quantum_measurements": 0
+  },
+  "findings": {
+    "mathematical_research_milestone_complete": true,
+    "integrated_fixed_generator_arithmetic": {
+      "logical_qubits": 80,
+      "logical_circuit_depth": 135822,
+      "logical_gate_count": 151525,
+      "validated_scalar_values": 7
+    },
+    "full_ecdlp_recovery_demonstrated": false,
+    "production_cryptography_broken": false
+  },
+  "scientific_explanation": "Reversible prime-field and elliptic curve arithmetic was developed for the finite field of modulus 11 and a prime-order curve of order 7. The integrated fixed-generator arithmetic was validated using ideal simulation.",
+  "plain_english_explanation": "The mathematical building blocks needed for small-scale quantum elliptic curve research were developed and tested. The study demonstrates correct arithmetic on a small educational curve, not the recovery of a production private key.",
+  "limitations": [
+    "Educational small-scale elliptic curve.",
+    "Ideal simulation is not physical hardware execution.",
+    "Offline compilation does not establish hardware fidelity.",
+    "Full two-register ECDLP recovery was not demonstrated.",
+    "Resource comparisons involve different problem sizes.",
+    "No production blockchain cryptography was broken.",
+    "Blockchain anchoring commits to evidence fingerprints, not scientific correctness."
+  ],
+  "source_publications": {
+    "repository": "https://github.com/MikeyNoid/QNOID",
+    "prime_field_commit": "be934ee2ace6fc0e3eff8b18709c3f5f09fd000e",
+    "elliptic_curve_commit": "5528e78737e93372192e66e8f8d8eb5d6184128f"
+  },
+  "fingerprint_algorithm": "SHA-256",
+  "payload_file_count": 34,
+  "files": [
+    {
+      "path": "evidence/MODULO_11_ELLIPTIC_CURVE_RESEARCH.md",
+      "bytes": 19729,
+      "sha256": "5d89991a9af14e224f44f91f8b3d9eafc876b5f98085d742ca9d851b698319dd"
+    },
+    {
+      "path": "evidence/MODULO_11_ELLIPTIC_CURVE_RESEARCH.md.sha256",
+      "bytes": 103,
+      "sha256": "d5a3237fb6037c90fed9e049da59a3d9a52c425a6b941df71049415f92766a62"
+    },
+    {
+      "path": "evidence/MODULO_11_PRIME_FIELD_RESEARCH.md",
+      "bytes": 9641,
+      "sha256": "b3184719f611e40361f897aba75cb8f0027a9862c425137d08427b2917d0a1c3"
+    },
+    {
+      "path": "evidence/MODULO_11_PRIME_FIELD_RESEARCH.md.sha256",
+      "bytes": 100,
+      "sha256": "63d49d83608a9ad566c867d7e92e4e307489eaa35d20b6d61369dd1c69ee2054"
+    },
+    {
+      "path": "evidence/algorithms/fourier_transform_7.py",
+      "bytes": 1901,
+      "sha256": "034f3dfa6ec2e6e722397ae3d85f0d95a818faa52d15f3d1960f1103321bfd9e"
+    },
+    {
+      "path": "evidence/algorithms/integrated_arithmetic_11.py",
+      "bytes": 2084,
+      "sha256": "529554339a3c458a733700361a9134b491d9d17175d7360d352854088726835b"
+    },
+    {
+      "path": "evidence/algorithms/register_preparation_7.py",
+      "bytes": 1181,
+      "sha256": "0683d6e0a8968997e4a84a3c8488926a1be6e92f57c51eca2cc6ce089deb17fc"
+    },
+    {
+      "path": "evidence/elliptic_curve/affine_coordinates_11.py",
+      "bytes": 3307,
+      "sha256": "eee037a08f42b9a58e03d2ae4c34e6dfd9e311ab21058899d93cc3ab93582879"
+    },
+    {
+      "path": "evidence/elliptic_curve/affine_curve_11.py",
+      "bytes": 1285,
+      "sha256": "c3617b7a914330f7ee39f655f99a8bac8475e88c63a6e62621cae189c91b096e"
+    },
+    {
+      "path": "evidence/elliptic_curve/controlled_translation_11.py",
+      "bytes": 3297,
+      "sha256": "48672fe593acceef7de57fa596656ddd98915feb509986891bcce89cabd55a1d"
+    },
+    {
+      "path": "evidence/elliptic_curve/optimised_affine_slope_11.py",
+      "bytes": 2262,
+      "sha256": "80a97681ea3df1ee7b71f8ffac9f5b6cca757fa9f510b6be4e4a659b8a8efc70"
+    },
+    {
+      "path": "evidence/elliptic_curve/point_addition_11.py",
+      "bytes": 4563,
+      "sha256": "25637be9e8cc6bbfda6b2032a373774a260a4aa67390d56f9efd9ce8648be129"
+    },
+    {
+      "path": "evidence/elliptic_curve/point_classification_11.py",
+      "bytes": 2874,
+      "sha256": "4d0ddfa9050696f7da5638a5cd4c9e7a7987a7439ebbd8a0a892ef244a9ba23f"
+    },
+    {
+      "path": "evidence/elliptic_curve/point_encoding_11.py",
+      "bytes": 1724,
+      "sha256": "7a877c1454fdd77c0f169ca9066db0fb04fa98cb08b633c50c414ecadf709ae9"
+    },
+    {
+      "path": "evidence/elliptic_curve/scalar_multiplication_11.py",
+      "bytes": 2162,
+      "sha256": "de04f361a1bec24f42bd10efaf1efdf06d36f99f27e999dfa5ef05088bd7f368"
+    },
+    {
+      "path": "evidence/elliptic_curve/slope_inputs_11.py",
+      "bytes": 4303,
+      "sha256": "d2d7cda3a863947a5a1b691479aa5ed765601c5966f592513393375ba5231389"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-035C/compilation_comparison.json",
+      "bytes": 5578,
+      "sha256": "e9be46b3b1153592ae56788e0aa5c716f44a720d5c0aaeb598f699fbb1d3a0e7"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-035C/compilation_comparison.json.sha256",
+      "bytes": 95,
+      "sha256": "a5134f9785c8a17dd0e3cdc208478a929512834d78f2a0138af98727ce9b1c4e"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-038/SHA256SUMS.txt",
+      "bytes": 289,
+      "sha256": "3cee69908d38963a02bf154f5c3af012cf2af401f0e02d8bcd2392a37d662e64"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-038/validation_summary.json",
+      "bytes": 3389,
+      "sha256": "f921b4c027e3d6f09ca6fa16700b3bb27d526639b94f0fa7e1236d9d9c711d5f"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-039/SHA256SUMS.txt",
+      "bytes": 281,
+      "sha256": "faa6976ac0e1bfd42b09b6d704c0fb1e2116cb30984277799e0adaa55fa1f48e"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-039/validation_summary.json",
+      "bytes": 3836,
+      "sha256": "3e94f2fabc78c2b1e76bb4964ae487680aba0893f7bc6c78783a8308c3480f1a"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-040/SHA256SUMS.txt",
+      "bytes": 284,
+      "sha256": "9b76c7cccf37cfba387e803cd8159991e184b62af40d420a91a05f83f5b0dccf"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-040/validation_summary.json",
+      "bytes": 5420,
+      "sha256": "d8e0faf51f92e28391d7ab26c28fe506cddc2afb9bb984770ef5ae7cbcc4bd14"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-051/SHA256SUMS.txt",
+      "bytes": 217,
+      "sha256": "233eac4250d3da7e1d93cf2fccdf81cee83518501ad2d96bff7eb1d1a1899702"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-051/validation_summary.json",
+      "bytes": 4730,
+      "sha256": "43bfcf2b43c481869b0f422b22797e1244a379655333ab569ce3cf25f21cf23d"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-052/SHA256SUMS.txt",
+      "bytes": 2114,
+      "sha256": "b9856218d2d647181a8d91289efdf7c2974e8f3e7dcdcc0d18c2e0ca61b2f35b"
+    },
+    {
+      "path": "evidence/evidence/QS-HERON-052/consolidated_mathematical_evidence.json",
+      "bytes": 16334,
+      "sha256": "d3a4d97df2264c484c337b14ad7994ee9f16a6e9939c8b9afa86727b9ce49b06"
+    },
+    {
+      "path": "evidence/prime_field/modular_addition_11.py",
+      "bytes": 1556,
+      "sha256": "e20a78cba268647aebdba671a9b79338f4d3fdfb8f0cab44d5a46c17074e854b"
+    },
+    {
+      "path": "evidence/prime_field/modular_doubling_11.py",
+      "bytes": 1429,
+      "sha256": "2de6c312f4f7ab4258d57717657bb86119828004ee241d5c133500dea94f5672"
+    },
+    {
+      "path": "evidence/prime_field/modular_squaring_11.py",
+      "bytes": 1404,
+      "sha256": "5d50366bcc7a91065ca25b2566c2b21c85a29954bba94f0153e3e3eb185f85ed"
+    },
+    {
+      "path": "evidence/prime_field/optimised_inversion_11.py",
+      "bytes": 2221,
+      "sha256": "ea440569a7f04b44a7e4e7e73e808ce1177176fe682875b5febf9fc1bd1d5aa9"
+    },
+    {
+      "path": "evidence/prime_field/optimised_multiplication_11.py",
+      "bytes": 1974,
+      "sha256": "d9589ad2acb02e011e4a4000afa0c8f3a257487111eec6d5f892e947d697e681"
+    },
+    {
+      "path": "QNOID_QuantumShield_F11.png",
+      "bytes": 319835,
+      "sha256": "a7bebc6d343a1a186dcada0cec5c82d4d40369bf0313ff84e1003ec9c718fa63"
+    }
+  ]
+}

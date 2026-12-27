@@ -1,0 +1,46 @@
+{
+  "schema": "qnoid-scientific-anchor-record-v1",
+  "network": "Parano1d",
+  "collection": "QNOID Scientific Evidence Series",
+  "collection_id": "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+  "serial": 2,
+  "experiment": "QuantumShield-F11",
+  "transaction_id": "8a7c5efabdeb9f454f239187725d036e4f5b044846999c0cf9637f333d74796a",
+  "block_height": 433150,
+  "transaction_position": "2/2",
+  "wallet_metadata_hash": "adb5201bea80ec7ecf2c41f8e62bfd5e038d5482cf103159544439e793446996",
+  "evidence_commitment_sha256": "c32cc0aabfa45d8d3d51fd6c98aa2db2878d6d7d266e75189a78f7f8f31666ef",
+  "receipt": {
+    "file": "NFT002_RECEIPT.hex",
+    "decoded_payload_bytes": 2428,
+    "hex_file_sha256": "e875bfec15e6a01ef95b408eb2c3c0720c443f58ed0ef887863b47baef7687f2",
+    "merkle_verification": "PASS",
+    "canonical_verification": "PASS",
+    "verification_basis": "User wallet confirmation",
+    "decoded_binary_sha256": "0664828180aae44ea7ed9f874048fdef5052b1e350207a7ed2612b90ee9810f8",
+    "local_identifier_cross_check": "PASS",
+    "independent_cryptographic_verification": "NOT PERFORMED"
+  },
+  "scientific_evidence": {
+    "mathematical_milestones": 17,
+    "field_modulus": 11,
+    "group_order": 7,
+    "validation_method": "Mathematical validation and ideal simulation",
+    "hardware_jobs_submitted": 0,
+    "physical_quantum_measurements": 0,
+    "payload_files": 34
+  },
+  "fees_noid": {
+    "collection_creation": 0.0,
+    "nft_minting": 0.0098,
+    "combined": 0.0098
+  },
+  "publication_url": "https://qnoid.org/research/quantumshield/f11/",
+  "publication_status_at_anchoring": "Live",
+  "limitation": "Records the scientific evidence commitment associated with NFT002. Blockchain anchoring does not establish scientific correctness. No physical quantum hardware execution or full ECDLP recovery was demonstrated. The exact metadata preimage has not been independently verified against the wallet metadata hash.",
+  "metadata_verification": {
+    "description_commitment_fingerprint": "Confirmed by user before minting",
+    "wallet_metadata_hash_in_receipt": "MATCH",
+    "independent_metadata_preimage_verification": "NOT PERFORMED"
+  }
+}
