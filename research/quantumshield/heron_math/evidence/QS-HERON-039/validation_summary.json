@@ -1,0 +1,100 @@
+{
+  "dependency_fingerprints": {
+    "modular_addition.py": "257bba3ccf084ee229b784b2f02d175c98802a1c3b090541d39b114c796f7285",
+    "modular_addition_11.py": "e20a78cba268647aebdba671a9b79338f4d3fdfb8f0cab44d5a46c17074e854b",
+    "modular_doubling.py": "ae1b7cb936d426163864cca44a26a290ff6ff117c9be83b6a10e63cb4f89ade6",
+    "modular_doubling_11.py": "2de6c312f4f7ab4258d57717657bb86119828004ee241d5c133500dea94f5672",
+    "modular_multiplication.py": "321ca6fcff9de696456dcd579e3a20122cf2b1c695f719ddfb9632e24a5457b2",
+    "modular_squaring.py": "044de9ff82b278ede8869af16adeb8ba9cebbae25a1aee84606ae0bf816c2f66",
+    "optimised_inversion.py": "4c7ca4e0b666660ac4e28bf42d82a6a9e8251ed1b24f7a089d815c2c99d38385",
+    "optimised_multiplication.py": "d6fa107cd772222692842e4c9114a519b5311cbe72df7dafe6521f12fb72851f",
+    "optimised_multiplication_11.py": "d9589ad2acb02e011e4a4000afa0c8f3a257487111eec6d5f892e947d697e681"
+  },
+  "field_modulus": 11,
+  "hardware_jobs_submitted": 0,
+  "limitations": [
+    "Prototype results transcribed from reported terminal summary.",
+    "Permanent module regression measured directly by this script.",
+    "Validation restricted to valid field inputs and clean workspace.",
+    "Coherent statevector tests are sampled superpositions.",
+    "Resource comparisons are logical, not native hardware metrics.",
+    "No physical quantum hardware execution performed.",
+    "No claim of minimum possible circuit resources."
+  ],
+  "logical_resources": {
+    "F11": {
+      "data_qubits": 8,
+      "depth": 537,
+      "gate_breakdown": {
+        "ccx": 296,
+        "cx": 54,
+        "mcx": 202,
+        "swap": 24
+      },
+      "gates": 576,
+      "qubits": 16,
+      "workspace_qubits": 8
+    },
+    "F17": {
+      "data_qubits": 10,
+      "depth": 781,
+      "gate_breakdown": {
+        "ccx": 430,
+        "cx": 57,
+        "mcx": 294,
+        "swap": 40
+      },
+      "gates": 821,
+      "qubits": 19,
+      "workspace_qubits": 9
+    },
+    "percentage_reductions": {
+      "depth": 31.241997439180537,
+      "gates": 29.84165651644336,
+      "qubits": 15.789473684210531
+    }
+  },
+  "mathematical_operation": "(a,z) -> (a,(z+a*a)%11)",
+  "operation": "prime_field_square_accumulate",
+  "permanent_module_regression": {
+    "amplitude_error": 2.5347223819499968e-14,
+    "fidelity": 0.9999999999997735,
+    "invalid_domain_leakage": 7.362805485844029e-30,
+    "norm_error": 2.2648549702353193e-13,
+    "result": "PASS",
+    "roundtrip_error": 5.044513828129933e-14,
+    "seed": 110393,
+    "valid_input_components": 121,
+    "workspace_leakage": 6.528733898390967e-30
+  },
+  "precomputed_circuit_lookup": false,
+  "reported_prototype_validation": {
+    "boolean_gate_evaluations": 139392,
+    "coherent_tests_passed": 5,
+    "forward_boolean_tests_passed": 121,
+    "inverse_boolean_tests_passed": 121,
+    "inverse_statevector_tests_passed": 5,
+    "maximum_amplitude_error": 3.2589832903270546e-14,
+    "maximum_invalid_domain_leakage": 8.525015096792634e-30,
+    "maximum_norm_error": 2.2670754162845697e-13,
+    "maximum_roundtrip_error": 6.67760618016486e-14,
+    "maximum_workspace_leakage": 7.188281224212807e-30,
+    "minimum_fidelity": 0.9999999999997733,
+    "random_complex_superposition_tests": 4,
+    "random_seed": 110391,
+    "source": "QS-HERON-039B terminal summary",
+    "total_boolean_validation_cases": 242,
+    "uniform_superposition_tests": 1,
+    "unique_valid_outputs": 121,
+    "validation_seconds": 91.088
+  },
+  "research_id": "QS-HERON-039",
+  "result": "PASS",
+  "schema": "qnoid-heron-arithmetic-validation-v1",
+  "software": {
+    "bytes": 1404,
+    "path": "research/quantumshield/heron_math/prime_field/modular_squaring_11.py",
+    "sha256": "5d50366bcc7a91065ca25b2566c2b21c85a29954bba94f0153e3e3eb185f85ed"
+  },
+  "valid_domain": "a,z in [0,10]; clean workspace"
+}

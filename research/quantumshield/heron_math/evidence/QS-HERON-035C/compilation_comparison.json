@@ -1,0 +1,261 @@
+{
+  "architecture": "Heron",
+  "backend": "ibm_fez",
+  "backend_physical_qubits": 156,
+  "compiler": "QSmartSelect",
+  "execution_date": "2026-12-27",
+  "experiment": "QS-HERON-035C.5",
+  "fractional_gates": true,
+  "hardware_jobs_submitted": 0,
+  "layout_selection": "Automatic transpiler selection",
+  "limitations": [
+    "Summary transcribed from reported terminal output.",
+    "Raw compiled circuits not preserved in this record.",
+    "Complete backend calibration snapshot not preserved.",
+    "Compiled mathematical equivalence not yet independently tested.",
+    "No hardware fidelity measurements performed.",
+    "Active physical qubits are not an ordered logical mapping.",
+    "Individual gate medians need not sum to median totals."
+  ],
+  "logical_resources": {
+    "F11": {
+      "depth": 90,
+      "gates": 115,
+      "qubits": 12
+    },
+    "F17": {
+      "depth": 106,
+      "gates": 127,
+      "qubits": 14
+    }
+  },
+  "median_comparison": {
+    "active_qubits": {
+      "F11": 12,
+      "F17": 14,
+      "reduction_percent": 14.285714285714286
+    },
+    "cz": {
+      "F11": 234,
+      "F17": 427,
+      "reduction_percent": 45.19906323185012
+    },
+    "depth": {
+      "F11": 1769,
+      "F17": 1890,
+      "reduction_percent": 6.402116402116402
+    },
+    "entangling_gates": {
+      "F11": 776,
+      "F17": 878,
+      "reduction_percent": 11.617312072892938
+    },
+    "rx": {
+      "F11": 1054,
+      "F17": 1007,
+      "reduction_percent": -4.667328699106256
+    },
+    "rzz": {
+      "F11": 539,
+      "F17": 457,
+      "reduction_percent": -17.943107221006564
+    },
+    "total_gates": {
+      "F11": 3281,
+      "F17": 3554,
+      "reduction_percent": 7.6814856499718625
+    }
+  },
+  "optimization_level": 3,
+  "record_created_utc": "2026-12-27T10:21:10.734963+00:00",
+  "results": {
+    "F11": [
+      {
+        "active_physical_qubits": [
+          91,
+          98,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          118,
+          129
+        ],
+        "active_qubits": 12,
+        "connectivity_validation_reported": true,
+        "cx": 0,
+        "cz": 234,
+        "depth": 1775,
+        "entangling_gates": 773,
+        "native_validation_reported": true,
+        "rx": 1054,
+        "rzz": 539,
+        "seed": 11,
+        "swap": 0,
+        "total_gates": 3281
+      },
+      {
+        "active_physical_qubits": [
+          98,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          118,
+          119,
+          129
+        ],
+        "active_qubits": 12,
+        "connectivity_validation_reported": true,
+        "cx": 0,
+        "cz": 354,
+        "depth": 1769,
+        "entangling_gates": 804,
+        "native_validation_reported": true,
+        "rx": 914,
+        "rzz": 450,
+        "seed": 17,
+        "swap": 0,
+        "total_gates": 3311
+      },
+      {
+        "active_physical_qubits": [
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          118,
+          119,
+          132,
+          133,
+          134
+        ],
+        "active_qubits": 12,
+        "connectivity_validation_reported": true,
+        "cx": 0,
+        "cz": 207,
+        "depth": 1767,
+        "entangling_gates": 776,
+        "native_validation_reported": true,
+        "rx": 1073,
+        "rzz": 569,
+        "seed": 42,
+        "swap": 0,
+        "total_gates": 3272
+      }
+    ],
+    "F17": [
+      {
+        "active_physical_qubits": [
+          91,
+          92,
+          98,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          118,
+          129,
+          130
+        ],
+        "active_qubits": 14,
+        "connectivity_validation_reported": true,
+        "cx": 0,
+        "cz": 266,
+        "depth": 1992,
+        "entangling_gates": 878,
+        "native_validation_reported": true,
+        "rx": 1183,
+        "rzz": 612,
+        "seed": 11,
+        "swap": 0,
+        "total_gates": 3675
+      },
+      {
+        "active_physical_qubits": [
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          118,
+          119,
+          129,
+          130,
+          131,
+          132,
+          133
+        ],
+        "active_qubits": 14,
+        "connectivity_validation_reported": true,
+        "cx": 0,
+        "cz": 427,
+        "depth": 1819,
+        "entangling_gates": 858,
+        "native_validation_reported": true,
+        "rx": 975,
+        "rzz": 431,
+        "seed": 17,
+        "swap": 0,
+        "total_gates": 3342
+      },
+      {
+        "active_physical_qubits": [
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          118,
+          119,
+          129,
+          130,
+          131,
+          132,
+          133,
+          138,
+          151
+        ],
+        "active_qubits": 15,
+        "connectivity_validation_reported": true,
+        "cx": 0,
+        "cz": 437,
+        "depth": 1890,
+        "entangling_gates": 894,
+        "native_validation_reported": true,
+        "rx": 1007,
+        "rzz": 457,
+        "seed": 42,
+        "swap": 0,
+        "total_gates": 3554
+      }
+    ]
+  },
+  "schema": "QNOID-HERON-COMPILATION-SUMMARY-001",
+  "seeds": [
+    11,
+    17,
+    42
+  ],
+  "source": "Transcribed successful PowerShell compilation output",
+  "topology": "heavy-hex",
+  "workload": "Reversible modular addition"
+}

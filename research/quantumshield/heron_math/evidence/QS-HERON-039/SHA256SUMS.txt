@@ -1,0 +1,2 @@
+5d50366bcc7a91065ca25b2566c2b21c85a29954bba94f0153e3e3eb185f85ed  research/quantumshield/heron_math/prime_field/modular_squaring_11.py
+3e94f2fabc78c2b1e76bb4964ae487680aba0893f7bc6c78783a8308c3480f1a  research/quantumshield/heron_math/evidence/QS-HERON-039/validation_summary.json

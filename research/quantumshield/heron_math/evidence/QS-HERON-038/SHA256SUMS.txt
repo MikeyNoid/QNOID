@@ -1,0 +1,2 @@
+d9589ad2acb02e011e4a4000afa0c8f3a257487111eec6d5f892e947d697e681  research/quantumshield/heron_math/prime_field/optimised_multiplication_11.py
+f921b4c027e3d6f09ca6fa16700b3bb27d526639b94f0fa7e1236d9d9c711d5f  research/quantumshield/heron_math/evidence/QS-HERON-038/validation_summary.json

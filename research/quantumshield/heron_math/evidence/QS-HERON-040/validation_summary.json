@@ -1,0 +1,145 @@
+{
+  "addition_chain": [
+    1,
+    2,
+    4,
+    8,
+    9
+  ],
+  "dependency_fingerprints": {
+    "modular_addition.py": "257bba3ccf084ee229b784b2f02d175c98802a1c3b090541d39b114c796f7285",
+    "modular_addition_11.py": "e20a78cba268647aebdba671a9b79338f4d3fdfb8f0cab44d5a46c17074e854b",
+    "modular_doubling.py": "ae1b7cb936d426163864cca44a26a290ff6ff117c9be83b6a10e63cb4f89ade6",
+    "modular_doubling_11.py": "2de6c312f4f7ab4258d57717657bb86119828004ee241d5c133500dea94f5672",
+    "modular_multiplication.py": "321ca6fcff9de696456dcd579e3a20122cf2b1c695f719ddfb9632e24a5457b2",
+    "modular_squaring.py": "044de9ff82b278ede8869af16adeb8ba9cebbae25a1aee84606ae0bf816c2f66",
+    "modular_squaring_11.py": "5d50366bcc7a91065ca25b2566c2b21c85a29954bba94f0153e3e3eb185f85ed",
+    "optimised_inversion.py": "4c7ca4e0b666660ac4e28bf42d82a6a9e8251ed1b24f7a089d815c2c99d38385",
+    "optimised_multiplication.py": "d6fa107cd772222692842e4c9114a519b5311cbe72df7dafe6521f12fb72851f",
+    "optimised_multiplication_11.py": "d9589ad2acb02e011e4a4000afa0c8f3a257487111eec6d5f892e947d697e681"
+  },
+  "field_modulus": 11,
+  "hardware_jobs_submitted": 0,
+  "limitations": [
+    "Prototype and simulator cross-validation results transcribed from reported terminal summaries.",
+    "Permanent module regression measured directly by this script.",
+    "Validation restricted to valid field inputs and clean workspace.",
+    "Sparse simulation restricted to classified phase-free permutation gates.",
+    "Sparse and Boolean validation share the same gate interpretation.",
+    "Dense cross-validation covers four smaller arithmetic modules, not the complete inversion circuit.",
+    "Floating-point overlap calculations may marginally exceed unity.",
+    "Resource comparisons reflect different field sizes and exponentiation chains.",
+    "Logical resources are not native hardware metrics.",
+    "No physical quantum hardware execution performed.",
+    "No claim of minimum possible circuit resources."
+  ],
+  "logical_resources": {
+    "F11": {
+      "data_qubits": 8,
+      "depth": 3723,
+      "gate_breakdown": {
+        "ccx": 2072,
+        "cx": 370,
+        "mcx": 1414,
+        "swap": 168
+      },
+      "gates": 4024,
+      "qubits": 28,
+      "workspace_qubits": 20
+    },
+    "F17": {
+      "data_qubits": 10,
+      "depth": 6958,
+      "gate_breakdown": {
+        "ccx": 3870,
+        "cx": 483,
+        "mcx": 2646,
+        "swap": 360
+      },
+      "gates": 7359,
+      "qubits": 39,
+      "workspace_qubits": 29
+    },
+    "percentage_reductions": {
+      "depth": 46.4932451853981,
+      "gates": 45.31865742628074,
+      "qubits": 28.205128205128204
+    }
+  },
+  "mathematical_operation": "(a,z) -> (a,(z+a^9)%11)",
+  "operation": "prime_field_inverse_accumulate",
+  "permanent_module_regression": {
+    "amplitude_error": 0.0,
+    "fidelity": 1.0,
+    "invalid_domain_leakage": 0.0,
+    "norm_error": 0.0,
+    "occupied_input_components": 121,
+    "result": "PASS",
+    "roundtrip_error": 0.0,
+    "seed": 110403,
+    "workspace_leakage": 0.0
+  },
+  "precomputed_circuit_lookup": false,
+  "reported_prototype_validation": {
+    "boolean_gate_evaluations": 973808,
+    "fermat_identity_tests_passed": 11,
+    "forward_boolean_tests_passed": 121,
+    "inverse_boolean_tests_passed": 121,
+    "maximum_amplitude_error": 0.0,
+    "maximum_invalid_domain_leakage": 0.0,
+    "maximum_norm_error": 2.4424906541753444e-15,
+    "maximum_roundtrip_error": 0.0,
+    "maximum_workspace_leakage": 0.0,
+    "minimum_fidelity": 0.9999999999999951,
+    "random_seed": 110401,
+    "source": "QS-HERON-040A terminal summary",
+    "sparse_coherent_tests_passed": 5,
+    "sparse_inverse_tests_passed": 5,
+    "total_boolean_validation_cases": 242,
+    "unique_valid_outputs": 121,
+    "validation_seconds": 0.895
+  },
+  "reported_simulator_cross_validation": {
+    "forward_tests_passed": 4,
+    "inverse_tests_passed": 4,
+    "maximum_dense_roundtrip_error": 4.8380377244475864e-14,
+    "maximum_forward_amplitude_difference": 2.3892884932170175e-14,
+    "maximum_inverse_amplitude_difference": 4.8380377244475864e-14,
+    "maximum_sparse_roundtrip_error": 0.0,
+    "module_results": {
+      "modular_addition": {
+        "forward_difference": 2.6420334007042945e-15,
+        "inverse_difference": 5.139435002948346e-15
+      },
+      "modular_doubling": {
+        "forward_difference": 3.3274293477538095e-15,
+        "inverse_difference": 6.493143891719161e-15
+      },
+      "modular_squaring": {
+        "forward_difference": 2.3892884932170175e-14,
+        "inverse_difference": 4.8380377244475864e-14
+      },
+      "optimised_multiplication": {
+        "forward_difference": 9.138091226836424e-15,
+        "inverse_difference": 1.8426156085647286e-14
+      }
+    },
+    "modules_tested": 4,
+    "random_seed": 110402,
+    "reference_simulator": "Qiskit Statevector",
+    "result": "PASS",
+    "source": "QS-HERON-040B terminal summary",
+    "total_occupied_input_components": 1584,
+    "validation_seconds": 36.483
+  },
+  "research_id": "QS-HERON-040",
+  "result": "PASS",
+  "schema": "qnoid-heron-arithmetic-validation-v1",
+  "software": {
+    "bytes": 2221,
+    "path": "research/quantumshield/heron_math/prime_field/optimised_inversion_11.py",
+    "sha256": "ea440569a7f04b44a7e4e7e73e808ce1177176fe682875b5febf9fc1bd1d5aa9"
+  },
+  "valid_domain": "a,z in [0,10]; clean workspace",
+  "zero_convention": "zero_contribution"
+}
