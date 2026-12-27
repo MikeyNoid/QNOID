@@ -1,0 +1,262 @@
+/* QNOID reusable evidence verification interface */
+
+.qnoid-verifier {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.qnoid-verify-block {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.qnoid-verify-block + .qnoid-verify-block {
+  padding-top: 18px;
+  border-top: 1px solid #20392F;
+}
+
+.qnoid-verify-block label {
+  color: #F0FEF7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.qnoid-verify-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.qnoid-verifier input,
+.qnoid-verifier select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #365448;
+  border-radius: 8px;
+  background: #07110E;
+  color: #E2F4EB;
+  font: inherit;
+  font-size: 14px;
+}
+
+.qnoid-verifier input::file-selector-button {
+  background: #132820;
+  color: #73FEC4;
+  border: 1px solid #365448;
+  border-radius: 6px;
+  padding: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.qnoid-verifier button:disabled,
+.qnoid-verifier input:disabled,
+.qnoid-verifier select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.qnoid-verifier :is(button, input, select):focus-visible {
+  outline: 2px solid #73FEC4;
+  outline-offset: 3px;
+}
+
+.qnoid-verify-status {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 3px 7px;
+}
+
+.qnoid-verify-status[data-status="MATCH"] {
+  color: #73FEC4;
+}
+
+.qnoid-verify-status[data-status="MISMATCH"] {
+  color: #F87171;
+}
+
+.qnoid-verify-status[data-status="UNVERIFIED"] {
+  color: #BBA5F5;
+}
+
+.qnoid-verify-file summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.qnoid-verify-file summary > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qnoid-verify-file-info {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.qnoid-verify-file-info code,
+.qnoid-verify-warning {
+  overflow-wrap: anywhere;
+}
+
+.qnoid-verify-warning {
+  color: #F87171;
+}
+
+@media (max-width: 760px) {
+  .qnoid-verify-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qnoid-verifier input,
+  .qnoid-verifier select {
+    font-size: 16px;
+  }
+}
+
+
+/* Simplified primary verification workflow */
+
+.qnoid-verifier {
+  gap: 14px;
+}
+
+.qnoid-verifier h2,
+.qnoid-verifier h3,
+.qnoid-verifier h4,
+.qnoid-verifier p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.qnoid-primary-verify {
+  background: #73FEC4;
+  color: #08221A;
+  border: 1px solid #73FEC4;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.qnoid-primary-verify:hover:not(:disabled) {
+  background: #A0FFDA;
+}
+
+.qnoid-verification-result {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  min-width: 0;
+  border: 1px solid #365448;
+  border-radius: 12px;
+  background: #10231C;
+}
+
+.qnoid-verification-result[data-status="MATCH"] {
+  border-left: 4px solid #73FEC4;
+}
+
+.qnoid-verification-result[data-status="MISMATCH"] {
+  border-left: 4px solid #F87171;
+}
+
+.qnoid-verification-result[data-status="UNVERIFIED"] {
+  border-left: 4px solid #F6C76A;
+}
+
+.qnoid-verify-status[data-status="UNVERIFIED"] {
+  color: #F6C76A;
+}
+
+.qnoid-verification-result[data-status="MATCH"] h3 {
+  color: #73FEC4;
+}
+
+.qnoid-verification-result[data-status="MISMATCH"] h3 {
+  color: #F87171;
+}
+
+.qnoid-verification-result[data-status="UNVERIFIED"] h3 {
+  color: #F6C76A;
+}
+
+.qnoid-result-counts {
+  display: grid;
+  gap: 8px;
+}
+
+.qnoid-advanced > .qnoid-verify-block {
+  margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .qnoid-primary-verify {
+    width: 100%;
+  }
+
+  .qnoid-verification-result {
+    padding: 16px;
+  }
+}
+
+
+/* Reusable scientific evidence integrity examples */
+
+.qnoid-integrity-examples {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  border-top: 1px solid #365448;
+  padding-top: 22px;
+}
+
+.qnoid-tampering-examples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.qnoid-tampering-examples li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: #0B1914;
+  border: 1px solid #20392F;
+  border-radius: 8px;
+}
+
+.qnoid-tampering-examples li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qnoid-integrity-examples > strong {
+  color: #73FEC4;
+}
+
+@media (max-width: 600px) {
+  .qnoid-tampering-examples li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}

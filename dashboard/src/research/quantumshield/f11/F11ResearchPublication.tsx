@@ -1,3 +1,6 @@
+import PackageFingerprint from '../../components/PackageFingerprint'
+import ResearchMethodLabel from '../../components/ResearchMethodLabel'
+import EvidencePackageDownload from '../../components/EvidencePackageDownload'
 import F11ResearchAnchor from './F11ResearchAnchor'
 import PublicationNavigation from '../../components/PublicationNavigation'
 import '../../experiment012/Experiment012Evidence.css'
@@ -50,10 +53,6 @@ const documents = [
   },
 ]
 
-const downloadBase =
-  import.meta.env.BASE_URL +
-  'research/quantumshield/f11/'
-
 const terms = [
   ['Finite field', 'A finite set of numbers with defined arithmetic operations. F11 uses arithmetic modulo 11.'],
   ['Elliptic curve', 'A mathematical structure whose points form a group under a defined addition operation.'],
@@ -96,6 +95,10 @@ export default function F11ResearchPublication() {
           <span>QS-HERON-052 v1.0.0</span>
         </div>
       </header>
+
+      <ResearchMethodLabel publicationId="quantumshield-f11" />
+
+      <PackageFingerprint publicationId="quantumshield-f11" />
 
       <PublicationNavigation sections={sections} />
 
@@ -341,27 +344,11 @@ export default function F11ResearchPublication() {
       </div>
 
       <div id="evidence" className="publication-section-anchor" tabIndex={-1}>
+        <EvidencePackageDownload publicationId="quantumshield-f11" />
         <ScientificPanel title="Original research documents">
           <div className="experiment-evidence">
             <F11ResearchAnchor />
-            <div className="experiment-evidence-block">
-              {documents.map(document => (
-                <a
-                  key={document.file}
-                  className="experiment-evidence-download"
-                  href={downloadBase + document.file}
-                  download={document.file}
-                >
-                  <div>
-                    <strong>{document.name}</strong>
-                    <span>{document.file}</span>
-                  </div>
-                  <span className="evidence-download-label">
-                    Download
-                  </span>
-                </a>
-              ))}
-            </div>
+
 
             <div className="experiment-evidence-block">
               <h3>Publication source fingerprints</h3>

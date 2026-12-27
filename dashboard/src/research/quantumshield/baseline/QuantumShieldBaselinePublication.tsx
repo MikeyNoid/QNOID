@@ -1,3 +1,7 @@
+import CopyableFingerprint from '../../components/CopyableFingerprint'
+import PackageFingerprint from '../../components/PackageFingerprint'
+import ResearchMethodLabel from '../../components/ResearchMethodLabel'
+import EvidencePackageDownload from '../../components/EvidencePackageDownload'
 import PublicationNavigation from '../../components/PublicationNavigation'
 import ScientificReportRenderer from '../../components/ScientificReportRenderer'
 import {
@@ -10,8 +14,6 @@ import {
 import publication from './publication.json'
 import baseline from './comparative-baseline.md?raw'
 import researchIndex from './research-index.md?raw'
-import baselineUrl from './comparative-baseline.md?url'
-import indexUrl from './research-index.md?url'
 
 const sections = [
   { id: 'objective', title: '01 — Research objective' },
@@ -100,6 +102,10 @@ export default function QuantumShieldBaselinePublication() {
           <span>{publication.source_date}</span>
         </div>
       </header>
+
+      <ResearchMethodLabel publicationId="quantumshield-comparative-baseline" />
+
+      <PackageFingerprint publicationId="quantumshield-comparative-baseline" />
 
       <PublicationNavigation sections={sections} />
 
@@ -340,9 +346,9 @@ export default function QuantumShieldBaselinePublication() {
       </div>
 
       <div id="evidence" className="publication-section-anchor" tabIndex={-1}>
+        <EvidencePackageDownload publicationId="quantumshield-comparative-baseline" />
         <ScientificPanel title="Original research documents">
           {publication.sources.map(source => {
-            const isIndex = source.publication_file === 'research-index.md'
             const filename = source.original.split('/').pop()
 
             return (
@@ -354,19 +360,9 @@ export default function QuantumShieldBaselinePublication() {
                   {filename} — {source.bytes.toLocaleString('en-GB')} bytes
                 </strong>
 
-                <code>{source.sha256}</code>
+                <CopyableFingerprint value={source.sha256} />
 
-                <div className="formatted-scientific-report">
-                  <a
-                    href={isIndex ? indexUrl : baselineUrl}
-                    download={filename}
-                  >
-                    <span aria-hidden="true">&#8595; </span>
-                    {isIndex
-                      ? 'Download original research index'
-                      : 'Download original comparative baseline'}
-                  </a>
-                </div>
+
               </div>
             )
           })}

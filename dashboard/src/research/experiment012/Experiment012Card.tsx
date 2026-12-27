@@ -1,3 +1,4 @@
+import ResearchMethodLabel from '../components/ResearchMethodLabel'
 import publication from './publication.json'
 import QnoidIcon from '../../QnoidIcon'
 import './Experiment012Card.css'
@@ -42,6 +43,7 @@ export default function Experiment012Card({
         </div>
 
         <h3>{publication.title}</h3>
+        <ResearchMethodLabel publicationId="experiment-012-r1-r5" />
 
         <p>
           Five independent hardware replications investigating

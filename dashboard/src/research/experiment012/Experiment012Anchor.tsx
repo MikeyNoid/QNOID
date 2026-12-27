@@ -1,3 +1,4 @@
+import CopyableFingerprint from '../components/CopyableFingerprint'
 import { EvidenceFingerprint } from '../components/ScientificPublication'
 
 const anchor = {
@@ -38,12 +39,6 @@ const anchor = {
 
 const base = `${import.meta.env.BASE_URL}evidence/experiment-012-r1-r5/`
 
-const downloads = [
-  ['Scientific evidence commitment', 'EVIDENCE_COMMITMENT.json'],
-  ['Blockchain anchor record', 'NFT001_ANCHOR_RECORD.json'],
-  ['Original NFT artwork', 'QNOID_Experiment_012_R1-R5.png'],
-]
-
 export default function Experiment012Anchor() {
   return (
     <div className="experiment-evidence-block experiment-anchor">
@@ -79,13 +74,13 @@ export default function Experiment012Anchor() {
 
       <dl className="experiment-anchor-identifiers">
         <dt>Collection ID</dt>
-        <dd><code>{anchor.collection_id}</code></dd>
+        <dd><CopyableFingerprint value={anchor.collection_id} /></dd>
 
         <dt>Transaction ID</dt>
-        <dd><code>{anchor.transaction_id}</code></dd>
+        <dd><CopyableFingerprint value={anchor.transaction_id} /></dd>
 
         <dt>Wallet metadata hash</dt>
-        <dd><code>{anchor.wallet_metadata_hash}</code></dd>
+        <dd><CopyableFingerprint value={anchor.wallet_metadata_hash} /></dd>
       </dl>
 
       <EvidenceFingerprint
@@ -103,21 +98,6 @@ export default function Experiment012Anchor() {
         covering five replications, 225 circuits and 225,000 measurements,
         together with the associated scientific records and artwork.
       </p>
-
-      {downloads.map(([title, file]) => (
-        <a
-          key={file}
-          className="experiment-evidence-download"
-          href={`${base}${file}`}
-          download={file}
-        >
-          <div>
-            <strong>{title}</strong>
-            <span>{file}</span>
-          </div>
-          <span className="evidence-download-label">Download</span>
-        </a>
-      ))}
 
       <div className="experiment-evidence-notice">
         <strong>What this blockchain record establishes</strong>

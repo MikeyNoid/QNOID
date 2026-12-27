@@ -1,3 +1,4 @@
+import ResearchMethodLabel from '../../components/ResearchMethodLabel'
 import publication from './publication.json'
 import QnoidIcon from '../../../QnoidIcon'
 import '../../experiment012/Experiment012Card.css'
@@ -41,6 +42,7 @@ export default function QuantumShieldBaselineCard({
         </div>
 
         <h3>{publication.title}</h3>
+        <ResearchMethodLabel publicationId="quantumshield-comparative-baseline" />
 
         <p>
           Comparative investigation of Ethereum, Solana and

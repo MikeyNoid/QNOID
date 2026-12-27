@@ -1,5 +1,8 @@
+import EvidenceVerifier from './verification/EvidenceVerifier'
+import BackToTop from './BackToTop'
 import EvidenceInfrastructure from './EvidenceInfrastructure'
-import EvidenceNFTGallery from './EvidenceNFTGallery'
+import SoftwareLibrary from './SoftwareLibrary'
+import EvidenceNFTGallery, { evidenceNFTCount } from './EvidenceNFTGallery'
 import Parano1dBackground from './Parano1dBackground'
 import { useEffect, useState } from 'react'
 import './App.css'
@@ -10,6 +13,39 @@ import QuantumShieldBaselinePublication from './research/quantumshield/baseline/
 import QuantumShieldBaselineCard from './research/quantumshield/baseline/QuantumShieldBaselineCard'
 import F11ResearchCard from './research/quantumshield/f11/F11ResearchCard'
 import F11ResearchPublication from './research/quantumshield/f11/F11ResearchPublication'
+
+// Single source for published research cards and publication counts.
+const scientificPublications = [
+  {
+    product: 'lab',
+    destination: 'experiment-012',
+    moduleHeading: 'Completed scientific experiments',
+    libraryHeading: 'Available scientific publications',
+    Card: Experiment012Card,
+  },
+  {
+    product: 'shield',
+    destination: 'quantumshield-baseline',
+    moduleHeading: 'QuantumShield scientific research',
+    libraryHeading: 'Quantum security research',
+    Card: QuantumShieldBaselineCard,
+  },
+  {
+    product: 'shield',
+    destination: 'quantumshield-f11',
+    moduleHeading: 'Reversible elliptic curve research',
+    libraryHeading: 'Reversible elliptic curve research',
+    Card: F11ResearchCard,
+  },
+]
+
+function PublicationCount({ count }: { count: number }) {
+  return (
+    <span className={`publication-count ${count > 0 ? 'has-publications' : ''}`}>
+      {count} published research {count === 1 ? 'paper' : 'papers'}
+    </span>
+  )
+}
 
 const products = [
   {
@@ -104,6 +140,9 @@ function App() {
   }, [])
 
   const selected = products.find(product => product.id === page)
+  const selectedPublications = scientificPublications.filter(
+    publication => publication.product === selected?.id
+  )
 
   function navigate(destination: string) {
     const nextPath = destination === 'experiment-012'
@@ -190,10 +229,20 @@ function App() {
           </button>
 
           <button
+            className={`nav-item ${page === 'software' ? 'active' : ''}`}
+            onClick={() => navigate('software')}
+          >
+            <span><QnoidIcon name="software" /></span> Software Library
+          </button>
+
+          <button
             className={`nav-item ${(page === 'evidence-nfts' || ((page === 'experiment-012' || page === 'quantumshield-f11') && publicationOrigin === 'evidence-nfts')) ? 'active' : ''}`}
             onClick={() => navigate('evidence-nfts')}
           >
             <span><QnoidIcon name="nfts" /></span> Evidence NFTs
+            <span className="nav-item-count" aria-label={`${evidenceNFTCount} evidence NFTs`}>
+              {evidenceNFTCount}
+            </span>
           </button>
 
           <button
@@ -212,7 +261,7 @@ function App() {
       </aside>
 
       <main className="main">
-        <header className="topbar">
+        <header className="topbar" id="dashboard-top" tabIndex={-1}>
           <button
             className="menu-toggle"
             aria-label="Toggle navigation"
@@ -226,6 +275,7 @@ function App() {
             QNOID / {selected?.name ?? (
               page === 'overview' ? 'Command Centre' :
               page === 'research' ? 'Research Library' :
+              page === 'software' ? 'Software Library' :
               page === 'experiment-012' ? 'Experiment 012' :
               page === 'quantumshield-baseline' ? 'QuantumShield Baseline' :
               page === 'quantumshield-f11' ? 'QuantumShield F11' :
@@ -334,7 +384,10 @@ function App() {
                 </div>
                 <h1>QNOID {selected.name}</h1>
                 <p>{selected.description}</p>
-                <span className="product-status">{selected.status}</span>
+                <div className="module-status-row">
+                  <span className="product-status">{selected.status}</span>
+                  <PublicationCount count={selectedPublications.length} />
+                </div>
               </section>
 
               <section className="panel">
@@ -345,16 +398,6 @@ function App() {
                   Live software integration has not yet been enabled.
                 </div>
               </section>
-
-              {selected.id === 'lab' && (
-                <Experiment012Card
-                  heading="Completed scientific experiments"
-                  onOpen={() => {
-                    setPublicationOrigin('lab')
-                    navigate('experiment-012')
-                  }}
-                />
-              )}
 
               {selected.id === 'shield' && (
                 <div className="infrastructure-grid">
@@ -369,25 +412,16 @@ function App() {
                 </div>
               )}
 
-              {selected.id === 'shield' && (
-                <QuantumShieldBaselineCard
-                  heading="QuantumShield scientific research"
+              {selectedPublications.map(({ destination, moduleHeading, Card }) => (
+                <Card
+                  key={destination}
+                  heading={moduleHeading}
                   onOpen={() => {
-                    setPublicationOrigin('shield')
-                    navigate('quantumshield-baseline')
+                    setPublicationOrigin(selected.id)
+                    navigate(destination)
                   }}
                 />
-              )}
-
-              {selected.id === 'shield' && (
-                <F11ResearchCard
-                  heading="Reversible elliptic curve research"
-                  onOpen={() => {
-                    setPublicationOrigin('shield')
-                    navigate('quantumshield-f11')
-                  }}
-                />
-              )}
+              ))}
 
               {selected.id === 'smartselect' && (
                 <section className="panel">
@@ -407,31 +441,18 @@ function App() {
                 <h1>Research Library</h1>
                 <p>Rigorous science, accessible explanations
                   and reproducible research.</p>
+                <PublicationCount count={scientificPublications.length} />
               </section>
-              <Experiment012Card
-                heading="Available scientific publications"
-                onOpen={() => {
-                  setPublicationOrigin('research')
-                  navigate('experiment-012')
-                }}
-              />
-
-
-              <QuantumShieldBaselineCard
-                heading="Quantum security research"
-                onOpen={() => {
-                  setPublicationOrigin('research')
-                  navigate('quantumshield-baseline')
-                }}
-              />
-
-              <F11ResearchCard
-                heading="Reversible elliptic curve research"
-                onOpen={() => {
-                  setPublicationOrigin('research')
-                  navigate('quantumshield-f11')
-                }}
-              />
+              {scientificPublications.map(({ destination, libraryHeading, Card }) => (
+                <Card
+                  key={destination}
+                  heading={libraryHeading}
+                  onOpen={() => {
+                    setPublicationOrigin('research')
+                    navigate(destination)
+                  }}
+                />
+              ))}
 
               <section className="panel">
                 <h2>Dual-Layer Scientific Communication</h2>
@@ -516,6 +537,10 @@ function App() {
             </>
           )}
 
+          {page === 'software' && (
+            <SoftwareLibrary />
+          )}
+
           {page === 'evidence-nfts' && (
             <EvidenceNFTGallery
               onOpenResearch={destination => {
@@ -532,6 +557,7 @@ function App() {
                 <h1>Verification</h1>
                 <p>Transparent research and tamper-evident records.</p>
               </section>
+              <EvidenceVerifier />
               <div className="infrastructure-grid">
                 <section className="panel">
                   <h3>Scientific verification</h3>
@@ -550,11 +576,7 @@ function App() {
                   <p>Traceable experimental records and methodology.</p>
                 </section>
               </div>
-              <div className="notice">
-                Verification services are not yet connected
-                to this dashboard. No blockchain transactions
-                can be submitted from this interface.
-              </div>
+
             </>
           )}
 
@@ -563,6 +585,7 @@ function App() {
             <span>Development preview</span>
           </footer>
         </div>
+        <BackToTop hidden={menuOpen} />
       </main>
     </div>
   )

@@ -1,3 +1,6 @@
+import PackageFingerprint from '../components/PackageFingerprint'
+import ResearchMethodLabel from '../components/ResearchMethodLabel'
+import EvidencePackageDownload from '../components/EvidencePackageDownload'
 import PublicationNavigation from '../components/PublicationNavigation'
 import Experiment012Evidence from './Experiment012Evidence'
 import {
@@ -46,6 +49,10 @@ export default function Experiment012Publication() {
         subtitle="Five-replication scientific investigation on IBM quantum hardware"
         backend="IBM Fez"
       />
+
+      <ResearchMethodLabel publicationId="experiment-012-r1-r5" />
+
+      <PackageFingerprint publicationId="experiment-012-r1-r5" />
 
       <PublicationNavigation
         sections={[
@@ -335,6 +342,7 @@ export default function Experiment012Publication() {
       </div>
 
       <div id="evidence" className="publication-section-anchor" tabIndex={-1}>
+        <EvidencePackageDownload publicationId="experiment-012-r1-r5" />
       <Experiment012Evidence />
       </div>
 

@@ -1,0 +1,531 @@
+[
+  {
+    "publication_id": "experiment-012-r1-r5",
+    "title": "Calibration-Aware Quantum Hardware Selection",
+    "filename": "QNOID_Experiment012_R1-R5_Evidence_v1.0.0.zip",
+    "bytes": 523348,
+    "sha256": "1a4a84e44d6a7e5a476d18523678e4e56c8e4eebfd76c0b66a1034fdba620a74",
+    "manifest_sha256": "c340aa65da8abd060a5c1ce874b2822c096e1a46667ed8df475bd0c3b198828b",
+    "nft_serial": 1,
+    "nft_commitment_sha256": "4a6fd7a5e566bfe66bdb8f5ed5e8edce2cdbe313631b2031a1c20d77a5032013",
+    "original_payload_count": 19,
+    "archive_members": 25,
+    "description": "Complete scientific evidence from five independent IBM Quantum hardware experiments investigating calibration-aware hardware selection.",
+    "contents": [
+      "225,000 original quantum measurements across 225 circuits.",
+      "Five-run comparative results and scientific report.",
+      "Original IBM job records and submission intents.",
+      "All 19 original NFT001-committed evidence files.",
+      "Original NFT commitment and anchor record.",
+      "Supplementary publication metadata.",
+      "Package manifests and verification instructions."
+    ],
+    "limitation": "File fingerprint verification establishes evidence integrity, not independent authentication of hardware origin or scientific correctness.",
+    "version": "1.0.0",
+    "download_url": "/evidence/packages/QNOID_Experiment012_R1-R5_Evidence_v1.0.0.zip",
+    "fingerprint_url": "/evidence/packages/QNOID_Experiment012_R1-R5_Evidence_v1.0.0.zip.sha256",
+    "research_method": {
+      "kind": "physical-hardware",
+      "label": "Real IBM Quantum Hardware",
+      "backend": "ibm_fez",
+      "physical_execution": true,
+      "description": "Five recorded physical quantum hardware replications on IBM Fez."
+    },
+    "verification_members": [
+      {
+        "path": "PACKAGE_MANIFEST.json",
+        "bytes": 6384,
+        "sha256": "c340aa65da8abd060a5c1ce874b2822c096e1a46667ed8df475bd0c3b198828b",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "PACKAGE_SHA256SUMS.txt",
+        "bytes": 2716,
+        "sha256": "5e5b8114ea939de6799fbd1ffb8249fe50fe89fb133c5243987d6c821af9f5b9",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "README.md",
+        "bytes": 1893,
+        "sha256": "17bc3ca8a325e431581f684439f3e01732e1129d1d8984d5b18ecb61558fec58",
+        "category": "package_documentation"
+      },
+      {
+        "path": "blockchain_evidence/EVIDENCE_COMMITMENT.json",
+        "bytes": 7763,
+        "sha256": "4a6fd7a5e566bfe66bdb8f5ed5e8edce2cdbe313631b2031a1c20d77a5032013",
+        "category": "original_nft_commitment"
+      },
+      {
+        "path": "blockchain_evidence/NFT001_ANCHOR_RECORD.json",
+        "bytes": 1814,
+        "sha256": "3f98f3c4a321d4fd65dbe74490966c406b2c9fd82bb0673fb87c2157b1de4ad4",
+        "category": "original_nft_anchor_record"
+      },
+      {
+        "path": "nft_committed_evidence/QNOID_Experiment_012_R1-R5.png",
+        "bytes": 389133,
+        "sha256": "bbe3be00ad331ae03205f7e3192d1472f88e8a015a3528a831f7e278ec3f6ce9",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/FIVE_RUN_COMPARISON.json",
+        "bytes": 22153,
+        "sha256": "4e5ec7b266a2f0b8815a4f3f715406d87709d7e0cab258c34aaec2670bab850d",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/FIVE_RUN_SCIENTIFIC_REPORT.md",
+        "bytes": 2373,
+        "sha256": "d57f502bd7f4db56b9833a578e70b3e135e40772aef3e03ebabf6dd3fc233148",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/MANIFEST.json",
+        "bytes": 2869,
+        "sha256": "9cc7269da5053a76259d7348589179b1c84efbd30221ad81c3b06afff2e7d986",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R1/JOB.json",
+        "bytes": 400,
+        "sha256": "9e6a5e9a79de415b505e9bac57c5053e758d61e7d7ec324f7fa5aa1c7305ff5b",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R1/RESULTS.json",
+        "bytes": 282485,
+        "sha256": "c09ea203d4ddbc187f4dec02edb87d8c887aee1511ed2e2a3b922d1601771198",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R1/SUBMISSION_INTENT.json",
+        "bytes": 716,
+        "sha256": "76416e1973ae0cdbc29239bfb04e9d0adcbc9817d9ea59d647c1aaffb9610357",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R2/JOB.json",
+        "bytes": 400,
+        "sha256": "fcc30d71c959bc0e097116436685d93d553d77dd9e087d96e060209ae9fcc7f9",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R2/RESULTS.json",
+        "bytes": 282467,
+        "sha256": "34941b5c00b17fec9a4778ced0d79446732a44b7d76895377b02fb8c19ca6566",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R2/SUBMISSION_INTENT.json",
+        "bytes": 716,
+        "sha256": "c0700f3b9f4cba9558884239ebc7ea42e5d2e4dd0c3bcf43d8cb3ce83f9385a0",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R3/JOB.json",
+        "bytes": 400,
+        "sha256": "a2a853843c9be0df58af6a65d7e4ba4a158a93f699111135c4e7b8af73073a32",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R3/RESULTS.json",
+        "bytes": 282514,
+        "sha256": "fbeda31052b89210e9bf520a249f16c96f5abff59b74e573603140fa47a9baef",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R3/SUBMISSION_INTENT.json",
+        "bytes": 716,
+        "sha256": "9f60f2000bac5038a187161678001cbea15efc0f4f317260dc1d0d2ad070aaba",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R4/JOB.json",
+        "bytes": 400,
+        "sha256": "65838884c634073621dd3d967633abee3fd1db53ff65eb14380d26de4b281017",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R4/RESULTS.json",
+        "bytes": 282496,
+        "sha256": "9dab860469e7ded4d2550a337a70d15473d6255408b535d38e42355fd1271655",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R4/SUBMISSION_INTENT.json",
+        "bytes": 716,
+        "sha256": "90d149e30b338e8eaa7c8dfeee57e1cf13e3bba3b20911bd803fc1d8248a4e4a",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R5/JOB.json",
+        "bytes": 400,
+        "sha256": "f8c5fdc89569578ae78cc70ab41436ffa5e4788804deb6617928c2e8752487d9",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R5/RESULTS.json",
+        "bytes": 282488,
+        "sha256": "c2197f6fcbaa823246ea97263d719cfb65611e2e43cf08b984740f1aed921229",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/R5/SUBMISSION_INTENT.json",
+        "bytes": 716,
+        "sha256": "2f89df97eeb6072e902a3822076511f868f2d446525d01732c06e8fb8efb0176",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "supplementary_research/publication.json",
+        "bytes": 1840,
+        "sha256": "5b71dbb1b90a7159a91c55c2c87c0d5530fba89080f827533f3604743379150e",
+        "category": "supplementary_research"
+      }
+    ]
+  },
+  {
+    "publication_id": "quantumshield-f11",
+    "title": "Reversible Elliptic Curve Arithmetic",
+    "filename": "QNOID_QuantumShield_F11_Evidence_v1.0.0.zip",
+    "bytes": 356559,
+    "sha256": "9b16923a72d62de1f854db19c01bd28554e091cff3f58f9c2fb142c87e87df5f",
+    "manifest_sha256": "ae34e642d564a92762e7d0d3b8a75e8b1aee5470ccd8704af03951990a45994d",
+    "nft_serial": 2,
+    "nft_commitment_sha256": "c32cc0aabfa45d8d3d51fd6c98aa2db2878d6d7d266e75189a78f7f8f31666ef",
+    "original_payload_count": 34,
+    "archive_members": 40,
+    "description": "Complete research evidence supporting reversible prime-field and elliptic curve arithmetic over the finite field modulo 11.",
+    "contents": [
+      "Seventeen validated mathematical milestones.",
+      "Seventeen original F11 mathematical software modules.",
+      "Prime-field and elliptic curve research reports.",
+      "Mathematical validation and compilation comparison results.",
+      "All 34 original NFT002-committed evidence files.",
+      "Original NFT commitment and anchor record.",
+      "Supplementary published evidence manifest.",
+      "Package manifests and verification instructions."
+    ],
+    "limitation": "Validated through mathematical checks and ideal simulation. No physical F11 hardware execution or full ECDLP recovery was demonstrated.",
+    "version": "1.0.0",
+    "download_url": "/evidence/packages/QNOID_QuantumShield_F11_Evidence_v1.0.0.zip",
+    "fingerprint_url": "/evidence/packages/QNOID_QuantumShield_F11_Evidence_v1.0.0.zip.sha256",
+    "research_method": {
+      "kind": "ideal-simulation",
+      "label": "Mathematical & Ideal Simulation",
+      "backend": null,
+      "physical_execution": false,
+      "description": "Mathematical validation and ideal quantum simulation. No physical F11 hardware execution."
+    },
+    "verification_members": [
+      {
+        "path": "PACKAGE_MANIFEST.json",
+        "bytes": 10846,
+        "sha256": "ae34e642d564a92762e7d0d3b8a75e8b1aee5470ccd8704af03951990a45994d",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "PACKAGE_SHA256SUMS.txt",
+        "bytes": 5197,
+        "sha256": "bf224724e2149987d047e382233b34059c343061b92cc89ac007df07e34b52e0",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "README.md",
+        "bytes": 1929,
+        "sha256": "d8fee16ae8da3d24b5d725a6d1f60f033185341414a524b41af8c8edd3aed274",
+        "category": "package_documentation"
+      },
+      {
+        "path": "blockchain_evidence/EVIDENCE_COMMITMENT.json",
+        "bytes": 8688,
+        "sha256": "c32cc0aabfa45d8d3d51fd6c98aa2db2878d6d7d266e75189a78f7f8f31666ef",
+        "category": "original_nft_commitment"
+      },
+      {
+        "path": "blockchain_evidence/NFT002_ANCHOR_RECORD.json",
+        "bytes": 2177,
+        "sha256": "e7bc10b77139b0692f70298c34a34b45df974f61c8e4f48dc1ed0f64fdb019fd",
+        "category": "original_nft_anchor_record"
+      },
+      {
+        "path": "nft_committed_evidence/QNOID_QuantumShield_F11.png",
+        "bytes": 319835,
+        "sha256": "a7bebc6d343a1a186dcada0cec5c82d4d40369bf0313ff84e1003ec9c718fa63",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/MODULO_11_ELLIPTIC_CURVE_RESEARCH.md",
+        "bytes": 19729,
+        "sha256": "5d89991a9af14e224f44f91f8b3d9eafc876b5f98085d742ca9d851b698319dd",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/MODULO_11_ELLIPTIC_CURVE_RESEARCH.md.sha256",
+        "bytes": 103,
+        "sha256": "d5a3237fb6037c90fed9e049da59a3d9a52c425a6b941df71049415f92766a62",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/MODULO_11_PRIME_FIELD_RESEARCH.md",
+        "bytes": 9641,
+        "sha256": "b3184719f611e40361f897aba75cb8f0027a9862c425137d08427b2917d0a1c3",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/MODULO_11_PRIME_FIELD_RESEARCH.md.sha256",
+        "bytes": 100,
+        "sha256": "63d49d83608a9ad566c867d7e92e4e307489eaa35d20b6d61369dd1c69ee2054",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/algorithms/fourier_transform_7.py",
+        "bytes": 1901,
+        "sha256": "034f3dfa6ec2e6e722397ae3d85f0d95a818faa52d15f3d1960f1103321bfd9e",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/algorithms/integrated_arithmetic_11.py",
+        "bytes": 2084,
+        "sha256": "529554339a3c458a733700361a9134b491d9d17175d7360d352854088726835b",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/algorithms/register_preparation_7.py",
+        "bytes": 1181,
+        "sha256": "0683d6e0a8968997e4a84a3c8488926a1be6e92f57c51eca2cc6ce089deb17fc",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/affine_coordinates_11.py",
+        "bytes": 3307,
+        "sha256": "eee037a08f42b9a58e03d2ae4c34e6dfd9e311ab21058899d93cc3ab93582879",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/affine_curve_11.py",
+        "bytes": 1285,
+        "sha256": "c3617b7a914330f7ee39f655f99a8bac8475e88c63a6e62621cae189c91b096e",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/controlled_translation_11.py",
+        "bytes": 3297,
+        "sha256": "48672fe593acceef7de57fa596656ddd98915feb509986891bcce89cabd55a1d",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/optimised_affine_slope_11.py",
+        "bytes": 2262,
+        "sha256": "80a97681ea3df1ee7b71f8ffac9f5b6cca757fa9f510b6be4e4a659b8a8efc70",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/point_addition_11.py",
+        "bytes": 4563,
+        "sha256": "25637be9e8cc6bbfda6b2032a373774a260a4aa67390d56f9efd9ce8648be129",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/point_classification_11.py",
+        "bytes": 2874,
+        "sha256": "4d0ddfa9050696f7da5638a5cd4c9e7a7987a7439ebbd8a0a892ef244a9ba23f",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/point_encoding_11.py",
+        "bytes": 1724,
+        "sha256": "7a877c1454fdd77c0f169ca9066db0fb04fa98cb08b633c50c414ecadf709ae9",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/scalar_multiplication_11.py",
+        "bytes": 2162,
+        "sha256": "de04f361a1bec24f42bd10efaf1efdf06d36f99f27e999dfa5ef05088bd7f368",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/elliptic_curve/slope_inputs_11.py",
+        "bytes": 4303,
+        "sha256": "d2d7cda3a863947a5a1b691479aa5ed765601c5966f592513393375ba5231389",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-035C/compilation_comparison.json",
+        "bytes": 5578,
+        "sha256": "e9be46b3b1153592ae56788e0aa5c716f44a720d5c0aaeb598f699fbb1d3a0e7",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-035C/compilation_comparison.json.sha256",
+        "bytes": 95,
+        "sha256": "a5134f9785c8a17dd0e3cdc208478a929512834d78f2a0138af98727ce9b1c4e",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-038/SHA256SUMS.txt",
+        "bytes": 289,
+        "sha256": "3cee69908d38963a02bf154f5c3af012cf2af401f0e02d8bcd2392a37d662e64",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-038/validation_summary.json",
+        "bytes": 3389,
+        "sha256": "f921b4c027e3d6f09ca6fa16700b3bb27d526639b94f0fa7e1236d9d9c711d5f",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-039/SHA256SUMS.txt",
+        "bytes": 281,
+        "sha256": "faa6976ac0e1bfd42b09b6d704c0fb1e2116cb30984277799e0adaa55fa1f48e",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-039/validation_summary.json",
+        "bytes": 3836,
+        "sha256": "3e94f2fabc78c2b1e76bb4964ae487680aba0893f7bc6c78783a8308c3480f1a",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-040/SHA256SUMS.txt",
+        "bytes": 284,
+        "sha256": "9b76c7cccf37cfba387e803cd8159991e184b62af40d420a91a05f83f5b0dccf",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-040/validation_summary.json",
+        "bytes": 5420,
+        "sha256": "d8e0faf51f92e28391d7ab26c28fe506cddc2afb9bb984770ef5ae7cbcc4bd14",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-051/SHA256SUMS.txt",
+        "bytes": 217,
+        "sha256": "233eac4250d3da7e1d93cf2fccdf81cee83518501ad2d96bff7eb1d1a1899702",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-051/validation_summary.json",
+        "bytes": 4730,
+        "sha256": "43bfcf2b43c481869b0f422b22797e1244a379655333ab569ce3cf25f21cf23d",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-052/SHA256SUMS.txt",
+        "bytes": 2114,
+        "sha256": "b9856218d2d647181a8d91289efdf7c2974e8f3e7dcdcc0d18c2e0ca61b2f35b",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/evidence/QS-HERON-052/consolidated_mathematical_evidence.json",
+        "bytes": 16334,
+        "sha256": "d3a4d97df2264c484c337b14ad7994ee9f16a6e9939c8b9afa86727b9ce49b06",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/prime_field/modular_addition_11.py",
+        "bytes": 1556,
+        "sha256": "e20a78cba268647aebdba671a9b79338f4d3fdfb8f0cab44d5a46c17074e854b",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/prime_field/modular_doubling_11.py",
+        "bytes": 1429,
+        "sha256": "2de6c312f4f7ab4258d57717657bb86119828004ee241d5c133500dea94f5672",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/prime_field/modular_squaring_11.py",
+        "bytes": 1404,
+        "sha256": "5d50366bcc7a91065ca25b2566c2b21c85a29954bba94f0153e3e3eb185f85ed",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/prime_field/optimised_inversion_11.py",
+        "bytes": 2221,
+        "sha256": "ea440569a7f04b44a7e4e7e73e808ce1177176fe682875b5febf9fc1bd1d5aa9",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "nft_committed_evidence/evidence/prime_field/optimised_multiplication_11.py",
+        "bytes": 1974,
+        "sha256": "d9589ad2acb02e011e4a4000afa0c8f3a257487111eec6d5f892e947d697e681",
+        "category": "nft_committed_payload"
+      },
+      {
+        "path": "supplementary_research/DASHBOARD_SHA256SUMS.txt",
+        "bytes": 309,
+        "sha256": "8db21c629de2e5a68fcf347f24f7de7392319a6a4de7a221ec52961a4c56e87d",
+        "category": "supplementary_research"
+      }
+    ]
+  },
+  {
+    "publication_id": "quantumshield-comparative-baseline",
+    "title": "Comparative Blockchain Quantum Security",
+    "filename": "QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+    "bytes": 6921,
+    "sha256": "ad07be4697a1112d42759392ca95c7ff6bb7213c8eea9431ac6c5a0d08f09edf",
+    "manifest_sha256": "00957ce1955f68966acf291b805c049831ec311d40ad93f017784504e3dde942",
+    "nft_serial": null,
+    "nft_commitment_sha256": null,
+    "original_payload_count": 0,
+    "archive_members": 6,
+    "description": "Comparative research examining quantum security considerations for Ethereum, Solana and Parano1d.",
+    "contents": [
+      "Original comparative blockchain security report.",
+      "Original QuantumShield research index.",
+      "Supplementary publication metadata.",
+      "Package manifests and verification instructions."
+    ],
+    "limitation": "Comparative cryptographic research. No NFT anchor is registered for this publication.",
+    "version": "1.0.0",
+    "download_url": "/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+    "fingerprint_url": "/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip.sha256",
+    "research_method": {
+      "kind": "theoretical",
+      "label": "Theoretical Research",
+      "backend": null,
+      "physical_execution": false,
+      "description": "Comparative cryptographic analysis without physical quantum hardware experiments in this publication."
+    },
+    "verification_members": [
+      {
+        "path": "PACKAGE_MANIFEST.json",
+        "bytes": 1673,
+        "sha256": "00957ce1955f68966acf291b805c049831ec311d40ad93f017784504e3dde942",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "PACKAGE_SHA256SUMS.txt",
+        "bytes": 462,
+        "sha256": "626edc28bbf0baae2c9e2a3c03c7d7b9bd0c78ba0ff934e4fac7435247ff929e",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "README.md",
+        "bytes": 1904,
+        "sha256": "94484e39ccb8132bb1ce0d47c6ac75522fb9cea1850a1cb464749cbe583f82c0",
+        "category": "package_documentation"
+      },
+      {
+        "path": "research/comparative-baseline.md",
+        "bytes": 6317,
+        "sha256": "46971d9f883051abf615b9bcf096ff033072206c3923824d876d365df13b688d",
+        "category": "published_research"
+      },
+      {
+        "path": "research/research-index.md",
+        "bytes": 2277,
+        "sha256": "3704a7394368dfd5c2522d17ec26cbeb40c1c5669c7bb3c3ca67544a6f0908fb",
+        "category": "published_research"
+      },
+      {
+        "path": "supplementary_research/publication.json",
+        "bytes": 1809,
+        "sha256": "01b2e8ef1c4640c43703e96c24442d39ddeea71c6608490738af7028ccd03f12",
+        "category": "supplementary_research"
+      }
+    ]
+  }
+]

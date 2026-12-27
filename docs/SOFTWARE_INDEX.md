@@ -199,3 +199,18 @@ The original eight-phase roadmap remains unchanged.
 Phase 5 remains in progress.
 
 Pre-hackathon development is disclosed.
+
+## 10. Dashboard Universal Evidence Verifier
+
+The browser-based [verification engine](../dashboard/src/verification/verificationEngine.ts)
+checks registered research archives and individual required members
+against trusted SHA-256 fingerprints.
+
+The dashboard Software Library links existing scientific software
+sources without representing every historical source as a packaged
+or independently certified release.
+
+The standalone Universal Evidence Verification Software v1.0.0
+remains planned.
+
+See [Universal Evidence Verification](UNIVERSAL_EVIDENCE_VERIFICATION.md).

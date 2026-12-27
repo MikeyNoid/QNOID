@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import './PublicationRefinements.css'
 
 export interface PublicationSection {
@@ -11,16 +10,6 @@ export default function PublicationNavigation({
 }: {
   sections: PublicationSection[]
 }) {
-  const [showTop, setShowTop] = useState(false)
-
-  useEffect(() => {
-    const update = () => setShowTop(window.scrollY > 600)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-
   function goTo(id: string) {
     const target = document.getElementById(id)
 
@@ -66,17 +55,7 @@ export default function PublicationNavigation({
         </div>
       </nav>
 
-      {showTop && (
-        <button
-          type="button"
-          className="publication-back-top"
-          onClick={() => goTo('publication-top')}
-          aria-label="Return to publication top"
-        >
-          <span aria-hidden="true">&uarr;</span>
-          Back to top
-        </button>
-      )}
+
     </>
   )
 }

@@ -9,33 +9,9 @@ import manifest from './manifest.json'
 import publication from './publication.json'
 
 import reportText from './scientific-report.md?raw'
-import reportUrl from './scientific-report.md?url'
-import comparisonUrl from './comparison.json?url'
-import manifestUrl from './manifest.json?url'
 
 import Experiment012Anchor from './Experiment012Anchor'
 import './Experiment012Evidence.css'
-
-const sourceFiles = [
-  {
-    title: 'Original scientific report',
-    file: 'FIVE_RUN_SCIENTIFIC_REPORT.md',
-    url: reportUrl,
-    format: 'Markdown',
-  },
-  {
-    title: 'Machine-readable experimental analysis',
-    file: 'FIVE_RUN_COMPARISON.json',
-    url: comparisonUrl,
-    format: 'JSON',
-  },
-  {
-    title: 'Evidence integrity manifest',
-    file: 'MANIFEST.json',
-    url: manifestUrl,
-    format: 'JSON',
-  },
-]
 
 export default function Experiment012Evidence() {
   return (
@@ -108,7 +84,7 @@ export default function Experiment012Evidence() {
           <div>
             <span>Raw measurement evidence</span>
             <strong>
-              Not independently re-audited during installation
+              Preserved originals included in the evidence ZIP
             </strong>
           </div>
 
@@ -124,23 +100,6 @@ export default function Experiment012Evidence() {
 
         <div className="experiment-evidence-block">
           <h3>Original publication records</h3>
-
-          {sourceFiles.map(item => (
-            <a
-              key={item.file}
-              className="experiment-evidence-download"
-              href={item.url}
-              download={item.file}
-            >
-              <div>
-                <strong>{item.title}</strong>
-                <span>{item.file} / {item.format}</span>
-              </div>
-              <span className="evidence-download-label">
-                Download
-              </span>
-            </a>
-          ))}
 
           <details className="experiment-evidence-details">
             <summary>Read the original scientific report</summary>
@@ -230,9 +189,9 @@ export default function Experiment012Evidence() {
 
           <p className="science-chart-note">
             The manifest provides recorded fingerprints and
-            file sizes. Original raw measurement files are
-            preserved separately and are not bundled into
-            this dashboard publication.
+            file sizes. The original raw measurement files are
+            included in the complete scientific evidence package
+            above. Live hardware authentication remains separate.
           </p>
         </div>
 

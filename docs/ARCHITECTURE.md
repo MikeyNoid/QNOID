@@ -169,3 +169,19 @@ preserved.
 
 This architecture guide is additive documentation,
 not a software redesign or file migration.
+
+## 10. Universal evidence verification interface
+
+The public dashboard connects research publications and evidence
+NFTs to a shared catalogue of complete evidence packages.
+
+The browser checks the complete ZIP and its expected members,
+returns a binary public verdict and offers the checked bytes for
+download only when all required evidence matches.
+
+The website delivery trust model remains distinct from independent
+blockchain authentication and independently trusted offline
+verification.
+
+See [Universal Evidence Verification](UNIVERSAL_EVIDENCE_VERIFICATION.md)
+for architecture and limitations.

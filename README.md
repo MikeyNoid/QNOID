@@ -1509,3 +1509,23 @@ The public-key-only ECDLP recovery experiment and classical
 performance comparison remain outstanding.
 
 No claim of practical blockchain key recovery is made.
+
+## QNOID Universal Evidence Verification - 27 December 2026
+
+The QNOID dashboard now provides a prepared universal evidence
+verification interface for three complete research packages,
+covering 71 archive members and 53 original NFT-committed files.
+
+The approved dashboard design includes a Software Library,
+publication counts, research methodology classifications,
+copyable fingerprints and a single-action public verifier.
+
+The public outcome is VERIFIED or NOT VERIFIED. Verified downloads
+are offered only when every required evidence check passes.
+
+See [Universal Evidence Verification](docs/UNIVERSAL_EVIDENCE_VERIFICATION.md)
+for usage, research coverage, architecture, trust limitations and
+the approved presentation standard.
+
+The standalone downloadable verifier remains the next development
+milestone. Hosted acceptance is recorded separately.

@@ -1,3 +1,4 @@
+import ResearchMethodLabel from '../../components/ResearchMethodLabel'
 import evidence from './evidence.json'
 import QnoidIcon from '../../../QnoidIcon'
 import '../../experiment012/Experiment012Card.css'
@@ -44,6 +45,7 @@ export default function F11ResearchCard({
         </div>
 
         <h3>F11 Reversible Elliptic Curve Arithmetic</h3>
+        <ResearchMethodLabel publicationId="quantumshield-f11" />
 
         <p>
           Reversible prime-field and elliptic curve

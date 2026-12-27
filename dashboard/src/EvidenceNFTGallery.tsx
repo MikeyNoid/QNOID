@@ -1,3 +1,6 @@
+import PackageFingerprint from './research/components/PackageFingerprint'
+import EvidencePackageDownload from './research/components/EvidencePackageDownload'
+import ResearchMethodLabel from './research/components/ResearchMethodLabel'
 import { useEffect, useRef, useState } from 'react'
 import Experiment012Anchor from './research/experiment012/Experiment012Anchor'
 import F11ResearchAnchor from './research/quantumshield/f11/F11ResearchAnchor'
@@ -28,6 +31,8 @@ const evidenceNFTs = [
     EvidencePanel: F11ResearchAnchor,
   },
 ]
+
+export const evidenceNFTCount = evidenceNFTs.length
 
 type Props = {
   onOpenResearch: (destination: string) => void
@@ -115,6 +120,7 @@ export default function EvidenceNFTGallery({ onOpenResearch }: Props) {
                 onClick={() => setSelectedSerial(nft.serial)}
               >
                 <h3>{nft.title}</h3>
+                <ResearchMethodLabel nftSerial={nft.serial} />
                 <span className="evidence-nft-reference">
                   {nft.reference}
                 </span>
@@ -157,6 +163,7 @@ export default function EvidenceNFTGallery({ onOpenResearch }: Props) {
           <section className="panel evidence-nft-detail">
             <h2 ref={detailHeading} tabIndex={-1}>{selected.title}</h2>
             <p>{selected.reference}</p>
+            <ResearchMethodLabel nftSerial={selected.serial} />
 
             <button
               type="button"
@@ -166,7 +173,11 @@ export default function EvidenceNFTGallery({ onOpenResearch }: Props) {
               View full scientific publication &rarr;
             </button>
 
+            <PackageFingerprint nftSerial={selected.serial} />
+
             <selected.EvidencePanel />
+
+            <EvidencePackageDownload nftSerial={selected.serial} />
           </section>
         </>
       )}

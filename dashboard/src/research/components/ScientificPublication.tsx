@@ -1,3 +1,4 @@
+import CopyableFingerprint from './CopyableFingerprint'
 import type { ReactNode } from 'react'
 import './ScientificPublication.css'
 
@@ -108,7 +109,7 @@ export function EvidenceFingerprint({
   return (
     <div className="science-fingerprint">
       <strong>{label}</strong>
-      <code>{sha256}</code>
+      <CopyableFingerprint value={sha256} />
     </div>
   )
 }

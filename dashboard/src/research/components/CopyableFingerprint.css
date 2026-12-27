@@ -1,0 +1,76 @@
+.qnoid-copyable-fingerprint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+
+.qnoid-copyable-fingerprint code {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.qnoid-copy-button {
+  background: #132820;
+  color: #73FEC4;
+  border: 1px solid #365448;
+  border-radius: 7px;
+  padding: 8px 13px;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.qnoid-copy-button:hover {
+  border-color: #73FEC4;
+}
+
+.qnoid-copy-button:focus-visible {
+  outline: 2px solid #73FEC4;
+  outline-offset: 3px;
+}
+
+.qnoid-copy-feedback {
+  grid-column: 1 / -1;
+  color: #73FEC4;
+  font-size: 12px;
+}
+
+.qnoid-package-fingerprint {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  background: #10231C;
+  border: 1px solid #477B65;
+  border-left: 4px solid #73FEC4;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.qnoid-package-fingerprint h2 {
+  margin: 0;
+}
+
+.qnoid-package-fingerprint p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .qnoid-package-fingerprint {
+    padding: 16px;
+  }
+
+  .qnoid-copyable-fingerprint {
+    gap: 8px;
+  }
+
+  .qnoid-copy-button {
+    padding: 8px 10px;
+  }
+}

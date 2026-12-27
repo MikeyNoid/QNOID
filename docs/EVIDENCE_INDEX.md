@@ -211,3 +211,17 @@ The original eight-phase roadmap remains unchanged.
 Phase 5 remains in progress.
 
 Pre-hackathon development is disclosed.
+
+## 11. Universal public evidence packages
+
+Three complete packages preserve the research evidence for Experiment
+012 R1-R5, QuantumShield F11 and the comparative blockchain baseline.
+
+The packages register 71 archive members, including all 53 original
+NFT-committed evidence files from NFT001 and NFT002.
+
+Original commitments and supplementary package records are
+distinguished in the trusted catalogue.
+
+See [Universal Evidence Verification](UNIVERSAL_EVIDENCE_VERIFICATION.md)
+for the package links, exact fingerprints and verification scope.
