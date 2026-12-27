@@ -7,6 +7,8 @@ import Experiment012Publication from './research/experiment012/Experiment012Publ
 import Experiment012Card from './research/experiment012/Experiment012Card'
 import QuantumShieldBaselinePublication from './research/quantumshield/baseline/QuantumShieldBaselinePublication'
 import QuantumShieldBaselineCard from './research/quantumshield/baseline/QuantumShieldBaselineCard'
+import F11ResearchCard from './research/quantumshield/f11/F11ResearchCard'
+import F11ResearchPublication from './research/quantumshield/f11/F11ResearchPublication'
 
 const products = [
   {
@@ -67,25 +69,31 @@ const products = [
 
 const experimentPath = '/research/experiment-012-r1-r5'
 
-function isExperimentRoute() {
-  return window.location.pathname.replace(/\/+$/, '') === experimentPath
+const f11Path = '/research/quantumshield/f11'
+
+function publicationRoute() {
+  const path = window.location.pathname.replace(/\/+$/, '')
+  if (path === experimentPath) return 'experiment-012'
+  if (path === f11Path) return 'quantumshield-f11'
+  return null
 }
 
 function App() {
   const [page, setPage] = useState(
-    () => isExperimentRoute() ? 'experiment-012' : 'overview'
+    () => publicationRoute() ?? 'overview'
   )
   const [menuOpen, setMenuOpen] = useState(false)
   const [publicationOrigin, setPublicationOrigin] = useState(
-    () => isExperimentRoute() ? 'research' : 'lab'
+    () => publicationRoute()
+      ? window.history.state?.qnoidOrigin ?? 'research'
+      : 'lab'
   )
 
   useEffect(() => {
     function restorePage() {
       const state = window.history.state
-      setPage(isExperimentRoute()
-        ? 'experiment-012'
-        : state?.qnoidPage ?? 'overview')
+      setPage(publicationRoute()
+        ?? state?.qnoidPage ?? 'overview')
       setPublicationOrigin(state?.qnoidOrigin ?? 'research')
       setMenuOpen(false)
     }
@@ -97,11 +105,16 @@ function App() {
   const selected = products.find(product => product.id === page)
 
   function navigate(destination: string) {
-    const nextPath = destination === 'experiment-012' ? experimentPath : '/'
+    const nextPath = destination === 'experiment-012'
+      ? experimentPath
+      : destination === 'quantumshield-f11'
+        ? f11Path
+        : '/'
     const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
-    const origin = destination === 'experiment-012'
-      ? page
-      : publicationOrigin
+    const origin = (
+      destination === 'experiment-012' ||
+      destination === 'quantumshield-f11'
+    ) ? page : publicationOrigin
 
     if (nextPath !== currentPath) {
       window.history.replaceState(
@@ -156,7 +169,7 @@ function App() {
           {products.map(product => (
             <button
               key={product.id}
-              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline') && publicationOrigin === product.id)) ? 'active' : ''}`}
+              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11') && publicationOrigin === product.id)) ? 'active' : ''}`}
               onClick={() => navigate(product.id)}
             >
               <span style={{ color: product.colour }}>
@@ -169,7 +182,7 @@ function App() {
           <div className="nav-heading">INFRASTRUCTURE</div>
 
           <button
-            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline') && publicationOrigin === 'research')) ? 'active' : ''}`}
+            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11') && publicationOrigin === 'research')) ? 'active' : ''}`}
             onClick={() => navigate('research')}
           >
             <span><QnoidIcon name="research" /></span> Research Library
@@ -206,7 +219,8 @@ function App() {
               page === 'overview' ? 'Command Centre' :
               page === 'research' ? 'Research Library' :
               page === 'experiment-012' ? 'Experiment 012' :
-              page === 'quantumshield-baseline' ? 'QuantumShield Baseline' : 'Verification'
+              page === 'quantumshield-baseline' ? 'QuantumShield Baseline' :
+              page === 'quantumshield-f11' ? 'QuantumShield F11' : 'Verification'
             )}
           </span>
 
@@ -352,6 +366,16 @@ function App() {
                 />
               )}
 
+              {selected.id === 'shield' && (
+                <F11ResearchCard
+                  heading="Reversible elliptic curve research"
+                  onOpen={() => {
+                    setPublicationOrigin('shield')
+                    navigate('quantumshield-f11')
+                  }}
+                />
+              )}
+
               {selected.id === 'smartselect' && (
                 <section className="panel">
                   <h3>QSmartSelect</h3>
@@ -385,6 +409,14 @@ function App() {
                 onOpen={() => {
                   setPublicationOrigin('research')
                   navigate('quantumshield-baseline')
+                }}
+              />
+
+              <F11ResearchCard
+                heading="Reversible elliptic curve research"
+                onOpen={() => {
+                  setPublicationOrigin('research')
+                  navigate('quantumshield-f11')
                 }}
               />
 
@@ -447,6 +479,23 @@ function App() {
               </div>
 
               <QuantumShieldBaselinePublication />
+            </>
+          )}
+
+          {page === 'quantumshield-f11' && (
+            <>
+              <div className="experiment-publication-navigation">
+                <button
+                  type="button"
+                  onClick={() => navigate(publicationOrigin)}
+                >
+                  &larr; Back to {publicationOrigin === 'shield'
+                    ? 'QNOID Shield'
+                    : 'Research Library'}
+                </button>
+              </div>
+
+              <F11ResearchPublication />
             </>
           )}
 

@@ -10,3 +10,13 @@ copyFileSync(
 )
 
 console.log('Permanent Experiment 012 publication entry point created.')
+
+const f11Route = new URL('research/quantumshield/f11/', dist)
+
+mkdirSync(f11Route, { recursive: true })
+copyFileSync(
+  new URL('index.html', dist),
+  new URL('index.html', f11Route)
+)
+
+console.log('Permanent QuantumShield F11 publication entry point created.')
