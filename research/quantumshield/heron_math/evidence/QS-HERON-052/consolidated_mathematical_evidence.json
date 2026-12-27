@@ -1,0 +1,536 @@
+{
+  "components": [
+    {
+      "basis_cases": 121,
+      "component": "Modular addition",
+      "depth": 90,
+      "gates": 115,
+      "prototype_coherent_trials": 17,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 12,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-036"
+    },
+    {
+      "basis_cases": 11,
+      "component": "Modular doubling",
+      "depth": 16,
+      "gates": 18,
+      "prototype_coherent_trials": 17,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 6,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-037"
+    },
+    {
+      "component": "Modular multiplication",
+      "depth": 535,
+      "forward_cases": 1331,
+      "gates": 568,
+      "inverse_cases": 1331,
+      "prototype_coherent_trials": 17,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 16,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-038"
+    },
+    {
+      "component": "Modular squaring",
+      "depth": 537,
+      "forward_cases": 121,
+      "gates": 576,
+      "inverse_cases": 121,
+      "prototype_coherent_trials": 5,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 16,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-039"
+    },
+    {
+      "component": "Modular inversion",
+      "depth": 3723,
+      "forward_cases": 121,
+      "gates": 4024,
+      "inverse_cases": 121,
+      "prototype_sparse_coherent_trials": 5,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 28,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-040"
+    },
+    {
+      "canonical_points": 7,
+      "component": "Classical elliptic curve reference",
+      "curve_order": 7,
+      "provenance": "Transcribed previously reported terminal results",
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-042"
+    },
+    {
+      "component": "Canonical point encoding",
+      "controlled_xor_basis_cases": 7168,
+      "invalid_encodings": 505,
+      "point_width": 9,
+      "provenance": "Transcribed previously reported terminal results",
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-042",
+      "valid_encodings": 7
+    },
+    {
+      "component": "Point classification",
+      "depth": 15,
+      "forward_cases": 3136,
+      "gates": 64,
+      "inverse_cases": 3136,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 32,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-043"
+    },
+    {
+      "component": "Slope inputs",
+      "depth": 1824,
+      "forward_cases": 12544,
+      "gates": 2196,
+      "inverse_cases": 12544,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 52,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-044"
+    },
+    {
+      "component": "Optimised affine slope division",
+      "depth": 7972,
+      "forward_cases": 1331,
+      "gates": 8616,
+      "inverse_cases": 1331,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 36,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-045"
+    },
+    {
+      "component": "Affine coordinates",
+      "depth": 1506,
+      "gates": 1727,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 36,
+      "reported_validation_status": "PASS",
+      "sampled_general_accumulator_cases": 121,
+      "step": "QS-HERON-046",
+      "zero_output_accumulator_cases": 14641
+    },
+    {
+      "component": "Complete point addition",
+      "depth": 22634,
+      "direct_forward_cases": 539,
+      "direct_inverse_cases": 539,
+      "gates": 25242,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 77,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-047",
+      "structure_derived_forward_cases": 25088,
+      "structure_derived_inverse_cases": 25088
+    },
+    {
+      "component": "Controlled point translation",
+      "depth": 45275,
+      "forward_cases": 98,
+      "gates": 50507,
+      "inverse_cases": 98,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 78,
+      "reported_validation_status": "PASS",
+      "resource_profile_public_point": [
+        6,
+        2
+      ],
+      "step": "QS-HERON-048"
+    },
+    {
+      "component": "Scalar multiplication",
+      "depth": 135821,
+      "forward_cases": 56,
+      "gates": 151523,
+      "inverse_cases": 56,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 80,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-049"
+    },
+    {
+      "abstract_depth": 1,
+      "abstract_gates": 1,
+      "component": "Exact order-7 Fourier mathematics",
+      "matrix_entries_validated": 128,
+      "permanent_complex_transformations": 16,
+      "prototype_complex_transformations": 64,
+      "prototype_inverse_roundtrips": 64,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 3,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-050"
+    },
+    {
+      "abstract_depth": 1,
+      "abstract_gates": 1,
+      "active_states": 7,
+      "component": "Uniform quantum register preparation",
+      "excluded_state_probability": 0.0,
+      "provenance": "Transcribed previously reported terminal results",
+      "qubits": 3,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-050"
+    },
+    {
+      "coherent_output_components": 7,
+      "component": "Integrated coherent arithmetic",
+      "depth": 135822,
+      "fidelity": 0.9999999999999993,
+      "gates": 151525,
+      "inverse_roundtrip_error": 7.722150341911882e-16,
+      "maximum_amplitude_error": 0.0,
+      "provenance": "Permanent integration evidence JSON",
+      "qubits": 80,
+      "reported_validation_status": "PASS",
+      "step": "QS-HERON-051",
+      "workspace_leakage": 0.0
+    }
+  ],
+  "created_utc": "2026-12-27T11:58:56.093006+00:00",
+  "curve": {
+    "a": 2,
+    "b": 7,
+    "generator": [
+      6,
+      2
+    ],
+    "group_order": 7
+  },
+  "experiment": "QS-HERON-052",
+  "field_modulus": 11,
+  "hardware_jobs_submitted": 0,
+  "historical_resource_comparisons": [
+    {
+      "component": "Modular addition",
+      "f11": {
+        "depth": 90,
+        "gates": 115,
+        "qubits": 12
+      },
+      "f17": {
+        "depth": 106,
+        "gates": 127,
+        "qubits": 14
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 15.09433962264151,
+        "gates": 9.448818897637794,
+        "qubits": 14.285714285714286
+      }
+    },
+    {
+      "component": "Modular doubling",
+      "f11": {
+        "depth": 16,
+        "gates": 18,
+        "qubits": 6
+      },
+      "f17": {
+        "depth": 21,
+        "gates": 22,
+        "qubits": 7
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 23.80952380952381,
+        "gates": 18.181818181818183,
+        "qubits": 14.285714285714286
+      }
+    },
+    {
+      "component": "Modular multiplication",
+      "f11": {
+        "depth": 535,
+        "gates": 568,
+        "qubits": 16
+      },
+      "f17": {
+        "depth": 779,
+        "gates": 811,
+        "qubits": 19
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 31.322207958921695,
+        "gates": 29.963008631319358,
+        "qubits": 15.789473684210526
+      }
+    },
+    {
+      "component": "Modular squaring",
+      "f11": {
+        "depth": 537,
+        "gates": 576,
+        "qubits": 16
+      },
+      "f17": {
+        "depth": 781,
+        "gates": 821,
+        "qubits": 19
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 31.241997439180537,
+        "gates": 29.84165651644336,
+        "qubits": 15.789473684210526
+      }
+    },
+    {
+      "component": "Modular inversion",
+      "f11": {
+        "depth": 3723,
+        "gates": 4024,
+        "qubits": 28
+      },
+      "f17": {
+        "depth": 6958,
+        "gates": 7359,
+        "qubits": 39
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 46.4932451853981,
+        "gates": 45.318657426280744,
+        "qubits": 28.205128205128204
+      }
+    },
+    {
+      "component": "Point classification",
+      "f11": {
+        "depth": 15,
+        "gates": 64,
+        "qubits": 32
+      },
+      "f17": {
+        "depth": 15,
+        "gates": 76,
+        "qubits": 38
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 0.0,
+        "gates": 15.789473684210526,
+        "qubits": 15.789473684210526
+      }
+    },
+    {
+      "component": "Slope inputs",
+      "f11": {
+        "depth": 1824,
+        "gates": 2196,
+        "qubits": 52
+      },
+      "f17": {
+        "depth": 3245,
+        "gates": 3718,
+        "qubits": 63
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 43.7904468412943,
+        "gates": 40.93598708983324,
+        "qubits": 17.46031746031746
+      }
+    },
+    {
+      "component": "Complete point addition",
+      "f11": {
+        "depth": 22634,
+        "gates": 25242,
+        "qubits": 77
+      },
+      "f17": {
+        "depth": 40016,
+        "gates": 43244,
+        "qubits": 98
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 43.437624950019995,
+        "gates": 41.62889649431135,
+        "qubits": 21.428571428571427
+      }
+    },
+    {
+      "component": "Controlled point translation",
+      "f11": {
+        "depth": 45275,
+        "gates": 50507,
+        "qubits": 78
+      },
+      "f17": {
+        "depth": 80039,
+        "gates": 86511,
+        "qubits": 99
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 43.433826009820216,
+        "gates": 41.61782894660794,
+        "qubits": 21.21212121212121
+      }
+    },
+    {
+      "component": "Scalar multiplication",
+      "f11": {
+        "depth": 135821,
+        "gates": 151523,
+        "qubits": 80
+      },
+      "f17": {
+        "depth": 400187,
+        "gates": 432569,
+        "qubits": 103
+      },
+      "provenance": "Transcribed historical logical resource results",
+      "reduction_percent": {
+        "depth": 66.06061666171065,
+        "gates": 64.97136872961308,
+        "qubits": 22.33009708737864
+      }
+    }
+  ],
+  "integration_metrics": {
+    "distribution": [
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 256,
+        "point": null,
+        "probability": 0.14285714285714282,
+        "scalar": 0
+      },
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 38,
+        "point": [
+          6,
+          2
+        ],
+        "probability": 0.14285714285714282,
+        "scalar": 1
+      },
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 154,
+        "point": [
+          10,
+          9
+        ],
+        "probability": 0.14285714285714282,
+        "scalar": 2
+      },
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 167,
+        "point": [
+          7,
+          10
+        ],
+        "probability": 0.14285714285714282,
+        "scalar": 3
+      },
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 23,
+        "point": [
+          7,
+          1
+        ],
+        "probability": 0.14285714285714282,
+        "scalar": 4
+      },
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 42,
+        "point": [
+          10,
+          2
+        ],
+        "probability": 0.14285714285714282,
+        "scalar": 5
+      },
+      {
+        "amplitude_imaginary": 0.0,
+        "amplitude_real": 0.3779644730092272,
+        "encoding": 150,
+        "point": [
+          6,
+          9
+        ],
+        "probability": 0.14285714285714282,
+        "scalar": 6
+      }
+    ],
+    "excluded_scalar_probability": 0.0,
+    "fidelity": 0.9999999999999993,
+    "inverse_roundtrip_error": 7.722150341911882e-16,
+    "maximum_amplitude_error": 0.0,
+    "norm_error": 3.3306690738754696e-16,
+    "restored_state_leakage": 1.1792950531969142e-30,
+    "restored_zero_probability": 0.9999999999999993,
+    "unexpected_output_probability": 0.0,
+    "workspace_leakage": 0.0
+  },
+  "limitations": [
+    "Component results are consolidated from reported terminal summaries.",
+    "Permanent integration metrics are read from fingerprinted evidence.",
+    "This consolidation does not independently rerun component simulations.",
+    "F11 and F17 represent different mathematical problem sizes.",
+    "Resource reductions are not same-problem optimisation benchmarks.",
+    "Logical gates and depth are not native hardware resources.",
+    "The Fourier UnitaryGate is an abstract mathematical operation.",
+    "No complete discrete-log recovery algorithm is demonstrated.",
+    "No integrated F11 physical hardware execution has occurred.",
+    "Earlier isolated modular addition compilation is separate evidence.",
+    "No production cryptographic vulnerability is established.",
+    "NFT anchoring is not performed by this step."
+  ],
+  "project": "QNOID QuantumShield",
+  "protected_fingerprints": {
+    "algorithms/fourier_transform_7.py": "034f3dfa6ec2e6e722397ae3d85f0d95a818faa52d15f3d1960f1103321bfd9e",
+    "algorithms/integrated_arithmetic_11.py": "529554339a3c458a733700361a9134b491d9d17175d7360d352854088726835b",
+    "algorithms/register_preparation_7.py": "0683d6e0a8968997e4a84a3c8488926a1be6e92f57c51eca2cc6ce089deb17fc",
+    "elliptic_curve/affine_coordinates_11.py": "eee037a08f42b9a58e03d2ae4c34e6dfd9e311ab21058899d93cc3ab93582879",
+    "elliptic_curve/affine_curve_11.py": "c3617b7a914330f7ee39f655f99a8bac8475e88c63a6e62621cae189c91b096e",
+    "elliptic_curve/controlled_translation_11.py": "48672fe593acceef7de57fa596656ddd98915feb509986891bcce89cabd55a1d",
+    "elliptic_curve/optimised_affine_slope_11.py": "80a97681ea3df1ee7b71f8ffac9f5b6cca757fa9f510b6be4e4a659b8a8efc70",
+    "elliptic_curve/point_addition_11.py": "25637be9e8cc6bbfda6b2032a373774a260a4aa67390d56f9efd9ce8648be129",
+    "elliptic_curve/point_classification_11.py": "4d0ddfa9050696f7da5638a5cd4c9e7a7987a7439ebbd8a0a892ef244a9ba23f",
+    "elliptic_curve/point_encoding_11.py": "7a877c1454fdd77c0f169ca9066db0fb04fa98cb08b633c50c414ecadf709ae9",
+    "elliptic_curve/scalar_multiplication_11.py": "de04f361a1bec24f42bd10efaf1efdf06d36f99f27e999dfa5ef05088bd7f368",
+    "elliptic_curve/slope_inputs_11.py": "d2d7cda3a863947a5a1b691479aa5ed765601c5966f592513393375ba5231389",
+    "evidence/QS-HERON-051/SHA256SUMS.txt": "233eac4250d3da7e1d93cf2fccdf81cee83518501ad2d96bff7eb1d1a1899702",
+    "evidence/QS-HERON-051/validation_summary.json": "43bfcf2b43c481869b0f422b22797e1244a379655333ab569ce3cf25f21cf23d",
+    "prime_field/modular_addition_11.py": "e20a78cba268647aebdba671a9b79338f4d3fdfb8f0cab44d5a46c17074e854b",
+    "prime_field/modular_doubling_11.py": "2de6c312f4f7ab4258d57717657bb86119828004ee241d5c133500dea94f5672",
+    "prime_field/modular_squaring_11.py": "5d50366bcc7a91065ca25b2566c2b21c85a29954bba94f0153e3e3eb185f85ed",
+    "prime_field/optimised_inversion_11.py": "ea440569a7f04b44a7e4e7e73e808ce1177176fe682875b5febf9fc1bd1d5aa9",
+    "prime_field/optimised_multiplication_11.py": "d9589ad2acb02e011e4a4000afa0c8f3a257487111eec6d5f892e947d697e681"
+  },
+  "reported_mathematical_milestones": {
+    "completed": 17,
+    "total": 17,
+    "weighting": "unweighted"
+  },
+  "schema": "qnoid-f11-consolidated-mathematical-evidence-v1",
+  "scope": "Educational coherent fixed-generator arithmetic"
+}

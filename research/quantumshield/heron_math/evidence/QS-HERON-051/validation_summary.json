@@ -1,0 +1,159 @@
+{
+  "curve": {
+    "a": 2,
+    "b": 7,
+    "generator": [
+      6,
+      2
+    ],
+    "order": 7
+  },
+  "direct_dependency_fingerprints": {
+    "algorithms/fourier_transform_7.py": "034f3dfa6ec2e6e722397ae3d85f0d95a818faa52d15f3d1960f1103321bfd9e",
+    "algorithms/register_preparation_7.py": "0683d6e0a8968997e4a84a3c8488926a1be6e92f57c51eca2cc6ce089deb17fc",
+    "elliptic_curve/affine_curve_11.py": "c3617b7a914330f7ee39f655f99a8bac8475e88c63a6e62621cae189c91b096e",
+    "elliptic_curve/point_encoding_11.py": "7a877c1454fdd77c0f169ca9066db0fb04fa98cb08b633c50c414ecadf709ae9",
+    "elliptic_curve/scalar_multiplication_11.py": "de04f361a1bec24f42bd10efaf1efdf06d36f99f27e999dfa5ef05088bd7f368"
+  },
+  "experiment": "QS-HERON-051",
+  "field_modulus": 11,
+  "hardware_jobs_submitted": 0,
+  "limitations": [
+    "Synthetic educational F11 curve.",
+    "Fixed-generator coherent arithmetic only.",
+    "Not a complete discrete-log recovery algorithm.",
+    "Ideal sparse complex-amplitude simulation.",
+    "No dense 80-qubit statevector allocated.",
+    "No native hardware compilation performed.",
+    "No physical quantum hardware execution.",
+    "Logical gate counts are not native gate counts.",
+    "Original prototype summary is transcribed, not raw evidence."
+  ],
+  "logical_resources": {
+    "depth": 135822,
+    "gate_breakdown": {
+      "ccx": 73584,
+      "cx": 23690,
+      "mcx": 47592,
+      "swap": 5691,
+      "unitary": 1,
+      "x": 967
+    },
+    "gates": 151525,
+    "point_qubits": 9,
+    "qubits": 80,
+    "scalar_qubits": 3,
+    "workspace_qubits": 68
+  },
+  "permanent_validation": {
+    "metrics": {
+      "distribution": [
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 256,
+          "point": null,
+          "probability": 0.14285714285714282,
+          "scalar": 0
+        },
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 38,
+          "point": [
+            6,
+            2
+          ],
+          "probability": 0.14285714285714282,
+          "scalar": 1
+        },
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 154,
+          "point": [
+            10,
+            9
+          ],
+          "probability": 0.14285714285714282,
+          "scalar": 2
+        },
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 167,
+          "point": [
+            7,
+            10
+          ],
+          "probability": 0.14285714285714282,
+          "scalar": 3
+        },
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 23,
+          "point": [
+            7,
+            1
+          ],
+          "probability": 0.14285714285714282,
+          "scalar": 4
+        },
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 42,
+          "point": [
+            10,
+            2
+          ],
+          "probability": 0.14285714285714282,
+          "scalar": 5
+        },
+        {
+          "amplitude_imaginary": 0.0,
+          "amplitude_real": 0.3779644730092272,
+          "encoding": 150,
+          "point": [
+            6,
+            9
+          ],
+          "probability": 0.14285714285714282,
+          "scalar": 6
+        }
+      ],
+      "excluded_scalar_probability": 0.0,
+      "fidelity": 0.9999999999999993,
+      "inverse_roundtrip_error": 7.722150341911882e-16,
+      "maximum_amplitude_error": 0.0,
+      "norm_error": 3.3306690738754696e-16,
+      "restored_state_leakage": 1.1792950531969142e-30,
+      "restored_zero_probability": 0.9999999999999993,
+      "unexpected_output_probability": 0.0,
+      "workspace_leakage": 0.0
+    },
+    "provenance": "direct permanent-module regression",
+    "status": "PASS",
+    "step": "QS-HERON-051C"
+  },
+  "prototype_validation": {
+    "elapsed_seconds": 4.46,
+    "excluded_scalar_probability": 0.0,
+    "fidelity": 0.9999999999999993,
+    "inverse_roundtrip_error": 7.722150341911882e-16,
+    "maximum_amplitude_error": 0.0,
+    "provenance": "transcribed reported terminal summary",
+    "reported_exit_code": 0,
+    "restored_state_leakage": 1.1792950531969142e-30,
+    "restored_zero_probability": 0.9999999999999993,
+    "step": "QS-HERON-051B",
+    "unexpected_output_probability": 0.0,
+    "workspace_leakage": 0.0
+  },
+  "schema": "qnoid-heron-integration-evidence-v1",
+  "software": {
+    "path": "algorithms/integrated_arithmetic_11.py",
+    "sha256": "529554339a3c458a733700361a9134b491d9d17175d7360d352854088726835b"
+  }
+}
