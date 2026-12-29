@@ -1010,10 +1010,87 @@ a:focus-visible {
 
   .evidence-workflow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 44px;
   }
 
+  .evidence-stage:nth-child(1) { grid-area: 1 / 1; }
+  .evidence-stage:nth-child(2) { grid-area: 1 / 2; }
+  .evidence-stage:nth-child(3) { grid-area: 2 / 2; }
+  .evidence-stage:nth-child(4) { grid-area: 2 / 1; }
+
   .evidence-connector {
-    display: none;
+    display: block;
+    top: 28px;
+    height: 10px;
+    background-size: 100% 2px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .evidence-connector::after {
+    top: 4px;
+  }
+
+  .evidence-connector::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 5px;
+    height: 5px;
+    border-top: 1.5px solid #73FEC4;
+    border-right: 1.5px solid #73FEC4;
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+
+  .evidence-stage:nth-child(2) .evidence-connector {
+    top: calc(100% + 5px);
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 34px;
+    background: repeating-linear-gradient(
+      180deg, #73FEC455 0px, #73FEC455 5px,
+      transparent 5px, transparent 10px
+    ) center / 2px 100% no-repeat;
+  }
+
+  .evidence-stage:nth-child(2) .evidence-connector::before {
+    top: auto;
+    right: auto;
+    left: 2px;
+    bottom: 2px;
+    transform: rotate(135deg);
+  }
+
+  .evidence-stage:nth-child(2) .evidence-connector::after {
+    top: -35%;
+    left: 4px;
+    width: 2px;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, #73FEC4, transparent);
+    animation-name: evidence-pulse-down;
+  }
+
+  .evidence-stage:nth-child(3) .evidence-connector {
+    left: auto;
+    right: calc(50% + 38px);
+  }
+
+  .evidence-stage:nth-child(3) .evidence-connector::before {
+    right: auto;
+    left: 2px;
+    transform: rotate(225deg);
+  }
+
+  .evidence-stage:nth-child(3) .evidence-connector::after {
+    animation-direction: reverse;
+  }
+
+  @keyframes evidence-pulse-down {
+    from { top: -35%; }
+    to { top: 100%; }
   }
 }
 
