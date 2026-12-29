@@ -16,7 +16,6 @@ type Status = {
 }
 const number = (n: number) => n.toLocaleString('en-GB')
 const target = (r: ArchiveRange) => r.end - r.start + 1
-const percent = (n: number, d: number) => (100 * n / d).toFixed(2)
 const date = (value: string | null) => value ? new Date(value).toLocaleString('en-GB', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' }) + ' UTC' : 'Not recorded'
 const validCount = (x: unknown): x is number => typeof x === 'number' && Number.isSafeInteger(x) && x >= 0
 function validRange(r: ArchiveRange | undefined, start: number, end: number) {
@@ -135,7 +134,7 @@ export default function PermanodePage() {
       <div className="section-heading"><h2>Archive overview</h2><span className="muted">Snapshot: {date(status.publishedUtc)}</span></div>
       <div className="pn-metrics">
         <div className="panel pn-metric"><span>Historical blocks captured</span><strong>{number(captured)}</strong><small>of {number(total)} targeted blocks</small></div>
-        <div className="panel pn-metric"><span>Historical range captured</span><strong>{percent(captured, total)}%</strong><small>of the targeted historical range</small></div>
+        <div className="panel pn-metric"><span>Latest recorded block</span><strong>{status.live?.lastCapturedHeight != null ? number(status.live.lastCapturedHeight) : "Not published"}</strong><small>Latest published recorder snapshot</small></div>
         <div className="panel pn-metric"><span>Transaction summaries</span><strong>{number(status.earlier.transactionSummaries + status.original.transactionSummaries)}</strong><small>Historical archives only</small></div>
         <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong><small>Require evidence review</small></div>
       </div>
