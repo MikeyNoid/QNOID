@@ -1,16 +1,16 @@
 {
   "schema": "qnoid-permanode-public-status-v2",
-  "publishedUtc": "2026-12-29T09:45:01+00:00",
+  "publishedUtc": "2026-12-29T16:57:02+00:00",
   "earlier": {
     "start": 107822,
     "end": 279369,
-    "captured": 101410,
-    "bodyReported": 101363,
+    "captured": 171548,
+    "bodyReported": 171501,
     "partial": 47,
-    "transactionSummaries": 205004,
-    "responseBytes": 188196384,
-    "latestCapturedHeight": 209231,
-    "lastAcquiredUtc": "2026-12-29T09:44:59+00:00",
+    "transactionSummaries": 348530,
+    "responseBytes": 319359495,
+    "latestCapturedHeight": 279369,
+    "lastAcquiredUtc": "2026-12-29T13:43:01+00:00",
     "verification": null
   },
   "original": {
@@ -29,12 +29,16 @@
       "reportSha256": "d35e8ce7640e68f2e47b87cc7eb649b36d4644a6bce574a02048e26ab70027f5"
     }
   },
-  "live": null,
+  "live": {
+    "firstCapturedHeight": 436051,
+    "lastCapturedHeight": 439312,
+    "distinctCapturedHeights": 3262
+  },
   "coverage": {
     "startHeight": 0,
-    "endHeight": 436128,
+    "endHeight": 439312,
     "firstCapturedHeight": 107822,
-    "latestRecordedHeight": 436128,
+    "latestRecordedHeight": 439312,
     "segments": [
       [
         0,
@@ -393,25 +397,20 @@
       ],
       [
         108537,
-        209231,
-        "historical"
-      ],
-      [
-        209232,
-        279369,
-        "missing"
-      ],
-      [
-        279370,
         436128,
         "historical"
+      ],
+      [
+        436129,
+        439312,
+        "live"
       ]
     ],
     "counts": {
-      "historical": 258122,
+      "historical": 328260,
       "partial": 47,
-      "live": 0,
-      "missing": 177960
+      "live": 3184,
+      "missing": 107822
     }
   }
 }
