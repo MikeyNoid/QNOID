@@ -20,3 +20,8 @@ copyFileSync(
 )
 
 console.log('Permanent QuantumShield F11 publication entry point created.')
+
+const permanodeRoute = new URL('permanode/', dist)
+mkdirSync(permanodeRoute, { recursive: true })
+copyFileSync(new URL('index.html', dist), new URL('index.html', permanodeRoute))
+console.log('Permanent QNOID Permanode entry point created.')

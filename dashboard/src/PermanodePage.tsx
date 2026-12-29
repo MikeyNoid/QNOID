@@ -1,0 +1,148 @@
+import { useEffect, useState } from 'react'
+import QnoidIcon from './QnoidIcon'
+import './PermanodePage.css'
+
+type ArchiveRange = {
+  start: number; end: number; captured: number; bodyReported: number;
+  partial: number; transactionSummaries: number; responseBytes: number;
+  latestCapturedHeight: number | null; lastAcquiredUtc: string | null;
+  verification: { checked: number; reportUtc: string; reportSha256: string } | null;
+}
+type Status = {
+  schema: 'qnoid-permanode-public-status-v2'; publishedUtc: string;
+  earlier: ArchiveRange; original: ArchiveRange;
+  coverage: Coverage;
+  live: { firstCapturedHeight: number | null; lastCapturedHeight: number | null; distinctCapturedHeights: number } | null;
+}
+const number = (n: number) => n.toLocaleString('en-GB')
+const target = (r: ArchiveRange) => r.end - r.start + 1
+const percent = (n: number, d: number) => (100 * n / d).toFixed(2)
+const date = (value: string | null) => value ? new Date(value).toLocaleString('en-GB', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' }) + ' UTC' : 'Not recorded'
+const validCount = (x: unknown): x is number => typeof x === 'number' && Number.isSafeInteger(x) && x >= 0
+function validRange(r: ArchiveRange | undefined, start: number, end: number) {
+  return !!r && r.start === start && r.end === end && [r.captured, r.bodyReported, r.partial, r.transactionSummaries, r.responseBytes].every(validCount) && r.captured <= target(r) && r.captured === r.bodyReported + r.partial
+}
+function validStatus(s: Status): boolean {
+  return !!s && s.schema === 'qnoid-permanode-public-status-v2' && Number.isFinite(Date.parse(s.publishedUtc)) && validRange(s.earlier, 107822, 279369) && validRange(s.original, 279370, 436128) && (s.live === null || (!!s.live && validCount(s.live.distinctCapturedHeights))) && validCoverage(s.coverage) && s.coverage.counts.historical === s.earlier.bodyReported + s.original.bodyReported && s.coverage.counts.partial === s.earlier.partial + s.original.partial && s.coverage.counts.live <= (s.live?.distinctCapturedHeights ?? 0)
+}
+type SegmentKind = 'historical' | 'partial' | 'live' | 'missing'
+type Segment = [number, number, SegmentKind]
+type Coverage = {
+  startHeight: number; endHeight: number;
+  firstCapturedHeight: number | null; latestRecordedHeight: number | null;
+  segments: Segment[]; counts: Record<SegmentKind, number>;
+}
+const segmentKinds = ['historical', 'partial', 'live', 'missing'] as const
+function validCoverage(c: Coverage | undefined) {
+  if (!c || c.startHeight !== 0 || !validCount(c.endHeight) || !Array.isArray(c.segments) || !c.counts) return false
+  let cursor = 0
+  let first: number | null = null
+  let last: number | null = null
+  const counts = { historical: 0, partial: 0, live: 0, missing: 0 }
+  for (const row of c.segments) {
+    if (!Array.isArray(row) || row.length !== 3) return false
+    const [a, b, kind] = row
+    if (!validCount(a) || !validCount(b) || a !== cursor || b < a || b > c.endHeight || !segmentKinds.includes(kind)) return false
+    counts[kind] += b - a + 1
+    if (kind !== 'missing') { first ??= a; last = b }
+    cursor = b + 1
+  }
+  return cursor === c.endHeight + 1 && first === c.firstCapturedHeight && last === c.latestRecordedHeight && segmentKinds.every(k => counts[k] === c.counts[k])
+}
+const kindLabel: Record<SegmentKind, string> = {
+  historical: 'Historical block bodies', partial: 'Partial responses', live: 'Live recorder', missing: 'Unavailable or not yet recovered'
+}
+function MilestoneTitle({ id, label, description }: { id: string; label: string; description: string }) {
+  const [open, setOpen] = useState(false)
+  return <span className="pn-info">
+    <button type="button" className="pn-info-title" aria-describedby={id}
+      onClick={() => setOpen(v => !v)} onBlur={() => setOpen(false)}
+      onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); e.currentTarget.blur() } }}>
+      {label}<span className="pn-info-icon" aria-hidden="true">i</span>
+    </button>
+    <span id={id} role="tooltip" className={`pn-info-bubble${open ? ' pn-info-open' : ''}`}>{description}</span>
+  </span>
+}
+function Timeline({ status }: { status: Status }) {
+  const c = status.coverage
+  const scale = c.endHeight + 1
+  const markers: { height: number; label: string; kind: string; description: string; short?: string }[] = [
+    { height: 0, label: 'Genesis', kind: 'genesis', description: 'The Parano1d blockchain began on 21 August 2026 at 16:00 UTC. This is a documented network milestone, not a claim that our archive contains genesis.' },
+    { height: 95125, label: 'v1.1 activation', kind: 'v11', short: 'v1.1', description: 'Protocol upgrade introducing mining difficulty improvements, compressed proofs and increased block capacity. This is a documented activation height before our earliest recovered range.' },
+    ...(c.firstCapturedHeight !== null ? [{ height: c.firstCapturedHeight, label: 'Earliest archived block', kind: 'archive', description: 'The first block height currently recorded in our archive. Earlier history may still be unavailable.' }] : []),
+    { height: 210537, label: 'v2.0 activation', kind: 'v20', short: 'v2.0', description: 'Proof-native contracts, a 30-second target block interval and revised issuance rules.' },
+    { height: 279370, label: 'Native Finance & NFT activation', kind: 'nft', short: 'NFT activation', description: 'Native Finance and NFTs activated with token launches, native decentralised exchange functionality, bonding curves and NFT marketplace operations.' },
+    ...(status.live?.firstCapturedHeight != null ? [{ height: status.live.firstCapturedHeight, label: 'Live recorder begins', kind: 'recorder', description: 'The earliest block height recorded by our live recorder.' }] : []),
+    ...(c.latestRecordedHeight !== null ? [{ height: c.latestRecordedHeight, label: 'Latest recorded block', kind: 'latest', description: 'The newest block stored in this published snapshot, not necessarily the current network tip.' }] : [])
+  ].filter(m => m.height <= c.endHeight).sort((a,b) => a.height-b.height)
+  const recovered = c.counts.historical + c.counts.live
+  const rangeCount = c.firstCapturedHeight !== null && c.latestRecordedHeight !== null ? c.latestRecordedHeight - c.firstCapturedHeight + 1 : 0
+  const reviewWithinRange = Math.max(0, rangeCount - recovered)
+  return <section className="panel pn-timeline">
+    <div className="pn-timeline-intro">
+      <div><h2>Blockchain history</h2>
+        <p>{c.firstCapturedHeight !== null && c.latestRecordedHeight !== null ? <>Archive observations from block <strong>{number(c.firstCapturedHeight)}</strong> to <strong>{number(c.latestRecordedHeight)}</strong>.</> : 'Awaiting captured archive observations.'}</p>
+      </div>
+      <div className="pn-timeline-total"><strong>{number(recovered)}</strong><span>distinct block heights with bodies recorded</span></div>
+    </div>
+    <div className="pn-graph" role="group" aria-label={`Blockchain timeline from genesis to block ${number(c.endHeight)}. ${number(c.counts.historical)} historical block bodies, ${number(c.counts.live)} additional live bodies, ${number(c.counts.partial)} partial and ${number(c.counts.missing)} unavailable or not yet recovered.`}>
+      <div className="pn-graph-endpoints"><span>Genesis · 0</span><span>Block {number(c.endHeight)}</span></div>
+      <div className="pn-chain-line">
+        {c.segments.map(([a,b,k]) => <span key={a} className={`pn-segment pn-segment--${k}${(b-a+1)/scale > 0.005 && (k === 'historical' || k === 'live') ? ' pn-flow' : ''}`} style={{ left: `${a/scale*100}%`, width: `${(b-a+1)/scale*100}%` }} title={`${number(a)}–${number(b)} · ${kindLabel[k]}`} />)}
+      </div>
+      <div className="pn-marker-track">
+        {markers.map(m => <span key={m.kind} className={`pn-marker pn-marker--${m.kind}`} style={{left:`${m.height/Math.max(c.endHeight,1)*100}%`}}><i aria-hidden="true" />{m.short && <span className="pn-activation-label"><MilestoneTitle id={`graph-info-${m.kind}`} label={m.short + ' - ' + number(m.height)} description={m.description}/></span>}</span>)}
+      </div>
+    </div>
+    <div className="pn-legend" aria-label="Coverage legend">{segmentKinds.filter(k => c.counts[k] > 0).map(k => <span key={k}><i className={`pn-swatch pn-segment--${k}`} />{kindLabel[k]} <strong>{number(c.counts[k])}</strong></span>)}</div>
+    <p className="pn-green-key"><i aria-hidden="true" /><span><strong>Everything in green is historical blockchain data stored in our archive.</strong> Purple represents additional live-recorded blocks; amber marks partial responses and grey marks unavailable or not yet recovered history.</span></p>
+    <div className="pn-milestones">{markers.map(m => <div key={m.kind} className={`pn-milestone pn-milestone--${m.kind}`}><MilestoneTitle id={`card-info-${m.kind}`} label={m.label} description={m.description}/><strong>{number(m.height)}</strong></div>)}</div>
+    <div className="pn-timeline-note"><span>{reviewWithinRange > 0 ? `${number(reviewWithinRange)} heights within the observed range have missing or partial bodies.` : rangeCount ? 'All heights in the observed range have recorded bodies.' : 'No observed range to assess yet.'} The timeline represents recorded evidence, not a claim of independent transaction inclusion or lifetime completeness.</span></div>
+    <details className="pn-details pn-verification"><summary>Evidence verification</summary>
+      {[['Earlier history',status.earlier],['Original historical archive',status.original]].map(([label,range]) => {
+        const r = range as ArchiveRange
+        return <div key={label as string}><h4>{label as string}</h4>{r.verification ? <><p>{number(r.verification.checked)} block records checked. SQLite and evidence integrity passed on {date(r.verification.reportUtc)}.</p><p className="pn-hash">Verification report SHA-256: {r.verification.reportSha256}</p></> : <p>Full evidence verification not yet recorded for this snapshot.</p>}</div>
+      })}
+    </details>
+  </section>
+}
+export default function PermanodePage() {
+  const [status, setStatus] = useState<Status | null>(null)
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    let active = true
+    const controller = new AbortController()
+    async function refresh() {
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}permanode/status.json`, { cache: 'no-store', signal: controller.signal })
+        if (!res.ok) throw new Error('Snapshot unavailable')
+        const data: Status = await res.json()
+        if (!validStatus(data)) throw new Error('Invalid snapshot')
+        if (active) { setStatus(data); setError(false) }
+      } catch { if (active) setError(true) }
+    }
+    void refresh()
+    const timer = window.setInterval(() => { void refresh() }, 60000)
+    return () => { active = false; controller.abort(); window.clearInterval(timer) }
+  }, [])
+  const captured = status ? status.earlier.captured + status.original.captured : 0
+  const total = status ? target(status.earlier) + target(status.original) : 0
+  const partial = status ? status.earlier.partial + status.original.partial : 0
+  return <div className="pn-page">
+    <section className="hero pn-hero"><div className="eyebrow">PARANO1D · BLOCKCHAIN ARCHIVE</div><div className="pn-hero-title"><QnoidIcon name="compute" size={42} /><h1>QNOID <span>Permanode</span></h1></div><p>Preserving Parano1d's recorded blockchain history for independent research and verification.</p><div className="hero-tags"><span>Read-only public overview</span><span>Historical recovery + live recording</span></div></section>
+    {error && <p className="notice" role="status">{status ? 'The latest refresh could not be loaded. Showing the last published snapshot below.' : 'The public statistics snapshot is not available yet.'}</p>}
+    {status ? <>
+      <div className="section-heading"><h2>Archive overview</h2><span className="muted">Snapshot: {date(status.publishedUtc)}</span></div>
+      <div className="pn-metrics">
+        <div className="panel pn-metric"><span>Historical blocks captured</span><strong>{number(captured)}</strong><small>of {number(total)} targeted blocks</small></div>
+        <div className="panel pn-metric"><span>Historical range captured</span><strong>{percent(captured, total)}%</strong><small>of the targeted historical range</small></div>
+        <div className="panel pn-metric"><span>Transaction summaries</span><strong>{number(status.earlier.transactionSummaries + status.original.transactionSummaries)}</strong><small>Historical archives only</small></div>
+        <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong><small>Require evidence review</small></div>
+      </div>
+      <Timeline status={status} />
+      <div className="section-heading"><h2>Live recorder</h2></div>
+      <section className="panel pn-live"><div><h3>Latest recorded block</h3><strong>{status.live?.lastCapturedHeight != null ? number(status.live.lastCapturedHeight) : 'Not published'}</strong><p>Recorder snapshot height, not a real-time network tip.</p></div><div><h3>Recorded body heights</h3><strong>{status.live ? number(status.live.distinctCapturedHeights) : 'Not published'}</strong><p>{status.live?.firstCapturedHeight != null ? `Observed range ${number(status.live.firstCapturedHeight)}–${number(status.live.lastCapturedHeight!)}` : 'No recorder coverage snapshot available.'}</p></div><p className="pn-small pn-live-note">Live recorder coverage is reported separately to avoid double-counting overlap with historical archives. An observed range can contain gaps.</p></section>
+    </> : !error ? <p className="muted" role="status">Loading published archive statistics…</p> : null}
+    <section className="panel pn-access"><div><h2>Request archive access</h2><p>Historical datasets are available on request for developers, researchers and the Parano1d community. This page publishes only archive statistics; individual block and wallet lookup is not yet enabled. No database or bulk evidence files are distributed through the dashboard.</p></div><a className="pn-contact" href="https://x.com/QNOIDresearch" target="_blank" rel="noopener noreferrer">Contact @QNOIDresearch on X ↗</a></section>
+  </div>
+}

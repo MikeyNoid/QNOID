@@ -1,0 +1,417 @@
+{
+  "schema": "qnoid-permanode-public-status-v2",
+  "publishedUtc": "2026-12-29T09:45:01+00:00",
+  "earlier": {
+    "start": 107822,
+    "end": 279369,
+    "captured": 101410,
+    "bodyReported": 101363,
+    "partial": 47,
+    "transactionSummaries": 205004,
+    "responseBytes": 188196384,
+    "latestCapturedHeight": 209231,
+    "lastAcquiredUtc": "2026-12-29T09:44:59+00:00",
+    "verification": null
+  },
+  "original": {
+    "start": 279370,
+    "end": 436128,
+    "captured": 156759,
+    "bodyReported": 156759,
+    "partial": 0,
+    "transactionSummaries": 229797,
+    "responseBytes": 252538606,
+    "latestCapturedHeight": 436128,
+    "lastAcquiredUtc": "2026-12-29T01:55:05+00:00",
+    "verification": {
+      "checked": 156759,
+      "reportUtc": "2026-12-29T09:03:16+00:00",
+      "reportSha256": "d35e8ce7640e68f2e47b87cc7eb649b36d4644a6bce574a02048e26ab70027f5"
+    }
+  },
+  "live": null,
+  "coverage": {
+    "startHeight": 0,
+    "endHeight": 436128,
+    "firstCapturedHeight": 107822,
+    "latestRecordedHeight": 436128,
+    "segments": [
+      [
+        0,
+        107821,
+        "missing"
+      ],
+      [
+        107822,
+        107884,
+        "historical"
+      ],
+      [
+        107885,
+        107885,
+        "partial"
+      ],
+      [
+        107886,
+        108096,
+        "historical"
+      ],
+      [
+        108097,
+        108097,
+        "partial"
+      ],
+      [
+        108098,
+        108133,
+        "historical"
+      ],
+      [
+        108134,
+        108134,
+        "partial"
+      ],
+      [
+        108135,
+        108137,
+        "historical"
+      ],
+      [
+        108138,
+        108138,
+        "partial"
+      ],
+      [
+        108139,
+        108143,
+        "historical"
+      ],
+      [
+        108144,
+        108147,
+        "partial"
+      ],
+      [
+        108148,
+        108151,
+        "historical"
+      ],
+      [
+        108152,
+        108152,
+        "partial"
+      ],
+      [
+        108153,
+        108164,
+        "historical"
+      ],
+      [
+        108165,
+        108165,
+        "partial"
+      ],
+      [
+        108166,
+        108172,
+        "historical"
+      ],
+      [
+        108173,
+        108173,
+        "partial"
+      ],
+      [
+        108174,
+        108174,
+        "historical"
+      ],
+      [
+        108175,
+        108175,
+        "partial"
+      ],
+      [
+        108176,
+        108216,
+        "historical"
+      ],
+      [
+        108217,
+        108217,
+        "partial"
+      ],
+      [
+        108218,
+        108249,
+        "historical"
+      ],
+      [
+        108250,
+        108250,
+        "partial"
+      ],
+      [
+        108251,
+        108253,
+        "historical"
+      ],
+      [
+        108254,
+        108254,
+        "partial"
+      ],
+      [
+        108255,
+        108271,
+        "historical"
+      ],
+      [
+        108272,
+        108272,
+        "partial"
+      ],
+      [
+        108273,
+        108295,
+        "historical"
+      ],
+      [
+        108296,
+        108296,
+        "partial"
+      ],
+      [
+        108297,
+        108298,
+        "historical"
+      ],
+      [
+        108299,
+        108299,
+        "partial"
+      ],
+      [
+        108300,
+        108331,
+        "historical"
+      ],
+      [
+        108332,
+        108332,
+        "partial"
+      ],
+      [
+        108333,
+        108337,
+        "historical"
+      ],
+      [
+        108338,
+        108338,
+        "partial"
+      ],
+      [
+        108339,
+        108343,
+        "historical"
+      ],
+      [
+        108344,
+        108345,
+        "partial"
+      ],
+      [
+        108346,
+        108356,
+        "historical"
+      ],
+      [
+        108357,
+        108357,
+        "partial"
+      ],
+      [
+        108358,
+        108392,
+        "historical"
+      ],
+      [
+        108393,
+        108393,
+        "partial"
+      ],
+      [
+        108394,
+        108396,
+        "historical"
+      ],
+      [
+        108397,
+        108397,
+        "partial"
+      ],
+      [
+        108398,
+        108418,
+        "historical"
+      ],
+      [
+        108419,
+        108420,
+        "partial"
+      ],
+      [
+        108421,
+        108452,
+        "historical"
+      ],
+      [
+        108453,
+        108453,
+        "partial"
+      ],
+      [
+        108454,
+        108460,
+        "historical"
+      ],
+      [
+        108461,
+        108463,
+        "partial"
+      ],
+      [
+        108464,
+        108464,
+        "historical"
+      ],
+      [
+        108465,
+        108465,
+        "partial"
+      ],
+      [
+        108466,
+        108469,
+        "historical"
+      ],
+      [
+        108470,
+        108470,
+        "partial"
+      ],
+      [
+        108471,
+        108475,
+        "historical"
+      ],
+      [
+        108476,
+        108476,
+        "partial"
+      ],
+      [
+        108477,
+        108479,
+        "historical"
+      ],
+      [
+        108480,
+        108481,
+        "partial"
+      ],
+      [
+        108482,
+        108482,
+        "historical"
+      ],
+      [
+        108483,
+        108483,
+        "partial"
+      ],
+      [
+        108484,
+        108487,
+        "historical"
+      ],
+      [
+        108488,
+        108489,
+        "partial"
+      ],
+      [
+        108490,
+        108495,
+        "historical"
+      ],
+      [
+        108496,
+        108496,
+        "partial"
+      ],
+      [
+        108497,
+        108506,
+        "historical"
+      ],
+      [
+        108507,
+        108509,
+        "partial"
+      ],
+      [
+        108510,
+        108512,
+        "historical"
+      ],
+      [
+        108513,
+        108514,
+        "partial"
+      ],
+      [
+        108515,
+        108518,
+        "historical"
+      ],
+      [
+        108519,
+        108519,
+        "partial"
+      ],
+      [
+        108520,
+        108535,
+        "historical"
+      ],
+      [
+        108536,
+        108536,
+        "partial"
+      ],
+      [
+        108537,
+        209231,
+        "historical"
+      ],
+      [
+        209232,
+        279369,
+        "missing"
+      ],
+      [
+        279370,
+        436128,
+        "historical"
+      ]
+    ],
+    "counts": {
+      "historical": 258122,
+      "partial": 47,
+      "live": 0,
+      "missing": 177960
+    }
+  }
+}

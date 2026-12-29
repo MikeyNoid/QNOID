@@ -6,6 +6,7 @@ import EvidenceNFTGallery, { evidenceNFTCount } from './EvidenceNFTGallery'
 import Parano1dBackground from './Parano1dBackground'
 import { useEffect, useState } from 'react'
 import './App.css'
+import PermanodePage from './PermanodePage'
 import QnoidIcon from './QnoidIcon'
 import Experiment012Publication from './research/experiment012/Experiment012Publication'
 import Experiment012Card from './research/experiment012/Experiment012Card'
@@ -107,11 +108,13 @@ const products = [
 const experimentPath = '/research/experiment-012-r1-r5'
 
 const f11Path = '/research/quantumshield/f11'
+const permanodePath = '/permanode'
 
 function publicationRoute() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (path === experimentPath) return 'experiment-012'
   if (path === f11Path) return 'quantumshield-f11'
+  if (path === permanodePath) return 'permanode'
   return null
 }
 
@@ -149,7 +152,9 @@ function App() {
       ? experimentPath
       : destination === 'quantumshield-f11'
         ? f11Path
-        : '/'
+        : destination === 'permanode'
+          ? permanodePath
+          : '/'
     const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
     const origin = (
       destination === 'experiment-012' ||
@@ -222,6 +227,13 @@ function App() {
           <div className="nav-heading">INFRASTRUCTURE</div>
 
           <button
+            className={`nav-item ${page === 'permanode' ? 'active' : ''}`}
+            onClick={() => navigate('permanode')}
+          >
+            <span><QnoidIcon name="compute" /></span> Permanode
+          </button>
+
+          <button
             className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11') && publicationOrigin === 'research')) ? 'active' : ''}`}
             onClick={() => navigate('research')}
           >
@@ -279,7 +291,8 @@ function App() {
               page === 'experiment-012' ? 'Experiment 012' :
               page === 'quantumshield-baseline' ? 'QuantumShield Baseline' :
               page === 'quantumshield-f11' ? 'QuantumShield F11' :
-              page === 'evidence-nfts' ? 'Evidence NFTs' : 'Verification'
+              page === 'evidence-nfts' ? 'Evidence NFTs' :
+              page === 'permanode' ? 'Permanode' : 'Verification'
             )}
           </span>
 
@@ -366,6 +379,18 @@ function App() {
                   <span className="explore">
                     Explore research &rarr;
                   </span>
+                </span>
+              </button>
+              <button
+                type="button"
+                className="panel link-panel research-library-card"
+                onClick={() => navigate('permanode')}
+              >
+                <span className="research-library-icon"><QnoidIcon name="compute" size={36} /></span>
+                <span className="research-library-content">
+                  <strong>QNOID Permanode</strong>
+                  <span className="research-library-description">Explore our Parano1d historical archive and live recorder coverage.</span>
+                  <span className="explore">View archive &rarr;</span>
                 </span>
               </button>
               <EvidenceInfrastructure
@@ -536,6 +561,8 @@ function App() {
               <F11ResearchPublication />
             </>
           )}
+
+          {page === 'permanode' && <PermanodePage />}
 
           {page === 'software' && (
             <SoftwareLibrary />
