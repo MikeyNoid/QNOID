@@ -171,6 +171,12 @@ export default function QuantumShieldComparativePublication() {
       <DualLayerSection title="07 — Final research conclusion"
         scientific={<p>In the examined native wallet-authorisation models, Parano1d v2.1.0 has a meaningful structural advantage against Shor-class threats relative to conventional Ethereum secp256k1 ECDSA and Solana Ed25519 ownership, conditional on the adversary being able to solve exposed curve discrete logarithms but unable to defeat the actual hash mapping, proof knowledge soundness or native validation within its budget. The study does not establish a universal ranking, quantum immunity or numerical security level.</p>}
         accessible={<p>Parano1d’s signatureless ownership offers an advantage against the particular future quantum attack that targets conventional wallet signatures. That is meaningful, but does not mean all parts of Parano1d are quantum-proof.</p>}/>
+      <ScientificPanel title="Comparative findings at a glance">
+        <figure className="comparative-conclusion-figure">
+          <img src="/research/quantumshield/comparative/shor-test-ibm-heron.webp" width={1672} height={941} loading="lazy" decoding="async" alt="Shor test and prior IBM Heron research, 30 December 2026. Direct Shor exposure: present for Ethereum secp256k1 ECDSA and ordinary Solana Ed25519 wallets; absent for Parano1d's examined Poseidon2b and proof ownership route. Absence does not establish complete quantum resistance." />
+          <figcaption>Visual summary of the 30 December 2026 research. The comparison concerns ordinary native wallet ownership (with exposed signing public keys), not overall network security. The IBM Heron experiment was a reduced-scale demonstration; no production blockchain cryptography was broken.</figcaption>
+        </figure>
+      </ScientificPanel>
       <ScientificPanel title="What remains unproven">
         <div className="formatted-scientific-report">
           <ul><li>Joint soundness of the accepted proof families under adaptive scheduling and ancestry: the coupled all-root composition condition.</li><li>Concrete fixed Poseidon2b deviation bounds for the actual primitive and full adversary class, not only reduced mathematical tests or an idealised hash.</li><li>Secret entropy, proof-system implementation, state installation, peer authentication and mining/availability considerations.</li></ul>

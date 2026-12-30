@@ -14,3 +14,7 @@
 .comparative-methods { margin-top:16px; }
 .comparative-file .science-fingerprint { margin-top:12px; }
 .comparative-file .science-fingerprint .qnoid-copyable-fingerprint { margin-top:0; }
+
+.comparative-conclusion-figure { margin: 0; }
+.comparative-conclusion-figure img { display: block; width: 100%; height: auto; border: 1px solid #28433a; border-radius: 12px; }
+.comparative-conclusion-figure figcaption { margin-top: 12px; color: #9bb7ae; line-height: 1.6; }
