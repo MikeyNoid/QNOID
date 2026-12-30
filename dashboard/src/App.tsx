@@ -10,7 +10,7 @@ import PermanodePage from './PermanodePage'
 import QnoidIcon from './QnoidIcon'
 import Experiment012Publication from './research/experiment012/Experiment012Publication'
 import Experiment012Card from './research/experiment012/Experiment012Card'
-import QuantumShieldBaselinePublication from './research/quantumshield/baseline/QuantumShieldBaselinePublication'
+import QuantumShieldComparativePublication from './research/quantumshield/baseline/QuantumShieldComparativePublication'
 import QuantumShieldBaselineCard from './research/quantumshield/baseline/QuantumShieldBaselineCard'
 import F11ResearchCard from './research/quantumshield/f11/F11ResearchCard'
 import F11ResearchPublication from './research/quantumshield/f11/F11ResearchPublication'
@@ -107,12 +107,14 @@ const products = [
 
 const experimentPath = '/research/experiment-012-r1-r5'
 
+const comparativePath = '/research/quantumshield/comparative'
 const f11Path = '/research/quantumshield/f11'
 const permanodePath = '/permanode'
 
 function publicationRoute() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (path === experimentPath) return 'experiment-012'
+  if (path === comparativePath) return 'quantumshield-baseline'
   if (path === f11Path) return 'quantumshield-f11'
   if (path === permanodePath) return 'permanode'
   return null
@@ -150,6 +152,8 @@ function App() {
   function navigate(destination: string) {
     const nextPath = destination === 'experiment-012'
       ? experimentPath
+      : destination === 'quantumshield-baseline'
+        ? comparativePath
       : destination === 'quantumshield-f11'
         ? f11Path
         : destination === 'permanode'
@@ -158,6 +162,7 @@ function App() {
     const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
     const origin = (
       destination === 'experiment-012' ||
+      destination === 'quantumshield-baseline' ||
       destination === 'quantumshield-f11'
     ) ? page : publicationOrigin
 
@@ -289,7 +294,7 @@ function App() {
               page === 'research' ? 'Research Library' :
               page === 'software' ? 'Software Library' :
               page === 'experiment-012' ? 'Experiment 012' :
-              page === 'quantumshield-baseline' ? 'QuantumShield Baseline' :
+              page === 'quantumshield-baseline' ? 'QuantumShield Comparative Assessment' :
               page === 'quantumshield-f11' ? 'QuantumShield F11' :
               page === 'evidence-nfts' ? 'Evidence NFTs' :
               page === 'permanode' ? 'Permanode' : 'Verification'
@@ -539,7 +544,7 @@ function App() {
                 </button>
               </div>
 
-              <QuantumShieldBaselinePublication />
+              <QuantumShieldComparativePublication />
             </>
           )}
 

@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scope": "archive and payload integrity, not independent rerun of every historical scientific experiment",
+  "archives": [
+    {
+      "archive_file": "QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip",
+      "archive_sha256": "3b42cc387c48dd34ca9bde30c60980fa2ca59e99aa86e93dedda5c665b6305c4",
+      "zip_integrity": "PASS",
+      "historical_sha256s_verified": true
+    },
+    {
+      "archive_file": "QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip",
+      "archive_sha256": "be7d4b770a00e12ed74c5fe2d547d79bf05eda7588078df7c38c0cee7d44bbaa",
+      "zip_integrity": "PASS",
+      "historical_sha256s_verified": true
+    },
+    {
+      "archive_file": "QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip",
+      "archive_sha256": "77de1ad163c5b77b4c863584d4663ec57f8b0f7501d0ecbc57d1a8f1331bf52b",
+      "zip_integrity": "PASS",
+      "stage_id": "QS-PQ-04",
+      "manifest_sha256": "a0ab5ef02a1bbf3edcd2887661561160f4bd4638614a9ccdfc6bb089a66d3de8",
+      "payloads_verified": 6,
+      "chain_verified": true
+    },
+    {
+      "archive_file": "QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip",
+      "archive_sha256": "1182d681babb0b42cd585ad66641b1053ead8d1061fd62aca15789ef215091fa",
+      "zip_integrity": "PASS",
+      "stage_id": "QS-PQ-05",
+      "manifest_sha256": "d0030f9f2dd2b745cdbdec4238b8007d39e9e64021ec21b1dbb6448dcfbd35ec",
+      "payloads_verified": 7,
+      "chain_verified": true
+    },
+    {
+      "archive_file": "QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip",
+      "archive_sha256": "f5c9e547b461047fbe69ab7cf2ea0f09439aabba2027adaec46731235ab166e9",
+      "zip_integrity": "PASS",
+      "stage_id": "QS-PQ-06",
+      "manifest_sha256": "dbbcdc80a404ec604f88389f566dc47ac5e4c93370a194c75ab288a9fe562410",
+      "payloads_verified": 5,
+      "chain_verified": true
+    },
+    {
+      "archive_file": "QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip",
+      "archive_sha256": "96d545f51c7be68708dbacd8c016f02535b4a78b532d61c5a0646c85f610a729",
+      "zip_integrity": "PASS",
+      "stage_id": "QS-PQ-07",
+      "manifest_sha256": "83b8bd70d26e508e0ffdf9d83083ec2c045b63abfcf1b46dd693dff3ef4c6165",
+      "payloads_verified": 3,
+      "chain_verified": true
+    },
+    {
+      "archive_file": "QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip",
+      "archive_sha256": "483acb57aaf9b2fa68f6bb9f7fad8dc563fd2dca41dd82dc142db8775eeb753e",
+      "zip_integrity": "PASS",
+      "stage_id": "QS-PQ-08A",
+      "manifest_sha256": "9ff4287bb58405ac576f1580b4ddf62e8c48e62608ab825be7365247e1accd4c",
+      "payloads_verified": 14,
+      "chain_verified": true
+    }
+  ]
+}

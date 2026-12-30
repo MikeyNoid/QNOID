@@ -7,6 +7,7 @@ import packages from '../research/components/evidence-packages.json'
 
 import {
   verifyPackage,
+  findPackageForFingerprint,
 } from './verificationEngine'
 
 import type {
@@ -187,10 +188,7 @@ export default function EvidenceVerifier() {
       return
     }
 
-    const found = packages.find(item =>
-      item.nft_commitment_sha256 === value ||
-      item.sha256 === value
-    )
+    const found = findPackageForFingerprint(packages, value, selectedId)
 
     if (!found) {
       setMessage(
@@ -323,12 +321,12 @@ export default function EvidenceVerifier() {
         onSubmit={verifyFingerprint}
       >
         <label htmlFor="qnoid-fingerprint">
-          Research package or NFT evidence fingerprint
+          Research package, file, manifest or NFT evidence fingerprint
         </label>
 
         <p>
-          Paste a published research package or NFT evidence
-          fingerprint, then select Verify Evidence.
+          Paste any registered package, individual file, manifest or NFT evidence
+          fingerprint. The verifier checks the containing public package and all its files.
         </p>
 
         <div className="qnoid-verify-controls">

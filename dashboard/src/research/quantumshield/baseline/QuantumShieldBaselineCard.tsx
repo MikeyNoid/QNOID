@@ -1,5 +1,5 @@
 import ResearchMethodLabel from '../../components/ResearchMethodLabel'
-import publication from './publication.json'
+import assessment from './assessment.json'
 import QnoidIcon from '../../../QnoidIcon'
 import '../../experiment012/Experiment012Card.css'
 
@@ -28,40 +28,40 @@ export default function QuantumShieldBaselineCard({
           <span className="experiment-entry-icon">
             <QnoidIcon name="shield" size={32} />
           </span>
-          <span className="experiment-entry-status research-status-initial">
+          <span className="experiment-entry-status">
             <strong>
-              <span aria-hidden="true">&#9719; </span>
-              Initial research only
+              <span aria-hidden="true">&#10003; </span>
+              Comparative assessment complete
             </strong>
-            <small>Further investigation required</small>
+            <small>Conditional findings</small>
           </span>
         </div>
 
         <div className="experiment-entry-label">
-          QUANTUMSHIELD / BASELINE V{publication.source_version}
+          QUANTUMSHIELD / ASSESSMENT V{assessment.source_version}
         </div>
 
-        <h3>{publication.title}</h3>
-        <ResearchMethodLabel publicationId="quantumshield-comparative-baseline" />
+        <h3>{assessment.title}</h3>
+        <ResearchMethodLabel publicationId={assessment.publication_id} />
 
         <p>
-          Comparative investigation of Ethereum, Solana and
-          Parano1d cryptographic architectures under quantum
-          threat models.
+          Independent mathematical research into Ethereum, Solana and
+          Parano1d ownership under future quantum threats, informed by
+          previous QNOID research and IBM Heron experimental evidence.
         </p>
 
         <div className="experiment-entry-metrics">
           <div>
-            <strong>{publication.networks.length}</strong>
+            <strong>{assessment.networks.length}</strong>
             <span>Networks</span>
           </div>
           <div>
-            <strong>4</strong>
-            <span>Hypotheses</span>
+            <strong>{assessment.archives}</strong>
+            <span>Evidence archives</span>
           </div>
           <div>
-            <strong>10</strong>
-            <span>References</span>
+            <strong>{assessment.release_files}</strong>
+            <span>Research files</span>
           </div>
         </div>
 

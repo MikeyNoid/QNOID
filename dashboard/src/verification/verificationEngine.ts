@@ -14,6 +14,25 @@ export type ExpectedPackage = {
   verification_members: ExpectedFile[]
 }
 
+// A copied package, manifest, NFT commitment or individual member fingerprint
+// resolves to its containing evidence package. Verify actual bytes, not just
+// catalogue presence. Prefer the selected package if a hash is shared.
+export function findPackageForFingerprint<T extends ExpectedPackage & {
+  publication_id: string
+  manifest_sha256: string
+  nft_commitment_sha256: string | null
+}>(packages: T[], fingerprint: string, preferredId?: string): T | undefined {
+  const value = fingerprint.trim().toLowerCase()
+  if (!/^[a-f0-9]{64}$/.test(value)) return undefined
+  const matches = (item: T) =>
+    item.sha256 === value ||
+    item.manifest_sha256 === value ||
+    item.nft_commitment_sha256 === value ||
+    item.verification_members.some(member => member.sha256 === value)
+  return packages.find(item => item.publication_id === preferredId && matches(item)) ??
+    packages.find(matches)
+}
+
 export type FileResult = {
   path: string
   category?: string

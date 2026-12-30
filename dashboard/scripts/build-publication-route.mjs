@@ -25,3 +25,8 @@ const permanodeRoute = new URL('permanode/', dist)
 mkdirSync(permanodeRoute, { recursive: true })
 copyFileSync(new URL('index.html', dist), new URL('index.html', permanodeRoute))
 console.log('Permanent QNOID Permanode entry point created.')
+
+const comparativeRoute = new URL('research/quantumshield/comparative/', dist)
+mkdirSync(comparativeRoute, { recursive: true })
+copyFileSync(new URL('index.html', dist), new URL('index.html', comparativeRoute))
+console.log('Permanent QuantumShield comparative publication entry point created.')

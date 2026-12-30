@@ -527,5 +527,151 @@
         "category": "supplementary_research"
       }
     ]
+  },
+  {
+    "publication_id": "quantumshield-comparative-v1",
+    "title": "Comparative Blockchain Quantum Security v1.0",
+    "filename": "QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+    "bytes": 127764,
+    "sha256": "790c0aaa42ab5892f83fd268c5ebf9f0cd195448c7c8148b5e38956b7c312046",
+    "manifest_sha256": "f07b6d3ffab6db7ec497bdeb2fbd90f94b16d30cddbea5fb039d7bd18f7725f6",
+    "nft_serial": null,
+    "nft_commitment_sha256": null,
+    "original_payload_count": 0,
+    "archive_members": 19,
+    "description": "Completed conditional comparative assessment of Ethereum, Solana and Parano1d; original research release and supporting historical IBM Heron evidence.",
+    "contents": [
+      "15 original research release files, including eight immutable ZIP archives.",
+      "Final scientific conclusion, chained evidence index, manifest, checksums and verification software.",
+      "Corrected prior IBM Heron hardware measurement analysis (QS-001 EXP-002).",
+      "Wrapper manifest, checksums and documentation."
+    ],
+    "limitation": "The comparative assessment is theoretical and mathematical, not peer reviewed, and includes no new physical hardware execution. No production cryptography was broken. No NFT anchor is registered; fingerprint verification establishes byte integrity, not scientific correctness.",
+    "version": "1.0.0",
+    "download_url": "/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+    "fingerprint_url": "/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip.sha256",
+    "research_method": {
+      "kind": "theoretical",
+      "label": "Theoretical & Mathematical Research",
+      "backend": null,
+      "physical_execution": false,
+      "description": "Source-pinned mathematical analysis and reduced demonstrations informed by prior IBM Heron work; no new hardware run in this assessment."
+    },
+    "verification_members": [
+      {
+        "path": "PACKAGE_MANIFEST.json",
+        "bytes": 4292,
+        "sha256": "f07b6d3ffab6db7ec497bdeb2fbd90f94b16d30cddbea5fb039d7bd18f7725f6",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "PACKAGE_SHA256SUMS.txt",
+        "bytes": 2062,
+        "sha256": "7a76c1507b93f737a446747aab2c1ea66c61887ab9ec705d1fcb8e92d2d2c825",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "README.md",
+        "bytes": 454,
+        "sha256": "4a1d7b6db444d4ff91699d2bc67d1b2be8a64bed07bd993d139b26dd92bcff38",
+        "category": "package_documentation"
+      },
+      {
+        "path": "research_release/CONCLUSION.md",
+        "bytes": 14242,
+        "sha256": "4a7b082490c0995f234cd682e5e2234c5aedad73d4716c8e7f2c6bf7d403f2d3",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/CONCLUSION_IDENTITY.sha256",
+        "bytes": 86,
+        "sha256": "0224b7d0e6a845dd98bcf98d72347b293e4c17a50db1f090743f737abbcd1bdd",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/CONCLUSION_MANIFEST.json",
+        "bytes": 1136,
+        "sha256": "398976e82845a5d39667f68db50fbb1421c92664839d9c11a1498b4feb26e0a3",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/EVIDENCE_INDEX.json",
+        "bytes": 2618,
+        "sha256": "2c967b787424bfb035344a5f722eae47fd36e57b97e775aeee33e0fb06d64360",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_Comparative_Blockchain_Quantum_Security_Conclusion_v1.0.zip",
+        "bytes": 8529,
+        "sha256": "49fe63f279e5bab17d0c544db77a432c340dd344238e5458179a05735e27491a",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip",
+        "bytes": 16272,
+        "sha256": "3b42cc387c48dd34ca9bde30c60980fa2ca59e99aa86e93dedda5c665b6305c4",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip",
+        "bytes": 17281,
+        "sha256": "be7d4b770a00e12ed74c5fe2d547d79bf05eda7588078df7c38c0cee7d44bbaa",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip",
+        "bytes": 8481,
+        "sha256": "77de1ad163c5b77b4c863584d4663ec57f8b0f7501d0ecbc57d1a8f1331bf52b",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip",
+        "bytes": 24229,
+        "sha256": "1182d681babb0b42cd585ad66641b1053ead8d1061fd62aca15789ef215091fa",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip",
+        "bytes": 6387,
+        "sha256": "f5c9e547b461047fbe69ab7cf2ea0f09439aabba2027adaec46731235ab166e9",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip",
+        "bytes": 6731,
+        "sha256": "96d545f51c7be68708dbacd8c016f02535b4a78b532d61c5a0646c85f610a729",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip",
+        "bytes": 25930,
+        "sha256": "483acb57aaf9b2fa68f6bb9f7fad8dc563fd2dca41dd82dc142db8775eeb753e",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/README.md",
+        "bytes": 4460,
+        "sha256": "47b3ea3ef8b92a967f8398de7963d1b947833012d3ab028c590d422a1546f6b7",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/SHA256SUMS.txt",
+        "bytes": 1447,
+        "sha256": "eed3c8b095c66c8e0dfb41507ccbc8dea7a3aca2a432b92954cc9a643858f2c5",
+        "category": "original_research_release"
+      },
+      {
+        "path": "research_release/verify_release.py",
+        "bytes": 1057,
+        "sha256": "fcd2f869728f730a99906f0aed8827fa3971bc8e87263a62637cd38dc938c7bc",
+        "category": "original_research_release"
+      },
+      {
+        "path": "supplementary_research/HARDWARE_ANALYSIS_v2.json",
+        "bytes": 3740,
+        "sha256": "23283a589a4f0bf73f557bb09bce2cf465e7649616d48c3845ada6634fa56339",
+        "category": "historical_hardware_analysis"
+      }
+    ]
   }
 ]

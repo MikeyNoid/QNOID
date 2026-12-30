@@ -1,0 +1,15 @@
+.comparative-assessment .science-section + .science-section { margin-top: 16px; }
+.comparative-assessment .science-section .science-metrics { margin: 18px 0; }
+.comparative-assessment .science-section > p { line-height: 1.7; }
+.comparative-assessment .science-section a { color: #73FEC4; overflow-wrap: anywhere; }
+.comparative-network-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:12px; }
+.comparative-factor { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:24px; border:1px solid #365448; border-radius:10px; padding:20px; font-size:clamp(24px,4vw,42px); color:#73FEC4; font-variant-numeric:tabular-nums; }
+.comparative-factor span { color:#91AAA2; }
+.comparative-file summary { overflow-wrap:anywhere; }
+.comparative-file .qnoid-copyable-fingerprint { margin-top:12px; }
+.comparative-assessment .science-term > .science-publication { margin-top:16px; }
+.comparative-assessment .report-table-scroll th[scope="row"] { min-width:135px; }
+@media(max-width:760px) {
+  .comparative-network-grid {grid-template-columns:minmax(0,1fr);}
+  .comparative-assessment .science-term:has(> .science-publication) { padding:8px; }
+}

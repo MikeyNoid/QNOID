@@ -1,0 +1,2 @@
+QNOID QuantumShield Comparative Blockchain Quantum Security v1.0
+All 15 original research release files are preserved byte-for-byte in research_release/. The prior IBM Heron corrected analysis is supplementary evidence, not new hardware execution. Verify original release files using its included verify_release.py and SHA256SUMS.txt. Package metadata describes the wrapper; no NFT anchor is registered. Integrity is not proof of scientific correctness.
