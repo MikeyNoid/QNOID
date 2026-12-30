@@ -1,0 +1,29 @@
+{
+  "identity_rule": "SHA-256 of exact UTF-8 STAGE_MANIFEST.json bytes; manifest and identity file excluded from payload to avoid self-reference.",
+  "payload": {
+    "EVIDENCE_INDEX.json": {
+      "bytes": 2618,
+      "sha256": "2c967b787424bfb035344a5f722eae47fd36e57b97e775aeee33e0fb06d64360"
+    },
+    "REPORT.md": {
+      "bytes": 14242,
+      "sha256": "4a7b082490c0995f234cd682e5e2234c5aedad73d4716c8e7f2c6bf7d403f2d3"
+    },
+    "verify_stage.py": {
+      "bytes": 909,
+      "sha256": "a91b02ba80248b88f97a36046ed3f2908a229c11c74a652051403b0881a2e7b2"
+    }
+  },
+  "previous": {
+    "kind": "stage_manifest_sha256",
+    "sha256": "9ff4287bb58405ac576f1580b4ddf62e8c48e62608ab825be7365247e1accd4c",
+    "stage_id": "QS-PQ-08A"
+  },
+  "publication": "private research conclusion; no public release or anchoring",
+  "research_date": "2026-12-30",
+  "schema": "qnoid-stage-evidence-manifest-v1",
+  "stage_id": "QS-PQ-CONCLUSION-v1.0",
+  "status": "COMPARATIVE_SCOPE_COMPLETE_CONDITIONAL",
+  "title": "Comparative Blockchain Quantum Security \u2013 Final Theoretical Assessment",
+  "validation": "ARCHIVE_INTEGRITY_RECHECK_PASS"
+}
