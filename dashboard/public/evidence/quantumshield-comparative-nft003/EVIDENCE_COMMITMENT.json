@@ -1,0 +1,1871 @@
+{
+  "schema": "qnoid-scientific-evidence-commitment-v1",
+  "collection": "QNOID Scientific Evidence Series",
+  "collection_id": "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+  "series_entry": "003",
+  "experiment": "QuantumShield-Comparative",
+  "title": "Comparative Blockchain Quantum Security",
+  "publication_url": "https://qnoid.org/research/quantumshield/comparative/",
+  "research_version": "1.0.0",
+  "research_design": {
+    "stage_1": "Original comparative baseline v0.1 (25 December 2026), Ethereum and Solana conventional signature security and associated earlier QNOID Shor and Ethereum source research",
+    "stage_2": "Completed comparative assessment v1.0 (30 December 2026), Ethereum, Solana and Parano1d ownership",
+    "networks": [
+      "Ethereum",
+      "Solana",
+      "Parano1d"
+    ],
+    "original_stage_2_release_files": 15,
+    "stage_2_evidence_archives": 8,
+    "stage_1_original_github_source_files": 27,
+    "hardware_usage": {
+      "scope": "Both comparative research stages; prior physical Shor experiment only; no new physical job in v1.0",
+      "backend": "ibm_fez",
+      "architecture": "IBM Heron",
+      "job_id": "dcnb4v1kg2os73eqjrkg",
+      "physical_jobs": 1,
+      "active_physical_qubits": 6,
+      "measured_physical_qubits": 4,
+      "compiled_circuit_width": 156,
+      "shots": 4096,
+      "source_circuit_sha256": "7033bc70d6eb5d70e81da1db15af1b3c4d70f0c4e2d17a50f995368dde6a9bfd",
+      "source_circuit_path": "research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+      "method": "Hash-matched QPY deserialised with Qiskit 2.6.3; counted unique physical circuit qubits touched by gates or measurements, excluding barriers and delays. Width is not the active count.",
+      "source_submission_path": "research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json"
+    },
+    "local_stage_1_original_files": 29,
+    "local_stage_2_original_files": 15
+  },
+  "findings": {
+    "summary": "Conditional structural advantage against the direct Shor-class threat to conventional exposed elliptic-curve wallet signing keys; no unconditional quantum security established.",
+    "new_physical_qpu_runs_in_stage_2": 0,
+    "production_cryptography_broken": false
+  },
+  "limitations": [
+    "Theoretical and mathematical comparative assessment informed by prior reduced-scale IBM Heron hardware experiment.",
+    "No universal security ranking, proof of quantum immunity, production key recovery, hash break or proof forgery was demonstrated.",
+    "Blockchain anchoring commits to bytes, not scientific correctness or hardware authenticity.",
+    "Prior baseline is preserved as historical context; its initial findings do not replace v1.0."
+  ],
+  "source_publications": {
+    "repository": "https://github.com/MikeyNoid/QNOID",
+    "source_commit": "37f91b5fb842195b698facfa6d3586ba254c27e2",
+    "dashboard_revision": "f8ffd6437eac5a317f86aa0d648bb1ecccf39ab5",
+    "conclusion_manifest_sha256": "398976e82845a5d39667f68db50fbb1421c92664839d9c11a1498b4feb26e0a3"
+  },
+  "fingerprint_algorithm": "SHA-256",
+  "source_local_archive": {
+    "filename": "QNOID_NFT003_Local_Research.zip",
+    "sha256": "e8a439cdda4c3bf5dcf7c99774ca613e62cf77e859aaf84e6a191a8c249738bf",
+    "bytes": 156208,
+    "member_inventory": [
+      {
+        "path": "00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md",
+        "sha256": "46971d9f883051abf615b9bcf096ff033072206c3923824d876d365df13b688d",
+        "bytes": 6317
+      },
+      {
+        "path": "01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json",
+        "sha256": "4e2cb814451818acf73db50d0cc60ef242e2134a73a04c0475ffb551ec5dc497",
+        "bytes": 539
+      },
+      {
+        "path": "01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md",
+        "sha256": "93708e0e23b7d61ebf9748742fde27af702e1bd79bcc47379e9724b43779b72c",
+        "bytes": 3422
+      },
+      {
+        "path": "01_ethereum_security/experiment_002_secp256k1/QS002_EXP002_RESULTS.json",
+        "sha256": "75b5a024537f785e96960d3a8203093f982c5307d87aedd73c4afd2f028e366f",
+        "bytes": 1061
+      },
+      {
+        "path": "01_ethereum_security/experiment_003_quantum_attack_model/QS002_EXP003_RESEARCH_REPORT.md",
+        "sha256": "929ab3342995e1b84f349dc836cae4dcef137a23ca402fcf61d747ff501db3aa",
+        "bytes": 1271
+      },
+      {
+        "path": "01_ethereum_security/experiment_003_quantum_attack_model/ethereum_ecdlp_larger_curve.py",
+        "sha256": "0a6956741242cf6b79d0b16b12d592451299000c43b82ed4ba481de3f7fefea5",
+        "bytes": 2974
+      },
+      {
+        "path": "01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md",
+        "sha256": "ac3dfa9c66a317168a06a93d95408f5db1b5030289db2d9e03981c11de96a830",
+        "bytes": 1685
+      },
+      {
+        "path": "01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS.json",
+        "sha256": "76d6c8146603d859b11c20043db6ae0244aed8097188a41eff0a4003a79f0419",
+        "bytes": 7284
+      },
+      {
+        "path": "01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json",
+        "sha256": "35a242dd4e6d6837eeda9ea4b166e31f491e650406e7d696a738e9c8580250f1",
+        "bytes": 15250
+      },
+      {
+        "path": "01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md",
+        "sha256": "e34b5f4e47cf321be71426ecb4009a54cac116a609601504b3b25d833b74aebe",
+        "bytes": 684
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/CONCLUSION.md",
+        "sha256": "4a7b082490c0995f234cd682e5e2234c5aedad73d4716c8e7f2c6bf7d403f2d3",
+        "bytes": 14242
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/CONCLUSION_IDENTITY.sha256",
+        "sha256": "0224b7d0e6a845dd98bcf98d72347b293e4c17a50db1f090743f737abbcd1bdd",
+        "bytes": 86
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/CONCLUSION_MANIFEST.json",
+        "sha256": "398976e82845a5d39667f68db50fbb1421c92664839d9c11a1498b4feb26e0a3",
+        "bytes": 1136
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/EVIDENCE_INDEX.json",
+        "sha256": "2c967b787424bfb035344a5f722eae47fd36e57b97e775aeee33e0fb06d64360",
+        "bytes": 2618
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_Comparative_Blockchain_Quantum_Security_Conclusion_v1.0.zip",
+        "sha256": "49fe63f279e5bab17d0c544db77a432c340dd344238e5458179a05735e27491a",
+        "bytes": 8529
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip",
+        "sha256": "3b42cc387c48dd34ca9bde30c60980fa2ca59e99aa86e93dedda5c665b6305c4",
+        "bytes": 16272
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip",
+        "sha256": "be7d4b770a00e12ed74c5fe2d547d79bf05eda7588078df7c38c0cee7d44bbaa",
+        "bytes": 17281
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip",
+        "sha256": "77de1ad163c5b77b4c863584d4663ec57f8b0f7501d0ecbc57d1a8f1331bf52b",
+        "bytes": 8481
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip",
+        "sha256": "1182d681babb0b42cd585ad66641b1053ead8d1061fd62aca15789ef215091fa",
+        "bytes": 24229
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip",
+        "sha256": "f5c9e547b461047fbe69ab7cf2ea0f09439aabba2027adaec46731235ab166e9",
+        "bytes": 6387
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip",
+        "sha256": "96d545f51c7be68708dbacd8c016f02535b4a78b532d61c5a0646c85f610a729",
+        "bytes": 6731
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip",
+        "sha256": "483acb57aaf9b2fa68f6bb9f7fad8dc563fd2dca41dd82dc142db8775eeb753e",
+        "bytes": 25930
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/README.md",
+        "sha256": "47b3ea3ef8b92a967f8398de7963d1b947833012d3ab028c590d422a1546f6b7",
+        "bytes": 4460
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/SHA256SUMS.txt",
+        "sha256": "eed3c8b095c66c8e0dfb41507ccbc8dea7a3aca2a432b92954cc9a643858f2c5",
+        "bytes": 1447
+      },
+      {
+        "path": "04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/verify_release.py",
+        "sha256": "fcd2f869728f730a99906f0aed8827fa3971bc8e87263a62637cd38dc938c7bc",
+        "bytes": 1057
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md",
+        "sha256": "f9a87d37167c765204200272c841a04ef095a898032b6f32973ce018b0627aec",
+        "bytes": 1310
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json",
+        "sha256": "14db9f3587fb498c9f918af7a2cf6c73452d7905b31fad6cec8f14323c855cad",
+        "bytes": 807
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_001/QS001_EXP002_OPTIMISATION_COMPARISON.json",
+        "sha256": "01cf60f8dada6a480ae0fd5d719d64cebc0d49c78faba78d0be65a5844808c89",
+        "bytes": 3007
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt",
+        "sha256": "abfe7b267a6d5a8a655d0806125f7cb2e0b359446de3a7e157915533badbda41",
+        "bytes": 286
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py",
+        "sha256": "4f3210f21573feb28779d5ac838f019abd135878e938edace1fd2fcc9910a31b",
+        "bytes": 4388
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json",
+        "sha256": "7d80154c9206395a28b7bc60d855fe682b551df26ae620549a276bc46c17ebaf",
+        "bytes": 1777
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md",
+        "sha256": "4e0e8c77145ca46ebde8096ec446e91245000522e7c93a17c6677a02ae9c782b",
+        "bytes": 1649
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json",
+        "sha256": "e016375b42e2bc2ce147b928a763f3940e1ac608ec1ac58be5eb754b08522e3d",
+        "bytes": 1220
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt",
+        "sha256": "157c084fdd904afb53647b53f4a4035034eb90fc46f7d60680b9f2f9371e6889",
+        "bytes": 408
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json",
+        "sha256": "b7a2b6715c9dd63f448cbc796573f8841303c646d542e0b2e6562cdd596f788f",
+        "bytes": 5027
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md",
+        "sha256": "efa8463fa181e1149e42103d7e9dd625508ae853567871f4c26b250f2e0b2c9d",
+        "bytes": 1186
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.json",
+        "sha256": "572cdb010dec5ef9101e91523bb118e31178c6e6353274826a654cd612166f29",
+        "bytes": 3919
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md",
+        "sha256": "5673bbc6947458ac44dd6033f80007deb4843c2c15a9cb93e9ce50278d3a4f41",
+        "bytes": 902
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json",
+        "sha256": "19305ddeb27167a4b8613c326d3caacdb747ed00d97a5dabdf4dc504b48381b1",
+        "bytes": 534
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json",
+        "sha256": "28a174f923e3d7172b9d0889910b0314b3aeb65b3a125fa80a75f48b618686a0",
+        "bytes": 289
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json",
+        "sha256": "db9cb203f05af8b7dec6268f39bce6fc44d0328ff46a6d3ecc15a62ca4aad754",
+        "bytes": 252
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+        "sha256": "7033bc70d6eb5d70e81da1db15af1b3c4d70f0c4e2d17a50f995368dde6a9bfd",
+        "bytes": 11117
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py",
+        "sha256": "2d76795980ef3a8382d1fbb528e5957fa95b7221d2ae382d2c4bc64b5d4dd821",
+        "bytes": 6900
+      },
+      {
+        "path": "05_QS001_shors_algorithm/experiment_003_elliptic_curve_baseline/QS001_EXP003_RESULTS.json",
+        "sha256": "8e7c431748a326f87d709df44d3796aaed87e14d05773b17dc4e52fc4e9a82b8",
+        "bytes": 757
+      }
+    ],
+    "source_container_republished": false,
+    "note": "Original source archive identity is recorded; each member resolves by SHA-256. The original container is not duplicated in the NFT delivery."
+  },
+  "historical_source_checksum_validation": [
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json",
+      "sha256": "19305ddeb27167a4b8613c326d3caacdb747ed00d97a5dabdf4dc504b48381b1"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json",
+      "sha256": "db9cb203f05af8b7dec6268f39bce6fc44d0328ff46a6d3ecc15a62ca4aad754"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+      "sha256": "7033bc70d6eb5d70e81da1db15af1b3c4d70f0c4e2d17a50f995368dde6a9bfd"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py",
+      "sha256": "4f3210f21573feb28779d5ac838f019abd135878e938edace1fd2fcc9910a31b"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json",
+      "sha256": "14db9f3587fb498c9f918af7a2cf6c73452d7905b31fad6cec8f14323c855cad"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md",
+      "sha256": "f9a87d37167c765204200272c841a04ef095a898032b6f32973ce018b0627aec"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py",
+      "sha256": "2d76795980ef3a8382d1fbb528e5957fa95b7221d2ae382d2c4bc64b5d4dd821"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json",
+      "sha256": "e016375b42e2bc2ce147b928a763f3940e1ac608ec1ac58be5eb754b08522e3d"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json",
+      "sha256": "7d80154c9206395a28b7bc60d855fe682b551df26ae620549a276bc46c17ebaf"
+    },
+    {
+      "local_path": "05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md",
+      "sha256": "4e0e8c77145ca46ebde8096ec446e91245000522e7c93a17c6677a02ae9c782b"
+    }
+  ],
+  "published_archive_members": [
+    {
+      "archive": {
+        "path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "bytes": 6921,
+        "sha256": "ad07be4697a1112d42759392ca95c7ff6bb7213c8eea9431ac6c5a0d08f09edf"
+      },
+      "members": [
+        {
+          "path": "PACKAGE_MANIFEST.json",
+          "bytes": 1673,
+          "sha256": "00957ce1955f68966acf291b805c049831ec311d40ad93f017784504e3dde942"
+        },
+        {
+          "path": "PACKAGE_SHA256SUMS.txt",
+          "bytes": 462,
+          "sha256": "626edc28bbf0baae2c9e2a3c03c7d7b9bd0c78ba0ff934e4fac7435247ff929e"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1904,
+          "sha256": "94484e39ccb8132bb1ce0d47c6ac75522fb9cea1850a1cb464749cbe583f82c0"
+        },
+        {
+          "path": "research/comparative-baseline.md",
+          "bytes": 6317,
+          "sha256": "46971d9f883051abf615b9bcf096ff033072206c3923824d876d365df13b688d"
+        },
+        {
+          "path": "research/research-index.md",
+          "bytes": 2277,
+          "sha256": "3704a7394368dfd5c2522d17ec26cbeb40c1c5669c7bb3c3ca67544a6f0908fb"
+        },
+        {
+          "path": "supplementary_research/publication.json",
+          "bytes": 1809,
+          "sha256": "01b2e8ef1c4640c43703e96c24442d39ddeea71c6608490738af7028ccd03f12"
+        }
+      ]
+    },
+    {
+      "archive": {
+        "path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "bytes": 127764,
+        "sha256": "790c0aaa42ab5892f83fd268c5ebf9f0cd195448c7c8148b5e38956b7c312046"
+      },
+      "members": [
+        {
+          "path": "PACKAGE_MANIFEST.json",
+          "bytes": 4292,
+          "sha256": "f07b6d3ffab6db7ec497bdeb2fbd90f94b16d30cddbea5fb039d7bd18f7725f6"
+        },
+        {
+          "path": "PACKAGE_SHA256SUMS.txt",
+          "bytes": 2062,
+          "sha256": "7a76c1507b93f737a446747aab2c1ea66c61887ab9ec705d1fcb8e92d2d2c825"
+        },
+        {
+          "path": "README.md",
+          "bytes": 454,
+          "sha256": "4a1d7b6db444d4ff91699d2bc67d1b2be8a64bed07bd993d139b26dd92bcff38"
+        },
+        {
+          "path": "research_release/CONCLUSION.md",
+          "bytes": 14242,
+          "sha256": "4a7b082490c0995f234cd682e5e2234c5aedad73d4716c8e7f2c6bf7d403f2d3"
+        },
+        {
+          "path": "research_release/CONCLUSION_IDENTITY.sha256",
+          "bytes": 86,
+          "sha256": "0224b7d0e6a845dd98bcf98d72347b293e4c17a50db1f090743f737abbcd1bdd"
+        },
+        {
+          "path": "research_release/CONCLUSION_MANIFEST.json",
+          "bytes": 1136,
+          "sha256": "398976e82845a5d39667f68db50fbb1421c92664839d9c11a1498b4feb26e0a3"
+        },
+        {
+          "path": "research_release/EVIDENCE_INDEX.json",
+          "bytes": 2618,
+          "sha256": "2c967b787424bfb035344a5f722eae47fd36e57b97e775aeee33e0fb06d64360"
+        },
+        {
+          "path": "research_release/QNOID_Comparative_Blockchain_Quantum_Security_Conclusion_v1.0.zip",
+          "bytes": 8529,
+          "sha256": "49fe63f279e5bab17d0c544db77a432c340dd344238e5458179a05735e27491a"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip",
+          "bytes": 16272,
+          "sha256": "3b42cc387c48dd34ca9bde30c60980fa2ca59e99aa86e93dedda5c665b6305c4"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip",
+          "bytes": 17281,
+          "sha256": "be7d4b770a00e12ed74c5fe2d547d79bf05eda7588078df7c38c0cee7d44bbaa"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip",
+          "bytes": 8481,
+          "sha256": "77de1ad163c5b77b4c863584d4663ec57f8b0f7501d0ecbc57d1a8f1331bf52b"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip",
+          "bytes": 24229,
+          "sha256": "1182d681babb0b42cd585ad66641b1053ead8d1061fd62aca15789ef215091fa"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip",
+          "bytes": 6387,
+          "sha256": "f5c9e547b461047fbe69ab7cf2ea0f09439aabba2027adaec46731235ab166e9"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip",
+          "bytes": 6731,
+          "sha256": "96d545f51c7be68708dbacd8c016f02535b4a78b532d61c5a0646c85f610a729"
+        },
+        {
+          "path": "research_release/QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip",
+          "bytes": 25930,
+          "sha256": "483acb57aaf9b2fa68f6bb9f7fad8dc563fd2dca41dd82dc142db8775eeb753e"
+        },
+        {
+          "path": "research_release/README.md",
+          "bytes": 4460,
+          "sha256": "47b3ea3ef8b92a967f8398de7963d1b947833012d3ab028c590d422a1546f6b7"
+        },
+        {
+          "path": "research_release/SHA256SUMS.txt",
+          "bytes": 1447,
+          "sha256": "eed3c8b095c66c8e0dfb41507ccbc8dea7a3aca2a432b92954cc9a643858f2c5"
+        },
+        {
+          "path": "research_release/verify_release.py",
+          "bytes": 1057,
+          "sha256": "fcd2f869728f730a99906f0aed8827fa3971bc8e87263a62637cd38dc938c7bc"
+        },
+        {
+          "path": "supplementary_research/HARDWARE_ANALYSIS_v2.json",
+          "bytes": 3740,
+          "sha256": "23283a589a4f0bf73f557bb09bce2cf465e7649616d48c3845ada6634fa56339"
+        }
+      ]
+    }
+  ],
+  "unique_evidence_inventory": [
+    {
+      "sha256": "00957ce1955f68966acf291b805c049831ec311d40ad93f017784504e3dde942",
+      "bytes": 1673,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "member": "PACKAGE_MANIFEST.json",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip!PACKAGE_MANIFEST.json"
+      ]
+    },
+    {
+      "sha256": "01b2e8ef1c4640c43703e96c24442d39ddeea71c6608490738af7028ccd03f12",
+      "bytes": 1809,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "member": "supplementary_research/publication.json",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip!supplementary_research/publication.json"
+      ]
+    },
+    {
+      "sha256": "01cf60f8dada6a480ae0fd5d719d64cebc0d49c78faba78d0be65a5844808c89",
+      "bytes": 3007,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/QS001_EXP002_OPTIMISATION_COMPARISON.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_001/QS001_EXP002_OPTIMISATION_COMPARISON.json"
+      ]
+    },
+    {
+      "sha256": "0224b7d0e6a845dd98bcf98d72347b293e4c17a50db1f090743f737abbcd1bdd",
+      "bytes": 86,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/CONCLUSION_IDENTITY.sha256",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/CONCLUSION_IDENTITY.sha256",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/CONCLUSION_IDENTITY.sha256"
+      ]
+    },
+    {
+      "sha256": "02c52e41fff0268c55b03a4c91700f446c1e44e2ba4db26930f4f55940ec89b2",
+      "bytes": 385170,
+      "canonical": {
+        "kind": "file",
+        "path": "QNOID_QuantumShield_Comparative.png",
+        "publication": "new_nft_artwork"
+      },
+      "aliases": [
+        "nft:QNOID_QuantumShield_Comparative.png"
+      ]
+    },
+    {
+      "sha256": "0995891849c0a9d1e5ac6e4f5b8ca5ff27253c6ac940a15feb2fd30305c7f6c6",
+      "bytes": 867,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md"
+      ]
+    },
+    {
+      "sha256": "0a6956741242cf6b79d0b16b12d592451299000c43b82ed4ba481de3f7fefea5",
+      "bytes": 2974,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_003_quantum_attack_model/ethereum_ecdlp_larger_curve.py",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_003_quantum_attack_model/ethereum_ecdlp_larger_curve.py"
+      ]
+    },
+    {
+      "sha256": "1182d681babb0b42cd585ad66641b1053ead8d1061fd62aca15789ef215091fa",
+      "bytes": 24229,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-05_Research_Evidence_2026-12-30.zip"
+      ]
+    },
+    {
+      "sha256": "14db9f3587fb498c9f918af7a2cf6c73452d7905b31fad6cec8f14323c855cad",
+      "bytes": 807,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "157c084fdd904afb53647b53f4a4035034eb90fc46f7d60680b9f2f9371e6889",
+      "bytes": 408,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "19305ddeb27167a4b8613c326d3caacdb747ed00d97a5dabdf4dc504b48381b1",
+      "bytes": 534,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "23283a589a4f0bf73f557bb09bce2cf465e7649616d48c3845ada6634fa56339",
+      "bytes": 3740,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "supplementary_research/HARDWARE_ANALYSIS_v2.json",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!supplementary_research/HARDWARE_ANALYSIS_v2.json",
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.json"
+      ]
+    },
+    {
+      "sha256": "27a34d5a7684381187c32d7fa682a180d684185d7ef85e555ac5532620c9076c",
+      "bytes": 4795,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json"
+      ]
+    },
+    {
+      "sha256": "28a174f923e3d7172b9d0889910b0314b3aeb65b3a125fa80a75f48b618686a0",
+      "bytes": 289,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json"
+      ]
+    },
+    {
+      "sha256": "2c967b787424bfb035344a5f722eae47fd36e57b97e775aeee33e0fb06d64360",
+      "bytes": 2618,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/EVIDENCE_INDEX.json",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/EVIDENCE_INDEX.json",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/EVIDENCE_INDEX.json"
+      ]
+    },
+    {
+      "sha256": "2d76795980ef3a8382d1fbb528e5957fa95b7221d2ae382d2c4bc64b5d4dd821",
+      "bytes": 6900,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py"
+      ]
+    },
+    {
+      "sha256": "35a242dd4e6d6837eeda9ea4b166e31f491e650406e7d696a738e9c8580250f1",
+      "bytes": 15250,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json"
+      ]
+    },
+    {
+      "sha256": "3704a7394368dfd5c2522d17ec26cbeb40c1c5669c7bb3c3ca67544a6f0908fb",
+      "bytes": 2277,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "member": "research/research-index.md",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip!research/research-index.md"
+      ]
+    },
+    {
+      "sha256": "38ebb329f38dbe6ff3b6d5aa5950cd1ad47a62bbb8f121bb12c964269626ae32",
+      "bytes": 1691,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json"
+      ]
+    },
+    {
+      "sha256": "393d36f1899de119d1d1a3eecc9b4e8742ff87181afc20cf989e5ac0a99e0198",
+      "bytes": 283,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "398976e82845a5d39667f68db50fbb1421c92664839d9c11a1498b4feb26e0a3",
+      "bytes": 1136,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/CONCLUSION_MANIFEST.json",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/CONCLUSION_MANIFEST.json",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/CONCLUSION_MANIFEST.json"
+      ]
+    },
+    {
+      "sha256": "3b42cc387c48dd34ca9bde30c60980fa2ca59e99aa86e93dedda5c665b6305c4",
+      "bytes": 16272,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-01_02_Research_Evidence_2026-12-29.zip"
+      ]
+    },
+    {
+      "sha256": "40e035294a9b2e362789dd7a6a5dfb8e53e21539d774158086dfdd786f8d61f0",
+      "bytes": 3421,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md"
+      ]
+    },
+    {
+      "sha256": "46971d9f883051abf615b9bcf096ff033072206c3923824d876d365df13b688d",
+      "bytes": 6317,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "member": "research/comparative-baseline.md",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip!research/comparative-baseline.md",
+        "local:00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md"
+      ]
+    },
+    {
+      "sha256": "47b3ea3ef8b92a967f8398de7963d1b947833012d3ab028c590d422a1546f6b7",
+      "bytes": 4460,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/README.md",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/README.md",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/README.md"
+      ]
+    },
+    {
+      "sha256": "483acb57aaf9b2fa68f6bb9f7fad8dc563fd2dca41dd82dc142db8775eeb753e",
+      "bytes": 25930,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-08A_Research_Evidence_2026-12-30.zip"
+      ]
+    },
+    {
+      "sha256": "49fe63f279e5bab17d0c544db77a432c340dd344238e5458179a05735e27491a",
+      "bytes": 8529,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_Comparative_Blockchain_Quantum_Security_Conclusion_v1.0.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_Comparative_Blockchain_Quantum_Security_Conclusion_v1.0.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_Comparative_Blockchain_Quantum_Security_Conclusion_v1.0.zip"
+      ]
+    },
+    {
+      "sha256": "4a1d7b6db444d4ff91699d2bc67d1b2be8a64bed07bd993d139b26dd92bcff38",
+      "bytes": 454,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "README.md",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!README.md"
+      ]
+    },
+    {
+      "sha256": "4a7b082490c0995f234cd682e5e2234c5aedad73d4716c8e7f2c6bf7d403f2d3",
+      "bytes": 14242,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/CONCLUSION.md",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/CONCLUSION.md",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/CONCLUSION.md"
+      ]
+    },
+    {
+      "sha256": "4e0e8c77145ca46ebde8096ec446e91245000522e7c93a17c6677a02ae9c782b",
+      "bytes": 1649,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "4e2cb814451818acf73db50d0cc60ef242e2134a73a04c0475ffb551ec5dc497",
+      "bytes": 539,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json"
+      ]
+    },
+    {
+      "sha256": "4f3210f21573feb28779d5ac838f019abd135878e938edace1fd2fcc9910a31b",
+      "bytes": 4388,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py"
+      ]
+    },
+    {
+      "sha256": "5673bbc6947458ac44dd6033f80007deb4843c2c15a9cb93e9ce50278d3a4f41",
+      "bytes": 902,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md"
+      ]
+    },
+    {
+      "sha256": "572cdb010dec5ef9101e91523bb118e31178c6e6353274826a654cd612166f29",
+      "bytes": 3919,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.json"
+      ]
+    },
+    {
+      "sha256": "626edc28bbf0baae2c9e2a3c03c7d7b9bd0c78ba0ff934e4fac7435247ff929e",
+      "bytes": 462,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "member": "PACKAGE_SHA256SUMS.txt",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip!PACKAGE_SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "7033bc70d6eb5d70e81da1db15af1b3c4d70f0c4e2d17a50f995368dde6a9bfd",
+      "bytes": 11117,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy"
+      ]
+    },
+    {
+      "sha256": "736c18e04008f6b82567e32835ca05321f100ae93c53b3085d3c46d9fdbfaf76",
+      "bytes": 6982,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_ORIGINAL.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_ORIGINAL.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_ORIGINAL.json"
+      ]
+    },
+    {
+      "sha256": "75b5a024537f785e96960d3a8203093f982c5307d87aedd73c4afd2f028e366f",
+      "bytes": 1061,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_002_secp256k1/QS002_EXP002_RESULTS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_002_secp256k1/QS002_EXP002_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "75d39ed946fa6cfeb869c5e6a3f5dff58d48eea3b3705f0b144389d5ba92a814",
+      "bytes": 1309,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "76d6c8146603d859b11c20043db6ae0244aed8097188a41eff0a4003a79f0419",
+      "bytes": 7284,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "77de1ad163c5b77b4c863584d4663ec57f8b0f7501d0ecbc57d1a8f1331bf52b",
+      "bytes": 8481,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-04_Research_Evidence_2026-12-30.zip"
+      ]
+    },
+    {
+      "sha256": "790c0aaa42ab5892f83fd268c5ebf9f0cd195448c7c8148b5e38956b7c312046",
+      "bytes": 127764,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_archive:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      ]
+    },
+    {
+      "sha256": "7a76c1507b93f737a446747aab2c1ea66c61887ab9ec705d1fcb8e92d2d2c825",
+      "bytes": 2062,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "PACKAGE_SHA256SUMS.txt",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!PACKAGE_SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "7d80154c9206395a28b7bc60d855fe682b551df26ae620549a276bc46c17ebaf",
+      "bytes": 1777,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json"
+      ]
+    },
+    {
+      "sha256": "88b037800ab46eb330151d39d0b6186f3ce3f8f77d6dc2307d6d73ee2c629c5e",
+      "bytes": 285,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json"
+      ]
+    },
+    {
+      "sha256": "894cd0b62d4c6bce9d3ebaaf843150b2878913ab3b1c5a0064a2ad3715343013",
+      "bytes": 1270,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_003_quantum_attack_model",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/experiment_003_quantum_attack_model"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/experiment_003_quantum_attack_model"
+      ]
+    },
+    {
+      "sha256": "8e2f7ee3c18057a21aba42b8c0bb5fda930925e7e56b7ef5b3bd02f0c174a777",
+      "bytes": 4387,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py"
+      ]
+    },
+    {
+      "sha256": "8e7c431748a326f87d709df44d3796aaed87e14d05773b17dc4e52fc4e9a82b8",
+      "bytes": 757,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_003_elliptic_curve_baseline/QS001_EXP003_RESULTS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_003_elliptic_curve_baseline/QS001_EXP003_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "929ab3342995e1b84f349dc836cae4dcef137a23ca402fcf61d747ff501db3aa",
+      "bytes": 1271,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_003_quantum_attack_model/QS002_EXP003_RESEARCH_REPORT.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_003_quantum_attack_model/QS002_EXP003_RESEARCH_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "93708e0e23b7d61ebf9748742fde27af702e1bd79bcc47379e9724b43779b72c",
+      "bytes": 3422,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md"
+      ]
+    },
+    {
+      "sha256": "94484e39ccb8132bb1ce0d47c6ac75522fb9cea1850a1cb464749cbe583f82c0",
+      "bytes": 1904,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "member": "README.md",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip!README.md"
+      ]
+    },
+    {
+      "sha256": "96d545f51c7be68708dbacd8c016f02535b4a78b532d61c5a0646c85f610a729",
+      "bytes": 6731,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-07_Research_Evidence_2026-12-30.zip"
+      ]
+    },
+    {
+      "sha256": "a10b6356af2c4f92160964439a3d4292281d34484c3f104d0e082e29ff5228af",
+      "bytes": 5062,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/quantum_ecdslp_simulation.py",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/quantum_ecdslp_simulation.py"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/quantum_ecdslp_simulation.py"
+      ]
+    },
+    {
+      "sha256": "a2ae671a98f9c7bc0804d679988635c0a96d6e89c5a1426de9f7ffa1b1d0dacc",
+      "bytes": 6899,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py"
+      ]
+    },
+    {
+      "sha256": "a6e409db2ad3f8d9d57d51f5e43b2b72ac6e2c7239abf88ae18aa34ba5a81bb6",
+      "bytes": 766,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "abfe7b267a6d5a8a655d0806125f7cb2e0b359446de3a7e157915533badbda41",
+      "bytes": 286,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "ac3dfa9c66a317168a06a93d95408f5db1b5030289db2d9e03981c11de96a830",
+      "bytes": 1685,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "ad07be4697a1112d42759392ca95c7ff6bb7213c8eea9431ac6c5a0d08f09edf",
+      "bytes": 6921,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_archive:QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip"
+      ]
+    },
+    {
+      "sha256": "af4633a521eec8876122d855edba0a0a2553228208568751e3fd815199b577ed",
+      "bytes": 667,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md"
+      ]
+    },
+    {
+      "sha256": "b20b24d36ed00ebf602bb229f0673369a043d128eabb2feb7f5aed24e1657cfd",
+      "bytes": 6316,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md"
+      ]
+    },
+    {
+      "sha256": "b5d23427b912d530110592bd224319bc16baae6a67c7143494d6e11d2ebd284a",
+      "bytes": 1648,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "b7a2b6715c9dd63f448cbc796573f8841303c646d542e0b2e6562cdd596f788f",
+      "bytes": 5027,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json"
+      ]
+    },
+    {
+      "sha256": "b8a6d606a49ade52590cca61899af8267b900b0850cd7d8f9b4edef42f204bdc",
+      "bytes": 1684,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "be7d4b770a00e12ed74c5fe2d547d79bf05eda7588078df7c38c0cee7d44bbaa",
+      "bytes": 17281,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-03_04_Research_Evidence_2026-12-29.zip"
+      ]
+    },
+    {
+      "sha256": "bf748a254b77ffad3ee8d220fba17c07eea43e25db70853abd8d461feb64a398",
+      "bytes": 1163,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "c5bd3f4d2b3cef43581b8dcf84a0174c325b92cbbcdc71dd0055d5a40693eef0",
+      "bytes": 1148,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md"
+      ]
+    },
+    {
+      "sha256": "d65d6f147615064104f54fda5d0a04a36436aefe68fd80b42a89a355ed80c32a",
+      "bytes": 2276,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/QUANTUMSHIELD_RESEARCH_INDEX.md",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/QUANTUMSHIELD_RESEARCH_INDEX.md"
+      },
+      "aliases": [
+        "github:research/quantumshield/QUANTUMSHIELD_RESEARCH_INDEX.md"
+      ]
+    },
+    {
+      "sha256": "db9cb203f05af8b7dec6268f39bce6fc44d0328ff46a6d3ecc15a62ca4aad754",
+      "bytes": 252,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json"
+      ]
+    },
+    {
+      "sha256": "dcdd066d9ec78fea1825802799ddc0e0756e6b7f375de298c0387706412f5f8e",
+      "bytes": 360,
+      "canonical": {
+        "kind": "file",
+        "path": "ARTWORK_CONFIG.json",
+        "publication": "new_artwork_config"
+      },
+      "aliases": [
+        "nft:ARTWORK_CONFIG.json"
+      ]
+    },
+    {
+      "sha256": "e016375b42e2bc2ce147b928a763f3940e1ac608ec1ac58be5eb754b08522e3d",
+      "bytes": 1220,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "e04dd5825a544b53d34272fcbcd2439b127147f5d9510bf908265335cf5e76a1",
+      "bytes": 14944,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json"
+      ]
+    },
+    {
+      "sha256": "e34b5f4e47cf321be71426ecb4009a54cac116a609601504b3b25d833b74aebe",
+      "bytes": 684,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md"
+      ]
+    },
+    {
+      "sha256": "e671aefb1c331c5e147ac10f006a5a5c2361c2926e2c1a6523c07b4674123350",
+      "bytes": 242,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json"
+      ]
+    },
+    {
+      "sha256": "ea9a57567596adc863d82c8b9b723d8f00d8e81c662d40de650b1380cda49abc",
+      "bytes": 508,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json"
+      ]
+    },
+    {
+      "sha256": "eed3c8b095c66c8e0dfb41507ccbc8dea7a3aca2a432b92954cc9a643858f2c5",
+      "bytes": 1447,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/SHA256SUMS.txt",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/SHA256SUMS.txt",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "efa8463fa181e1149e42103d7e9dd625508ae853567871f4c26b250f2e0b2c9d",
+      "bytes": 1186,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md"
+      ]
+    },
+    {
+      "sha256": "f07b6d3ffab6db7ec497bdeb2fbd90f94b16d30cddbea5fb039d7bd18f7725f6",
+      "bytes": 4292,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "PACKAGE_MANIFEST.json",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!PACKAGE_MANIFEST.json"
+      ]
+    },
+    {
+      "sha256": "f58b3bb7e1d50942f600a9b69781c18a1187a82fde39e3bdd7eaf4113c2cc228",
+      "bytes": 538,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json"
+      },
+      "aliases": [
+        "github:research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json"
+      ]
+    },
+    {
+      "sha256": "f5c9e547b461047fbe69ab7cf2ea0f09439aabba2027adaec46731235ab166e9",
+      "bytes": 6387,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/QNOID_QS-PQ-06_Research_Evidence_2026-12-30.zip"
+      ]
+    },
+    {
+      "sha256": "f9a87d37167c765204200272c841a04ef095a898032b6f32973ce018b0627aec",
+      "bytes": 1310,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md",
+        "publication": "new_supplement"
+      },
+      "aliases": [
+        "local:05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md"
+      ]
+    },
+    {
+      "sha256": "fc9ce3e3ed0028a28ded43f29d7868242f82197393c2ea5189e844e6646daafd",
+      "bytes": 404,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt",
+        "publication": "already_published_on_github",
+        "url": "https://raw.githubusercontent.com/MikeyNoid/QNOID/37f91b5fb842195b698facfa6d3586ba254c27e2/research/quantumshield/05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt"
+      },
+      "aliases": [
+        "github:research/quantumshield/05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt"
+      ]
+    },
+    {
+      "sha256": "fcd2f869728f730a99906f0aed8827fa3971bc8e87263a62637cd38dc938c7bc",
+      "bytes": 1057,
+      "canonical": {
+        "kind": "archive_member",
+        "archive_path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+        "member": "research_release/verify_release.py",
+        "publication": "already_published",
+        "url": "https://qnoid.org/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip"
+      },
+      "aliases": [
+        "published_member:QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip!research_release/verify_release.py",
+        "local:04_comparative_analysis/comparative_blockchain_quantum_security_v1.0/verify_release.py"
+      ]
+    },
+    {
+      "sha256": "ff01007b750871a6014810664bb64c55b5dd382f5d35aa77d8c2bee78a359e27",
+      "bytes": 65786,
+      "canonical": {
+        "kind": "file",
+        "path": "evidence/shor-test-ibm-heron.webp",
+        "publication": "already_published",
+        "url": "https://qnoid.org/research/quantumshield/comparative/shor-test-ibm-heron.webp"
+      },
+      "aliases": [
+        "published_visual:conclusion"
+      ]
+    }
+  ],
+  "payload_file_count": 58,
+  "unique_content_count": 83,
+  "files": [
+    {
+      "path": "ARTWORK_CONFIG.json",
+      "bytes": 360,
+      "sha256": "dcdd066d9ec78fea1825802799ddc0e0756e6b7f375de298c0387706412f5f8e"
+    },
+    {
+      "path": "QNOID_QuantumShield_Comparative.png",
+      "bytes": 385170,
+      "sha256": "02c52e41fff0268c55b03a4c91700f446c1e44e2ba4db26930f4f55940ec89b2"
+    },
+    {
+      "path": "evidence/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
+      "bytes": 6921,
+      "sha256": "ad07be4697a1112d42759392ca95c7ff6bb7213c8eea9431ac6c5a0d08f09edf"
+    },
+    {
+      "path": "evidence/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
+      "bytes": 127764,
+      "sha256": "790c0aaa42ab5892f83fd268c5ebf9f0cd195448c7c8148b5e38956b7c312046"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json",
+      "bytes": 539,
+      "sha256": "4e2cb814451818acf73db50d0cc60ef242e2134a73a04c0475ffb551ec5dc497"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md",
+      "bytes": 3422,
+      "sha256": "93708e0e23b7d61ebf9748742fde27af702e1bd79bcc47379e9724b43779b72c"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_002_secp256k1/QS002_EXP002_RESULTS.json",
+      "bytes": 1061,
+      "sha256": "75b5a024537f785e96960d3a8203093f982c5307d87aedd73c4afd2f028e366f"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_003_quantum_attack_model/QS002_EXP003_RESEARCH_REPORT.md",
+      "bytes": 1271,
+      "sha256": "929ab3342995e1b84f349dc836cae4dcef137a23ca402fcf61d747ff501db3aa"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_003_quantum_attack_model/ethereum_ecdlp_larger_curve.py",
+      "bytes": 2974,
+      "sha256": "0a6956741242cf6b79d0b16b12d592451299000c43b82ed4ba481de3f7fefea5"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md",
+      "bytes": 1685,
+      "sha256": "ac3dfa9c66a317168a06a93d95408f5db1b5030289db2d9e03981c11de96a830"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS.json",
+      "bytes": 7284,
+      "sha256": "76d6c8146603d859b11c20043db6ae0244aed8097188a41eff0a4003a79f0419"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json",
+      "bytes": 15250,
+      "sha256": "35a242dd4e6d6837eeda9ea4b166e31f491e650406e7d696a738e9c8580250f1"
+    },
+    {
+      "path": "evidence/local_originals/01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md",
+      "bytes": 684,
+      "sha256": "e34b5f4e47cf321be71426ecb4009a54cac116a609601504b3b25d833b74aebe"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md",
+      "bytes": 1310,
+      "sha256": "f9a87d37167c765204200272c841a04ef095a898032b6f32973ce018b0627aec"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json",
+      "bytes": 807,
+      "sha256": "14db9f3587fb498c9f918af7a2cf6c73452d7905b31fad6cec8f14323c855cad"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/QS001_EXP002_OPTIMISATION_COMPARISON.json",
+      "bytes": 3007,
+      "sha256": "01cf60f8dada6a480ae0fd5d719d64cebc0d49c78faba78d0be65a5844808c89"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt",
+      "bytes": 286,
+      "sha256": "abfe7b267a6d5a8a655d0806125f7cb2e0b359446de3a7e157915533badbda41"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py",
+      "bytes": 4388,
+      "sha256": "4f3210f21573feb28779d5ac838f019abd135878e938edace1fd2fcc9910a31b"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json",
+      "bytes": 1777,
+      "sha256": "7d80154c9206395a28b7bc60d855fe682b551df26ae620549a276bc46c17ebaf"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md",
+      "bytes": 1649,
+      "sha256": "4e0e8c77145ca46ebde8096ec446e91245000522e7c93a17c6677a02ae9c782b"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json",
+      "bytes": 1220,
+      "sha256": "e016375b42e2bc2ce147b928a763f3940e1ac608ec1ac58be5eb754b08522e3d"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt",
+      "bytes": 408,
+      "sha256": "157c084fdd904afb53647b53f4a4035034eb90fc46f7d60680b9f2f9371e6889"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json",
+      "bytes": 5027,
+      "sha256": "b7a2b6715c9dd63f448cbc796573f8841303c646d542e0b2e6562cdd596f788f"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md",
+      "bytes": 1186,
+      "sha256": "efa8463fa181e1149e42103d7e9dd625508ae853567871f4c26b250f2e0b2c9d"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.json",
+      "bytes": 3919,
+      "sha256": "572cdb010dec5ef9101e91523bb118e31178c6e6353274826a654cd612166f29"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md",
+      "bytes": 902,
+      "sha256": "5673bbc6947458ac44dd6033f80007deb4843c2c15a9cb93e9ce50278d3a4f41"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json",
+      "bytes": 534,
+      "sha256": "19305ddeb27167a4b8613c326d3caacdb747ed00d97a5dabdf4dc504b48381b1"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json",
+      "bytes": 289,
+      "sha256": "28a174f923e3d7172b9d0889910b0314b3aeb65b3a125fa80a75f48b618686a0"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json",
+      "bytes": 252,
+      "sha256": "db9cb203f05af8b7dec6268f39bce6fc44d0328ff46a6d3ecc15a62ca4aad754"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py",
+      "bytes": 6900,
+      "sha256": "2d76795980ef3a8382d1fbb528e5957fa95b7221d2ae382d2c4bc64b5d4dd821"
+    },
+    {
+      "path": "evidence/local_originals/05_QS001_shors_algorithm/experiment_003_elliptic_curve_baseline/QS001_EXP003_RESULTS.json",
+      "bytes": 757,
+      "sha256": "8e7c431748a326f87d709df44d3796aaed87e14d05773b17dc4e52fc4e9a82b8"
+    },
+    {
+      "path": "evidence/shor-test-ibm-heron.webp",
+      "bytes": 65786,
+      "sha256": "ff01007b750871a6014810664bb64c55b5dd382f5d35aa77d8c2bee78a359e27"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/00_research_overview/QUANTUMSHIELD_COMPARATIVE_BASELINE_v0.1.md",
+      "bytes": 6316,
+      "sha256": "b20b24d36ed00ebf602bb229f0673369a043d128eabb2feb7f5aed24e1657cfd"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.json",
+      "bytes": 538,
+      "sha256": "f58b3bb7e1d50942f600a9b69781c18a1187a82fde39e3bdd7eaf4113c2cc228"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/QS002_EXP001_ETHEREUM_SIGNATURE_BASELINE.md",
+      "bytes": 3421,
+      "sha256": "40e035294a9b2e362789dd7a6a5dfb8e53e21539d774158086dfdd786f8d61f0"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_003_quantum_attack_model",
+      "bytes": 1270,
+      "sha256": "894cd0b62d4c6bce9d3ebaaf843150b2878913ab3b1c5a0064a2ad3715343013"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESEARCH_REPORT.md",
+      "bytes": 1684,
+      "sha256": "b8a6d606a49ade52590cca61899af8267b900b0850cd7d8f9b4edef42f204bdc"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_CORRECTED.json",
+      "bytes": 14944,
+      "sha256": "e04dd5825a544b53d34272fcbcd2439b127147f5d9510bf908265335cf5e76a1"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/QS002_EXP004_RESULTS_ORIGINAL.json",
+      "bytes": 6982,
+      "sha256": "736c18e04008f6b82567e32835ca05321f100ae93c53b3085d3c46d9fdbfaf76"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_004_quantum_ecdslp/quantum_ecdslp_simulation.py",
+      "bytes": 5062,
+      "sha256": "a10b6356af2c4f92160964439a3d4292281d34484c3f104d0e082e29ff5228af"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/01_ethereum_security/experiment_005_reversible_quantum_oracle/FRAMEWORK_FOUNDATION.md",
+      "bytes": 667,
+      "sha256": "af4633a521eec8876122d855edba0a0a2553228208568751e3fd815199b577ed"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_REPORT.md",
+      "bytes": 1309,
+      "sha256": "75d39ed946fa6cfeb869c5e6a3f5dff58d48eea3b3705f0b144389d5ba92a814"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/QS001_EXP001_SIMULATOR_RESULTS.json",
+      "bytes": 766,
+      "sha256": "a6e409db2ad3f8d9d57d51f5e43b2b72ac6e2c7239abf88ae18aa34ba5a81bb6"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/SHA256SUMS.txt",
+      "bytes": 283,
+      "sha256": "393d36f1899de119d1d1a3eecc9b4e8742ff87181afc20cf989e5ac0a99e0198"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_001/shor_order_finding_n15.py",
+      "bytes": 4387,
+      "sha256": "8e2f7ee3c18057a21aba42b8c0bb5fda930925e7e56b7ef5b3bd02f0c174a777"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_FEZ_COMPILATION.json",
+      "bytes": 1691,
+      "sha256": "38ebb329f38dbe6ff3b6d5aa5950cd1ad47a62bbb8f121bb12c964269626ae32"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SCIENTIFIC_REPORT.md",
+      "bytes": 1648,
+      "sha256": "b5d23427b912d530110592bd224319bc16baae6a67c7143494d6e11d2ebd284a"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/QS001_EXP002_SIMULATOR_RESULTS.json",
+      "bytes": 1163,
+      "sha256": "bf748a254b77ffad3ee8d220fba17c07eea43e25db70853abd8d461feb64a398"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/SHA256SUMS.txt",
+      "bytes": 404,
+      "sha256": "fc9ce3e3ed0028a28ded43f29d7868242f82197393c2ea5189e844e6646daafd"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.json",
+      "bytes": 4795,
+      "sha256": "27a34d5a7684381187c32d7fa682a180d684185d7ef85e555ac5532620c9076c"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS.md",
+      "bytes": 1148,
+      "sha256": "c5bd3f4d2b3cef43581b8dcf84a0174c325b92cbbcdc71dd0055d5a40693eef0"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/HARDWARE_ANALYSIS_v2.md",
+      "bytes": 867,
+      "sha256": "0995891849c0a9d1e5ac6e4f5b8ca5ff27253c6ac940a15feb2fd30305c7f6c6"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/RAW_HARDWARE_RESULTS.json",
+      "bytes": 508,
+      "sha256": "ea9a57567596adc863d82c8b9b723d8f00d8e81c662d40de650b1380cda49abc"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SHA256_MANIFEST.json",
+      "bytes": 285,
+      "sha256": "88b037800ab46eb330151d39d0b6186f3ce3f8f77d6dc2307d6d73ee2c629c5e"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json",
+      "bytes": 242,
+      "sha256": "e671aefb1c331c5e147ac10f006a5a5c2361c2926e2c1a6523c07b4674123350"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+      "bytes": 11117,
+      "sha256": "7033bc70d6eb5d70e81da1db15af1b3c4d70f0c4e2d17a50f995368dde6a9bfd"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/05_QS001_shors_algorithm/experiment_002/shor_order_finding_n15_optimized.py",
+      "bytes": 6899,
+      "sha256": "a2ae671a98f9c7bc0804d679988635c0a96d6e89c5a1426de9f7ffa1b1d0dacc"
+    },
+    {
+      "path": "evidence/stage1_sources/research/quantumshield/QUANTUMSHIELD_RESEARCH_INDEX.md",
+      "bytes": 2276,
+      "sha256": "d65d6f147615064104f54fda5d0a04a36436aefe68fd80b42a89a355ed80c32a"
+    }
+  ],
+  "deduplication": {
+    "uploaded_local_files": 44,
+    "local_files_reused_by_exact_sha256": 17,
+    "distinct_local_files_added": 27,
+    "published_archive_members": 25,
+    "direct_payload_files": 58,
+    "unique_content_records": 83,
+    "rule": "Exactly one canonical location per SHA-256. Existing published archives and GitHub source versions are reused by reference for live publication. Differing historical bytes are independently committed, not treated as duplicates. Existing immutable nested stage archives are not repacked."
+  }
+}

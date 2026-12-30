@@ -1,0 +1,42 @@
+{
+  "schema": "qnoid-scientific-anchor-record-v1",
+  "network": "Parano1d",
+  "collection": "QNOID Scientific Evidence Series",
+  "collection_id": "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+  "serial": 3,
+  "experiment": "QuantumShield-Comparative",
+  "title": "QNOID 003 - QuantumShield Comparative",
+  "transaction_id": "8036ecdff6d84442109d37a521645be6ba3bcc11c0e60b54c13ab032c90a31bd",
+  "block_height": 441593,
+  "transaction_position": "3/3",
+  "wallet_metadata_hash": "1039cd3308d3c72bbc6f7fce1a1e77630a152216d78c0bee5968914325a216b2",
+  "evidence_commitment_sha256": "e38b72cd973623ab53ddfa757b7652f2f586b1db90df72678a6fcebbfda8c750",
+  "receipt": {
+    "file": "NFT003_RECEIPT.hex",
+    "decoded_payload_bytes": 2428,
+    "hex_file_sha256": "ca47257321a00c40e5b05cddec518803457c0b5bafb3c29558542b66267173d3",
+    "decoded_binary_sha256": "fbdace7bb5f006bcb53fc8de373bb2efe9f48c3ebe292225722220981acde94b",
+    "merkle_verification": "PASS",
+    "canonical_verification": "PASS",
+    "verification_basis": "User wallet confirmation",
+    "local_identifier_cross_check": "PASS",
+    "independent_cryptographic_verification": "NOT PERFORMED"
+  },
+  "scientific_evidence": {
+    "unique_content_records": 83,
+    "direct_payload_files": 58,
+    "local_original_files": 44,
+    "stages": 2,
+    "networks": 3
+  },
+  "fees_noid": {
+    "nft_minting": 0.0098
+  },
+  "publication_url": "https://qnoid.org/research/quantumshield/comparative/",
+  "metadata_verification": {
+    "description_commitment_fingerprint": "MATCH \u2014 user wallet screenshot after mint",
+    "wallet_metadata_hash_in_receipt": "MATCH",
+    "independent_metadata_preimage_verification": "NOT PERFORMED"
+  },
+  "limitation": "Blockchain anchoring establishes a tamper-evident commitment, not scientific correctness. Canonical and Merkle checks are reported by the wallet; independent blockchain authentication has not been performed."
+}

@@ -478,7 +478,7 @@
       "Supplementary publication metadata.",
       "Package manifests and verification instructions."
     ],
-    "limitation": "Comparative cryptographic research. No NFT anchor is registered for this publication.",
+    "limitation": "Historical baseline; included in the combined NFT 003 commitment. Verification of this ZIP alone does not verify the combined commitment.",
     "version": "1.0.0",
     "download_url": "/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip",
     "fingerprint_url": "/evidence/packages/QNOID_QuantumShield_Baseline_Evidence_v1.0.0.zip.sha256",
@@ -535,9 +535,9 @@
     "bytes": 127764,
     "sha256": "790c0aaa42ab5892f83fd268c5ebf9f0cd195448c7c8148b5e38956b7c312046",
     "manifest_sha256": "f07b6d3ffab6db7ec497bdeb2fbd90f94b16d30cddbea5fb039d7bd18f7725f6",
-    "nft_serial": null,
-    "nft_commitment_sha256": null,
-    "original_payload_count": 0,
+    "nft_serial": 3,
+    "nft_commitment_sha256": "e38b72cd973623ab53ddfa757b7652f2f586b1db90df72678a6fcebbfda8c750",
+    "original_payload_count": 83,
     "archive_members": 19,
     "description": "Completed conditional comparative assessment of Ethereum, Solana and Parano1d; original research release and supporting historical IBM Heron evidence.",
     "contents": [
@@ -546,7 +546,7 @@
       "Corrected prior IBM Heron hardware measurement analysis (QS-001 EXP-002).",
       "Wrapper manifest, checksums and documentation."
     ],
-    "limitation": "The comparative assessment is theoretical and mathematical, not peer reviewed, and includes no new physical hardware execution. No production cryptography was broken. No NFT anchor is registered; fingerprint verification establishes byte integrity, not scientific correctness.",
+    "limitation": "The comparative assessment is theoretical and mathematical, informed by prior IBM Heron hardware. No production cryptography was broken. NFT 003 commits to both stages; fingerprint verification establishes byte integrity, not scientific correctness.",
     "version": "1.0.0",
     "download_url": "/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip",
     "fingerprint_url": "/evidence/packages/QNOID_QuantumShield_Comparative_Security_Evidence_v1.0.0.zip.sha256",

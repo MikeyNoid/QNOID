@@ -1,0 +1,5 @@
+.qnoid-integrity-anchor { display:flex; align-items:center; gap:20px; border:1px solid #73fec477; background:#73fec40b; border-radius:12px; padding:16px; margin-bottom:22px; }
+.qnoid-integrity-anchor img { width:100px; height:100px; max-width:100%; border-radius:6px; object-fit:contain; flex-shrink:0; }
+.qnoid-integrity-anchor strong { color:#73fec4; font-size:1.12rem; }
+.qnoid-integrity-anchor p { margin:6px 0 0; line-height:1.5; }
+@media(max-width:540px) { .qnoid-integrity-anchor { align-items:flex-start; flex-direction:column; gap:12px; } }

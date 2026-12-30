@@ -70,6 +70,8 @@ export default function Experiment012Card({
           </div>
         </div>
 
+        <div className="experiment-entry-integrity">✓ Evidence integrity anchored · NFT 001 · Parano1d</div>
+
         <div className="experiment-entry-footer">
           <span>Explore scientific publication</span>
           <span aria-hidden="true">&rarr;</span>

@@ -212,3 +212,5 @@
     font-size: 11px;
   }
 }
+
+.experiment-entry-integrity { color:#73fec4; background:#73fec40d; border:1px solid #73fec466; border-radius:8px; padding:10px 14px; font-size:13px; font-weight:600; line-height:1.5; }

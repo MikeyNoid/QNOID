@@ -3,6 +3,7 @@ import EvidencePackageDownload from './research/components/EvidencePackageDownlo
 import ResearchMethodLabel from './research/components/ResearchMethodLabel'
 import { useEffect, useRef, useState } from 'react'
 import Experiment012Anchor from './research/experiment012/Experiment012Anchor'
+import QuantumShieldComparativeAnchor from './research/quantumshield/baseline/QuantumShieldComparativeAnchor'
 import F11ResearchAnchor from './research/quantumshield/f11/F11ResearchAnchor'
 import './research/experiment012/Experiment012Evidence.css'
 import './EvidenceNFTGallery.css'
@@ -29,6 +30,17 @@ const evidenceNFTs = [
     publication: 'quantumshield-f11',
     block: '433,150',
     EvidencePanel: F11ResearchAnchor,
+  },
+  {
+    serial: 3,
+    title: 'Comparative Blockchain Quantum Security',
+    reference: 'QuantumShield | Comparative assessment v1.0',
+    result: '3 blockchains · 8 evidence archives · 15 research files',
+    description: 'Both research stages, informed by prior IBM Heron experiments.',
+    artwork: 'evidence/quantumshield-comparative-nft003/QNOID_QuantumShield_Comparative.png',
+    publication: 'quantumshield-baseline',
+    block: '441,593',
+    EvidencePanel: QuantumShieldComparativeAnchor,
   },
 ]
 
@@ -141,7 +153,7 @@ export default function EvidenceNFTGallery({ onOpenResearch }: Props) {
                 <strong className="evidence-nft-result">{nft.result}</strong>
                 <p>{nft.description}</p>
                 <span className="evidence-nft-status">
-                  Mint confirmed by wallet
+                  Evidence integrity anchored · Mint confirmed by wallet
                 </span>
                 <span className="explore">
                   View NFT, research and evidence &rarr;
@@ -177,7 +189,7 @@ export default function EvidenceNFTGallery({ onOpenResearch }: Props) {
 
             <selected.EvidencePanel />
 
-            <EvidencePackageDownload nftSerial={selected.serial} />
+            <EvidencePackageDownload nftSerial={selected.serial} showAnchorStatus={selected.serial !== 3} showFingerprintDownload={selected.serial !== 3} />
           </section>
         </>
       )}

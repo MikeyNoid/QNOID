@@ -65,6 +65,8 @@ export default function QuantumShieldBaselineCard({
           </div>
         </div>
 
+        <div className="experiment-entry-integrity">✓ Evidence integrity anchored · NFT 003 · Parano1d</div>
+
         <div className="experiment-entry-footer">
           <span>Explore scientific publication</span>
           <span aria-hidden="true">&rarr;</span>

@@ -1,0 +1,22 @@
+{
+  "commitment": {
+    "path": "EVIDENCE_COMMITMENT.json",
+    "bytes": 86587,
+    "sha256": "e38b72cd973623ab53ddfa757b7652f2f586b1db90df72678a6fcebbfda8c750"
+  },
+  "supplement": {
+    "path": "NFT003_SUPPLEMENTAL_EVIDENCE.zip",
+    "bytes": 28298,
+    "sha256": "2c9a5e4df3fc6b31d42f6485a3448fb51ce330a853dbd730e49c4e143493a47e"
+  },
+  "receipt": {
+    "path": "NFT003_RECEIPT.hex",
+    "bytes": 4856,
+    "sha256": "ca47257321a00c40e5b05cddec518803457c0b5bafb3c29558542b66267173d3"
+  },
+  "anchor": {
+    "path": "NFT003_ANCHOR_RECORD.json",
+    "bytes": 1937,
+    "sha256": "468bb89f08dc620e23c2df453612cc7b5dc00717ac9a5daf7f3a9becd0c0a1cb"
+  }
+}
