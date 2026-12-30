@@ -18,13 +18,13 @@ const softwareCatalogue = [
   {
     id: 'qsmartselect',
     title: 'QSmartSelect',
-    version: 'Heron-native research implementation',
+    version: 'v2.1.0 Heron-native research standard',
     icon: 'smartselect',
     colour: '#BBA5F5',
-    description: 'An upgraded hardware selection architecture designed around IBM Heron connectivity and calibration-aware engineering.',
-    source: `${repository}/tree/${sourceCommit}/research/qsmartselect`,
-    research: null,
-    releaseStatus: 'In development',
+    description: 'Calibration-aware bounded routing with conditional exact CZ and fractional RZZ synthesis. The installed research standard retains validated incumbents when new candidates do not qualify.',
+    source: `${repository}/tree/main/research/qsmartselect`,
+    research: '/research/qsmartselect/v2.1.0/RESEARCH_CHECKPOINT.md',
+    releaseStatus: 'Versioned research package available',
   },
   {
     id: 'quantumshield',

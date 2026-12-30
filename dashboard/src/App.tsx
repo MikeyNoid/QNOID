@@ -17,6 +17,7 @@ import F11ResearchPublication from './research/quantumshield/f11/F11ResearchPubl
 
 import QSmartSelectComparativeCard from './research/qsmartselect/QSmartSelectComparativeCard'
 import QSmartSelectComparativePublication from './research/qsmartselect/QSmartSelectComparativePublication'
+import QSmartSelectLatestResearch from './research/qsmartselect/QSmartSelectLatestResearch'
 
 // Single source for published research cards and publication counts.
 const scientificPublications = [
@@ -479,6 +480,8 @@ function App() {
                 </section>
               )}
 
+              {selected.id === 'smartselect' && <QSmartSelectLatestResearch />}
+
               {selected.id === 'smartselect' && (
                 <section className="panel">
                   <h3>Original SmartSelect research</h3>
@@ -508,6 +511,8 @@ function App() {
                   }}
                 />
               ))}
+
+              <QSmartSelectLatestResearch />
 
               <section className="panel">
                 <h2>Dual-Layer Scientific Communication</h2>

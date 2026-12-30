@@ -1,0 +1,2947 @@
+{
+  "actual_F11_replay": [
+    {
+      "all_instruction_and_mapping_checks_match": true,
+      "archived_operation_calibration_matches": true,
+      "case": "IBM_auto",
+      "record": {
+        "active_physical_qubits": [
+          91,
+          92,
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          118,
+          119
+        ],
+        "compact_physical_qubits": [
+          91,
+          92,
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          118,
+          119
+        ],
+        "final_layout": [
+          98,
+          112,
+          109,
+          113,
+          92,
+          110,
+          111,
+          118,
+          91,
+          119,
+          114
+        ],
+        "gate_breakdown": {
+          "cz": 207,
+          "rx": 822,
+          "rz": 916,
+          "rzz": 427,
+          "sx": 257,
+          "x": 56
+        },
+        "initial_layout": [
+          91,
+          113,
+          119,
+          110,
+          98,
+          112,
+          114,
+          109,
+          92,
+          111,
+          118
+        ],
+        "score": {
+          "complete_error_coverage": true,
+          "depth": 1442,
+          "gate_count": 2685,
+          "known_duration_sum_s_not_scheduled": 7.035199999999999e-05,
+          "known_error_sum_proxy": 1.5628126351765816,
+          "missing_duration_occurrences": 0,
+          "missing_entangling_error_occurrences": 0,
+          "missing_error_occurrences": 0,
+          "native_entanglers": 634,
+          "physical_gate_usage": [
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001942762148019278,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                92
+              ],
+              "uses": 14
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018640990476614938,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                98
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001942762148019278,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92,
+                91
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018640990476614938,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                91
+              ],
+              "uses": 28
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0024400193718560337,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                111
+              ],
+              "uses": 19
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0022081363754173355,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109,
+                110
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001962983462801826,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109,
+                118
+              ],
+              "uses": 9
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0022081363754173355,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110,
+                109
+              ],
+              "uses": 19
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0024400193718560337,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                98
+              ],
+              "uses": 27
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0020242321192048274,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                110
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0015643639051694525,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                112
+              ],
+              "uses": 9
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0015643639051694525,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                111
+              ],
+              "uses": 9
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0032062072541653996,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                114
+              ],
+              "uses": 22
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0023955180863574344,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                119
+              ],
+              "uses": 19
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0032062072541653996,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114,
+                113
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0023955180863574344,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119,
+                113
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003112444806674849,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 36
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00038425274078799385,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92
+              ],
+              "uses": 14
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002576052271823494,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 44
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003538012108176957,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002393479746797041,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 83
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017195423098520342,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 252
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023476215891064757,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 203
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00020543305268331882,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 158
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00043500232302344776,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00027777318818329613,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                118
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00033396649949599913,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 7
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 36
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                92
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 87
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 13
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 112
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 262
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 204
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 147
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                114
+              ],
+              "uses": 23
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                118
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 15
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0031699529811013427,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                92
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0020198254316456388,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                98
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0031699529811013427,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92,
+                91
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0020198254316456388,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                91
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0026933912120010173,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                111
+              ],
+              "uses": 27
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0019514249911097292,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109,
+                110
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0019514249911097292,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110,
+                109
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017147148175188642,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110,
+                111
+              ],
+              "uses": 54
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0026933912120010173,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                98
+              ],
+              "uses": 9
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017147148175188642,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                110
+              ],
+              "uses": 47
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017132816776325166,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                112
+              ],
+              "uses": 53
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017132816776325166,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                111
+              ],
+              "uses": 60
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017099184338786877,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                113
+              ],
+              "uses": 68
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017099184338786877,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                112
+              ],
+              "uses": 43
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002252104264969107,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                114
+              ],
+              "uses": 5
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0038586983354364224,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                119
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002252104264969107,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114,
+                113
+              ],
+              "uses": 13
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0038586983354364224,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119,
+                113
+              ],
+              "uses": 5
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003112444806674849,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 37
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00038425274078799385,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002576052271823494,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 47
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003538012108176957,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 27
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002393479746797041,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 14
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017195423098520342,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 39
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023476215891064757,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00020543305268331882,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 26
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00043500232302344776,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114
+              ],
+              "uses": 19
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00027777318818329613,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                118
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00033396649949599913,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 17
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003112444806674849,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002576052271823494,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002393479746797041,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 5
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017195423098520342,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 29
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023476215891064757,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00020543305268331882,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 5
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00043500232302344776,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00033396649949599913,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 2
+            }
+          ],
+          "rank_key": [
+            false,
+            0,
+            0,
+            1.5628126351765816,
+            634,
+            1442,
+            2685
+          ]
+        }
+      },
+      "reference_match": {
+        "final_layout_match": true,
+        "global_phase_match": true,
+        "initial_layout_match": true,
+        "ordered_native_instructions_match": true
+      },
+      "reference_sha256": "56e95dc967575029c002dd604d6c803b0e64dcbc02f2744fd58e2d652e0a3180",
+      "replayed_sha256": "44537f074e9c5eaf956a17bd8fa3e94b1bbca8cd899c30f6beb30258ed9c0f94"
+    },
+    {
+      "all_instruction_and_mapping_checks_match": true,
+      "archived_operation_calibration_matches": true,
+      "case": "QSmartSelect_original",
+      "record": {
+        "active_physical_qubits": [
+          101,
+          116,
+          120,
+          121,
+          122,
+          123,
+          136,
+          140,
+          141,
+          142,
+          143
+        ],
+        "compact_physical_qubits": [
+          101,
+          116,
+          120,
+          121,
+          122,
+          123,
+          136,
+          140,
+          141,
+          142,
+          143
+        ],
+        "final_layout": [
+          116,
+          122,
+          141,
+          143,
+          120,
+          101,
+          142,
+          140,
+          121,
+          136,
+          123
+        ],
+        "gate_breakdown": {
+          "cz": 424,
+          "rx": 706,
+          "rz": 761,
+          "rzz": 304,
+          "sx": 576,
+          "x": 17
+        },
+        "initial_layout": [
+          101,
+          116,
+          120,
+          121,
+          122,
+          123,
+          136,
+          140,
+          141,
+          142,
+          143
+        ],
+        "score": {
+          "complete_error_coverage": true,
+          "depth": 1416,
+          "gate_count": 2788,
+          "known_duration_sum_s_not_scheduled": 8.068e-05,
+          "known_error_sum_proxy": 1.8810293497465507,
+          "missing_duration_occurrences": 0,
+          "missing_entangling_error_occurrences": 0,
+          "missing_error_occurrences": 0,
+          "native_entanglers": 728,
+          "physical_gate_usage": [
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016817641507279324,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                116,
+                101
+              ],
+              "uses": 18
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001570394955053206,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                116,
+                121
+              ],
+              "uses": 13
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001929961442795558,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                120,
+                121
+              ],
+              "uses": 13
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001570394955053206,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121,
+                116
+              ],
+              "uses": 29
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001929961442795558,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121,
+                120
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002275555167961435,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121,
+                122
+              ],
+              "uses": 17
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002275555167961435,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122,
+                121
+              ],
+              "uses": 51
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0025183391304203218,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122,
+                123
+              ],
+              "uses": 46
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0025183391304203218,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                123,
+                122
+              ],
+              "uses": 52
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0022329573134240166,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                123,
+                136
+              ],
+              "uses": 29
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0022329573134240166,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136,
+                123
+              ],
+              "uses": 30
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018740328665146633,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136,
+                143
+              ],
+              "uses": 32
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016724139131837068,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                141,
+                140
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018762115425426662,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142,
+                141
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001592060991270322,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142,
+                143
+              ],
+              "uses": 21
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018740328665146633,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143,
+                136
+              ],
+              "uses": 36
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001592060991270322,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143,
+                142
+              ],
+              "uses": 15
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0005529858202242578,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                101
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00018111586936614348,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                116
+              ],
+              "uses": 43
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00021605886607534486,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                120
+              ],
+              "uses": 5
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0001936292333955366,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121
+              ],
+              "uses": 84
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0005284742256835625,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122
+              ],
+              "uses": 52
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023891886685615903,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                123
+              ],
+              "uses": 94
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00024515413827817925,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136
+              ],
+              "uses": 128
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00026052373788037716,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                140
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017198136766813772,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                141
+              ],
+              "uses": 50
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003519235393266445,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142
+              ],
+              "uses": 82
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0001749843832607374,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143
+              ],
+              "uses": 145
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                101
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                116
+              ],
+              "uses": 43
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                120
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                121
+              ],
+              "uses": 84
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                122
+              ],
+              "uses": 70
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                123
+              ],
+              "uses": 87
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                136
+              ],
+              "uses": 136
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                140
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                141
+              ],
+              "uses": 54
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                142
+              ],
+              "uses": 90
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                143
+              ],
+              "uses": 161
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016235291633450999,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                101,
+                116
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016235291633450999,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                116,
+                101
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0026605316551245317,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                116,
+                121
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.00252708968495155,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                120,
+                121
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0026605316551245317,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121,
+                116
+              ],
+              "uses": 9
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0031681525046648173,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121,
+                122
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0031681525046648173,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122,
+                121
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0027900823963935006,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122,
+                123
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0027900823963935006,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                123,
+                122
+              ],
+              "uses": 15
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002740928347453042,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                123,
+                136
+              ],
+              "uses": 26
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002740928347453042,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136,
+                123
+              ],
+              "uses": 21
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018064347564671346,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136,
+                143
+              ],
+              "uses": 40
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001452861357387536,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                141,
+                140
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016650888391994967,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                141,
+                142
+              ],
+              "uses": 10
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016650888391994967,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142,
+                141
+              ],
+              "uses": 29
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016935161559111789,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142,
+                143
+              ],
+              "uses": 24
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018064347564671346,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143,
+                136
+              ],
+              "uses": 34
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016935161559111789,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143,
+                142
+              ],
+              "uses": 30
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0005529858202242578,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                101
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00018111586936614348,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                116
+              ],
+              "uses": 38
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00021605886607534486,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                120
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0001936292333955366,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                121
+              ],
+              "uses": 84
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0005284742256835625,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122
+              ],
+              "uses": 129
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023891886685615903,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                123
+              ],
+              "uses": 112
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00024515413827817925,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136
+              ],
+              "uses": 87
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00026052373788037716,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                140
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017198136766813772,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                141
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003519235393266445,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142
+              ],
+              "uses": 16
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0001749843832607374,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143
+              ],
+              "uses": 72
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0005284742256835625,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                122
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00024515413827817925,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                136
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003519235393266445,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                142
+              ],
+              "uses": 7
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0001749843832607374,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                143
+              ],
+              "uses": 3
+            }
+          ],
+          "rank_key": [
+            false,
+            0,
+            0,
+            1.8810293497465507,
+            728,
+            1416,
+            2788
+          ]
+        }
+      },
+      "reference_match": {
+        "final_layout_match": true,
+        "global_phase_match": true,
+        "initial_layout_match": true,
+        "ordered_native_instructions_match": true
+      },
+      "reference_sha256": "37e313eb4e070bc05f4aa396efead66405966cf754c1ffa494f231702f89dac5",
+      "replayed_sha256": "37e313eb4e070bc05f4aa396efead66405966cf754c1ffa494f231702f89dac5"
+    },
+    {
+      "all_instruction_and_mapping_checks_match": true,
+      "archived_operation_calibration_matches": true,
+      "case": "balanced_629",
+      "record": {
+        "active_physical_qubits": [
+          91,
+          92,
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          118,
+          119
+        ],
+        "compact_physical_qubits": [
+          91,
+          92,
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          118,
+          119
+        ],
+        "final_layout": [
+          98,
+          112,
+          113,
+          110,
+          92,
+          111,
+          119,
+          114,
+          91,
+          109,
+          118
+        ],
+        "gate_breakdown": {
+          "cz": 182,
+          "rx": 901,
+          "rz": 924,
+          "rzz": 447,
+          "sx": 208,
+          "x": 29
+        },
+        "initial_layout": [
+          91,
+          110,
+          109,
+          118,
+          98,
+          112,
+          111,
+          113,
+          92,
+          119,
+          114
+        ],
+        "score": {
+          "complete_error_coverage": true,
+          "depth": 1364,
+          "gate_count": 2691,
+          "known_duration_sum_s_not_scheduled": 7.0084e-05,
+          "known_error_sum_proxy": 1.4780909535262983,
+          "missing_duration_occurrences": 0,
+          "missing_entangling_error_occurrences": 0,
+          "missing_error_occurrences": 0,
+          "native_entanglers": 629,
+          "physical_gate_usage": [
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001942762148019278,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                92
+              ],
+              "uses": 14
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018640990476614938,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                98
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001942762148019278,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92,
+                91
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0018640990476614938,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                91
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0024400193718560337,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                111
+              ],
+              "uses": 18
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001962983462801826,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109,
+                118
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0024400193718560337,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                98
+              ],
+              "uses": 24
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0015643639051694525,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                112
+              ],
+              "uses": 35
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0015643639051694525,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                111
+              ],
+              "uses": 41
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001926911436166301,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                113
+              ],
+              "uses": 7
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.001926911436166301,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                112
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0023955180863574344,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                119
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0023955180863574344,
+              "gate": "cz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119,
+                113
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003112444806674849,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 31
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00038425274078799385,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002576052271823494,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 74
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003538012108176957,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 52
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002393479746797041,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 106
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017195423098520342,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 237
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023476215891064757,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 185
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00020543305268331882,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 140
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00043500232302344776,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114
+              ],
+              "uses": 34
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00027777318818329613,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                118
+              ],
+              "uses": 26
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00033396649949599913,
+              "gate": "rx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 4
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 30
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                92
+              ],
+              "uses": 13
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 83
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 56
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 110
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 244
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 187
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 140
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                114
+              ],
+              "uses": 27
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                118
+              ],
+              "uses": 26
+            },
+            {
+              "duration_s": 0.0,
+              "error": 0.0,
+              "gate": "rz",
+              "included_in_proxy": false,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 8
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0031699529811013427,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                92
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0020198254316456388,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91,
+                98
+              ],
+              "uses": 17
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0031699529811013427,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92,
+                91
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0020198254316456388,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                91
+              ],
+              "uses": 3
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0026933912120010173,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98,
+                111
+              ],
+              "uses": 25
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0019514249911097292,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109,
+                110
+              ],
+              "uses": 13
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016813000500875142,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109,
+                118
+              ],
+              "uses": 21
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0019514249911097292,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110,
+                109
+              ],
+              "uses": 24
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017147148175188642,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110,
+                111
+              ],
+              "uses": 27
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0026933912120010173,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                98
+              ],
+              "uses": 20
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017147148175188642,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                110
+              ],
+              "uses": 55
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017132816776325166,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111,
+                112
+              ],
+              "uses": 41
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017132816776325166,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                111
+              ],
+              "uses": 38
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017099184338786877,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112,
+                113
+              ],
+              "uses": 71
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0017099184338786877,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                112
+              ],
+              "uses": 39
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002252104264969107,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113,
+                114
+              ],
+              "uses": 26
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.002252104264969107,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                114,
+                113
+              ],
+              "uses": 11
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0016813000500875142,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                118,
+                109
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 6.8e-08,
+              "error": 0.0038586983354364224,
+              "gate": "rzz",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119,
+                113
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003112444806674849,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 18
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00038425274078799385,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                92
+              ],
+              "uses": 12
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002576052271823494,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 34
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003538012108176957,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017195423098520342,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 65
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023476215891064757,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 54
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00020543305268331882,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 14
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00027777318818329613,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                118
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00033396649949599913,
+              "gate": "sx",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                119
+              ],
+              "uses": 7
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003112444806674849,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                91
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002576052271823494,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                98
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0003538012108176957,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                109
+              ],
+              "uses": 6
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.0002393479746797041,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                110
+              ],
+              "uses": 1
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00017195423098520342,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                111
+              ],
+              "uses": 2
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00023476215891064757,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                112
+              ],
+              "uses": 10
+            },
+            {
+              "duration_s": 2.4e-08,
+              "error": 0.00020543305268331882,
+              "gate": "x",
+              "included_in_proxy": true,
+              "physical_qubits": [
+                113
+              ],
+              "uses": 2
+            }
+          ],
+          "rank_key": [
+            false,
+            0,
+            0,
+            1.4780909535262983,
+            629,
+            1364,
+            2691
+          ]
+        }
+      },
+      "reference_match": {
+        "final_layout_match": true,
+        "global_phase_match": true,
+        "initial_layout_match": true,
+        "ordered_native_instructions_match": true
+      },
+      "reference_sha256": "6543f9f023350594ec5c372aeb83820e2b381e395bdc49b9e0bb13ebce0c5eb9",
+      "replayed_sha256": "6543f9f023350594ec5c372aeb83820e2b381e395bdc49b9e0bb13ebce0c5eb9"
+    }
+  ],
+  "controlled_width_family": [
+    {
+      "callback_traces": 20,
+      "candidate_attempts": 20,
+      "eligible_compilation_candidates": 20,
+      "ibm_auto_region_in_original_pool": true,
+      "ibm_auto_seed7": {
+        "active_qubits": [
+          131,
+          132
+        ],
+        "candidate": "auto_seed7",
+        "core_sha256": "4bcee746d53000523c955452b4c7ca25ebefb293b66a8e6422f4b103a61eff54",
+        "depth": 13,
+        "error_proxy": 0.0038881305044008592,
+        "final_layout": [
+          131,
+          132
+        ],
+        "gate_breakdown": {
+          "rx": 6,
+          "rz": 4,
+          "rzz": 2,
+          "x": 4
+        },
+        "initial_layout": [
+          131,
+          132
+        ],
+        "native_entanglers": 2,
+        "seed": 7
+      },
+      "logical_gates": 18,
+      "logical_workload_sha256": "929482720dc0dd131f22d69116dbe0f235609d6ea9927bc031e588248ca2b15d",
+      "new_hardware_jobs": 0,
+      "note": "No native semantic certification or hardware selection performed.",
+      "qsmartselect_v2_best_compile_only": {
+        "active_qubits": [
+          131,
+          132
+        ],
+        "candidate": "auto_region_seed13",
+        "core_sha256": "4bcee746d53000523c955452b4c7ca25ebefb293b66a8e6422f4b103a61eff54",
+        "depth": 13,
+        "error_proxy": 0.0038881305044008592,
+        "final_layout": [
+          131,
+          132
+        ],
+        "gate_breakdown": {
+          "rx": 6,
+          "rz": 4,
+          "rzz": 2,
+          "x": 4
+        },
+        "initial_layout": [
+          131,
+          132
+        ],
+        "native_entanglers": 2,
+        "seed": 13
+      },
+      "region_pool": 118,
+      "width": 2
+    },
+    {
+      "callback_traces": 22,
+      "candidate_attempts": 22,
+      "eligible_compilation_candidates": 22,
+      "ibm_auto_region_in_original_pool": false,
+      "ibm_auto_seed7": {
+        "active_qubits": [
+          98,
+          110,
+          111,
+          112,
+          113
+        ],
+        "candidate": "auto_seed7",
+        "core_sha256": "552a8400856c0b662fbef4c5813bd817f0eccd1b81ea3cb02160e47aff7019c2",
+        "depth": 169,
+        "error_proxy": 0.15757100116542608,
+        "final_layout": [
+          111,
+          113,
+          112,
+          110,
+          98
+        ],
+        "gate_breakdown": {
+          "cz": 17,
+          "rx": 114,
+          "rz": 110,
+          "rzz": 51,
+          "sx": 18
+        },
+        "initial_layout": [
+          98,
+          111,
+          110,
+          112,
+          113
+        ],
+        "native_entanglers": 68,
+        "seed": 7
+      },
+      "logical_gates": 57,
+      "logical_workload_sha256": "665f6ad7038d0770a04fab9c7252c9746f969f86234fc0842e26a2b0bc77e63c",
+      "new_hardware_jobs": 0,
+      "note": "No native semantic certification or hardware selection performed.",
+      "qsmartselect_v2_best_compile_only": {
+        "active_qubits": [
+          98,
+          110,
+          111,
+          112,
+          113
+        ],
+        "candidate": "auto_region_seed13",
+        "core_sha256": "01e8df193da3488cbdbbf687b827e475d65990ded5e4f44d623a64ed581866d9",
+        "depth": 159,
+        "error_proxy": 0.1516712012019733,
+        "final_layout": [
+          111,
+          113,
+          112,
+          110,
+          98
+        ],
+        "gate_breakdown": {
+          "cz": 30,
+          "rx": 89,
+          "rz": 97,
+          "rzz": 38,
+          "sx": 39
+        },
+        "initial_layout": [
+          98,
+          111,
+          110,
+          112,
+          113
+        ],
+        "native_entanglers": 68,
+        "seed": 13
+      },
+      "region_pool": 75,
+      "width": 5
+    },
+    {
+      "callback_traces": 22,
+      "candidate_attempts": 22,
+      "eligible_compilation_candidates": 22,
+      "ibm_auto_region_in_original_pool": false,
+      "ibm_auto_seed7": {
+        "active_qubits": [
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          118
+        ],
+        "candidate": "auto_seed7",
+        "core_sha256": "c50b02f2471ad38cf92ab788ed3d05444e2f09a9326bba461287f564f4cbe2a8",
+        "depth": 261,
+        "error_proxy": 0.28616694520413377,
+        "final_layout": [
+          112,
+          118,
+          109,
+          110,
+          98,
+          113,
+          111
+        ],
+        "gate_breakdown": {
+          "cz": 45,
+          "rx": 172,
+          "rz": 181,
+          "rzz": 78,
+          "sx": 64
+        },
+        "initial_layout": [
+          112,
+          111,
+          98,
+          110,
+          118,
+          109,
+          113
+        ],
+        "native_entanglers": 123,
+        "seed": 7
+      },
+      "logical_gates": 81,
+      "logical_workload_sha256": "d7e02351f231f836a891fa7d439174d178a8f4bf85985a00087d201f2b68144a",
+      "new_hardware_jobs": 0,
+      "note": "No native semantic certification or hardware selection performed.",
+      "qsmartselect_v2_best_compile_only": {
+        "active_qubits": [
+          98,
+          109,
+          110,
+          111,
+          112,
+          113,
+          118
+        ],
+        "candidate": "auto_region_weighted1_seed7",
+        "core_sha256": "b8e8a37487cc20ac312316722e21f98bc835e4ba4f1ec6e9680d41409cb7bf7e",
+        "depth": 259,
+        "error_proxy": 0.2800615425793157,
+        "final_layout": [
+          111,
+          118,
+          109,
+          98,
+          113,
+          112,
+          110
+        ],
+        "gate_breakdown": {
+          "cz": 32,
+          "rx": 185,
+          "rz": 163,
+          "rzz": 89,
+          "sx": 43
+        },
+        "initial_layout": [
+          111,
+          98,
+          110,
+          109,
+          118,
+          112,
+          113
+        ],
+        "native_entanglers": 121,
+        "seed": 7
+      },
+      "region_pool": 56,
+      "width": 7
+    },
+    {
+      "callback_traces": 22,
+      "candidate_attempts": 22,
+      "eligible_compilation_candidates": 21,
+      "ibm_auto_region_in_original_pool": false,
+      "ibm_auto_seed7": {
+        "active_qubits": [
+          131,
+          132,
+          133,
+          134,
+          135,
+          138,
+          139,
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "candidate": "auto_seed7",
+        "core_sha256": "2383d010124281ca9e22263177cf666c725b222e7ab673c8bad5e1b13b434cd8",
+        "depth": 285,
+        "error_proxy": 0.32283295719677435,
+        "final_layout": [
+          155,
+          153,
+          152,
+          138,
+          131,
+          132,
+          133,
+          134,
+          135,
+          139,
+          154
+        ],
+        "gate_breakdown": {
+          "cz": 29,
+          "rx": 173,
+          "rz": 174,
+          "rzz": 81,
+          "sx": 30
+        },
+        "initial_layout": [
+          151,
+          138,
+          131,
+          132,
+          133,
+          134,
+          139,
+          155,
+          154,
+          153,
+          152
+        ],
+        "native_entanglers": 110,
+        "seed": 7
+      },
+      "logical_gates": 129,
+      "logical_workload_sha256": "1c64655f4d1f0797ec16b9311ee863c4d85fc00ee78f286b889992aa4f5a8c27",
+      "new_hardware_jobs": 0,
+      "note": "No native semantic certification or hardware selection performed.",
+      "qsmartselect_v2_best_compile_only": {
+        "active_qubits": [
+          131,
+          132,
+          133,
+          134,
+          135,
+          138,
+          139,
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "candidate": "auto_region_seed13",
+        "core_sha256": "a7c3b056e46e5cac31faed523bf493f1c266fe50968dfab09f9e62c6f76dab89",
+        "depth": 283,
+        "error_proxy": 0.3208082989852626,
+        "final_layout": [
+          155,
+          153,
+          152,
+          138,
+          131,
+          132,
+          133,
+          134,
+          135,
+          139,
+          154
+        ],
+        "gate_breakdown": {
+          "cz": 31,
+          "rx": 179,
+          "rz": 172,
+          "rzz": 79,
+          "sx": 32
+        },
+        "initial_layout": [
+          151,
+          138,
+          131,
+          132,
+          133,
+          134,
+          139,
+          155,
+          154,
+          153,
+          152
+        ],
+        "native_entanglers": 110,
+        "seed": 13
+      },
+      "region_pool": 44,
+      "width": 11
+    }
+  ],
+  "execution_authorized": false,
+  "hardware_jobs_submitted": 0,
+  "historical_operation_calibration_matches": true,
+  "historical_source_sha256": "87e10fba5bf2702681bf82127a14a3e111fffb2732a466b5907ff35c488336ce",
+  "notes": [
+    "Backend metadata only; no QPU calls.",
+    "Current calibration compared with saved values, other target metadata or search internals not necessarily identical.",
+    "Callback records observable passes and exposed property-set decisions, not every private internal SABRE trial.",
+    "A compile-only leader is not a validated recommendation."
+  ],
+  "qiskit_version": "2.6.3",
+  "status": "TRACE_DIAGNOSTIC_COMPLETE",
+  "v2_source_sha256": "3e8c533087f88643f0e6f5a39e6f07996540c9d8d015de79ff1809916ac5eeb7"
+}

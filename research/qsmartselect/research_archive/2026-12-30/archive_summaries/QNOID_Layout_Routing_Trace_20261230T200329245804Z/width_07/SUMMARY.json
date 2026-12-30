@@ -1,0 +1,96 @@
+{
+  "callback_traces": 22,
+  "candidate_attempts": 22,
+  "eligible_compilation_candidates": 22,
+  "ibm_auto_region_in_original_pool": false,
+  "ibm_auto_seed7": {
+    "active_qubits": [
+      98,
+      109,
+      110,
+      111,
+      112,
+      113,
+      118
+    ],
+    "candidate": "auto_seed7",
+    "core_sha256": "c50b02f2471ad38cf92ab788ed3d05444e2f09a9326bba461287f564f4cbe2a8",
+    "depth": 261,
+    "error_proxy": 0.28616694520413377,
+    "final_layout": [
+      112,
+      118,
+      109,
+      110,
+      98,
+      113,
+      111
+    ],
+    "gate_breakdown": {
+      "cz": 45,
+      "rx": 172,
+      "rz": 181,
+      "rzz": 78,
+      "sx": 64
+    },
+    "initial_layout": [
+      112,
+      111,
+      98,
+      110,
+      118,
+      109,
+      113
+    ],
+    "native_entanglers": 123,
+    "seed": 7
+  },
+  "logical_gates": 81,
+  "logical_workload_sha256": "d7e02351f231f836a891fa7d439174d178a8f4bf85985a00087d201f2b68144a",
+  "new_hardware_jobs": 0,
+  "note": "No native semantic certification or hardware selection performed.",
+  "qsmartselect_v2_best_compile_only": {
+    "active_qubits": [
+      98,
+      109,
+      110,
+      111,
+      112,
+      113,
+      118
+    ],
+    "candidate": "auto_region_weighted1_seed7",
+    "core_sha256": "b8e8a37487cc20ac312316722e21f98bc835e4ba4f1ec6e9680d41409cb7bf7e",
+    "depth": 259,
+    "error_proxy": 0.2800615425793157,
+    "final_layout": [
+      111,
+      118,
+      109,
+      98,
+      113,
+      112,
+      110
+    ],
+    "gate_breakdown": {
+      "cz": 32,
+      "rx": 185,
+      "rz": 163,
+      "rzz": 89,
+      "sx": 43
+    },
+    "initial_layout": [
+      111,
+      98,
+      110,
+      109,
+      118,
+      112,
+      113
+    ],
+    "native_entanglers": 121,
+    "seed": 7
+  },
+  "region_pool": 56,
+  "width": 7
+}

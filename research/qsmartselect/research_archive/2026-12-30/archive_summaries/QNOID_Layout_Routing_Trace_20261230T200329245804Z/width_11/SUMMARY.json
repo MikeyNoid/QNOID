@@ -1,0 +1,122 @@
+{
+  "callback_traces": 22,
+  "candidate_attempts": 22,
+  "eligible_compilation_candidates": 21,
+  "ibm_auto_region_in_original_pool": false,
+  "ibm_auto_seed7": {
+    "active_qubits": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      138,
+      139,
+      151,
+      152,
+      153,
+      154,
+      155
+    ],
+    "candidate": "auto_seed7",
+    "core_sha256": "2383d010124281ca9e22263177cf666c725b222e7ab673c8bad5e1b13b434cd8",
+    "depth": 285,
+    "error_proxy": 0.32283295719677435,
+    "final_layout": [
+      155,
+      153,
+      152,
+      138,
+      131,
+      132,
+      133,
+      134,
+      135,
+      139,
+      154
+    ],
+    "gate_breakdown": {
+      "cz": 29,
+      "rx": 173,
+      "rz": 174,
+      "rzz": 81,
+      "sx": 30
+    },
+    "initial_layout": [
+      151,
+      138,
+      131,
+      132,
+      133,
+      134,
+      139,
+      155,
+      154,
+      153,
+      152
+    ],
+    "native_entanglers": 110,
+    "seed": 7
+  },
+  "logical_gates": 129,
+  "logical_workload_sha256": "1c64655f4d1f0797ec16b9311ee863c4d85fc00ee78f286b889992aa4f5a8c27",
+  "new_hardware_jobs": 0,
+  "note": "No native semantic certification or hardware selection performed.",
+  "qsmartselect_v2_best_compile_only": {
+    "active_qubits": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      138,
+      139,
+      151,
+      152,
+      153,
+      154,
+      155
+    ],
+    "candidate": "auto_region_seed13",
+    "core_sha256": "a7c3b056e46e5cac31faed523bf493f1c266fe50968dfab09f9e62c6f76dab89",
+    "depth": 283,
+    "error_proxy": 0.3208082989852626,
+    "final_layout": [
+      155,
+      153,
+      152,
+      138,
+      131,
+      132,
+      133,
+      134,
+      135,
+      139,
+      154
+    ],
+    "gate_breakdown": {
+      "cz": 31,
+      "rx": 179,
+      "rz": 172,
+      "rzz": 79,
+      "sx": 32
+    },
+    "initial_layout": [
+      151,
+      138,
+      131,
+      132,
+      133,
+      134,
+      139,
+      155,
+      154,
+      153,
+      152
+    ],
+    "native_entanglers": 110,
+    "seed": 13
+  },
+  "region_pool": 44,
+  "width": 11
+}

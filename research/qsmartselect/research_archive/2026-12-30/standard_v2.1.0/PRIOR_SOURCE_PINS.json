@@ -1,0 +1,17 @@
+{
+  "research/qsmartselect/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/qsmartselect/hardware/__init__.py": "d9cc72013ec032b3f14393afd7ff4e256a730155cb7141db14e87897d2c37e11",
+  "research/qsmartselect/hardware/independent_optimizer.py": "9939f646692091096851ab0c997dd5727798694b810259532f456223ead0a6f9",
+  "research/qsmartselect/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/qsmartselect/integration/compilation_handover.py": "2e349d6d01d68946ad8fbd41edd980160a97784a580775ba4c03ec2676fc10b4",
+  "research/qsmartselect/integration/hardware_handover.py": "5e9ba0f108fcb471149512a615db4784866ae09f4ee4f776aafe34312824577f",
+  "research/qsmartselect/integration/workload_selection_v1.py": "713e7acb7c0b656337838ba254ed2f06dbf502e493a4144efdec5897bb109058",
+  "research/qsmartselect/integration/workload_selection_v2.py": "3e8c533087f88643f0e6f5a39e6f07996540c9d8d015de79ff1809916ac5eeb7",
+  "research/qsmartselect/optimization/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/qsmartselect/optimization/compiler.py": "60e73ee9987167f23cc07df62ad952f37aed8664a776728aaf587ad41ca3c8fb",
+  "research/quantumshield/software/QS002/ecdlp_framework/integration/f11_routing_acceptance_v2.py": "afc39822321947aef780e2152ca8d7933b0a3fd840a12b35bdc68b89b9f96441",
+  "research/quantumshield/software/QS002/ecdlp_framework/integration/qsmartselect_bridge.py": "139f826ea214efe4bf504e59ed0a8521be7e05825c021f365ff6017d96939b16",
+  "research/quantumshield/software/QS002/ecdlp_framework/integration/qsmartselect_workflow_v1.py": "b41c407a94d0a467fc3fb9c0c793fea54527ce12cedd14d209dca1cb924c20e4",
+  "research/quantumshield/software/QS002/ecdlp_framework/integration/qsmartselect_workflow_v2.py": "2dbe544ba571d5e9391d25a5a99759159e90a7d94423d4575a70011728380d34",
+  "tests/test_qsmartselect_routing_v2.py": "ba83f944b0e7a1d15e744d6504937a06a49c8b815e6cf878255bffa9c5decd4e"
+}

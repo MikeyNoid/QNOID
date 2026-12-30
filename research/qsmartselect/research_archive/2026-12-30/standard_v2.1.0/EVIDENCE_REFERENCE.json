@@ -1,0 +1,18 @@
+{
+  "arm_shots": 12000,
+  "audit_archive": "QNOID_11Q_Native_Synthesis_Independent_Audit_v1.0.0.zip",
+  "audit_sha256": "78c06b06cb5ffdf6773347fd4837af0dfecae532d348285bf025bc063ad24afc",
+  "evidence_archive": "QNOID_11Q_Native_Synthesis_run-20261230T213140096497Z_20261230T213750662802Z.zip",
+  "fractional_joint": 2459,
+  "job_ids": [
+    "dcqngim0csbc73fij0a0",
+    "dcqni70q40ec73fugp6g",
+    "dcqnisoq40ec73fugqmg"
+  ],
+  "matched": 24000,
+  "original_joint": 1091,
+  "reported_campaign_ru": 0.39230400000000004,
+  "sha256": "1376e8c8a855268e43618545fab847bbba52657153e49bddde247ae178530b10",
+  "shots": 40000,
+  "software_hardware_jobs_submitted": 0
+}

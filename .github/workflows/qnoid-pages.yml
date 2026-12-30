@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'dashboard/public/permanode/status.json'
+      - 'dashboard/public/research/qsmartselect/v2.1.0/**'
 
 permissions:
   contents: read
