@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { DualLayerSection, ScientificPanel, ScientificMetrics, EvidenceFingerprint } from '../components/ScientificPublication'
 import ResearchMethodLabel from '../components/ResearchMethodLabel'
 import EvidencePackageDownload from '../components/EvidencePackageDownload'
+import PackageFingerprint from '../components/PackageFingerprint'
+import QSmartSelectAnchor from './QSmartSelectAnchor'
 import packages from '../components/evidence-packages.json'
 import report from './report.json'
 import aliases from './aliases.json'
@@ -54,6 +56,7 @@ export default function QSmartSelectComparativePublication({onVerify}: {onVerify
       <ResearchMethodLabel publicationId={id}/>
       <div className="science-tags"><span>Hardware study complete</span><span>30 December 2026</span><span>F11 modular doubling</span></div>
     </header>
+    <PackageFingerprint publicationId={id}/>
     <ScientificMetrics metrics={[
       {value: fmt(report.total_measurements), label:'Total physical measurements'},
       {value: pct(joint.qsmartselect_percent), label:'QSmartSelect joint success'},
@@ -97,6 +100,7 @@ export default function QSmartSelectComparativePublication({onVerify}: {onVerify
     <DualLayerSection title="Scientific conclusion" scientific={<p>Across the recorded 88,000 shots per arm, QSmartSelect achieved {fmt(joint.qsmartselect_successes)} joint successes versus {fmt(joint.default_successes)} for the automatic-layout control: +{joint.difference_percentage_points.toFixed(3)} percentage points, or {joint.relative_improvement_percent.toFixed(3)}% relative observed improvement. The advantage was observed in each comparison and supports this specific integrated hardware optimisation workflow.</p>} accessible={<p>The selected implementation produced {fmt(joint.qsmartselect_successes-joint.default_successes)} more completely correct outputs in the same number of attempts — more than twice as many. The improvement was observed in all three comparisons, though many outputs still contained errors.</p>}/>
     <DualLayerSection title="Limitations" scientific={<ul>{report.limitations.map(l=><li key={l}>{l}</li>)}</ul>} accessible={<p>We repeated the same two implementations on one quantum computer, not on three separately recalibrated devices. This shows a real improvement for this particular small arithmetic problem. It does not prove that QSmartSelect always wins, that quantum operations are error-free, or that a production blockchain can be broken.</p>}/>
     <EvidencePackageDownload publicationId={id} showAnchorStatus={false} showFingerprintDownload={false}/>
+    <ScientificPanel title="Scientific evidence anchor"><QSmartSelectAnchor/></ScientificPanel>
     <ScientificPanel title="Evidence fingerprints and verification">
       <p className="qs-muted">Every fingerprint below can be copied into the existing dashboard verifier. The verifier checks the ZIP and its individual physical members against the registered SHA-256 values.</p>
       <button type="button" className="qnoid-copy-button" onClick={onVerify}>Open dashboard verification &rarr;</button>

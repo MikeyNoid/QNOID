@@ -20,6 +20,7 @@ export default function QSmartSelectComparativeCard({ heading, onOpen }: { headi
         <div><strong>{report.pooled.joint_success.qsmartselect_percent.toFixed(2)}%</strong><span>QSmartSelect joint success</span></div>
         <div><strong>+{report.pooled.joint_success.difference_percentage_points.toFixed(2)} pp</strong><span>Joint success advantage</span></div>
       </div>
+      <div className="experiment-entry-integrity">✓ Evidence integrity anchored · NFT 004 · Parano1d</div>
       <div className="experiment-entry-footer"><span>Explore scientific publication</span><span aria-hidden="true">&rarr;</span></div>
     </button>
   </section>

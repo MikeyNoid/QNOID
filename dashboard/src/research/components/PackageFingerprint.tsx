@@ -6,6 +6,7 @@ const anchors = {
   1: { image: 'experiment-012-r1-r5/QNOID_Experiment_012_R1-R5.png', block: '431,488' },
   2: { image: 'quantumshield-f11/QNOID_QuantumShield_F11.png', block: '433,150' },
   3: { image: 'quantumshield-comparative-nft003/QNOID_QuantumShield_Comparative.png', block: '441,593' },
+  4: { image: 'qsmartselect-f11-nft004/QNOID_QSmartSelect_F11_Comparative_v1.0.2.png', block: '441,960' },
 } as const
 
 export default function PackageFingerprint({
@@ -40,7 +41,7 @@ export default function PackageFingerprint({
 
       <p>
         Copy this fingerprint into the Verification page
-        to check the complete research package. {evidence.nft_serial === 3 && "Use the NFT commitment fingerprint to verify both research stages together."}
+        to check the complete research package. {evidence.nft_serial === 3 && "Use the NFT commitment fingerprint to verify both research stages together."} {evidence.nft_serial === 4 && "Use the NFT commitment fingerprint to verify the full 89-record commitment, including artwork and package."}
       </p>
 
       <EvidenceFingerprint

@@ -107,7 +107,8 @@ export default function EvidencePackageDownload({
             <strong>Scientific verification scope</strong>
             <p>{limitationOverride ?? evidence.limitation}</p>
             {evidence.nft_serial === 3 && <p>This download is the original v1.0 assessment package. NFT 003 additionally commits to the baseline, earlier research sources and supplemental evidence. Verify the NFT commitment for the full combined record.</p>}
-            {evidence.nft_serial !== null && evidence.nft_serial !== 3 && (
+            {evidence.nft_serial === 4 && <p>This download is the unchanged consolidated hardware evidence package. The NFT commitment also covers the artwork and its configuration. Use the NFT commitment fingerprint to verify the complete record.</p>}
+            {evidence.nft_serial !== null && evidence.nft_serial !== 3 && evidence.nft_serial !== 4 && (
               <p>
                 Original NFT-committed files are preserved
                 byte-for-byte. Supplementary documentation

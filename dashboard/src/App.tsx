@@ -268,7 +268,7 @@ function App() {
           </button>
 
           <button
-            className={`nav-item ${(page === 'evidence-nfts' || ((page === 'experiment-012' || page === 'quantumshield-f11') && publicationOrigin === 'evidence-nfts')) ? 'active' : ''}`}
+            className={`nav-item ${(page === 'evidence-nfts' || ((page === 'experiment-012' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative') && publicationOrigin === 'evidence-nfts')) ? 'active' : ''}`}
             onClick={() => navigate('evidence-nfts')}
           >
             <span><QnoidIcon name="nfts" /></span> Evidence NFTs
@@ -596,7 +596,7 @@ function App() {
             <>
               <div className="experiment-publication-navigation">
                 <button type="button" onClick={() => navigate(publicationOrigin)}>
-                  &larr; Back to {publicationOrigin === 'smartselect' ? 'QSmartSelect' : publicationOrigin === 'shield' ? 'QNOID Shield' : 'Research Library'}
+                  &larr; Back to {publicationOrigin === 'smartselect' ? 'QSmartSelect' : publicationOrigin === 'shield' ? 'QNOID Shield' : publicationOrigin === 'evidence-nfts' ? 'Evidence NFTs' : 'Research Library'}
                 </button>
               </div>
               <QSmartSelectComparativePublication onVerify={() => navigate('verification')} />

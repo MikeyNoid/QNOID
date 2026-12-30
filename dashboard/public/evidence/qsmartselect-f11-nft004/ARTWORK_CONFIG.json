@@ -1,0 +1,10 @@
+{
+  "experiment": "QSMARTSELECT · QS-HERON-053A-F",
+  "title": "Calibration-aware F11\nhardware optimisation",
+  "subtitle": "QSmartSelect + QuantumShield\nThree comparisons on IBM Heron",
+  "metrics": [
+    {"value": "176,000", "label": "MEASUREMENTS"},
+    {"value": "35.45%", "label": "SELECTED JOINT SUCCESS"},
+    {"value": "16.08%", "label": "IBM AUTO JOINT SUCCESS"}
+  ]
+}

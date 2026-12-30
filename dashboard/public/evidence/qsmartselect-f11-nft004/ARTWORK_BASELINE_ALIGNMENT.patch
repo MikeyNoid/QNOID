@@ -1,0 +1,18 @@
+--- nft003_template/extracted/QNOID_Scientific_Evidence_Template_v1.0/generate_certificate.py	2026-12-26 22:16:52.000000000 +0000
++++ nft004_aligned_renderer/generate_certificate.py	2026-12-30 14:59:02.080826470 +0000
+@@ -204,9 +204,14 @@
+         label_size -= 1
+     if value_size < 29 or label_size < 14:
+         raise ValueError("Metric text too wide; use shorter values or labels.")
++    # Shared numeral baseline: centre the zero glyph vertically, then
++    # place every value on that baseline, including comma descenders.
++    value_font = font("bold", value_size)
++    _, top, _, bottom = d.textbbox((0, 0), "0", font=value_font, anchor="ls")
++    baseline = px(606) - (top + bottom) / 2
+     for i,m in enumerate(data["metrics"]):
+         x = left + (i+0.5)*w
+-        centered_text(d, m["value"], x, 606, "bold", value_size, MINT)
++        d.text((px(x), baseline), m["value"], font=value_font, fill=MINT, anchor="ms")
+         centered_text(d, m["label"].upper(), x, 655, "regular", label_size, WHITE, 1.6)
+         if i:
+             draw_line(d, [(left+i*w,573),(left+i*w,671)], MINT, 2)

@@ -4,6 +4,7 @@ import ResearchMethodLabel from './research/components/ResearchMethodLabel'
 import { useEffect, useRef, useState } from 'react'
 import Experiment012Anchor from './research/experiment012/Experiment012Anchor'
 import QuantumShieldComparativeAnchor from './research/quantumshield/baseline/QuantumShieldComparativeAnchor'
+import QSmartSelectAnchor from './research/qsmartselect/QSmartSelectAnchor'
 import F11ResearchAnchor from './research/quantumshield/f11/F11ResearchAnchor'
 import './research/experiment012/Experiment012Evidence.css'
 import './EvidenceNFTGallery.css'
@@ -41,6 +42,17 @@ const evidenceNFTs = [
     publication: 'quantumshield-baseline',
     block: '441,593',
     EvidencePanel: QuantumShieldComparativeAnchor,
+  },
+  {
+    serial: 4,
+    title: 'Calibration-aware F11 Hardware Optimisation',
+    reference: 'QSmartSelect + QuantumShield | QS-HERON-053A–053F',
+    result: '176,000 measurements · +19.37 percentage points',
+    description: 'Three comparative hardware trials on IBM Heron.',
+    artwork: 'evidence/qsmartselect-f11-nft004/QNOID_QSmartSelect_F11_Comparative_v1.0.2.png',
+    publication: 'qsmartselect-f11-comparative',
+    block: '441,960',
+    EvidencePanel: QSmartSelectAnchor,
   },
 ]
 
@@ -189,7 +201,7 @@ export default function EvidenceNFTGallery({ onOpenResearch }: Props) {
 
             <selected.EvidencePanel />
 
-            <EvidencePackageDownload nftSerial={selected.serial} showAnchorStatus={selected.serial !== 3} showFingerprintDownload={selected.serial !== 3} />
+            <EvidencePackageDownload nftSerial={selected.serial} showAnchorStatus={selected.serial !== 3 && selected.serial !== 4} showFingerprintDownload={selected.serial !== 3 && selected.serial !== 4} />
           </section>
         </>
       )}

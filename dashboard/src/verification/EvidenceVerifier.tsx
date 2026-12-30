@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
 import { verifyNFT003, nft003Fingerprint, nft003Index } from './verifyNFT003'
+import { verifyNFT004, nft004Fingerprint, nft004Index } from './verifyNFT004'
 import packages from '../research/components/evidence-packages.json'
 
 
@@ -144,7 +145,7 @@ export default function EvidenceVerifier() {
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const [composite, setComposite] = useState(false)
+  const [composite, setComposite] = useState<3 | 4 | null>(null)
   const [report, setReport] = useState<PackageResult | null>(null)
 
   const [verificationSource, setVerificationSource] = useState('')
@@ -161,7 +162,7 @@ export default function EvidenceVerifier() {
   }, [])
 
   function clearResults() {
-    setComposite(false)
+    setComposite(null)
     setReport(null)
     setMessage('')
     setVerificationSource('')
@@ -195,7 +196,7 @@ export default function EvidenceVerifier() {
 
     if (value === nft003Index.commitment.sha256 || (!found && nft003Fingerprint(value))) {
       selectPublication('quantumshield-comparative-v1')
-      setComposite(true)
+      setComposite(3)
       setBusy(true)
       setVerificationSource('NFT 003 — combined evidence commitment, both stages')
       setMessage('Checking both research stages and original evidence fingerprints...')
@@ -206,6 +207,29 @@ export default function EvidenceVerifier() {
         const result = await verifyNFT003(url => readPublicPackage(url, request.signal))
         setReport(result)
         setMessage(result.status === 'MATCH' ? 'All 83 committed evidence fingerprints match. Commitment, supplemental archive, receipt and anchor record also match.' : 'Combined evidence not verified. One or more sources could not be verified or differ.')
+      } catch {
+        setMessage('Combined evidence verification could not complete.')
+      } finally {
+        window.clearTimeout(timeout)
+        controller.current = null
+        setBusy(false)
+      }
+      return
+    }
+
+    if (value === nft004Index.commitment.sha256 || (!found && nft004Fingerprint(value))) {
+      selectPublication('qsmartselect-f11-comparative')
+      setComposite(4)
+      setBusy(true)
+      setVerificationSource('NFT 004 — consolidated comparative hardware evidence commitment')
+      setMessage('Checking all 89 committed evidence fingerprints...')
+      const request = new AbortController()
+      controller.current = request
+      const timeout = window.setTimeout(() => request.abort(), 60000)
+      try {
+        const result = await verifyNFT004(url => readPublicPackage(url, request.signal))
+        setReport(result)
+        setMessage(result.status === 'MATCH' ? 'All 89 committed evidence fingerprints match. Commitment, receipt, anchor record and alignment patch also match.' : 'Combined evidence not verified. One or more sources could not be verified or differ.')
       } catch {
         setMessage('Combined evidence verification could not complete.')
       } finally {
@@ -352,7 +376,7 @@ export default function EvidenceVerifier() {
 
         <p>
           Paste any registered package, individual file, manifest or NFT evidence
-          fingerprint. The verifier checks the containing public package or combined NFT evidence. NFT 003 includes both research stages.
+          fingerprint. The verifier checks the containing public package or combined NFT evidence. NFT 003 includes both research stages. NFT 004 includes all three hardware comparisons and the final artwork.
         </p>
 
         <div className="qnoid-verify-controls">
@@ -419,16 +443,17 @@ export default function EvidenceVerifier() {
 
           <div className="qnoid-result-counts">
             <strong>
-              {composite ? `${payloadMatched}/83 unique NFT-committed evidence fingerprints match` : `${matched}/${current.archive_members} package files match`}
+              {composite ? `${payloadMatched}/${composite === 4 ? 89 : 83} unique NFT-committed evidence fingerprints match` : `${matched}/${current.archive_members} package files match`}
             </strong>
 
-            {current.nft_serial !== null && current.nft_serial !== 3 && !composite && (
+            {current.nft_serial !== null && current.nft_serial !== 3 && current.nft_serial !== 4 && !composite && (
               <strong>
                 {payloadMatched}/{current.original_payload_count}
                 {' '}NFT-committed files match
               </strong>
             )}
 
+            {!composite && current.nft_serial === 4 && <span>Research ZIP only. Use NFT 004's commitment fingerprint to verify the entire 89-record scientific evidence commitment.</span>}
             {!composite && (current.nft_serial === 3 || current.publication_id === 'quantumshield-comparative-baseline') && <span>Original package only. Use NFT 003's commitment fingerprint to verify both stages together.</span>}
           </div>
 

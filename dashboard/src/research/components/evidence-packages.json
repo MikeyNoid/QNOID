@@ -686,9 +686,9 @@
     "bytes": 677680,
     "sha256": "c479fd0b504cbaf4da814e06cc0c48acebfcf3b67787623d7151e8b5f5d19e2e",
     "manifest_sha256": "da2723147ba0209e17100d6d40941ff80a74bb6131180e87ca3f638653d0eddd",
-    "nft_serial": null,
-    "nft_commitment_sha256": null,
-    "original_payload_count": 84,
+    "nft_serial": 4,
+    "nft_commitment_sha256": "7f5383fc8e9825e5ba72e4ac7a5548656eb4220efc4256d194fc2f5042987fea",
+    "original_payload_count": 89,
     "archive_members": 86,
     "description": "Complete consolidated comparative hardware evidence for QS-HERON-053A–053F, including all three comparisons on IBM Fez.",
     "contents": [

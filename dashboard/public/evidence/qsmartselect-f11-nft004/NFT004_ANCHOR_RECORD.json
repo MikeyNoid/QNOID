@@ -1,0 +1,44 @@
+{
+  "schema": "qnoid-scientific-anchor-record-v1",
+  "network": "Parano1d",
+  "collection": "QNOID Scientific Evidence Series",
+  "collection_id": "14570e7c7bae7a3e1d50475946e62e046478e0055e4989d828987d8f65f7cfae",
+  "serial": 4,
+  "experiment": "QS-HERON-053A–053F",
+  "title": "QNOID 004 - QSmartSelect F11 Comparative",
+  "transaction_id": "a052d0840a35a6a61dae03222a092dc0cb223d069f15e5688ac687674ff2777b",
+  "block_height": 441960,
+  "transaction_position": "2/2",
+  "wallet_metadata_hash": "b680554a83a66431601a269ad7374e26233f0b50bfc9b625eef7fcb1952e42c2",
+  "evidence_commitment_sha256": "7f5383fc8e9825e5ba72e4ac7a5548656eb4220efc4256d194fc2f5042987fea",
+  "receipt": {
+    "file": "NFT004_RECEIPT.hex",
+    "decoded_payload_bytes": 2428,
+    "hex_file_sha256": "b8e97543eeeaf0db3a5a99d46802fdb43d7b8b190fb3a86fa98379475253e749",
+    "decoded_binary_sha256": "77506c3512c57ea3e17bcdeab079662c5b1249cb5b26d784e51f14cebc965e1d",
+    "merkle_verification": "PASS",
+    "canonical_verification": "PASS",
+    "verification_basis": "User wallet confirmation",
+    "local_identifier_cross_check": "PASS — recorded transaction, collection, metadata and little-endian block height bytes found in receipt",
+    "independent_cryptographic_verification": "NOT PERFORMED"
+  },
+  "scientific_evidence": {
+    "unique_content_records": 89,
+    "direct_payload_files": 3,
+    "physical_archive_members": 86,
+    "logical_evidence_paths": 90,
+    "physical_quantum_measurements": 176000,
+    "physical_jobs": 4,
+    "comparisons": 3
+  },
+  "fees_noid": {
+    "nft_minting": 0.0098
+  },
+  "publication_url": "https://qnoid.org/research/qsmartselect/f11-comparative/",
+  "metadata_verification": {
+    "description_commitment_fingerprint": "MATCH — user wallet screenshot after mint",
+    "wallet_metadata_hash_in_receipt": "MATCH — byte presence",
+    "independent_metadata_preimage_verification": "NOT PERFORMED"
+  },
+  "limitation": "Blockchain anchoring establishes a tamper-evident commitment, not scientific correctness. Canonical and Merkle checks are reported by the wallet; independent blockchain authentication has not been performed."
+}
