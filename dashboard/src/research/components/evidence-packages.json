@@ -558,7 +558,7 @@
       "description": "Source-pinned mathematical analysis and reduced demonstrations informed by prior IBM Heron work; no new hardware run in this assessment.",
       "supporting_hardware": {
         "label": "Real IBM Quantum Hardware",
-        "backend": "Heron \u00b7 ibm_fez",
+        "backend": "Heron · ibm_fez",
         "description": "Recorded physical execution in the first stage of the combined research programme; the later comparative assessment is theoretical and mathematical."
       }
     },
@@ -676,6 +676,555 @@
         "bytes": 3740,
         "sha256": "23283a589a4f0bf73f557bb09bce2cf465e7649616d48c3845ada6634fa56339",
         "category": "historical_hardware_analysis"
+      }
+    ]
+  },
+  {
+    "publication_id": "qsmartselect-f11-comparative",
+    "title": "QSmartSelect × QuantumShield — F11 comparative hardware study",
+    "filename": "QNOID_F11_Comparative_Hardware_Evidence_v1.0.0.zip",
+    "bytes": 677680,
+    "sha256": "c479fd0b504cbaf4da814e06cc0c48acebfcf3b67787623d7151e8b5f5d19e2e",
+    "manifest_sha256": "da2723147ba0209e17100d6d40941ff80a74bb6131180e87ca3f638653d0eddd",
+    "nft_serial": null,
+    "nft_commitment_sha256": null,
+    "original_payload_count": 84,
+    "archive_members": 86,
+    "description": "Complete consolidated comparative hardware evidence for QS-HERON-053A–053F, including all three comparisons on IBM Fez.",
+    "contents": [
+      "176,000 measurements across three comparisons, with 88,000 per implementation.",
+      "Original job records, calibration snapshots, compiled circuits, measurement histograms and analysis.",
+      "Pinned GitHub integration dependencies and development scripts.",
+      "Consolidated results, per-input data, scientific conclusion and preservation manifests.",
+      "90 logical evidence paths represented by 84 unique payloads, plus two package verification files. Identical bytes are stored once."
+    ],
+    "limitation": "SHA-256 verification checks the preserved bytes. It does not independently authenticate IBM origin, measure coherent process fidelity or establish scientific correctness.",
+    "version": "1.0.0",
+    "download_url": "/evidence/packages/QNOID_F11_Comparative_Hardware_Evidence_v1.0.0.zip",
+    "fingerprint_url": "/evidence/packages/QNOID_F11_Comparative_Hardware_Evidence_v1.0.0.zip.sha256",
+    "research_method": {
+      "kind": "physical-hardware",
+      "label": "Real IBM Quantum Hardware",
+      "backend": "Heron · ibm_fez",
+      "physical_execution": true,
+      "description": "Four recorded IBM Fez jobs, comprising three comparative hardware trials."
+    },
+    "verification_members": [
+      {
+        "path": "CONSOLIDATED_REPORT.json",
+        "bytes": 17364,
+        "sha256": "d33b1c8e22297c31d46c52dc84aaba16f34aaae99ed47642962a89ea9cc680bd",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "INPUT_RESULTS.csv",
+        "bytes": 3186,
+        "sha256": "22728fbdda95753f6108d420057fe80d6aeed1e098599dcd9ba4e733222f9096",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "PACKAGE_MANIFEST.json",
+        "bytes": 25755,
+        "sha256": "da2723147ba0209e17100d6d40941ff80a74bb6131180e87ca3f638653d0eddd",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "PACKAGE_SHA256SUMS.txt",
+        "bytes": 12757,
+        "sha256": "b4b170d6eb6d05a5acea2797fbb65130d2c974aa066ae71a1d0950fd0eb3389d",
+        "category": "package_verification_metadata"
+      },
+      {
+        "path": "RUN_SUMMARY.csv",
+        "bytes": 1477,
+        "sha256": "1b84b8d9f76af02c08bd71940e54b804fe3f711858f4eb2412d11a875b5a8bba",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "SCIENTIFIC_CONCLUSION.md",
+        "bytes": 1339,
+        "sha256": "9f47b0084e14dbdf7b8cd947a3a2f51555752c68e30645b343c1a19b0a251250",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/qsmartselect/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/qsmartselect/hardware/__init__.py",
+        "bytes": 222,
+        "sha256": "d9cc72013ec032b3f14393afd7ff4e256a730155cb7141db14e87897d2c37e11",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/qsmartselect/hardware/independent_optimizer.py",
+        "bytes": 10168,
+        "sha256": "9939f646692091096851ab0c997dd5727798694b810259532f456223ead0a6f9",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/qsmartselect/integration/compilation_handover.py",
+        "bytes": 2832,
+        "sha256": "2e349d6d01d68946ad8fbd41edd980160a97784a580775ba4c03ec2676fc10b4",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/qsmartselect/integration/hardware_handover.py",
+        "bytes": 2260,
+        "sha256": "5e9ba0f108fcb471149512a615db4784866ae09f4ee4f776aafe34312824577f",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/qsmartselect/optimization/compiler.py",
+        "bytes": 2234,
+        "sha256": "60e73ee9987167f23cc07df62ad952f37aed8664a776728aaf587ad41ca3c8fb",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/quantumshield/heron_math/arithmetic/ripple_adder.py",
+        "bytes": 1191,
+        "sha256": "1ec7c90e0663cae0abdbd8cc6ad8fd5db2318c5d02bce7555bb8811c5e0ed403",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/quantumshield/heron_math/prime_field/modular_addition.py",
+        "bytes": 2377,
+        "sha256": "fa5dc450250ceac10ebef34a69c75ff7b60ea72ada9eb24fb7817e817343d004",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/quantumshield/heron_math/prime_field/modular_doubling_11.py",
+        "bytes": 1429,
+        "sha256": "2de6c312f4f7ab4258d57717657bb86119828004ee241d5c133500dea94f5672",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "baseline_github/research/quantumshield/software/QS002/ecdlp_framework/integration/qsmartselect_bridge.py",
+        "bytes": 1319,
+        "sha256": "139f826ea214efe4bf504e59ed0a8521be7e05825c021f365ff6017d96939b16",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "development/consolidation_script.py",
+        "bytes": 16579,
+        "sha256": "da887441975933f4f1d1c1ceea8dc3737285cb7b0e29fd7519c565f0f4a1f72e",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053A/20261230T132213202499Z/SHA256SUMS.txt",
+        "bytes": 400,
+        "sha256": "1ab9258e14cd7e2e506850a3c98a83823fabeec4326f45a7fa750c54a8095e98",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053A/20261230T132213202499Z/compiled.qpy",
+        "bytes": 1323,
+        "sha256": "4d6f7b48a7aac8515084b647c81e7b3f73450a41da3ac20ae7e8765bd5c0c484",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053A/20261230T132213202499Z/original.qpy",
+        "bytes": 368,
+        "sha256": "946405a8a60529c27a1e86c7de17b5d0716887275fb612326613afeec01114db",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053A/20261230T132213202499Z/report.json",
+        "bytes": 2148,
+        "sha256": "82a6ee9ae76a9d8032d0f15ac6938e8e9148548e3ff8d0e76d0789baa1200675",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053A/20261230T132213202499Z/request.json",
+        "bytes": 319,
+        "sha256": "f7e89d47fcd53e95c0c0c65fdae634fbb96e4c2cd8b3bbf21492808db212ed45",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053A/20261230T132213202499Z/response.json",
+        "bytes": 2363,
+        "sha256": "c5abec9546a01310b94508d21ae9051d56279b9aa745e3187744b2c347789715",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/SHA256SUMS.txt",
+        "bytes": 744,
+        "sha256": "028aaef4cd500a24a219d66827fc1bb7ec479554d16841b25af87bce99893c24",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/candidate_ranking.json",
+        "bytes": 48151,
+        "sha256": "7659e5285a1e8686f2751405e31dbfcb84b79f07ba8a117578b9c44910d08bfd",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/compiled.qpy",
+        "bytes": 75631,
+        "sha256": "d4c5624f6f90b4eccfcaf058dec61e2da734868385ef91d7ddc76da867b7d5ad",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/hardware_profile.json",
+        "bytes": 6661,
+        "sha256": "de0c19672fbe63a330010e34622761793ce14ac719cc1c7734bd5c6c3c5e952c",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/original.qpy",
+        "bytes": 1227,
+        "sha256": "cbc84cb961f60390b8176c3ec5b1934e24fb5e56e24cfe1bd3507512b6cc720e",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/provenance.json",
+        "bytes": 4182,
+        "sha256": "40ae2d299bae6f59c93c75ec2f6de3ef707607ff69f21d95af66d591e44dd97b",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/report.json",
+        "bytes": 5509,
+        "sha256": "4296882fcc3f71046895766d249eeff2d6bf07e0976b6033cf2ee9ef8f22590d",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/request.json",
+        "bytes": 316,
+        "sha256": "94d7e929ab0c4ded4bf96a0b94aa551c1f603c5c627b729ea1a20e3f91f6faf9",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/response.json",
+        "bytes": 8242,
+        "sha256": "5b9512980603e4c5d0d0950c5a5c4d9384824fb0dfba743e767efc143cdf7c45",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053B/20261230T134519689228Z/target_calibration.json",
+        "bytes": 205733,
+        "sha256": "6b9cc569d2ed67945e7265b53df6755e9c130a4fd130838f8a00c6e48ee91325",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/JOB.json",
+        "bytes": 225,
+        "sha256": "2adf9578b7c43d23cb57dc0b20c8852eee2f7b209d7c1fbff275adb60c99df10",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/SUBMISSION_INTENT.json",
+        "bytes": 339,
+        "sha256": "e8c2a9b7183234f1db54d81894eab08c43933e79fc456631d4cb636c99b73c4a",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/preview-20261230T135258751503Z/execution_plan.json",
+        "bytes": 1345,
+        "sha256": "f3170127de93b4adb6229d2f8817828da9307eced97c92660ec1fb14c37a9e97",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/preview-20261230T135258751503Z/submission_calibration.json",
+        "bytes": 3612,
+        "sha256": "3fc8221b4c3d4201e66ba92cc796e6cbec64372fe8acc44ef3fd56c57903a935",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/preview-20261230T135258751503Z/submission_circuits.qpy",
+        "bytes": 835981,
+        "sha256": "e5c125241fba646a2f7a6d8256b748ca1b35a28afb9e1d30c7264c8dfc57faff",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/results-20261230T135453284216Z/RESULTS.json",
+        "bytes": 110179,
+        "sha256": "a261488796cc57ee7b0915df28c24ab01059ba81497b2ab1200f33803ef54c38",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053C/053B-20261230T134519689228Z/results-20261230T135453284216Z/SHA256SUMS.txt",
+        "bytes": 79,
+        "sha256": "65606070d4162fa0257ea58320f884094ef3aead3eb06009e538bc836530b185",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/JOB.json",
+        "bytes": 225,
+        "sha256": "56c9f2bcdd7a9e5a1b4a06d434db0da4119b0dee7f9ef543ab89e56fbfab7ad2",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/SUBMISSION_INTENT.json",
+        "bytes": 339,
+        "sha256": "31a41f1a3d7ae466e6ea4187df37bdf30311c46c6e310ceed2490a361f23a064",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140241264454Z/control_core.qpy",
+        "bytes": 67973,
+        "sha256": "52a587b32c19e8cc394d5e0fbed212e9d561f8022a5c828ace6e1feecf9a0d57",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140241264454Z/execution_plan.json",
+        "bytes": 1951,
+        "sha256": "f4851c467f2ecacf44491f58da36944477aea828a742431c753d51100a488258",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140241264454Z/submission_calibration.json",
+        "bytes": 5808,
+        "sha256": "574e14dd8e194042d5a57bfb494bb993f470df272fdba1d52e2c2d9fbf42d63d",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140241264454Z/submission_circuits.qpy",
+        "bytes": 751831,
+        "sha256": "6353ba6d07dd44ad345eee8f672cee6d6e8cb06924dae295c1fbfe5c013d1bfb",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140354376905Z/execution_plan.json",
+        "bytes": 1951,
+        "sha256": "7a915fc284d967b0cbc6c8f6533bd28b26a7bca6f300029b273c3a7196f02ff8",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140354376905Z/submission_calibration.json",
+        "bytes": 5808,
+        "sha256": "1645a1f6c25f04a22044dde5db0f3dd253cb3df673aaf0b8bfb379013754bf6a",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140354376905Z/submission_circuits.qpy",
+        "bytes": 751831,
+        "sha256": "aa90a5f054cce62d022f0ee38ec8cba4d2be41a7b5567fbf21b9a7ae43d029ef",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/results-20261230T140449578518Z/COMPARISON.json",
+        "bytes": 1725,
+        "sha256": "8ff8eea8e9d97635d7942338e41be039c910df837619c9e17a35752040dc55de",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/results-20261230T140449578518Z/COMPARISON.json.sha256",
+        "bytes": 82,
+        "sha256": "3332040167a6cb75f215b99824e462ca04643d04f14652b72b30376742c44fc4",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/results-20261230T140449578518Z/RESULTS.json",
+        "bytes": 110276,
+        "sha256": "52274a05205498c40444c633dc5f869346504dc764dff94c90d5d75dadd898a8",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/results-20261230T140449578518Z/SHA256SUMS.txt",
+        "bytes": 79,
+        "sha256": "5f54a1602ceabf4d503f55d00643def6e91189e742c98b47c93bfee61d8d3598",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/JOB.json",
+        "bytes": 218,
+        "sha256": "6dfe922f8621ebee2b083185f0188dc57d6eccce2e1bb73a2f555518e03ffe2e",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/SUBMISSION_INTENT.json",
+        "bytes": 336,
+        "sha256": "4d9a4af61b6011ff3af7b59515fc9400d9cfb82fdda45f6af3cb843a8b796747",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/preview-20261230T141259214869Z/execution_plan.json",
+        "bytes": 2901,
+        "sha256": "a3e06c3bb1e118fa9997278f54daa171153dbe3f8c87b6ee7ced2eb8097f8a8f",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/preview-20261230T141259214869Z/submission_calibration.json",
+        "bytes": 5804,
+        "sha256": "868568954f23f5abe8281cfa834bf4c28be57cc99be8dcd0497f982d7c5973c8",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/preview-20261230T141259214869Z/submission_circuits.qpy",
+        "bytes": 1587792,
+        "sha256": "abfb68365160ce3395ff1a8f1e85b2f3721f8e1b2f3672e0184e007fe76c35f9",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/results-20261230T141433470734Z/COMPARISON.json",
+        "bytes": 952,
+        "sha256": "59a4a418a28f069f93943b7d522206994cb5baad8e15cbb5db16b08b52c042ec",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/results-20261230T141433470734Z/RESULTS.json",
+        "bytes": 417662,
+        "sha256": "f67ea1d694578f9ecc7a00c12c37bea88ae11b11086d398662fb20e22f15a745",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053E/paired-fixed-circuits/results-20261230T141433470734Z/SHA256SUMS.txt",
+        "bytes": 161,
+        "sha256": "9d9f4b968da4fb097d965fb194dcb320447f4e8af338f35d49e2492499eabd4d",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/JOB.json",
+        "bytes": 218,
+        "sha256": "715c9e02e522e48447acf69a0a5581a5fc86aafc6a7c49d2befb554f03fd474d",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/SUBMISSION_INTENT.json",
+        "bytes": 338,
+        "sha256": "ddcc8d7edb1dcbf21fe6e48bfcca3e7e35d6e9b8dfc18f374c33348ff6678171",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/preview-20261230T141543357671Z/execution_plan.json",
+        "bytes": 2902,
+        "sha256": "23fb8a354e72c9f462d8a58e86b74a48d5ca1638e0a2406e3815477d2f047345",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/preview-20261230T141543357671Z/submission_calibration.json",
+        "bytes": 5804,
+        "sha256": "f9092f0b710a0a0d7a15a5b5f878b9627283633fd64240fa81d5d9c5ff0411be",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/preview-20261230T141543357671Z/submission_circuits.qpy",
+        "bytes": 1587792,
+        "sha256": "33cbf3201299f07f64e07448dd32bf0d4089901202ce8300bf525b57dafb0fca",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/results-20261230T141659738049Z/COMPARISON.json",
+        "bytes": 940,
+        "sha256": "e9487ad00340698c21497b6252fe379d8f983277282e1a2ab72ea124e57ff7af",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/results-20261230T141659738049Z/RESULTS.json",
+        "bytes": 1012104,
+        "sha256": "ac08bb562a016b93938211a4dcf1edc958dfdbc3d08a0c0ab14825b9c51c1286",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration/QS-HERON-053F/paired-fixed-circuits/results-20261230T141659738049Z/SHA256SUMS.txt",
+        "bytes": 161,
+        "sha256": "8e4a325686e5bff3037f27ccfcef74dcd44aedf424165ba91b493a953c617070",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053A-20261230-131911/BASELINE_PINS.json",
+        "bytes": 1135,
+        "sha256": "b02bbd5e0772e1b8b4f666fb4dad88b7bc9d0198e5440f9a529410a7a78cfe0f",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053A-20261230-131911/README.md",
+        "bytes": 1081,
+        "sha256": "2aaf01381cc8cef7511778bcef93ab8dbdc96a79e033467bebb148afeeb93f41",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053A-20261230-131911/research/quantumshield/software/QS002/ecdlp_framework/integration/qsmartselect_workflow_v1.py",
+        "bytes": 7475,
+        "sha256": "b41c407a94d0a467fc3fb9c0c793fea54527ce12cedd14d209dca1cb924c20e4",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053A-20261230-131911/run_053a.py",
+        "bytes": 6492,
+        "sha256": "8c65c378d4ae85998f007162ef5d79ec26da46d040897da5c7c7ae2c3b716418",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053A-20261230-131911/run_053a_crlf_verified.py",
+        "bytes": 6803,
+        "sha256": "0b85c42fac24283ea895f2eb8467a77c3af978dd593dfd6fbacf3bcbee995a8d",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053A-20261230-131911/test_contract.py",
+        "bytes": 1936,
+        "sha256": "c638cc673d55c5faa45173a030c64e4b15f106c1d06cda0dfb52dbc25dc90e68",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053B-20261230-134516/BASELINE_PINS.json",
+        "bytes": 1930,
+        "sha256": "991f25334730067fdef82e159220ac7e8b744b5954ef97bd2ff05148362a22fa",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053B-20261230-134516/README.md",
+        "bytes": 1745,
+        "sha256": "3f47626ab1d4c6169d0b41056bc89a0434805e01fa4784a4a92413aa2b2729ca",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053B-20261230-134516/research/qsmartselect/integration/workload_selection_v1.py",
+        "bytes": 5213,
+        "sha256": "713e7acb7c0b656337838ba254ed2f06dbf502e493a4144efdec5897bb109058",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053B-20261230-134516/run_053b.py",
+        "bytes": 10099,
+        "sha256": "6b210581bc301a3c6061e76c29b892dc28d56ccd658f86a201c10af0125be483",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053C-v1_0_0/QNOID_QS_HERON_053C_v1_0_0.py",
+        "bytes": 16235,
+        "sha256": "07663dddd6882fa1f3e09ab4187f66b674407676e0ee8429538f674e950716e7",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-053D-v1_0_0/QNOID_QS_HERON_053D_v1_0_0.py",
+        "bytes": 16931,
+        "sha256": "3d47f9b2061b1cc5da8a87ca5dd04ee4393daf7c5ccccfe8b52b261efd574072",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "evidence/integration_packages/QS-HERON-Paired-v1_0_0/QNOID_QS_HERON_Paired_Replication_v1_0_0.py",
+        "bytes": 18065,
+        "sha256": "3d3498dad411ad033df0849ad756063fd0c749dea22ce1209c27c75a31885676",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "preservation_manifests/QNOID_QS_HERON_053A_053C_EVIDENCE.json",
+        "bytes": 4901,
+        "sha256": "906873a4bd4d2dec4f0ba8b080fe9ce045f4d633572ea9a94665fd045be81091",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "preservation_manifests/QNOID_QS_HERON_053D_CONTROL_EVIDENCE.json",
+        "bytes": 2883,
+        "sha256": "9fc401d4c7e3be20a238f7121e762ef887238c5abdf17aafa74b6074181eb279",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "preservation_manifests/QNOID_QS_HERON_053E_PAIRED_EVIDENCE.json",
+        "bytes": 1729,
+        "sha256": "077cd6339411277eee744890e3245e5c6d802f5e9295e1c9e851dccba37b9278",
+        "category": "scientific_evidence"
+      },
+      {
+        "path": "preservation_manifests/QNOID_QS_HERON_053F_PAIRED_EVIDENCE.json",
+        "bytes": 1572,
+        "sha256": "83537e699f86224ca76e504758357a156a39654c24567f82ff5588c98eb19204",
+        "category": "scientific_evidence"
       }
     ]
   }

@@ -1,0 +1,26 @@
+[
+  {
+    "logical": "baseline_github/research/qsmartselect/integration/__init__.py",
+    "archive": "baseline_github/research/qsmartselect/__init__.py"
+  },
+  {
+    "logical": "baseline_github/research/qsmartselect/optimization/__init__.py",
+    "archive": "baseline_github/research/qsmartselect/__init__.py"
+  },
+  {
+    "logical": "baseline_github/research/quantumshield/heron_math/__init__.py",
+    "archive": "baseline_github/research/qsmartselect/__init__.py"
+  },
+  {
+    "logical": "baseline_github/research/quantumshield/heron_math/arithmetic/__init__.py",
+    "archive": "baseline_github/research/qsmartselect/__init__.py"
+  },
+  {
+    "logical": "baseline_github/research/quantumshield/heron_math/prime_field/__init__.py",
+    "archive": "baseline_github/research/qsmartselect/__init__.py"
+  },
+  {
+    "logical": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140354376905Z/control_core.qpy",
+    "archive": "evidence/integration/QS-HERON-053D/053C-dcqgppm0csbc73fi8ob0/preview-20261230T140241264454Z/control_core.qpy"
+  }
+]

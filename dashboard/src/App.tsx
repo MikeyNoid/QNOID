@@ -15,8 +15,18 @@ import QuantumShieldBaselineCard from './research/quantumshield/baseline/Quantum
 import F11ResearchCard from './research/quantumshield/f11/F11ResearchCard'
 import F11ResearchPublication from './research/quantumshield/f11/F11ResearchPublication'
 
+import QSmartSelectComparativeCard from './research/qsmartselect/QSmartSelectComparativeCard'
+import QSmartSelectComparativePublication from './research/qsmartselect/QSmartSelectComparativePublication'
+
 // Single source for published research cards and publication counts.
 const scientificPublications = [
+  {
+    product: 'smartselect',
+    destination: 'qsmartselect-f11-comparative',
+    moduleHeading: 'Comparative hardware research',
+    libraryHeading: 'Integrated hardware optimisation research',
+    Card: QSmartSelectComparativeCard,
+  },
   {
     product: 'lab',
     destination: 'experiment-012',
@@ -96,12 +106,12 @@ const products = [
   },
   {
     id: 'smartselect',
-    name: 'SmartSelect',
+    name: 'QSmartSelect',
     symbol: '⌘',
     colour: '#f472b6',
     status: 'In development',
-    description: 'Calibration-aware quantum hardware selection.',
-    detail: 'Original SmartSelect research and the upgraded Heron-native QSmartSelect engine.'
+    description: 'Calibration-aware optimisation of quantum workloads.',
+    detail: 'The Heron-native independent optimiser: selects mathematically valid implementations and calibrated hardware for QuantumShield.'
   }
 ]
 
@@ -109,12 +119,14 @@ const experimentPath = '/research/experiment-012-r1-r5'
 
 const comparativePath = '/research/quantumshield/comparative'
 const f11Path = '/research/quantumshield/f11'
+const qsmartselectPath = '/research/qsmartselect/f11-comparative'
 const permanodePath = '/permanode'
 
 function publicationRoute() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (path === experimentPath) return 'experiment-012'
   if (path === comparativePath) return 'quantumshield-baseline'
+  if (path === qsmartselectPath) return 'qsmartselect-f11-comparative'
   if (path === f11Path) return 'quantumshield-f11'
   if (path === permanodePath) return 'permanode'
   return null
@@ -156,14 +168,17 @@ function App() {
         ? comparativePath
       : destination === 'quantumshield-f11'
         ? f11Path
-        : destination === 'permanode'
+        : destination === 'qsmartselect-f11-comparative'
+          ? qsmartselectPath
+          : destination === 'permanode'
           ? permanodePath
           : '/'
     const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
     const origin = (
       destination === 'experiment-012' ||
       destination === 'quantumshield-baseline' ||
-      destination === 'quantumshield-f11'
+      destination === 'quantumshield-f11' ||
+      destination === 'qsmartselect-f11-comparative'
     ) ? page : publicationOrigin
 
     if (nextPath !== currentPath) {
@@ -219,7 +234,7 @@ function App() {
           {products.map(product => (
             <button
               key={product.id}
-              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11') && publicationOrigin === product.id)) ? 'active' : ''}`}
+              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative') && publicationOrigin === product.id)) ? 'active' : ''}`}
               onClick={() => navigate(product.id)}
             >
               <span style={{ color: product.colour }}>
@@ -239,7 +254,7 @@ function App() {
           </button>
 
           <button
-            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11') && publicationOrigin === 'research')) ? 'active' : ''}`}
+            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative') && publicationOrigin === 'research')) ? 'active' : ''}`}
             onClick={() => navigate('research')}
           >
             <span><QnoidIcon name="research" /></span> Research Library
@@ -296,6 +311,7 @@ function App() {
               page === 'experiment-012' ? 'Experiment 012' :
               page === 'quantumshield-baseline' ? 'QuantumShield Comparative Assessment' :
               page === 'quantumshield-f11' ? 'QuantumShield F11' :
+              page === 'qsmartselect-f11-comparative' ? 'QSmartSelect F11 Hardware Study' :
               page === 'evidence-nfts' ? 'Evidence NFTs' :
               page === 'permanode' ? 'Permanode' : 'Verification'
             )}
@@ -424,8 +440,9 @@ function App() {
                 <h2>Research and capabilities</h2>
                 <p>{selected.detail}</p>
                 <div className="notice">
-                  This product environment is under construction.
-                  Live software integration has not yet been enabled.
+                  {selected.id === 'smartselect' || selected.id === 'shield'
+                    ? 'The integrated research workflow has been demonstrated on IBM quantum hardware. Direct live execution from the dashboard is not enabled.'
+                    : 'This product environment is under construction. Live software integration has not yet been enabled.'}
                 </div>
               </section>
 
@@ -453,10 +470,18 @@ function App() {
                 />
               ))}
 
+              {selected.id === 'shield' && (
+                <section className="panel">
+                  <h2>QuantumShield × QSmartSelect — hardware execution</h2>
+                  <p>QuantumShield defined the F11 modular doubling workload, QSmartSelect selected the calibrated implementation, and QuantumShield validated and executed the returned circuits on IBM Heron hardware.</p>
+                  <p><strong>176,000 measurements:</strong> 35.45% joint success with QSmartSelect versus 16.08% with the automatic-layout control.</p>
+                  <button type="button" className="qnoid-copy-button" onClick={() => { setPublicationOrigin('shield'); navigate('qsmartselect-f11-comparative') }}>View the complete comparative study &rarr;</button>
+                </section>
+              )}
+
               {selected.id === 'smartselect' && (
                 <section className="panel">
-                  <h3>QSmartSelect</h3>
-                  <p>Heron-native calibration-aware hardware selection.</p>
+                  <h3>Original SmartSelect research</h3>
                   <p className="muted">Existing SmartSelect research
                     remains independently preserved.</p>
                 </section>
@@ -564,6 +589,17 @@ function App() {
               </div>
 
               <F11ResearchPublication />
+            </>
+          )}
+
+          {page === 'qsmartselect-f11-comparative' && (
+            <>
+              <div className="experiment-publication-navigation">
+                <button type="button" onClick={() => navigate(publicationOrigin)}>
+                  &larr; Back to {publicationOrigin === 'smartselect' ? 'QSmartSelect' : publicationOrigin === 'shield' ? 'QNOID Shield' : 'Research Library'}
+                </button>
+              </div>
+              <QSmartSelectComparativePublication onVerify={() => navigate('verification')} />
             </>
           )}
 

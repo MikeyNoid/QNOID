@@ -30,3 +30,8 @@ const comparativeRoute = new URL('research/quantumshield/comparative/', dist)
 mkdirSync(comparativeRoute, { recursive: true })
 copyFileSync(new URL('index.html', dist), new URL('index.html', comparativeRoute))
 console.log('Permanent QuantumShield comparative publication entry point created.')
+
+const qsmartselectRoute = new URL('research/qsmartselect/f11-comparative/', dist)
+mkdirSync(qsmartselectRoute, { recursive: true })
+copyFileSync(new URL('index.html', dist), new URL('index.html', qsmartselectRoute))
+console.log('Permanent QSmartSelect comparative hardware publication entry point created.')
