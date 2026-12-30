@@ -10,11 +10,13 @@ export default function EvidencePackageDownload({
   publicationId,
   nftSerial,
   showAnchorStatus = true,
+  showFingerprintDownload = true,
   limitationOverride,
 }: {
   publicationId?: string
   nftSerial?: number
   showAnchorStatus?: boolean
+  showFingerprintDownload?: boolean
   limitationOverride?: string
 }) {
   const evidence = packages.find(
@@ -82,7 +84,7 @@ export default function EvidencePackageDownload({
             </span>
           </a>
 
-          <a
+          {showFingerprintDownload && <a
             className="experiment-evidence-download"
             href={evidence.fingerprint_url}
             download={evidence.filename + '.sha256'}
@@ -94,10 +96,10 @@ export default function EvidencePackageDownload({
             <span className="evidence-download-label">
               Download
             </span>
-          </a>
+          </a>}
 
           <EvidenceFingerprint
-            label="Complete ZIP package SHA-256"
+            label={showFingerprintDownload ? "Complete ZIP package SHA-256" : "Complete evidence package — SHA-256 Fingerprint"}
             sha256={evidence.sha256}
           />
 

@@ -345,7 +345,7 @@ export default function QuantumShieldBaselinePublication({ embedded = false }: {
       </div>
 
       <div id="evidence" className="publication-section-anchor" tabIndex={-1}>
-        <EvidencePackageDownload publicationId="quantumshield-comparative-baseline" showAnchorStatus={!embedded} limitationOverride={embedded ? "Comparative cryptographic research. Fingerprint verification establishes file integrity, not scientific correctness." : undefined} />
+        <EvidencePackageDownload publicationId="quantumshield-comparative-baseline" showAnchorStatus={!embedded} showFingerprintDownload={!embedded} limitationOverride={embedded ? "Comparative cryptographic research. Fingerprint verification establishes file integrity, not scientific correctness." : undefined} />
         <ScientificPanel title="Original research documents">
           {publication.sources.map(source => {
             const filename = source.original.split('/').pop()
