@@ -555,7 +555,12 @@
       "label": "Theoretical & Mathematical Research",
       "backend": null,
       "physical_execution": false,
-      "description": "Source-pinned mathematical analysis and reduced demonstrations informed by prior IBM Heron work; no new hardware run in this assessment."
+      "description": "Source-pinned mathematical analysis and reduced demonstrations informed by prior IBM Heron work; no new hardware run in this assessment.",
+      "supporting_hardware": {
+        "label": "Real IBM Quantum Hardware",
+        "backend": "Heron \u00b7 ibm_fez",
+        "description": "Recorded physical execution in the first stage of the combined research programme; the later comparative assessment is theoretical and mathematical."
+      }
     },
     "verification_members": [
       {

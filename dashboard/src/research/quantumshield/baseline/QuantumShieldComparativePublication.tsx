@@ -81,8 +81,7 @@ function HardwareChart() {
       <div className="science-bar-label"><span>{item.label}</span><strong>{mode === 'count' ? item.count.toLocaleString('en-GB') : (100*item.count/total).toFixed(2)+'%'}</strong></div>
       <div className="science-bar-track" aria-label={item.label + ': ' + item.count + ' of ' + total}><div className="science-bar-fill" style={{width: (100*item.count/total)+'%', background:item.color}} /></div>
     </div>)}
-    <p className="science-chart-note">4,096 total measurements. 1,294 supported factor recovery (31.5918% of all measurements); 1,105 zero-phase outcomes provided no useful period information. The remaining 1,697 outcomes did not support factor recovery. The demonstration recovered 3 × 5 = 15, not a blockchain private key.</p>
-    <div className="comparative-factor" aria-label="15 factored into 3 times 5"><strong>15</strong><span aria-hidden="true">→</span><strong>3 × 5</strong></div>
+    <p className="science-chart-note">4,096 total measurements. 1,294 supported factor recovery (31.5918% of all measurements); 1,105 zero-phase outcomes provided no useful period information. The remaining 1,697 outcomes did not support factor recovery. This reduced-scale factorisation experiment did not recover a blockchain private key.</p>
   </div>
 }
 
@@ -94,15 +93,15 @@ export default function QuantumShieldComparativePublication() {
       <h1>{assessment.title}</h1>
       <p>Ethereum · Solana · Parano1d — independent mathematical research into blockchain ownership under future quantum threats, informed by prior IBM Heron experiments.</p>
       <div className="science-tags"><span>Comparative assessment complete</span><span>Conditional findings</span><span>Research v1.0 · 30 December 2026</span></div>
+      <div className="comparative-methods"><ResearchMethodLabel publicationId={assessment.publication_id} /></div>
     </header>
-    <ResearchMethodLabel publicationId={assessment.publication_id} />
     <PackageFingerprint publicationId={assessment.publication_id} />
     <PublicationNavigation sections={sections} />
     <ScientificMetrics metrics={[
       {label:'Blockchains investigated',value:'3'},
       {label:'Original research files',value:'15'},
       {label:'Evidence archives',value:'8'},
-      {label:'New physical QPU runs in this assessment',value:'0'},
+      {label:'IBM Heron physical qubits used (both stages)',value:String(assessment.hardware_usage.active_physical_qubits)},
     ]}/>
 
     <div id="assessment-objective" className="publication-section-anchor" tabIndex={-1}>
@@ -112,7 +111,7 @@ export default function QuantumShieldComparativePublication() {
     </div>
     <div id="assessment-hardware" className="publication-section-anchor" tabIndex={-1}>
       <DualLayerSection title="02 — Previous QNOID research and IBM Heron"
-        scientific={<p>The assessment builds on earlier QuantumShield mathematical validation, reversible arithmetic, ideal simulation and the physical Shor order-finding experiment QS-001 EXP-002 on IBM Fez (Heron). The corrected hardware analysis recovered the factors of N = 15. No new QPU run was performed in the comparative assessment.</p>}
+        scientific={<p>The assessment builds on earlier QuantumShield mathematical validation, reversible arithmetic, ideal simulation and the physical Shor order-finding experiment QS-001 EXP-002 on IBM Fez (Heron). The earlier reduced-scale factorisation experiment used six active physical qubits on IBM Fez; four were measured. The later comparative assessment continued the mathematical work.</p>}
         accessible={<p>Rather than relying entirely on other people’s work, QNOID has already tested a fundamental quantum algorithm on real IBM hardware. Those earlier experiments informed our later mathematics. Factoring a small number is not the same as breaking the cryptography of a production blockchain.</p>}/>
       <ScientificPanel title="QNOID Shor test — IBM Heron (Fez)">
         <div className="science-tags"><span>Historical physical hardware evidence</span><span>QS-001 EXP-002 · corrected analysis v2</span></div>
@@ -120,9 +119,10 @@ export default function QuantumShieldComparativePublication() {
           {label:'Measurements',value:'4,096'},
           {label:'Factor-supporting',value:'1,294'},
           {label:'Of all measurements',value:'31.59%'},
-          {label:'Recovered factors',value:'3 and 5'},
+          {label:'Active physical qubits',value:String(assessment.hardware_usage.active_physical_qubits)},
         ]}/>
         <HardwareChart/>
+        <p className="science-chart-note">Across both research stages: one recorded physical IBM Heron job, six active physical qubits (four measured) and 4,096 shots. The submitted circuit occupied a 156-qubit compiled register; idle qubits are not counted as active. The source QPY was checked against its preserved fingerprint before counting.</p>
         <p><a href={hardwareReport} target="_blank" rel="noopener noreferrer">View original hardware analysis and evidence on GitHub</a></p>
       </ScientificPanel>
     </div>
@@ -180,17 +180,17 @@ export default function QuantumShieldComparativePublication() {
     </div>
     <div id="assessment-evidence" className="publication-section-anchor" tabIndex={-1}>
       <DualLayerSection title="08 — Evidence and verification"
-        scientific={<p>Seven earlier stage archives and five chained manifests were reverified during the conclusion checkpoint. The 15-file release and historical hardware analysis are preserved in the dashboard package. No evidence NFT anchor is registered for this assessment. Archive integrity checks are distinct from re-running the scientific experiments or independently authenticating hardware origin.</p>}
+        scientific={<p>Seven earlier stage archives and five chained manifests were reverified during the conclusion checkpoint. The 15-file release and historical hardware analysis are preserved in the dashboard package. Archive integrity checks are distinct from re-running the scientific experiments or independently authenticating hardware origin.</p>}
         accessible={<p>You can download the evidence, copy its fingerprints and check them in the Verification tab. Matching fingerprints show the files have not changed against the recorded catalogue; they do not by themselves prove the research is correct.</p>}/>
-      {manifest && <ScientificPanel title="Final research manifest fingerprint"><CopyableFingerprint value={manifest.sha256}/><p>Copy this fingerprint into the dashboard Verification page to verify its containing research package and the manifest itself.</p></ScientificPanel>}
-      <EvidencePackageDownload publicationId={assessment.publication_id}/>
+      {manifest && <ScientificPanel title="Final research manifest fingerprint"><div className="science-fingerprint"><strong>SHA-256 Fingerprint</strong><CopyableFingerprint value={manifest.sha256}/></div><p>Copy this fingerprint into the dashboard Verification page to verify its containing research package and the manifest itself.</p></ScientificPanel>}
+      <EvidencePackageDownload publicationId={assessment.publication_id} showAnchorStatus={false} limitationOverride="The comparative assessment is theoretical and mathematical, not peer reviewed, and uses earlier physical IBM Heron evidence. No production cryptography was broken. Fingerprint verification establishes byte integrity, not scientific correctness."/>
       <ScientificPanel title="Individual research files and fingerprints">
         <p>All original release files, supporting historical measurement analysis, and wrapper metadata can be downloaded individually. Every SHA-256 value can be copied and tested in the Verification tab.</p>
         {assessment.files.map(file => <details className="science-term comparative-file" key={file.path}>
           <summary>{file.path}</summary>
           <p>{file.bytes.toLocaleString('en-GB')} bytes · {file.category.replaceAll('_',' ')}</p>
           <p><a href={file.download_url} download>Download file</a></p>
-          <CopyableFingerprint value={file.sha256}/>
+          <div className="science-fingerprint"><strong>SHA-256 Fingerprint</strong><CopyableFingerprint value={file.sha256}/></div>
         </details>)}
       </ScientificPanel>
     </div>
@@ -203,7 +203,7 @@ export default function QuantumShieldComparativePublication() {
     <div id="assessment-baseline" className="publication-section-anchor" tabIndex={-1}>
       <ScientificPanel title="Original comparative baseline v0.1">
         <p>The 25 December 2026 initial research, original documents and original evidence package remain unchanged as historical records. Its initial statuses do not replace the completed v1.0 assessment above.</p>
-        <details className="science-term"><summary>Read preserved original baseline publication</summary><QuantumShieldBaselinePublication/></details>
+        <details className="science-term"><summary>Read preserved original baseline publication</summary><QuantumShieldBaselinePublication embedded/></details>
       </ScientificPanel>
     </div>
   </article>

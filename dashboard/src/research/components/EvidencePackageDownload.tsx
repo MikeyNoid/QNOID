@@ -9,9 +9,13 @@ import '../experiment012/Experiment012Evidence.css'
 export default function EvidencePackageDownload({
   publicationId,
   nftSerial,
+  showAnchorStatus = true,
+  limitationOverride,
 }: {
   publicationId?: string
   nftSerial?: number
+  showAnchorStatus?: boolean
+  limitationOverride?: string
 }) {
   const evidence = packages.find(
     entry => publicationId !== undefined
@@ -41,14 +45,14 @@ export default function EvidencePackageDownload({
               <span>Archive contents</span>
               <strong>{evidence.archive_members} files</strong>
             </div>
-            <div>
+            {showAnchorStatus && <div>
               <span>Original NFT evidence</span>
               <strong>
                 {evidence.nft_serial === null
                   ? 'Not NFT-anchored'
                   : `NFT ${String(evidence.nft_serial).padStart(3, '0')} | ${evidence.original_payload_count} committed files`}
               </strong>
-            </div>
+            </div>}
           </div>
 
           <h3>Package contents</h3>
@@ -99,7 +103,7 @@ export default function EvidencePackageDownload({
 
           <div className="experiment-evidence-notice">
             <strong>Scientific verification scope</strong>
-            <p>{evidence.limitation}</p>
+            <p>{limitationOverride ?? evidence.limitation}</p>
             {evidence.nft_serial !== null && (
               <p>
                 Original NFT-committed files are preserved

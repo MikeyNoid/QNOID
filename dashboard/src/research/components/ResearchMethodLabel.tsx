@@ -27,7 +27,9 @@ export default function ResearchMethodLabel({
 
   const colour = colours[method.kind] ?? '#91AAA2'
 
-  return (
+  const supportingHardware = 'supporting_hardware' in method ? method.supporting_hardware : undefined
+
+  const label = (
     <span
       title={method.description}
       style={{
@@ -47,6 +49,34 @@ export default function ResearchMethodLabel({
     >
       {method.label}
       {method.backend && ` | ${method.backend}`}
+    </span>
+  )
+
+  if (!supportingHardware) return label
+
+  return (
+    <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+      <span
+        title={supportingHardware.description}
+        style={{
+          display: 'inline-block',
+          width: 'fit-content',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          color: colours['physical-hardware'],
+          border: '1px solid #73FEC455',
+          background: '#73FEC410',
+          borderRadius: 6,
+          padding: '5px 10px',
+          fontSize: 12,
+          fontWeight: 600,
+          lineHeight: 1.5,
+          whiteSpace: 'normal',
+        }}
+      >
+        {supportingHardware.label} | {supportingHardware.backend} (prior stage)
+      </span>
+      {label}
     </span>
   )
 }

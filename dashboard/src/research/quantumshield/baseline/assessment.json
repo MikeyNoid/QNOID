@@ -166,5 +166,20 @@
       "download_url": "/evidence/packages/quantumshield-comparative-v1.0/PACKAGE_README.md",
       "category": "package_documentation"
     }
-  ]
+  ],
+  "hardware_usage": {
+    "scope": "Both comparative research stages; prior physical Shor experiment only; no new physical job in v1.0",
+    "backend": "ibm_fez",
+    "architecture": "IBM Heron",
+    "job_id": "dcnb4v1kg2os73eqjrkg",
+    "physical_jobs": 1,
+    "active_physical_qubits": 6,
+    "measured_physical_qubits": 4,
+    "compiled_circuit_width": 156,
+    "shots": 4096,
+    "source_circuit_sha256": "7033bc70d6eb5d70e81da1db15af1b3c4d70f0c4e2d17a50f995368dde6a9bfd",
+    "source_circuit_path": "research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMITTED_CIRCUIT.qpy",
+    "method": "Hash-matched QPY deserialised with Qiskit 2.6.3; counted unique physical circuit qubits touched by gates or measurements, excluding barriers and delays. Width is not the active count.",
+    "source_submission_path": "research/quantumshield/05_QS001_shors_algorithm/experiment_002/hardware_run_001/SUBMISSION.json"
+  }
 }

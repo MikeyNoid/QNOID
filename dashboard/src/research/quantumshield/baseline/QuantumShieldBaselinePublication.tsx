@@ -89,7 +89,7 @@ const terms = [
   ['SHA-256', 'A cryptographic hash function producing a 256-bit fingerprint of data.'],
 ]
 
-export default function QuantumShieldBaselinePublication() {
+export default function QuantumShieldBaselinePublication({ embedded = false }: { embedded?: boolean } = {}) {
   return (
     <article className="science-publication" id="publication-top" tabIndex={-1}>
       <header className="science-publication-header">
@@ -314,8 +314,7 @@ export default function QuantumShieldBaselinePublication() {
             Both publication source documents matched their
             recorded SHA-256 fingerprints during installation.
             External references have not been independently
-            reverified. Blockchain anchoring has not been
-            verified within the dashboard.
+            reverified. {!embedded && 'Blockchain anchoring has not been verified within the dashboard.'}
           </p>}
           accessible={<p>
             The dashboard preserves exact copies of our original
@@ -346,7 +345,7 @@ export default function QuantumShieldBaselinePublication() {
       </div>
 
       <div id="evidence" className="publication-section-anchor" tabIndex={-1}>
-        <EvidencePackageDownload publicationId="quantumshield-comparative-baseline" />
+        <EvidencePackageDownload publicationId="quantumshield-comparative-baseline" showAnchorStatus={!embedded} limitationOverride={embedded ? "Comparative cryptographic research. Fingerprint verification establishes file integrity, not scientific correctness." : undefined} />
         <ScientificPanel title="Original research documents">
           {publication.sources.map(source => {
             const filename = source.original.split('/').pop()
