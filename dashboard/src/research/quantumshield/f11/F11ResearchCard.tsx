@@ -32,11 +32,10 @@ export default function F11ResearchCard({
           <span className="experiment-entry-icon">
             <QnoidIcon name="shield" size={32} />
           </span>
-          <span className="experiment-entry-status research-status-initial">
+          <span className="experiment-entry-status research-status-completed">
             <strong>
               Mathematical validation complete
             </strong>
-            <small>Physical hardware not yet tested</small>
           </span>
         </div>
 

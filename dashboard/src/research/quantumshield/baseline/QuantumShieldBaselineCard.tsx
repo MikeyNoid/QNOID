@@ -28,7 +28,7 @@ export default function QuantumShieldBaselineCard({
           <span className="experiment-entry-icon">
             <QnoidIcon name="shield" size={32} />
           </span>
-          <span className="experiment-entry-status">
+          <span className="experiment-entry-status research-status-completed">
             <strong>
               <span aria-hidden="true">&#10003; </span>
               Comparative assessment complete
