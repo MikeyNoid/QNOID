@@ -100,6 +100,16 @@ export default function QSmartSelectComparativePublication({onVerify}: {onVerify
     <DualLayerSection title="Scientific conclusion" scientific={<p>Across the recorded 88,000 shots per arm, QSmartSelect achieved {fmt(joint.qsmartselect_successes)} joint successes versus {fmt(joint.default_successes)} for the automatic-layout control: +{joint.difference_percentage_points.toFixed(3)} percentage points, or {joint.relative_improvement_percent.toFixed(3)}% relative observed improvement. The advantage was observed in each comparison and supports this specific integrated hardware optimisation workflow.</p>} accessible={<p>The selected implementation produced {fmt(joint.qsmartselect_successes-joint.default_successes)} more completely correct outputs in the same number of attempts — more than twice as many. The improvement was observed in all three comparisons, though many outputs still contained errors.</p>}/>
     <DualLayerSection title="Limitations" scientific={<ul>{report.limitations.map(l=><li key={l}>{l}</li>)}</ul>} accessible={<p>We repeated the same two implementations on one quantum computer, not on three separately recalibrated devices. This shows a real improvement for this particular small arithmetic problem. It does not prove that QSmartSelect always wins, that quantum operations are error-free, or that a production blockchain can be broken.</p>}/>
     <EvidencePackageDownload publicationId={id} showAnchorStatus={false} showFingerprintDownload={false}/>
+    <ScientificPanel title="Additional research file">
+      <div className="experiment-evidence">
+        <p>F11 modular addition (90,750 measurements) — a separate IBM Heron hardware comparison of the original adder and the fully validated in-place adder. Joint success: original IBM automatic 0.192%, in-place IBM automatic 0.493%, in-place QSmartSelect 0.245%. Absolute accuracy remained low. The original 176,000-measurement modular doubling evidence remains unchanged.</p>
+        <a className="experiment-evidence-download" href="/evidence/packages/QNOID_F11_Native_Hardware_90750_results-20261230T175436496674Z.zip" download="QNOID_F11_Native_Hardware_90750_results-20261230T175436496674Z.zip">
+          <div><strong>F11 modular addition — hardware evidence</strong><span>QNOID_F11_Native_Hardware_90750_results-20261230T175436496674Z.zip</span><span>ZIP | 3098.0 KiB</span></div>
+          <span className="evidence-download-label">Download ZIP</span>
+        </a>
+        <EvidenceFingerprint label="Additional research ZIP — SHA-256 fingerprint" sha256="eec00097cc5b514a23fb2bd0693465bca6a1fafd00ec8e7fce844253adf3b566"/>
+      </div>
+    </ScientificPanel>
     <ScientificPanel title="Scientific evidence anchor"><QSmartSelectAnchor/></ScientificPanel>
     <ScientificPanel title="Evidence fingerprints and verification">
       <p className="qs-muted">Every fingerprint below can be copied into the existing dashboard verifier. The verifier checks the ZIP and its individual physical members against the registered SHA-256 values.</p>
