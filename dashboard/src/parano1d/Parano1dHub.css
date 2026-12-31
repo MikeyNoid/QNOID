@@ -4,6 +4,7 @@
 .parano1d-logo-tile img { width:46px; height:46px; object-fit:contain; }
 .parano1d-home-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .parano1d-compact-card { display:flex; align-items:center; gap:14px; margin:0; padding:19px; min-width:0; }
+.parano1d-compact-card.parano1d-mobile-trace { display:none; }
 .parano1d-compact-card > svg { color:#73FEC4; flex:none; }
 .parano1d-compact-card > span:nth-child(2) { display:grid; gap:4px; flex:1; min-width:0; }
 .parano1d-compact-card strong { color:#F0FEF7; font-size:15px; line-height:1.4; }
@@ -68,6 +69,7 @@
 @media(max-width:760px) {
   .parano1d-home-links,.parano1d-services-grid,.parano1d-capabilities { grid-template-columns:minmax(0,1fr); }
   .parano1d-compact-card { padding:16px; }
+  .parano1d-compact-card.parano1d-mobile-trace { display:flex; }
   .parano1d-hub-hero { flex-direction:column-reverse; align-items:flex-start; gap:14px; }
   .parano1d-hub-logo { width:74px; }
   .hub-title-break { display:none; }

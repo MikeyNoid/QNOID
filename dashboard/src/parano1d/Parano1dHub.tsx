@@ -20,6 +20,7 @@ export function Parano1dEntry({ onNavigate }: { onNavigate: Navigate }) {
     </button>
     <div className="parano1d-home-links">
       <button className="panel link-panel parano1d-compact-card" type="button" onClick={()=>onNavigate('permanode')}><QnoidIcon name="compute" size={27}/><span><strong>Permanode</strong><small>Blockchain history &amp; live recorder</small></span><span className="compact-arrow" aria-hidden="true">→</span></button>
+      <button className="panel link-panel parano1d-compact-card parano1d-mobile-trace" type="button" onClick={()=>onNavigate('trace')}><QnoidIcon name="trace" size={27}/><span><strong>QNOID Trace</strong><small>NFT collection &amp; wallet analysis</small></span><span className="compact-arrow" aria-hidden="true">→</span></button>
       <button className="panel link-panel parano1d-compact-card" type="button" onClick={()=>onNavigate('research-requests')}><QnoidIcon name="requests" size={27}/><span><strong>Community Research Requests</strong><small>Suggest a question for QNOID to investigate</small></span><span className="compact-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
