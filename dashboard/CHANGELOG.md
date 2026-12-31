@@ -3,6 +3,12 @@
 This history tracks the public dashboard software, not the separately versioned
 research, scientific evidence packages, NFT commitments or installed tools.
 
+## v1.0.6 — 2026-12-31
+
+- NOID Trace describes the approved Collection Overview and optional Advanced
+  Analysis views, plain-English explanations, recorded retention and wallet
+  tracing. Public analysis remains disabled; no collection results are published.
+
 ## v1.0.5 — 2026-12-31
 
 - Mobile Permanode timeline information bubbles now use the viewport width,

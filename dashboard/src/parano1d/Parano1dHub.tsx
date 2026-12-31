@@ -64,14 +64,15 @@ export function TraceOverview({ onNavigate }: { onNavigate: Navigate }) {
     <div className="experiment-publication-navigation"><button type="button" onClick={()=>onNavigate('parano1d')}>← Back to Parano1d</button></div>
     <section className="hero parano1d-hub-hero"><div><div className="eyebrow">PARANO1D / NFT COLLECTION INTELLIGENCE</div><h1>QNOID <span>Trace.</span></h1><p>Evidence-backed research into Parano1d NFT collections and wallet relationships.</p><div className="hero-tags"><span>Local research tooling</span><span>Public service in development</span></div></div><span className="trace-hero-symbol"><QnoidIcon name="trace" size={110}/></span></section>
     <section className="panel"><h2>What QNOID Trace investigates</h2><div className="parano1d-capabilities">
-      <div><QnoidIcon name="nfts"/><h3>NFT collections</h3><p>Collection identifiers, issuance, holdings, sales and transfer observations, where recorded.</p></div>
-      <div><QnoidIcon name="trace"/><h3>Wallet relationships</h3><p>Evidence-backed analysis of public relationships and activity. Connections do not establish identity or common ownership.</p></div>
+      <div><QnoidIcon name="nfts"/><h3>NFT collections</h3><p>Collection supply, holdings, recorded marketplace activity and original-recipient retention, where supported by the evidence.</p></div>
+      <div><QnoidIcon name="trace"/><h3>Wallet relationships</h3><p>Recorded NOID payment connections and funding paths up to 10 wallet hops. Recognised exchanges are treated separately from participant wallets.</p></div>
       <div><QnoidIcon name="compute"/><h3>Historical context</h3><p>Verified archived observations and separately dated snapshots, preserving gaps and provenance.</p></div>
     </div><div className="notice">QNOID Trace currently runs locally. Public collection analysis will become available when the dashboard is connected to the QNOID Trace service.</div></section>
     <section className="panel trace-analysis-panel">
       <div className="trace-analysis-heading"><h2>Input collection ID for analysis</h2><span className="product-status">Not live yet</span></div>
-      <p>Enter a Parano1d NFT collection ID. Once connected to QNOID Trace, the software will automatically analyse the collection and display the results here on the dashboard.</p>
+      <p>Enter a Parano1d NFT collection ID. Once connected to QNOID Trace, the dashboard will show a Collection Overview by default, with optional Advanced Analysis. Information buttons will explain how each result is gathered in plain English.</p>
       <div className="trace-analysis-form"><label htmlFor="trace-collection-id">Collection ID</label><div className="trace-analysis-controls"><input id="trace-collection-id" type="text" autoComplete="off" spellCheck={false} placeholder="Enter collection ID" maxLength={128}/><button type="button" className="community-primary" disabled>Analyse collection</button></div><small>Analysis is not live yet. No information is sent from this field.</small></div>
+      <p className="notice">This research is provided for transparency and information only. Findings do not establish wrongdoing or misconduct by any individual, wallet holder or project.</p>
     </section>
   </>
 }
