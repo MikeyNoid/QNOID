@@ -82,6 +82,23 @@ export default function QnoidIcon({
         <path d="m4 14 4-4 3 3 3-3 3 3" />
       </>
     ),
+    parano1d: (
+      <>
+        <path d="M9 15l6-6M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(0 0) scale(.94) translate(.7 .7)"/>
+      </>
+    ),
+    trace: (
+      <>
+        <circle cx="10" cy="10" r="6"/>
+        <path d="m15 15 6 6M7 10h6M10 7v6"/>
+      </>
+    ),
+    requests: (
+      <>
+        <path d="M21 4H3v13h5l4 4 4-4h5z"/>
+        <path d="M7 8h10M7 12h7"/>
+      </>
+    ),
     verification: (
       <>
         <path d="M12 2 21 7v10l-9 5-9-5V7z" />

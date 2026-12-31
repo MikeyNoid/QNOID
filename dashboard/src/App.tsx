@@ -19,12 +19,28 @@ import QSmartSelectComparativeCard from './research/qsmartselect/QSmartSelectCom
 import QSmartSelectComparativePublication from './research/qsmartselect/QSmartSelectComparativePublication'
 import QSmartSelectLatestResearch from './research/qsmartselect/QSmartSelectLatestResearch'
 import QSmartSelectLatestCard from './research/qsmartselect/QSmartSelectLatestCard'
+import Parano1dHub, { Parano1dEntry, TraceOverview } from './parano1d/Parano1dHub'
+import CommunityRequests from './parano1d/CommunityRequests'
+import OwnershipCard from './research/parano1d/OwnershipCard'
+import OwnershipPublication from './research/parano1d/OwnershipPublication'
 
-// Single source for published research cards and publication counts.
-const scientificPublications = [
+// Single source for the research catalogue and publication counts.
+type ResearchCategory = 'quantum' | 'parano1d' | 'combined'
+const researchCategories: { id: 'all' | ResearchCategory; label: string }[] = [
+  { id: 'all', label: 'All research' },
+  { id: 'quantum', label: 'Quantum research' },
+  { id: 'parano1d', label: 'Parano1d blockchain research' },
+  { id: 'combined', label: 'Combined research' },
+]
+const scientificPublications: {
+  product: string; destination: string; moduleHeading: string; libraryHeading: string;
+  category: ResearchCategory;
+  Card: React.ComponentType<{ heading: string; onOpen: () => void }>
+}[] = [
   {
     product: 'smartselect',
     destination: 'qsmartselect-f11-comparative',
+    category: 'quantum',
     moduleHeading: 'Comparative hardware research',
     libraryHeading: 'Integrated hardware optimisation research',
     Card: QSmartSelectComparativeCard,
@@ -32,6 +48,7 @@ const scientificPublications = [
   {
     product: 'lab',
     destination: 'experiment-012',
+    category: 'quantum',
     moduleHeading: 'Completed scientific experiments',
     libraryHeading: 'Available scientific publications',
     Card: Experiment012Card,
@@ -39,6 +56,7 @@ const scientificPublications = [
   {
     product: 'shield',
     destination: 'quantumshield-baseline',
+    category: 'combined',
     moduleHeading: 'QuantumShield scientific research',
     libraryHeading: 'Quantum security research',
     Card: QuantumShieldBaselineCard,
@@ -46,9 +64,26 @@ const scientificPublications = [
   {
     product: 'shield',
     destination: 'quantumshield-f11',
+    category: 'quantum',
     moduleHeading: 'Reversible elliptic curve research',
     libraryHeading: 'Reversible elliptic curve research',
     Card: F11ResearchCard,
+  },
+  {
+    product: 'smartselect',
+    destination: 'qsmartselect-v21',
+    category: 'quantum',
+    moduleHeading: 'Latest version and hardware research',
+    libraryHeading: 'Latest QSmartSelect research checkpoint',
+    Card: QSmartSelectLatestCard,
+  },
+  {
+    product: 'parano1d',
+    destination: 'ownership-proofs',
+    category: 'parano1d',
+    moduleHeading: 'Independent blockchain research',
+    libraryHeading: 'Formal verification',
+    Card: OwnershipCard,
   },
 ]
 
@@ -117,23 +152,36 @@ const products = [
   }
 ]
 
-const experimentPath = '/research/experiment-012-r1-r5'
-
-const comparativePath = '/research/quantumshield/comparative'
-const f11Path = '/research/quantumshield/f11'
-const qsmartselectPath = '/research/qsmartselect/f11-comparative'
-const qsmartselectLatestPath = '/research/qsmartselect/v2.1.0'
-const permanodePath = '/permanode'
-
+const permanentRoutes: Record<string,string> = {
+  'experiment-012': '/research/experiment-012-r1-r5',
+  'quantumshield-baseline': '/research/quantumshield/comparative',
+  'quantumshield-f11': '/research/quantumshield/f11',
+  'qsmartselect-f11-comparative': '/research/qsmartselect/f11-comparative',
+  'qsmartselect-v21': '/research/qsmartselect/v2.1.0',
+  'ownership-proofs': '/research/parano1d/ownership-proofs',
+  permanode: '/permanode',
+  parano1d: '/parano1d',
+  trace: '/parano1d/trace',
+  'research-requests': '/parano1d/requests',
+  research: '/research',
+}
+const isStandalonePreview = window.location.protocol === 'file:'
+const isReviewPreview = import.meta.env.VITE_QNOID_PREVIEW === '1' || isStandalonePreview
+function locationPath() {
+  return (isStandalonePreview ? window.location.hash.slice(1) : window.location.pathname).replace(/\/+$/, '') || '/'
+}
 function publicationRoute() {
-  const path = window.location.pathname.replace(/\/+$/, '')
-  if (path === experimentPath) return 'experiment-012'
-  if (path === comparativePath) return 'quantumshield-baseline'
-  if (path === qsmartselectPath) return 'qsmartselect-f11-comparative'
-  if (path === qsmartselectLatestPath) return 'qsmartselect-v21'
-  if (path === f11Path) return 'quantumshield-f11'
-  if (path === permanodePath) return 'permanode'
+  const path = locationPath()
+  const match = Object.keys(permanentRoutes).find(page => permanentRoutes[page] === path)
+  if (match) return match
+  if (isStandalonePreview) {
+    const destination = path.slice(1)
+    if (products.some(p => p.id === destination) || ['overview','software','evidence-nfts','verification'].includes(destination)) return destination
+  }
   return null
+}
+function isPublication(page: string) {
+  return scientificPublications.some(publication => publication.destination === page)
 }
 
 function App() {
@@ -141,6 +189,7 @@ function App() {
     () => publicationRoute() ?? 'overview'
   )
   const [menuOpen, setMenuOpen] = useState(false)
+  const [researchFilter, setResearchFilter] = useState<'all' | ResearchCategory>('all')
   const [publicationOrigin, setPublicationOrigin] = useState(
     () => publicationRoute()
       ? window.history.state?.qnoidOrigin ?? 'research'
@@ -164,49 +213,39 @@ function App() {
   const selectedPublications = scientificPublications.filter(
     publication => publication.product === selected?.id
   )
+  const visiblePublications = scientificPublications.filter(p => researchFilter === 'all' || p.category === researchFilter)
 
   function navigate(destination: string) {
-    const nextPath = destination === 'experiment-012'
-      ? experimentPath
-      : destination === 'quantumshield-baseline'
-        ? comparativePath
-      : destination === 'quantumshield-f11'
-        ? f11Path
-        : destination === 'qsmartselect-f11-comparative'
-          ? qsmartselectPath
-          : destination === 'qsmartselect-v21'
-          ? qsmartselectLatestPath
-          : destination === 'permanode'
-          ? permanodePath
-          : '/'
-    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
-    const origin = (
-      destination === 'experiment-012' ||
-      destination === 'quantumshield-baseline' ||
-      destination === 'quantumshield-f11' ||
-      destination === 'qsmartselect-f11-comparative' ||
-      destination === 'qsmartselect-v21'
-    ) ? page : publicationOrigin
-
-    if (nextPath !== currentPath) {
+    const nextPath = permanentRoutes[destination] ?? '/'
+    const origin = isPublication(destination) ? page : publicationOrigin
+    const currentPath = locationPath()
+    const browserPath = isStandalonePreview
+      ? '#' + (nextPath === '/' && destination !== 'overview' ? '/' + destination : nextPath)
+      : nextPath
+    if (destination !== page || nextPath !== currentPath) {
       window.history.replaceState(
-        { qnoidPage: page, qnoidOrigin: publicationOrigin },
-        '',
-        window.location.href
+        { ...window.history.state, qnoidPage: page, qnoidOrigin: publicationOrigin },
+        '', window.location.href
       )
-
       window.history.pushState(
-        { qnoidPage: destination, qnoidOrigin: origin },
-        '',
-        nextPath
+        { qnoidPage: destination, qnoidOrigin: origin, qnoidPrevious: page },
+        '', browserPath
       )
     }
-
+    if (isPublication(destination)) setPublicationOrigin(origin)
     setPage(destination)
     setMenuOpen(false)
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     })
+  }
+
+  function returnFromPermanode() {
+    if (window.history.state?.qnoidPrevious && window.history.state.qnoidPrevious !== 'permanode') {
+      window.history.back()
+    } else {
+      navigate('parano1d')
+    }
   }
 
   return (
@@ -236,12 +275,12 @@ function App() {
             <span><QnoidIcon name="overview" /></span> Command Centre
           </button>
 
-          <div className="nav-heading">PRODUCTS</div>
+          <div className="nav-heading">QUANTUM PRODUCTS</div>
 
           {products.map(product => (
             <button
               key={product.id}
-              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative' || page === 'qsmartselect-v21') && publicationOrigin === product.id)) ? 'active' : ''}`}
+              className={`nav-item ${(page === product.id || (isPublication(page) && publicationOrigin === product.id)) ? 'active' : ''}`}
               onClick={() => navigate(product.id)}
             >
               <span style={{ color: product.colour }}>
@@ -251,17 +290,36 @@ function App() {
             </button>
           ))}
 
-          <div className="nav-heading">INFRASTRUCTURE</div>
+          <div className="nav-heading">PARANO1D ECOSYSTEM</div>
 
+          <button
+            className={`nav-item ${(page === 'parano1d' || (page === 'ownership-proofs' && publicationOrigin === 'parano1d')) ? 'active' : ''}`}
+            onClick={() => navigate('parano1d')}
+          >
+            <span style={{color:'#73FEC4'}}><QnoidIcon name="parano1d" /></span> Parano1d Hub
+          </button>
           <button
             className={`nav-item ${page === 'permanode' ? 'active' : ''}`}
             onClick={() => navigate('permanode')}
           >
             <span><QnoidIcon name="compute" /></span> Permanode
           </button>
-
           <button
-            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative' || page === 'qsmartselect-v21') && publicationOrigin === 'research')) ? 'active' : ''}`}
+            className={`nav-item ${page === 'trace' ? 'active' : ''}`}
+            onClick={() => navigate('trace')}
+          >
+            <span><QnoidIcon name="trace" /></span> QNOID Trace
+          </button>
+          <button
+            className={`nav-item ${(page === 'research-requests' || (page === 'ownership-proofs' && publicationOrigin === 'research-requests')) ? 'active' : ''}`}
+            onClick={() => navigate('research-requests')}
+          >
+            <span><QnoidIcon name="requests" /></span> Research Requests
+          </button>
+
+          <div className="nav-heading">INFRASTRUCTURE</div>
+          <button
+            className={`nav-item ${(page === 'research' || (isPublication(page) && publicationOrigin === 'research')) ? 'active' : ''}`}
             onClick={() => navigate('research')}
           >
             <span><QnoidIcon name="research" /></span> Research Library
@@ -294,7 +352,7 @@ function App() {
 
         <div className="sidebar-footer">
           <span className="status-dot" />
-          Local development
+          {isReviewPreview ? 'Private layout preview' : 'Public dashboard'}
           <small>QNOID Dashboard v0.1.0</small>
         </div>
       </aside>
@@ -321,11 +379,15 @@ function App() {
               page === 'qsmartselect-f11-comparative' ? 'QSmartSelect F11 Hardware Study' :
               page === 'qsmartselect-v21' ? 'QSmartSelect v2.1.0' :
               page === 'evidence-nfts' ? 'Evidence NFTs' :
-              page === 'permanode' ? 'Permanode' : 'Verification'
+              page === 'permanode' ? 'Permanode' :
+              page === 'parano1d' ? 'Parano1d Research & Infrastructure' :
+              page === 'trace' ? 'QNOID Trace' :
+              page === 'research-requests' ? 'Community Research Requests' :
+              page === 'ownership-proofs' ? 'Parano1d Ownership Proofs' : 'Verification'
             )}
           </span>
 
-          <span className="environment">LOCAL WORKSPACE</span>
+          <span className="environment">{isReviewPreview ? "PRIVATE REVIEW · NOT PUBLISHED" : "PUBLIC DASHBOARD"}</span>
         </header>
 
         <div className="content">
@@ -342,8 +404,8 @@ function App() {
                   <span>Verify Everything</span>
                 </p>
                 <p>
-                  An integrated platform for quantum computing,
-                  scientific research and blockchain-backed evidence.
+                  An integrated platform for quantum computing, independent Parano1d
+                  blockchain research and verifiable scientific evidence.
                 </p>
                 <div className="hero-tags">
                   <span>IBM Quantum</span>
@@ -355,7 +417,7 @@ function App() {
               <div className="section-heading">
                 <div>
                   <div className="eyebrow">THE ECOSYSTEM</div>
-                  <h2>Explore QNOID</h2>
+                  <h2>Quantum computing products</h2>
                 </div>
                 <span className="muted">6 product environments</span>
               </div>
@@ -383,6 +445,8 @@ function App() {
                 ))}
               </div>
 
+              <Parano1dEntry onNavigate={navigate} />
+
               <div className="section-heading">
                 <div>
                   <div className="eyebrow">SCIENTIFIC KNOWLEDGE</div>
@@ -402,24 +466,12 @@ function App() {
                 <span className="research-library-content">
                   <strong>Scientific Research Library</strong>
                   <span className="research-library-description">
-                    Explore quantum experiments, scientific methodology,
-                    results, independent analysis and reproducible evidence.
+                    Explore quantum experiments, Parano1d blockchain research,
+                    comparative studies and reproducible evidence.
                   </span>
                   <span className="explore">
                     Explore research &rarr;
                   </span>
-                </span>
-              </button>
-              <button
-                type="button"
-                className="panel link-panel research-library-card"
-                onClick={() => navigate('permanode')}
-              >
-                <span className="research-library-icon"><QnoidIcon name="compute" size={36} /></span>
-                <span className="research-library-content">
-                  <strong>QNOID Permanode</strong>
-                  <span className="research-library-description">Explore our Parano1d historical archive and live recorder coverage.</span>
-                  <span className="explore">View archive &rarr;</span>
                 </span>
               </button>
               <EvidenceInfrastructure
@@ -440,7 +492,7 @@ function App() {
                 <p>{selected.description}</p>
                 <div className="module-status-row">
                   <span className="product-status">{selected.status}</span>
-                  <PublicationCount count={selected.id === 'smartselect' ? selectedPublications.length + 1 : selectedPublications.length} />
+                  <PublicationCount count={selectedPublications.length} />
                 </div>
               </section>
 
@@ -487,8 +539,6 @@ function App() {
                 </section>
               )}
 
-              {selected.id === 'smartselect' && <QSmartSelectLatestCard heading="Latest version and hardware research" onOpen={() => { setPublicationOrigin('smartselect'); navigate('qsmartselect-v21') }} />}
-
               {selected.id === 'smartselect' && (
                 <section className="panel">
                   <h3>Original SmartSelect research</h3>
@@ -499,52 +549,49 @@ function App() {
             </>
           )}
 
+          {page === 'parano1d' && <Parano1dHub onNavigate={navigate} />}
+          {page === 'trace' && <TraceOverview onNavigate={navigate} />}
+          {page === 'research-requests' && <CommunityRequests onNavigate={navigate} />}
+          {page === 'ownership-proofs' && (
+            <>
+              <div className="experiment-publication-navigation">
+                <button type="button" onClick={() => navigate(publicationOrigin === 'parano1d' || publicationOrigin === 'research-requests' ? publicationOrigin : 'research')}>
+                  &larr; Back to {publicationOrigin === 'parano1d' ? 'Parano1d' : publicationOrigin === 'research-requests' ? 'Research Requests' : 'Research Library'}
+                </button>
+              </div>
+              <OwnershipPublication onVerify={() => navigate('verification')} />
+            </>
+          )}
+
           {page === 'research' && (
             <>
               <section className="hero">
                 <div className="eyebrow">SCIENTIFIC KNOWLEDGE</div>
                 <h1>Research Library</h1>
-                <p>Rigorous science, accessible explanations
-                  and reproducible research.</p>
-                <PublicationCount count={scientificPublications.length} />
+                <p>Rigorous science, accessible explanations and reproducible research across quantum technology and the Parano1d ecosystem.</p>
+                <div className="module-status-row">
+                  <PublicationCount count={scientificPublications.length} />
+                </div>
               </section>
-              {scientificPublications.map(({ destination, libraryHeading, Card }) => (
-                <Card
-                  key={destination}
-                  heading={libraryHeading}
-                  onOpen={() => {
-                    setPublicationOrigin('research')
-                    navigate(destination)
-                  }}
-                />
+              <section className="panel research-filter-panel" aria-label="Research categories">
+                <h2>Filter by research area</h2>
+                <div className="research-filter-tabs">
+                  {researchCategories.map(category=><button type="button" key={category.id} aria-pressed={researchFilter===category.id} onClick={()=>setResearchFilter(category.id)}>
+                    {category.label}<span>{scientificPublications.filter(p=>category.id==='all'||p.category===category.id).length}</span>
+                  </button>)}
+                </div>
+                <p className="research-list-summary" role="status">Showing {visiblePublications.length} research {visiblePublications.length===1?'entry':'entries'}</p>
+              </section>
+              {visiblePublications.map(({ destination, libraryHeading, Card, category }) => (
+                <div key={destination} className="research-catalogue-item">
+                  <span className={`research-category-tag ${category}`}>{researchCategories.find(c=>c.id===category)?.label}</span>
+                  <Card heading={libraryHeading} onOpen={() => navigate(destination)} />
+                </div>
               ))}
-
-              <QSmartSelectLatestCard heading="Latest QSmartSelect research checkpoint" onOpen={() => { setPublicationOrigin('research'); navigate('qsmartselect-v21') }} />
 
               <section className="panel">
                 <h2>Dual-Layer Scientific Communication</h2>
-                <p>Every published experiment will include both
-                  scientific and plain-English explanations.</p>
-
-                {[
-                  'Objective', 'Methodology', 'Results',
-                  'Analysis', 'Limitations', 'Conclusion',
-                  'Verification'
-                ].map(section => (
-                  <div className="research-section" key={section}>
-                    <h3>{section}</h3>
-                    <div className="infrastructure-grid">
-                      <div className="explanation">
-                        <h4>Scientific explanation</h4>
-                        <p>Awaiting verified research integration.</p>
-                      </div>
-                      <div className="explanation plain">
-                        <h4>Plain-English explanation</h4>
-                        <p>Awaiting corresponding interpretation.</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                <p>Each scientific publication pairs its technical methodology and findings with plain-English explanations, evidence and limitations.</p>
               </section>
             </>
           )}
@@ -673,10 +720,10 @@ function App() {
 
           <footer className="footer">
             <span>QNOID · Quantum Technology Platform</span>
-            <span>Development preview</span>
+            <span>{isReviewPreview ? 'Development preview' : 'Public research dashboard'}</span>
           </footer>
         </div>
-        <BackToTop hidden={menuOpen} />
+        <BackToTop hidden={menuOpen} onReturn={page === 'permanode' ? returnFromPermanode : undefined} />
       </main>
     </div>
   )

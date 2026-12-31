@@ -3,8 +3,10 @@ import './research/components/PublicationRefinements.css'
 
 export default function BackToTop({
   hidden = false,
+  onReturn,
 }: {
   hidden?: boolean
+  onReturn?: () => void
 }) {
   const [visible, setVisible] = useState(false)
 
@@ -38,7 +40,7 @@ export default function BackToTop({
     })
   }
 
-  if (!visible || hidden) {
+  if ((!visible && !onReturn) || hidden) {
     return null
   }
 
@@ -46,11 +48,11 @@ export default function BackToTop({
     <button
       type="button"
       className="publication-back-top"
-      onClick={returnToTop}
-      aria-label="Return to dashboard page top"
+      onClick={onReturn ?? returnToTop}
+      aria-label={onReturn ? 'Return' : 'Return to dashboard page top'}
     >
-      <span aria-hidden="true">&uarr;</span>
-      Back to top
+      <span aria-hidden="true">{onReturn ? '←' : '↑'}</span>
+      {onReturn ? 'Return' : 'Back to top'}
     </button>
   )
 }

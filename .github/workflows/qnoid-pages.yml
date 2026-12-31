@@ -5,9 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'dashboard/public/permanode/status.json'
-      - 'dashboard/public/research/qsmartselect/v2.1.0/**'
-      - 'dashboard/src/research/qsmartselect/**'
+      - 'dashboard/**'
       - '.github/workflows/qnoid-pages.yml'
 
 permissions:
@@ -53,6 +51,9 @@ jobs:
         working-directory: dashboard
         run: |
           cmp dist/index.html dist/research/experiment-012-r1-r5/index.html
+          cmp dist/index.html dist/research/parano1d/ownership-proofs/index.html
+          cmp public/evidence/packages/QNOID_LEAN_001_Evidence_v1.0.0.zip dist/evidence/packages/QNOID_LEAN_001_Evidence_v1.0.0.zip
+          python3 scripts/verify-ownership-package.py
           for file in EVIDENCE_COMMITMENT.json NFT001_ANCHOR_RECORD.json QNOID_Experiment_012_R1-R5.png; do
             cmp "public/evidence/experiment-012-r1-r5/$file" "dist/evidence/experiment-012-r1-r5/$file"
           done
@@ -77,3 +78,4 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+

@@ -4,6 +4,7 @@ const colours: Record<string, string> = {
   'physical-hardware': '#73FEC4',
   'ideal-simulation': '#BBA5F5',
   'theoretical': '#91AAA2',
+  'formal-verification': '#73FEC4',
 }
 
 type ResearchMethod = {

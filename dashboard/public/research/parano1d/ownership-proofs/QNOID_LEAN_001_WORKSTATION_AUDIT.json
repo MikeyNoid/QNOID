@@ -1,0 +1,229 @@
+{
+  "experiment": "QNOID-LEAN-001",
+  "status": "PASS",
+  "original_archive": {
+    "name": "QNOID_LEAN_001_Evidence_20261231-134417.zip",
+    "bytes": 195059,
+    "sha256": "3841858eba811f851badca5dc2613d70da8413a6cc07c48098fc24bb7ff741f5",
+    "members": 61
+  },
+  "workstation_checksum_records": 48,
+  "original_lean_files": 3,
+  "pinned_production_files": 13,
+  "named_lean_theorems_in_reported_logs": 17,
+  "basis_inverse_checks": 1024,
+  "round_checks": 198,
+  "witness_checks": 15,
+  "all_reference_trace_rows_match": true,
+  "source_commit": "a16c2dfe3aa189246548ca2837079e1a5a5f506b",
+  "production_sources": {
+    "noid_poseidon2b/src/native/compression.rs": "0e1e4e3951f2b4b7eb65fb31730a09875184d8bfcd7d9d66d7b6344ad90a5253",
+    "noid_poseidon2b/src/native/domain.rs": "4d79e99003b4ef804f0a24c48038814e89ed02bfae4866da9f2975548396cc16",
+    "noid_poseidon2b/src/native/permutation.rs": "3d03be3e9277d307e2f78e157e7d0da553c78d4501da13e66c9d251c6fed34d9",
+    "noid_poseidon2b/src/primitives.rs": "4b7baafeffbf639434771163a74ff7a8ff3ff3af20f2778c0294bb2553c95004",
+    "noid_gkr/src/layers.rs": "4997d9681561adac101960a585e19e31b2cd83f9d894129971515b4f1d3275e6",
+    "noid_gkr/src/wallet_authorization.rs": "3305cc6862acecdbd04de313296d0c5b740d5b61a1bde27a8b40844bb4f6e5a2",
+    "noid_gkr/src/zk_auth_capsule.rs": "7a22e76ccbbcc39e7b0baf35496f8fff85977a533043c1a373b41af416417cfd",
+    "noid_gkr/src/owner_auth.rs": "6332c781954e719fcb774ba3f8e67cb50577a2247e6027fbe32db9819a1e17dd",
+    "noid_core/src/tower/block8.rs": "1617f77433f77a124348c0b30e8a43fd34f2c032f660372ed036c91d4977be7f",
+    "noid_core/src/tower/block16.rs": "f0601039eeeda4ea30ee4cce02c2616024265a2f01a0f04ed10b84c59600add6",
+    "noid_core/src/tower/block32.rs": "a3be2fd8cebdb57e26161563747d42b8cbf8ba613d40b6e217d4fe2bd68a8c31",
+    "noid_core/src/tower/block64.rs": "13a66cb577b84147f98a45d289538920e4df4a85acff5e8daaf67e1b0e1e499b",
+    "noid_core/src/tower/block128.rs": "96ed42c39ee488d0c6ad7b864ac943f2753f965c04da6efe6547fd5e3ebf0f0a"
+  },
+  "verified_recorded_checksums": [
+    {
+      "path": "QNOID-LEAN-001/001B-20261231-121146091/MANIFEST.json",
+      "sha256": "7de184575036b202a0568e5ec369230fcd8ce73c19500772b35d981bee5bc6a6"
+    },
+    {
+      "path": "QNOID-LEAN-001/001B-20261231-121146091/source/lean-toolchain",
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    },
+    {
+      "path": "QNOID-LEAN-001/001B-20261231-121146091/source/Ownership.lean",
+      "sha256": "f2b72a5a32119bf059728a70fb5b415179691ec5514ad47ad9ce9653d70c256b"
+    },
+    {
+      "path": "QNOID-LEAN-001/001B-20261231-121146091/source/README.md",
+      "sha256": "d6f2bd3f710821d14cc673ad25fa6b2cea3202dc206a7016bde2a9184716c5f6"
+    },
+    {
+      "path": "QNOID-LEAN-001/001B-20261231-121146091/verify_original_proofs.py",
+      "sha256": "2f077d7a4beb79fc2e68e4bd23d34d44a26c73d43746eb3ee94ea191bda58cd0"
+    },
+    {
+      "path": "QNOID-LEAN-001/001C-20261231-121721241/IndependentOwnershipTests.lean",
+      "sha256": "bdac90b9d478e2f3b1dd4ba1f2cd08791cac758b9518c37cedda14d887aab0f1"
+    },
+    {
+      "path": "QNOID-LEAN-001/001C-20261231-121721241/lean_output.txt",
+      "sha256": "e2bb5218a080ee9b86bb7eac04f0a2bcd3c96278a25b89cacec19ee439b8a3d3"
+    },
+    {
+      "path": "QNOID-LEAN-001/001C-20261231-121721241/MANIFEST.json",
+      "sha256": "42b12c150894c381f22c753023ce9ecd8d1f755f7f3cce3eff97f5eda477736f"
+    },
+    {
+      "path": "QNOID-LEAN-001/001C-20261231-121721241/Ownership.olean",
+      "sha256": "45eab52b5101d9d00766078cee7bd92fd74a7355f1d57e33d5c61849c06185a9"
+    },
+    {
+      "path": "QNOID-LEAN-001/001C-20261231-121721241/run_independent_tests.sh",
+      "sha256": "a166101fe53e12182af607443cafed150463452bb9492672a19eafab1c95771c"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/RESULTS.json",
+      "sha256": "31dfed321ac2495daaddd08a2011a654a6dc34834606bfb872ce6bdeaaca6454"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/verification_output.txt",
+      "sha256": "29f7a5525224d678fc51d85167048cd801e672822f5344b53abf727754e800eb"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/verify_production_mixing.py",
+      "sha256": "c9569aedcfa22ead67060343bd375ea05ce45470814730de1769f00cc1380739"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block16.rs",
+      "sha256": "f0601039eeeda4ea30ee4cce02c2616024265a2f01a0f04ed10b84c59600add6"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block32.rs",
+      "sha256": "a3be2fd8cebdb57e26161563747d42b8cbf8ba613d40b6e217d4fe2bd68a8c31"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block64.rs",
+      "sha256": "13a66cb577b84147f98a45d289538920e4df4a85acff5e8daaf67e1b0e1e499b"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block8.rs",
+      "sha256": "1617f77433f77a124348c0b30e8a43fd34f2c032f660372ed036c91d4977be7f"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/layers.rs",
+      "sha256": "4997d9681561adac101960a585e19e31b2cd83f9d894129971515b4f1d3275e6"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/owner_auth.rs",
+      "sha256": "6332c781954e719fcb774ba3f8e67cb50577a2247e6027fbe32db9819a1e17dd"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/wallet_authorization.rs",
+      "sha256": "3305cc6862acecdbd04de313296d0c5b740d5b61a1bde27a8b40844bb4f6e5a2"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/zk_auth_capsule.rs",
+      "sha256": "7a22e76ccbbcc39e7b0baf35496f8fff85977a533043c1a373b41af416417cfd"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/primitives.rs",
+      "sha256": "4b7baafeffbf639434771163a74ff7a8ff3ff3af20f2778c0294bb2553c95004"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/native/compression.rs",
+      "sha256": "0e1e4e3951f2b4b7eb65fb31730a09875184d8bfcd7d9d66d7b6344ad90a5253"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/native/domain.rs",
+      "sha256": "4d79e99003b4ef804f0a24c48038814e89ed02bfae4866da9f2975548396cc16"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/native/permutation.rs",
+      "sha256": "3d03be3e9277d307e2f78e157e7d0da553c78d4501da13e66c9d251c6fed34d9"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/RESULTS.json",
+      "sha256": "a876ecd26033661f2e482a34ff224f4d31fd4456a544fc7e6cd04cc2d82fdb81"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/verification_output.txt",
+      "sha256": "9696312e680730ea855114d3a0728488f3c359ef88aa9e178fb27713f33e9270"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/verify_production_mixing.py",
+      "sha256": "b3af9c74265773e2e60ea964281737e362023bd9f816cdbca6db0f28c1db0591"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block128.rs",
+      "sha256": "96ed42c39ee488d0c6ad7b864ac943f2753f965c04da6efe6547fd5e3ebf0f0a"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block16.rs",
+      "sha256": "f0601039eeeda4ea30ee4cce02c2616024265a2f01a0f04ed10b84c59600add6"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block32.rs",
+      "sha256": "a3be2fd8cebdb57e26161563747d42b8cbf8ba613d40b6e217d4fe2bd68a8c31"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block64.rs",
+      "sha256": "13a66cb577b84147f98a45d289538920e4df4a85acff5e8daaf67e1b0e1e499b"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block8.rs",
+      "sha256": "1617f77433f77a124348c0b30e8a43fd34f2c032f660372ed036c91d4977be7f"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/layers.rs",
+      "sha256": "4997d9681561adac101960a585e19e31b2cd83f9d894129971515b4f1d3275e6"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/owner_auth.rs",
+      "sha256": "6332c781954e719fcb774ba3f8e67cb50577a2247e6027fbe32db9819a1e17dd"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/wallet_authorization.rs",
+      "sha256": "3305cc6862acecdbd04de313296d0c5b740d5b61a1bde27a8b40844bb4f6e5a2"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/zk_auth_capsule.rs",
+      "sha256": "7a22e76ccbbcc39e7b0baf35496f8fff85977a533043c1a373b41af416417cfd"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/primitives.rs",
+      "sha256": "4b7baafeffbf639434771163a74ff7a8ff3ff3af20f2778c0294bb2553c95004"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/native/compression.rs",
+      "sha256": "0e1e4e3951f2b4b7eb65fb31730a09875184d8bfcd7d9d66d7b6344ad90a5253"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/native/domain.rs",
+      "sha256": "4d79e99003b4ef804f0a24c48038814e89ed02bfae4866da9f2975548396cc16"
+    },
+    {
+      "path": "QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/native/permutation.rs",
+      "sha256": "3d03be3e9277d307e2f78e157e7d0da553c78d4501da13e66c9d251c6fed34d9"
+    },
+    {
+      "path": "QNOID-LEAN-001/001E-20261231-122744664/lean_output.txt",
+      "sha256": "ad4f8da7e25eaf383e5d62a5e1ebf40dac256fcaeea98de2a95cfe6b276c6f68"
+    },
+    {
+      "path": "QNOID-LEAN-001/001E-20261231-122744664/MANIFEST.json",
+      "sha256": "189c79b6af7370062b3bf73f18ef372319d5e6471f38e3c16b894afcffcc8e10"
+    },
+    {
+      "path": "QNOID-LEAN-001/001E-20261231-122744664/ProductionMixCertificate.lean",
+      "sha256": "3c73ba9cf3ecba26577fc67a4479575972232b11f190bf6a3febc8c4e203dd6f"
+    },
+    {
+      "path": "QNOID-LEAN-001/001E-20261231-122744664/run_certificate.sh",
+      "sha256": "7134c244c41f61c66a5e3e78b46efa4fb0c3e48f56bb72a8cf15dce1da68129a"
+    },
+    {
+      "path": "QNOID-LEAN-001/001F-20261231-123319030/execution_output.txt",
+      "sha256": "d6ef8d84da1be843a7bf24285fdf60918011967698f9dccba0ac42128acc9ba3"
+    },
+    {
+      "path": "QNOID-LEAN-001/001F-20261231-123319030/production_alignment.py",
+      "sha256": "357666e184f92fc881477560dbff633ab559a9f323b55321a4d46d45b3807931"
+    },
+    {
+      "path": "QNOID-LEAN-001/001F-20261231-123319030/RESULTS.json",
+      "sha256": "6945233ab7ff759934c7dbb2280ebe819b20281ce52f594e1578408f4a03e301"
+    }
+  ],
+  "note": "Verified the uploaded workstation archive, exact recorded source and evidence hashes, reported successful theorem checks, and independent reference run trace equality. Earlier setup/acquisition REVIEW attempts are preserved alongside the passing reruns. ZIP member paths are normalized to forward slashes in the consolidated package; member contents are byte-identical. The original Windows ZIP is retained as a file for its original fingerprint."
+}

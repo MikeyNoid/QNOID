@@ -6,6 +6,13 @@
 
 QNOID is an experimental research and development project exploring the integration of genuine quantum computing hardware with the Parano1d blockchain.
 
+## Parano1d research and infrastructure
+
+QNOID also conducts independent research and preserves blockchain data specifically for the Parano1d ecosystem.
+
+- [Parano1d’s first machine-checked ownership proofs](research/parano1d/ownership-proofs/README.md) — independent formal verification (QNOID-LEAN-001).
+- [Parano1d Research & Infrastructure dashboard](https://qnoid.org/parano1d/) — Permanode, QNOID Trace and community research requests.
+
 ## Proposed services
 
 - QNOID Random — Quantum-generated randomness.

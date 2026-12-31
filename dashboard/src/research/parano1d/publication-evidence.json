@@ -1,0 +1,34 @@
+{
+  "paper": {
+    "name": "QNOID_Parano1d_Ownership_Proofs_v1.0.0.md",
+    "sha256": "12a4200d2f73a31abef676e3d41dd25b9257dd3578489affb319eb1ddbec631f",
+    "bytes": 9743,
+    "url": "/research/parano1d/ownership-proofs/QNOID_Parano1d_Ownership_Proofs_v1.0.0.md"
+  },
+  "archive": {
+    "name": "QNOID_LEAN_001_Evidence_v1.0.0.zip",
+    "sha256": "abe4ec1d6e0f453168eb94a38ae7acc46ba9744dd65d0d42885af51251385889",
+    "bytes": 422439,
+    "url": "/evidence/packages/QNOID_LEAN_001_Evidence_v1.0.0.zip"
+  },
+  "index": {
+    "name": "QNOID_LEAN_001_MANIFEST.json",
+    "sha256": "2c34231ccf08191e9d4b677bedfed2a01281ee9c1beb1a2825530de88e7da029",
+    "bytes": 18397,
+    "url": "/research/parano1d/ownership-proofs/QNOID_LEAN_001_MANIFEST.json"
+  },
+  "audit": {
+    "name": "QNOID_LEAN_001_WORKSTATION_AUDIT.json",
+    "sha256": "f08e066b94d030e329b8b91fc08e1b32bec40182b85ca34578b4419e5f6dd80c",
+    "bytes": 11618,
+    "url": "/research/parano1d/ownership-proofs/QNOID_LEAN_001_WORKSTATION_AUDIT.json"
+  },
+  "original_archive": {
+    "name": "QNOID_LEAN_001_Evidence_20261231-134417.zip",
+    "bytes": 195059,
+    "sha256": "3841858eba811f851badca5dc2613d70da8413a6cc07c48098fc24bb7ff741f5",
+    "members": 61
+  },
+  "member_count": 71,
+  "unique_fingerprints": 59
+}

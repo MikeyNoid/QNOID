@@ -1,0 +1,41 @@
+.ownership-entry .experiment-entry-card { border-color:#477A64; background:radial-gradient(ellipse at 96% 0%,#73FEC410,transparent 65%),#0C1916; }
+.ownership-header { border-color:#477A64; }
+.ownership-method { margin-top:14px; }
+.ownership-verify-link { justify-self:start; white-space:normal; }
+.ownership-note { font-size:13px; color:#91AAA2; line-height:1.7; margin:14px 0 0; }
+.ownership-proof-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.ownership-proof-grid > div { min-width:0; background:#07110e; border:1px solid #365448; border-radius:10px; padding:18px; }
+.ownership-proof-grid code { color:#BBA5F5; overflow-wrap:anywhere; font-size:14px; }
+.ownership-proof-grid p { margin:10px 0; color:#E2F4EB; font-size:13px; }
+.ownership-pass { color:#73FEC4; font-size:13px; font-weight:600; }
+.ownership-matrices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.ownership-matrix { margin:0; padding:16px; min-width:0; background:#07110e; border:1px solid #20392F; border-radius:9px; }
+.ownership-matrix figcaption { font-size:13px; color:#91AAA2; margin-bottom:12px; line-height:1.4; }
+.ownership-matrix table { width:100%; border-collapse:collapse; table-layout:fixed; font-family:ui-monospace,Consolas,monospace; text-align:center; font-size:clamp(12px,1.5vw,17px); color:#73FEC4; font-variant-numeric:tabular-nums; border-left:2px solid #477A64; border-right:2px solid #477A64; }
+.ownership-matrix td { padding:8px 1px; border-bottom:1px solid #20392F; }
+.ownership-mini-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.ownership-mini-results span { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; font-size:12px; background:#10231c; border:1px solid #365448; border-radius:7px; padding:10px; }
+.ownership-mini-results strong { color:#73FEC4; }
+.ownership-fixtures { display:grid; gap:10px; }
+.ownership-fixtures > div { display:grid; gap:8px; background:#07110e; border:1px solid #20392F; border-radius:9px; padding:14px; min-width:0; }
+.ownership-fixture-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; font-size:13px; }
+.ownership-fixtures code,.ownership-source-rev code { overflow-wrap:anywhere; color:#BBA5F5; font-size:12px; line-height:1.7; }
+.ownership-table-wrap { overflow-x:auto; }
+.ownership-stage-table { border-collapse:collapse; min-width:630px; width:100%; text-align:left; font-size:13px; }
+.ownership-stage-table :is(th,td) { padding:12px 10px; border-bottom:1px solid #20392F; vertical-align:top; line-height:1.55; }
+.ownership-stage-table thead th { color:#91AAA2; font-size:11px; font-weight:600; }
+.ownership-stage-table tbody th { color:#F0FEF7; font-weight:650; min-width:130px; }
+.ownership-stage-table tbody th small { font-size:12px; color:#91AAA2; display:block; margin-top:3px; font-weight:400; }
+.ownership-stage-table td:nth-child(3) { min-width:85px; }
+.ownership-source-rev { display:grid; gap:7px; margin:17px 0; }
+.ownership-source-rev a,.ownership-reference-list a { color:#73FEC4; font-size:13px; text-decoration:none; line-height:1.6; }
+.ownership-source-rev a:hover,.ownership-reference-list a:hover { text-decoration:underline; }
+.ownership-reference-list { display:grid; gap:9px; margin-top:20px; }
+.ownership-publication .publication-section-anchor > .science-section + .science-section { margin-top:18px; }
+.ownership-publication .science-technical p:last-child,.ownership-publication .science-accessible p:last-child { margin-bottom:0; }
+@media(max-width:760px) {
+  .ownership-proof-grid,.ownership-matrices,.ownership-mini-results { grid-template-columns:minmax(0,1fr); }
+  .ownership-proof-grid > div,.ownership-matrix { padding:14px; }
+}
+
+.ownership-scope { border-top:1px solid #365448; padding-top:14px; margin:18px 0 4px; font-size:12px; }

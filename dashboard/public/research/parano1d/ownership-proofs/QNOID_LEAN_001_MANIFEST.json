@@ -1,0 +1,442 @@
+{
+  "schema": "qnoid-research-evidence-v1",
+  "publication_id": "parano1d-ownership-proofs",
+  "publication": "Parano1d’s first machine-checked ownership proofs",
+  "experiment": "QNOID-LEAN-001",
+  "version": "1.0.0",
+  "published_date": "2026-12-31",
+  "source_commit": "a16c2dfe3aa189246548ca2837079e1a5a5f506b",
+  "lean_version": "4.37.1",
+  "original_workstation_archive": {
+    "name": "QNOID_LEAN_001_Evidence_20261231-134417.zip",
+    "bytes": 195059,
+    "sha256": "3841858eba811f851badca5dc2613d70da8413a6cc07c48098fc24bb7ff741f5",
+    "members": 61
+  },
+  "audit": {
+    "recorded_checksums": 48,
+    "original_source_files": 3,
+    "production_source_files": 13,
+    "named_theorems": 17,
+    "basis_checks": 1024,
+    "round_checks": 198,
+    "witness_checks": 15,
+    "all_reference_trace_rows_match": true
+  },
+  "files": [
+    {
+      "path": "QNOID_LEAN_001_WORKSTATION_AUDIT.json",
+      "bytes": 11618,
+      "sha256": "f08e066b94d030e329b8b91fc08e1b32bec40182b85ca34578b4419e5f6dd80c",
+      "category": "integrity_audit"
+    },
+    {
+      "path": "QNOID_Parano1d_Ownership_Proofs_v1.0.0.md",
+      "bytes": 9743,
+      "sha256": "12a4200d2f73a31abef676e3d41dd25b9257dd3578489affb319eb1ddbec631f",
+      "category": "research_paper"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1684,
+      "sha256": "1e38ccfee7d34f08f3f6ec0d393e81280e81e891d55760555e0d76c6dc8591e9",
+      "category": "reproduction_instructions"
+    },
+    {
+      "path": "original_workstation/QNOID_LEAN_001_Evidence_20261231-134417.zip",
+      "bytes": 195059,
+      "sha256": "3841858eba811f851badca5dc2613d70da8413a6cc07c48098fc24bb7ff741f5",
+      "category": "original_workstation_archive"
+    },
+    {
+      "path": "reference/REFERENCE_RESULTS.json",
+      "bytes": 31475,
+      "sha256": "1a526111647a4fc3166cb1008a4591fcc952d7fcbc80f51eb1cfb169bb009b68",
+      "category": "independent_reference"
+    },
+    {
+      "path": "reference/production_alignment_reference.py",
+      "bytes": 6531,
+      "sha256": "3cedd1a5dddfea7d20667c5fa28525527d35db2a0afd2727f013bca054813a59",
+      "category": "independent_reference"
+    },
+    {
+      "path": "upstream/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "category": "upstream_license"
+    },
+    {
+      "path": "upstream/NOTICE",
+      "bytes": 757,
+      "sha256": "68b38b98df9d7cfc58306818b5b2cc1c3865fd5f37c2ca92432b2ba4550f307a",
+      "category": "upstream_license"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001A-20261231-120654305/install_lean.sh",
+      "bytes": 491,
+      "sha256": "670a96d3d2a99593743f30dd39b5a29548dfebc0b19d5ef09a0118f841d15e78",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001A-20261231-120654305/installation_output.txt",
+      "bytes": 52,
+      "sha256": "972b532fa14deea6f0d139cb7b524c00a3f4801327da962cfff6c1799a3bf0d9",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001A-R1-20261231-120757006/install_lean.sh",
+      "bytes": 491,
+      "sha256": "670a96d3d2a99593743f30dd39b5a29548dfebc0b19d5ef09a0118f841d15e78",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001A-R1-20261231-120757006/installation_output.txt",
+      "bytes": 1074,
+      "sha256": "68e91f80b40e0373731fc3509a63b381d505ca1b7c2d6046fc588c4c68e335f8",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-20261231-121146091/MANIFEST.json",
+      "bytes": 1702,
+      "sha256": "7de184575036b202a0568e5ec369230fcd8ce73c19500772b35d981bee5bc6a6",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-20261231-121146091/SHA256SUMS.txt",
+      "bytes": 436,
+      "sha256": "7b54ff797c6ed96578c2ab4c704aec8c7173e720a2f2f4eac4189e2475af0f4a",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-20261231-121146091/source/Ownership.lean",
+      "bytes": 2539,
+      "sha256": "f2b72a5a32119bf059728a70fb5b415179691ec5514ad47ad9ce9653d70c256b",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-20261231-121146091/source/README.md",
+      "bytes": 1695,
+      "sha256": "d6f2bd3f710821d14cc673ad25fa6b2cea3202dc206a7016bde2a9184716c5f6",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-20261231-121146091/source/lean-toolchain",
+      "bytes": 25,
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-20261231-121146091/verify_original_proofs.py",
+      "bytes": 4919,
+      "sha256": "2f077d7a4beb79fc2e68e4bd23d34d44a26c73d43746eb3ee94ea191bda58cd0",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-R1-20261231-121307549/MANIFEST.json",
+      "bytes": 339,
+      "sha256": "5e4b29797dee6783c94c73535fa10414386478c6da327da04ef3892d99cc6f48",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-R1-20261231-121307549/lean_output.txt",
+      "bytes": 1642,
+      "sha256": "97c2f4c71a6c17c2bb8b771f607e32b9afa9efcf8460b4f77bbdd1c9b2f7367a",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001B-R1-20261231-121307549/run_verification.sh",
+      "bytes": 673,
+      "sha256": "163da91e855ec82146e209de9088578002cd772b3f2984c0fef51c5d34b81b91",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001C-20261231-121721241/IndependentOwnershipTests.lean",
+      "bytes": 3306,
+      "sha256": "bdac90b9d478e2f3b1dd4ba1f2cd08791cac758b9518c37cedda14d887aab0f1",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001C-20261231-121721241/MANIFEST.json",
+      "bytes": 354,
+      "sha256": "42b12c150894c381f22c753023ce9ecd8d1f755f7f3cce3eff97f5eda477736f",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001C-20261231-121721241/Ownership.olean",
+      "bytes": 115568,
+      "sha256": "45eab52b5101d9d00766078cee7bd92fd74a7355f1d57e33d5c61849c06185a9",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001C-20261231-121721241/SHA256SUMS.txt",
+      "bytes": 437,
+      "sha256": "2305a6caee257001a6930bf913ecdb681491f5190c8988457289cd3da0f22b6f",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001C-20261231-121721241/lean_output.txt",
+      "bytes": 2616,
+      "sha256": "e2bb5218a080ee9b86bb7eac04f0a2bcd3c96278a25b89cacec19ee439b8a3d3",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001C-20261231-121721241/run_independent_tests.sh",
+      "bytes": 911,
+      "sha256": "a166101fe53e12182af607443cafed150463452bb9492672a19eafab1c95771c",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/RESULTS.json",
+      "bytes": 3732,
+      "sha256": "31dfed321ac2495daaddd08a2011a654a6dc34834606bfb872ce6bdeaaca6454",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/SHA256SUMS.txt",
+      "bytes": 1683,
+      "sha256": "6d5103ab83e1d94e2e8e9f4f657b25c4e88bf4f6de23dae3ea82891cb00a0e8c",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block16.rs",
+      "bytes": 6269,
+      "sha256": "f0601039eeeda4ea30ee4cce02c2616024265a2f01a0f04ed10b84c59600add6",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block32.rs",
+      "bytes": 5566,
+      "sha256": "a3be2fd8cebdb57e26161563747d42b8cbf8ba613d40b6e217d4fe2bd68a8c31",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block64.rs",
+      "bytes": 5677,
+      "sha256": "13a66cb577b84147f98a45d289538920e4df4a85acff5e8daaf67e1b0e1e499b",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_core/src/tower/block8.rs",
+      "bytes": 6722,
+      "sha256": "1617f77433f77a124348c0b30e8a43fd34f2c032f660372ed036c91d4977be7f",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/layers.rs",
+      "bytes": 10169,
+      "sha256": "4997d9681561adac101960a585e19e31b2cd83f9d894129971515b4f1d3275e6",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/owner_auth.rs",
+      "bytes": 4644,
+      "sha256": "6332c781954e719fcb774ba3f8e67cb50577a2247e6027fbe32db9819a1e17dd",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/wallet_authorization.rs",
+      "bytes": 42602,
+      "sha256": "3305cc6862acecdbd04de313296d0c5b740d5b61a1bde27a8b40844bb4f6e5a2",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_gkr/src/zk_auth_capsule.rs",
+      "bytes": 63281,
+      "sha256": "7a22e76ccbbcc39e7b0baf35496f8fff85977a533043c1a373b41af416417cfd",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/native/compression.rs",
+      "bytes": 21632,
+      "sha256": "0e1e4e3951f2b4b7eb65fb31730a09875184d8bfcd7d9d66d7b6344ad90a5253",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/native/domain.rs",
+      "bytes": 7852,
+      "sha256": "4d79e99003b4ef804f0a24c48038814e89ed02bfae4866da9f2975548396cc16",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/native/permutation.rs",
+      "bytes": 11683,
+      "sha256": "3d03be3e9277d307e2f78e157e7d0da553c78d4501da13e66c9d251c6fed34d9",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/production_source/noid_poseidon2b/src/primitives.rs",
+      "bytes": 18115,
+      "sha256": "4b7baafeffbf639434771163a74ff7a8ff3ff3af20f2778c0294bb2553c95004",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/verification_output.txt",
+      "bytes": 1608,
+      "sha256": "29f7a5525224d678fc51d85167048cd801e672822f5344b53abf727754e800eb",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-20261231-122121858/verify_production_mixing.py",
+      "bytes": 6830,
+      "sha256": "c9569aedcfa22ead67060343bd375ea05ce45470814730de1769f00cc1380739",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/RESULTS.json",
+      "bytes": 5054,
+      "sha256": "a876ecd26033661f2e482a34ff224f4d31fd4456a544fc7e6cd04cc2d82fdb81",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/SHA256SUMS.txt",
+      "bytes": 1800,
+      "sha256": "c1b9db4f53afe696d8778d42715ac8e2cc54f2f2a765fbcbbf239803542b3ccf",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block128.rs",
+      "bytes": 6225,
+      "sha256": "96ed42c39ee488d0c6ad7b864ac943f2753f965c04da6efe6547fd5e3ebf0f0a",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block16.rs",
+      "bytes": 6269,
+      "sha256": "f0601039eeeda4ea30ee4cce02c2616024265a2f01a0f04ed10b84c59600add6",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block32.rs",
+      "bytes": 5566,
+      "sha256": "a3be2fd8cebdb57e26161563747d42b8cbf8ba613d40b6e217d4fe2bd68a8c31",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block64.rs",
+      "bytes": 5677,
+      "sha256": "13a66cb577b84147f98a45d289538920e4df4a85acff5e8daaf67e1b0e1e499b",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_core/src/tower/block8.rs",
+      "bytes": 6722,
+      "sha256": "1617f77433f77a124348c0b30e8a43fd34f2c032f660372ed036c91d4977be7f",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/layers.rs",
+      "bytes": 10169,
+      "sha256": "4997d9681561adac101960a585e19e31b2cd83f9d894129971515b4f1d3275e6",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/owner_auth.rs",
+      "bytes": 4644,
+      "sha256": "6332c781954e719fcb774ba3f8e67cb50577a2247e6027fbe32db9819a1e17dd",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/wallet_authorization.rs",
+      "bytes": 42602,
+      "sha256": "3305cc6862acecdbd04de313296d0c5b740d5b61a1bde27a8b40844bb4f6e5a2",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_gkr/src/zk_auth_capsule.rs",
+      "bytes": 63281,
+      "sha256": "7a22e76ccbbcc39e7b0baf35496f8fff85977a533043c1a373b41af416417cfd",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/native/compression.rs",
+      "bytes": 21632,
+      "sha256": "0e1e4e3951f2b4b7eb65fb31730a09875184d8bfcd7d9d66d7b6344ad90a5253",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/native/domain.rs",
+      "bytes": 7852,
+      "sha256": "4d79e99003b4ef804f0a24c48038814e89ed02bfae4866da9f2975548396cc16",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/native/permutation.rs",
+      "bytes": 11683,
+      "sha256": "3d03be3e9277d307e2f78e157e7d0da553c78d4501da13e66c9d251c6fed34d9",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/production_source/noid_poseidon2b/src/primitives.rs",
+      "bytes": 18115,
+      "sha256": "4b7baafeffbf639434771163a74ff7a8ff3ff3af20f2778c0294bb2553c95004",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/verification_output.txt",
+      "bytes": 3652,
+      "sha256": "9696312e680730ea855114d3a0728488f3c359ef88aa9e178fb27713f33e9270",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001D-R1-20261231-122258943/verify_production_mixing.py",
+      "bytes": 7040,
+      "sha256": "b3af9c74265773e2e60ea964281737e362023bd9f816cdbca6db0f28c1db0591",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001E-20261231-122744664/MANIFEST.json",
+      "bytes": 320,
+      "sha256": "189c79b6af7370062b3bf73f18ef372319d5e6471f38e3c16b894afcffcc8e10",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001E-20261231-122744664/ProductionMixCertificate.lean",
+      "bytes": 2649,
+      "sha256": "3c73ba9cf3ecba26577fc67a4479575972232b11f190bf6a3febc8c4e203dd6f",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001E-20261231-122744664/SHA256SUMS.txt",
+      "bytes": 347,
+      "sha256": "3e9aded5fe800635c058508251aa41b493c9d0ff71d17903ee2445cede9f877e",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001E-20261231-122744664/lean_output.txt",
+      "bytes": 1124,
+      "sha256": "ad4f8da7e25eaf383e5d62a5e1ebf40dac256fcaeea98de2a95cfe6b276c6f68",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001E-20261231-122744664/run_certificate.sh",
+      "bytes": 507,
+      "sha256": "7134c244c41f61c66a5e3e78b46efa4fb0c3e48f56bb72a8cf15dce1da68129a",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001F-20261231-123319030/RESULTS.json",
+      "bytes": 31752,
+      "sha256": "6945233ab7ff759934c7dbb2280ebe819b20281ce52f594e1578408f4a03e301",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001F-20261231-123319030/SHA256SUMS.txt",
+      "bytes": 259,
+      "sha256": "186853ec8dc08ee62a149a93b7ae60bbf79286ea85e50c128d4feece904ce2bd",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001F-20261231-123319030/execution_output.txt",
+      "bytes": 1134,
+      "sha256": "d6ef8d84da1be843a7bf24285fdf60918011967698f9dccba0ac42128acc9ba3",
+      "category": "workstation_evidence"
+    },
+    {
+      "path": "workstation/QNOID-LEAN-001/001F-20261231-123319030/production_alignment.py",
+      "bytes": 6802,
+      "sha256": "357666e184f92fc881477560dbff633ab559a9f323b55321a4d46d45b3807931",
+      "category": "workstation_evidence"
+    }
+  ]
+}

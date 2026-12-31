@@ -139,8 +139,7 @@ export default function PermanodePage() {
         <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong><small>Require evidence review</small></div>
       </div>
       <Timeline status={status} />
-      <div className="section-heading"><h2>Live recorder</h2></div>
-      <section className="panel pn-live"><div><h3>Latest recorded block</h3><strong>{status.live?.lastCapturedHeight != null ? number(status.live.lastCapturedHeight) : 'Not published'}</strong><p>Recorder snapshot height, not a real-time network tip.</p></div><div><h3>Recorded body heights</h3><strong>{status.live ? number(status.live.distinctCapturedHeights) : 'Not published'}</strong><p>{status.live?.firstCapturedHeight != null ? `Observed range ${number(status.live.firstCapturedHeight)}–${number(status.live.lastCapturedHeight!)}` : 'No recorder coverage snapshot available.'}</p></div><p className="pn-small pn-live-note">Live recorder coverage is reported separately to avoid double-counting overlap with historical archives. An observed range can contain gaps.</p></section>
+
     </> : !error ? <p className="muted" role="status">Loading published archive statistics…</p> : null}
     <section className="panel pn-access"><div><h2>Request archive access</h2><p>Historical datasets are available on request for developers, researchers and the Parano1d community. This page publishes only archive statistics; individual block and wallet lookup is not yet enabled. No database or bulk evidence files are distributed through the dashboard.</p></div><a className="pn-contact" href="https://x.com/QNOIDresearch" target="_blank" rel="noopener noreferrer">Contact @QNOIDresearch on X ↗</a></section>
   </div>

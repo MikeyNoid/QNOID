@@ -40,3 +40,10 @@ const qsmartselectLatestRoute = new URL('research/qsmartselect/v2.1.0/', dist)
 mkdirSync(qsmartselectLatestRoute, { recursive: true })
 copyFileSync(new URL('index.html', dist), new URL('index.html', qsmartselectLatestRoute))
 console.log('Permanent QSmartSelect v2.1.0 research checkpoint entry point created.')
+
+for (const path of ['research/', 'parano1d/', 'parano1d/trace/', 'parano1d/requests/', 'research/parano1d/ownership-proofs/']) {
+  const directory = new URL(path, dist)
+  mkdirSync(directory, { recursive: true })
+  copyFileSync(new URL('index.html', dist), new URL('index.html', directory))
+  console.log('Permanent dashboard route created: ' + path)
+}
