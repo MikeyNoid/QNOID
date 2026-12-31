@@ -3,6 +3,12 @@
 This history tracks the public dashboard software, not the separately versioned
 research, scientific evidence packages, NFT commitments or installed tools.
 
+## v1.0.3 — 2026-12-31
+
+- Hide the numerical live-recorder total in the mobile Permanode legend,
+  retaining the purple colour key and the desktop display. Archive totals,
+  published recorder data and the raised v2.0 label remain unchanged.
+
 ## v1.0.2 — 2026-12-31
 
 - Raised the v2.0 activation label on the mobile Permanode timeline and
