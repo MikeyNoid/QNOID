@@ -278,6 +278,18 @@ function App() {
             <span><QnoidIcon name="overview" /></span> Command Centre
           </button>
 
+          <a
+            className="nav-item"
+            href="https://github.com/QNOID-Project"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Organisation (opens in a new tab)"
+            style={{ textDecoration: 'none' }}
+            onClick={() => setMenuOpen(false)}
+          >
+            <span><QnoidIcon name="software" /></span> GitHub Organisation ↗
+          </a>
+
           <div className="nav-heading">QUANTUM PRODUCTS</div>
 
           {products.map(product => (
