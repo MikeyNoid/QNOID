@@ -115,6 +115,21 @@
   .pn-marker--v20 .pn-activation-label { bottom: 64px; }
   .pn-marker--v20 .pn-activation-label::after { height: 55px; }
   .pn-legend .pn-segment--live ~ strong { display: none; }
+  /* Centre the 86px label without a transform: a transformed ancestor
+     would make its fixed information bubble relative to the narrow label. */
+  .pn-activation-label { left: -43px; width: 86px; transform: none; }
   .pn-activation-label .pn-info-title { font-size: 10px; gap: 2px; white-space: normal; width: 86px; justify-content: center; text-align: center; }
-  .pn-info .pn-info-bubble, .pn-activation-label .pn-info-bubble, .pn-milestone:nth-child(n) .pn-info-bubble { position: fixed; bottom: 18px; left: 12px; right: 12px; width: auto; max-width: none; transform: none; }
+  .pn-info .pn-info-bubble, .pn-activation-label .pn-info-bubble, .pn-milestone:nth-child(n) .pn-info-bubble {
+    position: fixed;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 480px;
+    margin-inline: auto;
+    transform: none;
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
 }

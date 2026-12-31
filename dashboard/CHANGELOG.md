@@ -3,6 +3,13 @@
 This history tracks the public dashboard software, not the separately versioned
 research, scientific evidence packages, NFT commitments or installed tools.
 
+## v1.0.5 — 2026-12-31
+
+- Mobile Permanode timeline information bubbles now use the viewport width,
+  with larger text and comfortable spacing above the Return button.
+  Desktop tooltips, milestone positions and published blockchain data are
+  unchanged.
+
 ## v1.0.4 — 2026-12-31
 
 - Community Research Requests visibly marked as not live yet on desktop
