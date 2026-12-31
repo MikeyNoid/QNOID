@@ -1,30 +1,7 @@
-.qs-latest { display: grid; gap: 16px; }
-.qs-latest-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-.qs-latest h2,.qs-latest h3,.qs-latest p { margin:0; }
-.qs-latest-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; }
-.qs-latest-metrics > div,.qs-latest-studies > div { background:#0a1713; border:1px solid #1b3028; border-radius:8px; padding:14px; display:grid; gap:6px; }
-.qs-latest-metrics strong { color:#73fec4; font-size:1.35rem; font-variant-numeric:tabular-nums; }
-.qs-latest-metrics span,.qs-latest-studies span { color:#b6c9c2; font-size:.88rem; line-height:1.4; }
-.qs-latest-chart { background:#0a1713; border:1px solid #1b3028; border-radius:8px; padding:14px; display:grid; gap:14px; }
-.qs-latest-legend { display:flex; flex-wrap:wrap; gap:18px; font-size:.82rem; color:#c5d6cf; }
-.qs-latest-legend span { display:flex; align-items:center; gap:7px; }
-.qs-latest-legend i { width:12px; height:12px; border-radius:2px; }
-.qs-control { background:#9da6bb; }
-.qs-fractional { background:#73fec4; }
-.qs-latest-chart-row { display:grid; grid-template-columns:112px minmax(0,1fr) 84px; gap:12px; align-items:center; font-size:.85rem; }
-.qs-latest-chart-row > strong { color:#73fec4; text-align:right; font-variant-numeric:tabular-nums; }
-.qs-latest-bars { display:grid; gap:5px; }
-.qs-latest-bars > div { display:grid; grid-template-columns:minmax(0,1fr) 50px; align-items:center; gap:6px; width:100%; }
-.qs-latest-bars i { display:block; height:9px; border-radius:3px; }
-.qs-latest-bars span { white-space:nowrap; font-size:.75rem; font-variant-numeric:tabular-nums; }
-.qs-latest-studies { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
-.qs-latest-studies strong { color:#bba5f5; }
-.qs-latest-links { display:grid; gap:8px; }
-.qs-latest-links .explore,.qs-latest-evidence .explore { margin:0; }
-.qs-latest-evidence { border:1px solid #1b3028; border-radius:8px; padding:12px; }
-.qs-latest-evidence summary { cursor:pointer; color:#e0f9ed; }
-.qs-latest-evidence[open] summary { margin-bottom:12px; }
-.qs-latest-evidence code { display:block; overflow-wrap:anywhere; font-size:.8rem; color:#bba5f5; margin-top:6px; }
-@media(max-width:560px) { .qs-latest-chart-row { grid-template-columns:minmax(0,1fr) auto; gap:8px; } .qs-latest-bars { grid-column:1/-1; grid-row:2; } }
-
-.qs-latest-bar-track { width:100%; }
+.qs-latest-entry:focus-visible { outline:2px solid #73FEC4; outline-offset:3px; border-color:#73FEC4; background:#132820; }
+.qs-latest-unanchored { color:#B8E8D2; background:#73fec409; border-color:#365448; }
+.qs-latest-publication .qs-latest-links { display:grid; gap:8px; }
+.qs-latest-publication .qs-latest-links .explore { margin:0; }
+.qs-latest-publication .experiment-evidence-block { min-width:0; }
+.qs-latest-publication .qs-member p { overflow-wrap:anywhere; }
+@media(max-width:420px) { .qs-latest-entry .experiment-entry-metrics { grid-template-columns:minmax(0,1fr); } .qs-latest-publication .science-metric strong { overflow-wrap:anywhere; } }

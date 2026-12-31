@@ -6,12 +6,22 @@ const colours: Record<string, string> = {
   'theoretical': '#91AAA2',
 }
 
+type ResearchMethod = {
+  kind: string
+  label: string
+  backend: string | null
+  description: string
+  supporting_hardware?: { label: string; backend: string; description: string }
+}
+
 export default function ResearchMethodLabel({
   publicationId,
   nftSerial,
+  method: explicitMethod,
 }: {
   publicationId?: string
   nftSerial?: number
+  method?: ResearchMethod
 }) {
   const entry = packages.find(item =>
     publicationId !== undefined
@@ -19,15 +29,15 @@ export default function ResearchMethodLabel({
       : item.nft_serial === nftSerial
   )
 
-  if (!entry) {
-    return null
-  }
-
-  const method = entry.research_method
+  const method: ResearchMethod | undefined = explicitMethod ?? entry?.research_method
+  if (!method) return null
 
   const colour = colours[method.kind] ?? '#91AAA2'
 
-  const supportingHardware = 'supporting_hardware' in method ? method.supporting_hardware : undefined
+  const supportingHardware = method.supporting_hardware
+  const isFezHardware = method.kind === 'physical-hardware' && (method.backend === 'ibm_fez' || method.backend === 'Heron · ibm_fez')
+  const displayLabel = isFezHardware ? 'Real IBM Quantum Hardware' : method.label
+  const displayBackend = isFezHardware ? 'Heron · ibm_fez' : method.backend
 
   const label = (
     <span
@@ -47,8 +57,8 @@ export default function ResearchMethodLabel({
         whiteSpace: 'normal',
       }}
     >
-      {method.label}
-      {method.backend && ` | ${method.backend}`}
+      {displayLabel}
+      {displayBackend && ` | ${displayBackend}`}
     </span>
   )
 

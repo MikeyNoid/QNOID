@@ -35,3 +35,8 @@ const qsmartselectRoute = new URL('research/qsmartselect/f11-comparative/', dist
 mkdirSync(qsmartselectRoute, { recursive: true })
 copyFileSync(new URL('index.html', dist), new URL('index.html', qsmartselectRoute))
 console.log('Permanent QSmartSelect comparative hardware publication entry point created.')
+
+const qsmartselectLatestRoute = new URL('research/qsmartselect/v2.1.0/', dist)
+mkdirSync(qsmartselectLatestRoute, { recursive: true })
+copyFileSync(new URL('index.html', dist), new URL('index.html', qsmartselectLatestRoute))
+console.log('Permanent QSmartSelect v2.1.0 research checkpoint entry point created.')

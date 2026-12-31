@@ -1,0 +1,186 @@
+{
+  "files": [
+    {
+      "title": "Complete replicated hardware evidence package",
+      "path": "evidence/QNOID_11Q_Native_Synthesis_run-20261230T213140096497Z_20261230T213750662802Z.zip",
+      "name": "QNOID_11Q_Native_Synthesis_run-20261230T213140096497Z_20261230T213750662802Z.zip",
+      "bytes": 245502,
+      "sha256": "1376e8c8a855268e43618545fab847bbba52657153e49bddde247ae178530b10"
+    },
+    {
+      "title": "Six-workload compilation benchmark",
+      "path": "evidence/QNOID_QSmartSelect_v21_Generic_Compilation_20261230T220113383447Z.zip",
+      "name": "QNOID_QSmartSelect_v21_Generic_Compilation_20261230T220113383447Z.zip",
+      "bytes": 382589,
+      "sha256": "4b63c6e24822b94796cc0dc85599fe213a3565e4425f3cc56dc27d0175819d99"
+    },
+    {
+      "title": "Independent native synthesis audit",
+      "path": "evidence/QNOID_11Q_Native_Synthesis_Independent_Audit_v1.0.0.zip",
+      "name": "QNOID_11Q_Native_Synthesis_Independent_Audit_v1.0.0.zip",
+      "bytes": 12478,
+      "sha256": "78c06b06cb5ffdf6773347fd4837af0dfecae532d348285bf025bc063ad24afc"
+    },
+    {
+      "title": "QSmartSelect v2.1.0 complete installation package",
+      "path": "software/QNOID_QSmartSelect_Native_Standard_v2.1.0.zip",
+      "name": "QNOID_QSmartSelect_Native_Standard_v2.1.0.zip",
+      "bytes": 17775,
+      "sha256": "179b2da19f158b99e7cc1ad9fae16e33a3ced2fa5f299b17b45f496ce5c02d6a"
+    },
+    {
+      "title": "Previous v2.0.0 routing standard",
+      "path": "software/QNOID_QSmartSelect_Routing_Standard_v2.0.0.zip",
+      "name": "QNOID_QSmartSelect_Routing_Standard_v2.0.0.zip",
+      "bytes": 16683,
+      "sha256": "f9d61b806ffd83d8fcc7717b83dfa834ec4c51e87a71f78f7074881d66880597"
+    },
+    {
+      "title": "Complete scientific research checkpoint",
+      "path": "RESEARCH_CHECKPOINT.md",
+      "name": "RESEARCH_CHECKPOINT.md",
+      "bytes": 7941,
+      "sha256": "fdde788507302c619075accbfc8e7145f6c5e550e3267089e895d9e39622b351"
+    },
+    {
+      "title": "Evidence index and archive fingerprints",
+      "path": "EVIDENCE_INDEX.json",
+      "name": "EVIDENCE_INDEX.json",
+      "bytes": 19304,
+      "sha256": "4081d624afe95b427849c1b1e8c87793807603a2145bfb32ed39c1c5e731fa6c"
+    },
+    {
+      "title": "SHA-256 archive checksum file",
+      "path": "SHA256SUMS.txt",
+      "name": "SHA256SUMS.txt",
+      "bytes": 675,
+      "sha256": "386e48b52fc80dfe8f9e6b08ede983fa2ce20ce60449319b142ae04ba8748b8c"
+    }
+  ],
+  "additional": [
+    {
+      "name": "QNOID_F11_Routing_Search_20261230T183206870302Z.zip",
+      "title": "19-candidate compile routing search",
+      "sha256": "87e10fba5bf2702681bf82127a14a3e111fffb2732a466b5907ff35c488336ce",
+      "bytes": 269812,
+      "status": "complete_archive",
+      "repository_path": "research/qsmartselect/research_archive/2026-12-30/evidence/QNOID_F11_Routing_Search_20261230T183206870302Z.zip"
+    },
+    {
+      "name": "QNOID_SABRE_Routing_Diagnostic_20261230T202537757559Z.zip",
+      "title": "SABRE routing diagnostic",
+      "sha256": "c0212625697ca6c898b2488790fc03a5ddb91e19bde7fd0a07bd8612c6ca9cd6",
+      "bytes": 48360,
+      "status": "complete_archive",
+      "repository_path": "research/qsmartselect/research_archive/2026-12-30/evidence/QNOID_SABRE_Routing_Diagnostic_20261230T202537757559Z.zip"
+    },
+    {
+      "name": "QNOID_SWAP_Exposure_Pilot_results-20261230T203852279115Z.zip",
+      "title": "5-logical-qubit SWAP exposure pilot",
+      "sha256": "af7f145db2e34177920939102979e27929e1232e66894b3a44886e28c202591e",
+      "bytes": 25683,
+      "status": "complete_archive",
+      "repository_path": "research/qsmartselect/research_archive/2026-12-30/evidence/QNOID_SWAP_Exposure_Pilot_results-20261230T203852279115Z.zip"
+    },
+    {
+      "name": "QNOID_SWAP_11Q_No_Matched_Pair_preview-20261230T205017250575Z.zip",
+      "title": "Prespecified 11-qubit no-matched-pair stop",
+      "sha256": "08c44021333195c3ae5579b27b5637ba3d79b2f36ac254474d3ec1a1c366ef5e",
+      "bytes": 17064,
+      "status": "complete_archive",
+      "repository_path": "research/qsmartselect/research_archive/2026-12-30/evidence/QNOID_SWAP_11Q_No_Matched_Pair_preview-20261230T205017250575Z.zip"
+    },
+    {
+      "name": "QNOID_SWAP_Exposure_11Q_results-20261230T205836006878Z.zip",
+      "title": "11-qubit SWAP exposure matched hardware",
+      "sha256": "16105df26232d12ddf18f940d9bc11a1a383c36385ca54cdb656ac82ac8389e5",
+      "bytes": 178994,
+      "status": "complete_archive",
+      "repository_path": "research/qsmartselect/research_archive/2026-12-30/evidence/QNOID_SWAP_Exposure_11Q_results-20261230T205836006878Z.zip"
+    },
+    {
+      "name": "QNOID_F11_Routing_Hardware_90750_results-20261230T184925963170Z.zip",
+      "title": "90,750-shot routing hardware study",
+      "sha256": "dc30af3f4c622543a11b5c6f633fc75e38b20056164c60a717ab73b9e9c31ed2",
+      "bytes": 3102441,
+      "status": "archive_verified_summary_only",
+      "summary_files": [
+        "results/COMPARISON.json"
+      ]
+    },
+    {
+      "name": "QNOID_F11_Balanced_Routing_Hardware_90750_results-20261230T193829717253Z.zip",
+      "title": "90,750-shot balanced routing hardware study",
+      "sha256": "1a44c8d82100ae74852dd733f8f75d00fdcecf50b51c9480bcce0608a236c219",
+      "bytes": 3157988,
+      "status": "archive_verified_summary_only",
+      "summary_files": [
+        "results/COMPARISON.json"
+      ]
+    },
+    {
+      "name": "QNOID_Layout_Routing_Trace_20261230T200329245804Z.zip",
+      "title": "Complete placement/routing trace",
+      "sha256": "69a839dabcbbccfbf5286e3fb5d170a3bf1f99b00fb616efeb392e7881b7ad4d",
+      "bytes": 17390738,
+      "status": "archive_verified_summary_only",
+      "summary_files": [
+        "SUMMARY.json",
+        "width_02/SUMMARY.json",
+        "width_05/SUMMARY.json",
+        "width_07/SUMMARY.json",
+        "width_11/SUMMARY.json"
+      ]
+    },
+    {
+      "name": "QNOID_VF2_PostLayout_Diagnostic_20261230T201923794559Z.zip",
+      "sha256": "45d633064269d07b9a167a4d54c97b8e9e5c5abd307873b45697706c65d936a6",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Automated_11Q_Research_run-20261230T211945758315Z_20261230T212105202789Z.zip",
+      "sha256": "5939a6421481b8bbc59f496eb7e2e321f8118d03beac420c8cecb4ba0b70e78e",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Native_Synthesis_Stage_Diagnostic_20261230T221628966650Z.zip",
+      "sha256": "91c8cc5eae19f31e68e0f35189c0aa48d3da4e187e1cb803fe1f311523a98082",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Post_Native_KAK_Hardware_run-20261230T222601657516Z_20261230T222720762646Z.zip",
+      "sha256": "bb85e0a7cf352a7e962f9f5aecf86fa91ff4dbc13a55c9da9827de80eac5ca4d",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_KAK_Pre_Final_Optimization_20261230T223651909362Z.zip",
+      "sha256": "9c4e254fda01c0d74b2b132c36859c2728cd4d1e1a499d88a2e47ca7d5a62c3d",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_KAK_Pre_Final_Optimization_20261230T223958207511Z.zip",
+      "sha256": "025f243b80e248add26e0ca0fa5be34e809a8ea528e148958aa22a07051ad3b1",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Translation_CZ_KAK_Pilot_run-20261230T224748144775Z_20261230T225003140408Z.zip",
+      "sha256": "f0b6d1dd6f078afe6f78bcb96ee54a1b59a1c73f0721de99f672daa67ec14b42",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Commuting_Block_Consolidation_20261230T230004740304Z.zip",
+      "sha256": "ce919585a2eb77b141d2a5d2bd7c7906ccd62fae9ac940b4420d6ff3fc73a34d",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Three_Wire_Routing_20261230T231016442729Z.zip",
+      "sha256": "af73eb54d49886fc56fa55b7d5e1e6cef99dafcdd3a6df733d8eca95f35991ea",
+      "status": "owner_reported_archive_not_transferred"
+    },
+    {
+      "name": "QNOID_Pre_Routing_Logical_20261230T232012866493Z.zip",
+      "sha256": "3422b4744563c38743e4c6ead1089d8fc88959b9353a9d757e2a7abf29a69db5",
+      "status": "owner_reported_archive_not_transferred"
+    }
+  ]
+}

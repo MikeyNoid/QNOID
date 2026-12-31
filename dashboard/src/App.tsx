@@ -18,6 +18,7 @@ import F11ResearchPublication from './research/quantumshield/f11/F11ResearchPubl
 import QSmartSelectComparativeCard from './research/qsmartselect/QSmartSelectComparativeCard'
 import QSmartSelectComparativePublication from './research/qsmartselect/QSmartSelectComparativePublication'
 import QSmartSelectLatestResearch from './research/qsmartselect/QSmartSelectLatestResearch'
+import QSmartSelectLatestCard from './research/qsmartselect/QSmartSelectLatestCard'
 
 // Single source for published research cards and publication counts.
 const scientificPublications = [
@@ -121,6 +122,7 @@ const experimentPath = '/research/experiment-012-r1-r5'
 const comparativePath = '/research/quantumshield/comparative'
 const f11Path = '/research/quantumshield/f11'
 const qsmartselectPath = '/research/qsmartselect/f11-comparative'
+const qsmartselectLatestPath = '/research/qsmartselect/v2.1.0'
 const permanodePath = '/permanode'
 
 function publicationRoute() {
@@ -128,6 +130,7 @@ function publicationRoute() {
   if (path === experimentPath) return 'experiment-012'
   if (path === comparativePath) return 'quantumshield-baseline'
   if (path === qsmartselectPath) return 'qsmartselect-f11-comparative'
+  if (path === qsmartselectLatestPath) return 'qsmartselect-v21'
   if (path === f11Path) return 'quantumshield-f11'
   if (path === permanodePath) return 'permanode'
   return null
@@ -171,6 +174,8 @@ function App() {
         ? f11Path
         : destination === 'qsmartselect-f11-comparative'
           ? qsmartselectPath
+          : destination === 'qsmartselect-v21'
+          ? qsmartselectLatestPath
           : destination === 'permanode'
           ? permanodePath
           : '/'
@@ -179,7 +184,8 @@ function App() {
       destination === 'experiment-012' ||
       destination === 'quantumshield-baseline' ||
       destination === 'quantumshield-f11' ||
-      destination === 'qsmartselect-f11-comparative'
+      destination === 'qsmartselect-f11-comparative' ||
+      destination === 'qsmartselect-v21'
     ) ? page : publicationOrigin
 
     if (nextPath !== currentPath) {
@@ -235,7 +241,7 @@ function App() {
           {products.map(product => (
             <button
               key={product.id}
-              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative') && publicationOrigin === product.id)) ? 'active' : ''}`}
+              className={`nav-item ${(page === product.id || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative' || page === 'qsmartselect-v21') && publicationOrigin === product.id)) ? 'active' : ''}`}
               onClick={() => navigate(product.id)}
             >
               <span style={{ color: product.colour }}>
@@ -255,7 +261,7 @@ function App() {
           </button>
 
           <button
-            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative') && publicationOrigin === 'research')) ? 'active' : ''}`}
+            className={`nav-item ${(page === 'research' || ((page === 'experiment-012' || page === 'quantumshield-baseline' || page === 'quantumshield-f11' || page === 'qsmartselect-f11-comparative' || page === 'qsmartselect-v21') && publicationOrigin === 'research')) ? 'active' : ''}`}
             onClick={() => navigate('research')}
           >
             <span><QnoidIcon name="research" /></span> Research Library
@@ -313,6 +319,7 @@ function App() {
               page === 'quantumshield-baseline' ? 'QuantumShield Comparative Assessment' :
               page === 'quantumshield-f11' ? 'QuantumShield F11' :
               page === 'qsmartselect-f11-comparative' ? 'QSmartSelect F11 Hardware Study' :
+              page === 'qsmartselect-v21' ? 'QSmartSelect v2.1.0' :
               page === 'evidence-nfts' ? 'Evidence NFTs' :
               page === 'permanode' ? 'Permanode' : 'Verification'
             )}
@@ -433,7 +440,7 @@ function App() {
                 <p>{selected.description}</p>
                 <div className="module-status-row">
                   <span className="product-status">{selected.status}</span>
-                  <PublicationCount count={selectedPublications.length} />
+                  <PublicationCount count={selected.id === 'smartselect' ? selectedPublications.length + 1 : selectedPublications.length} />
                 </div>
               </section>
 
@@ -480,7 +487,7 @@ function App() {
                 </section>
               )}
 
-              {selected.id === 'smartselect' && <QSmartSelectLatestResearch />}
+              {selected.id === 'smartselect' && <QSmartSelectLatestCard heading="Latest version and hardware research" onOpen={() => { setPublicationOrigin('smartselect'); navigate('qsmartselect-v21') }} />}
 
               {selected.id === 'smartselect' && (
                 <section className="panel">
@@ -512,7 +519,7 @@ function App() {
                 />
               ))}
 
-              <QSmartSelectLatestResearch />
+              <QSmartSelectLatestCard heading="Latest QSmartSelect research checkpoint" onOpen={() => { setPublicationOrigin('research'); navigate('qsmartselect-v21') }} />
 
               <section className="panel">
                 <h2>Dual-Layer Scientific Communication</h2>
@@ -605,6 +612,17 @@ function App() {
                 </button>
               </div>
               <QSmartSelectComparativePublication onVerify={() => navigate('verification')} />
+            </>
+          )}
+
+          {page === 'qsmartselect-v21' && (
+            <>
+              <div className="experiment-publication-navigation">
+                <button type="button" onClick={() => navigate(publicationOrigin)}>
+                  &larr; Back to {publicationOrigin === 'smartselect' ? 'QSmartSelect' : 'Research Library'}
+                </button>
+              </div>
+              <QSmartSelectLatestResearch />
             </>
           )}
 
