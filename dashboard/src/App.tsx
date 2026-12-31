@@ -24,6 +24,8 @@ import CommunityRequests from './parano1d/CommunityRequests'
 import OwnershipCard from './research/parano1d/OwnershipCard'
 import OwnershipPublication from './research/parano1d/OwnershipPublication'
 
+const independenceStatement = 'QNOID is an independent research and development project and is not affiliated with the creators or developers of the Parano1d blockchain.'
+
 // Single source for the research catalogue and publication counts.
 type ResearchCategory = 'quantum' | 'parano1d' | 'combined'
 const researchCategories: { id: 'all' | ResearchCategory; label: string }[] = [
@@ -407,6 +409,7 @@ function App() {
                   An integrated platform for quantum computing, independent Parano1d
                   blockchain research and verifiable scientific evidence.
                 </p>
+                <p className="qnoid-independence-home">{independenceStatement}</p>
                 <div className="hero-tags">
                   <span>IBM Quantum</span>
                   <span>Parano1d</span>
@@ -721,6 +724,7 @@ function App() {
           <footer className="footer">
             <span>QNOID · Quantum Technology Platform</span>
             <span>{isReviewPreview ? 'Development preview' : 'Public research dashboard'}</span>
+            <span className="qnoid-independence-footer">{independenceStatement}</span>
           </footer>
         </div>
         <BackToTop hidden={menuOpen} onReturn={page === 'permanode' ? returnFromPermanode : undefined} />

@@ -173,6 +173,12 @@
   font-size: 15px;
 }
 
+.hero .qnoid-independence-home {
+  color: #A5BEB4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .hero-tags {
   display: flex;
   gap: 8px;
@@ -329,6 +335,11 @@ h2 {
   border-top: 1px solid #1B3028;
   font-size: 11px;
   color: #91AAA2;
+}
+
+.footer .qnoid-independence-footer {
+  flex: 0 0 100%;
+  line-height: 1.6;
 }
 
 @media (max-width: 1150px) {
