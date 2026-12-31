@@ -3,6 +3,20 @@
 This history tracks the public dashboard software, not the separately versioned
 research, scientific evidence packages, NFT commitments or installed tools.
 
+## v1.0.1 — 2026-12-31
+
+- Dashboard-wide detection of newly published builds, including on mobile
+  when returning to an open browser tab. Refreshes preserve the current
+  dashboard view and defer while input is unsaved.
+- Permanode snapshots refresh on opening, foreground return, reconnection
+  and once per minute while visible. Requests bypass cached responses; an
+  older or invalid snapshot cannot replace a newer accepted snapshot.
+- Every build emits a content-derived release identity and verifies matching
+  HTML on all permanent routes. Recorder-only updates do not force full
+  dashboard reloads. Cached pages whose previous application bundle has
+  been retired recover using the newest available release.
+- No changes to scientific evidence or recorded blockchain data.
+
 ## v1.0.0 — 2026-12-31
 
 First stable public dashboard milestone, consolidating the work already delivered:

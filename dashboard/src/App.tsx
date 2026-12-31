@@ -1,4 +1,5 @@
 import { version as dashboardVersion } from '../package.json'
+import useDashboardUpdates from './useDashboardUpdates'
 import EvidenceVerifier from './verification/EvidenceVerifier'
 import BackToTop from './BackToTop'
 import EvidenceInfrastructure from './EvidenceInfrastructure'
@@ -189,14 +190,13 @@ function isPublication(page: string) {
 
 function App() {
   const [page, setPage] = useState(
-    () => publicationRoute() ?? 'overview'
+    () => publicationRoute() ?? window.history.state?.qnoidPage ?? 'overview'
   )
+  const updates = useDashboardUpdates(isReviewPreview)
   const [menuOpen, setMenuOpen] = useState(false)
   const [researchFilter, setResearchFilter] = useState<'all' | ResearchCategory>('all')
   const [publicationOrigin, setPublicationOrigin] = useState(
-    () => publicationRoute()
-      ? window.history.state?.qnoidOrigin ?? 'research'
-      : 'lab'
+    () => window.history.state?.qnoidOrigin ?? (publicationRoute() ? 'research' : 'lab')
   )
 
   useEffect(() => {
@@ -394,6 +394,12 @@ function App() {
         </header>
 
         <div className="content">
+          {updates.updateAvailable && (
+            <div className="notice" role="status">
+              A dashboard update is available. Finish any unsaved work before refreshing.{' '}
+              <button type="button" className="qnoid-copy-button" onClick={updates.reload}>Refresh dashboard</button>
+            </div>
+          )}
           {page === 'overview' && (
             <>
               <Parano1dBackground />

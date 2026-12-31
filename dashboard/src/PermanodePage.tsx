@@ -110,19 +110,49 @@ export default function PermanodePage() {
   const [error, setError] = useState(false)
   useEffect(() => {
     let active = true
-    const controller = new AbortController()
+    let latestPublished = 0
+    let controller: AbortController | null = null
+    let timeout = 0
     async function refresh() {
+      if (!active || controller || document.visibilityState !== 'visible') return
+      controller = new AbortController()
+      timeout = window.setTimeout(() => controller?.abort(), 15_000)
       try {
-        const res = await fetch(`${import.meta.env.BASE_URL}permanode/status.json`, { cache: 'no-store', signal: controller.signal })
+        const url = `${import.meta.env.BASE_URL}permanode/status.json?fresh=${Date.now()}`
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal })
         if (!res.ok) throw new Error('Snapshot unavailable')
         const data: Status = await res.json()
         if (!validStatus(data)) throw new Error('Invalid snapshot')
-        if (active) { setStatus(data); setError(false) }
+        const published = Date.parse(data.publishedUtc)
+        if (published < latestPublished) throw new Error('Outdated snapshot')
+        if (active) {
+          latestPublished = published
+          setStatus(data)
+          setError(false)
+        }
       } catch { if (active) setError(true) }
+      finally {
+        window.clearTimeout(timeout)
+        controller = null
+      }
     }
-    void refresh()
-    const timer = window.setInterval(() => { void refresh() }, 60000)
-    return () => { active = false; controller.abort(); window.clearInterval(timer) }
+    const check = () => { void refresh() }
+    check()
+    const timer = window.setInterval(check, 60_000)
+    document.addEventListener('visibilitychange', check)
+    window.addEventListener('focus', check)
+    window.addEventListener('pageshow', check)
+    window.addEventListener('online', check)
+    return () => {
+      active = false
+      controller?.abort()
+      window.clearTimeout(timeout)
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', check)
+      window.removeEventListener('focus', check)
+      window.removeEventListener('pageshow', check)
+      window.removeEventListener('online', check)
+    }
   }, [])
   const captured = status ? status.earlier.captured + status.original.captured : 0
   const total = status ? target(status.earlier) + target(status.original) : 0
