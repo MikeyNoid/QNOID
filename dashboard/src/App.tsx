@@ -1,3 +1,4 @@
+import { version as dashboardVersion } from '../package.json'
 import EvidenceVerifier from './verification/EvidenceVerifier'
 import BackToTop from './BackToTop'
 import EvidenceInfrastructure from './EvidenceInfrastructure'
@@ -355,7 +356,7 @@ function App() {
         <div className="sidebar-footer">
           <span className="status-dot" />
           {isReviewPreview ? 'Private layout preview' : 'Public dashboard'}
-          <small>QNOID Dashboard v0.1.0</small>
+          <small>QNOID Dashboard v{dashboardVersion}</small>
         </div>
       </aside>
 
