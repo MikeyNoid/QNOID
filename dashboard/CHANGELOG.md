@@ -3,6 +3,12 @@
 This history tracks the public dashboard software, not the separately versioned
 research, scientific evidence packages, NFT commitments or installed tools.
 
+## v1.0.4 — 2026-12-31
+
+- Community Research Requests visibly marked as not live yet on desktop
+  and mobile. The form can be previewed locally; the dashboard's GitHub
+  submission link is disabled until the service launches.
+
 ## v1.0.3 — 2026-12-31
 
 - Hide the numerical live-recorder total in the mobile Permanode legend,

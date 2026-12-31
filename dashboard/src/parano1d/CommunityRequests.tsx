@@ -4,7 +4,9 @@ import QnoidIcon from '../QnoidIcon'
 import './Parano1dHub.css'
 
 const categories = ['Parano1d blockchain research','Parano1d cryptography and security','Parano1d NFT collections','Parano1d meme coins / project tokens','Parano1d wallet relationships and transactions','Parano1d blockchain history and data','Parano1d protocol and network technology','Other Parano1d ecosystem suggestions']
-const reviewOnly = import.meta.env.VITE_QNOID_PREVIEW === '1' || window.location.protocol === 'file:'
+// Enable submissions only when the public research intake is launched.
+const intakeLive = false
+const reviewOnly = !intakeLive || import.meta.env.VITE_QNOID_PREVIEW === '1' || window.location.protocol === 'file:'
 type Draft = { category:string; question:string; details:string }
 function requestBody(d: Draft) {
   return ['## Research scope','Parano1d ecosystem only','','## Research category',d.category,'','## Research question',d.question,'','## Public supporting information',d.details || 'None provided.','','I understand this is a public research request, not a guarantee of investigation or findings.'].join('\n')
@@ -32,7 +34,7 @@ export default function CommunityRequests({ onNavigate }: {onNavigate:(destinati
   }).toString() : ''
   return <>
     <div className="experiment-publication-navigation"><button type="button" onClick={()=>onNavigate('parano1d')}>← Back to Parano1d</button></div>
-    <section className="hero parano1d-request-hero"><div className="eyebrow">PARANO1D ECOSYSTEM / COMMUNITY</div><h1>Community Research <span>Requests.</span></h1><p>Community research requests are exclusively for the Parano1d ecosystem. Suggest a topic QNOID could investigate independently and explain in a future research publication.</p></section>
+    <section className="hero parano1d-request-hero"><div className="eyebrow">PARANO1D ECOSYSTEM / COMMUNITY</div><h1>Community Research <span>Requests.</span></h1><p>Community research requests are exclusively for the Parano1d ecosystem. Suggest a topic QNOID could investigate independently and explain in a future research publication.</p>{!intakeLive && <p className="notice"><strong style={{color:'#F1C578'}}>Not live yet.</strong> The form below is a preview. Research request submissions will open when the service is launched.</p>}</section>
     <div className="community-request-grid">
       <section className="panel community-request-panel">
         <h2>Propose a research question</h2>
@@ -52,13 +54,13 @@ export default function CommunityRequests({ onNavigate }: {onNavigate:(destinati
           <textarea id="community-draft-text" rows={8} value={requestBody(draft)} readOnly aria-label="Prepared research request"/>
           <div className="community-draft-actions">
             <button className="qnoid-copy-button" type="button" onClick={copyDraft}>{copied?'Copied!':'Copy request'}</button>
-            {reviewOnly?<button className="community-primary" type="button" disabled>Continue to GitHub (preview)</button>:<a className="community-primary" href={githubUrl} target="_blank" rel="noreferrer">Continue to GitHub ↗</a>}
+            {reviewOnly?<button className="community-primary" type="button" disabled>{intakeLive ? 'Continue to GitHub (preview)' : 'Submission not live yet'}</button>:<a className="community-primary" href={githubUrl} target="_blank" rel="noreferrer">Continue to GitHub ↗</a>}
           </div>
           <p className="ownership-note">{reviewOnly?'Preview only. Nothing has been submitted or transmitted.':'You will review and submit the request yourself on GitHub. A GitHub account is required.'}</p>
         </div>}
       </section>
       <aside className="community-request-aside">
-        <section className="panel"><h2>How requests are handled</h2>
+        <section className="panel"><h2>{intakeLive ? 'How requests are handled' : 'How requests will be handled'}</h2>
           <ol className="community-steps">
             <li><strong>Submit a question</strong><p>Describe your Parano1d question and provide public evidence or references if available.</p></li>
             <li><strong>Research feasibility review</strong><p>QNOID reviews whether the topic concerns Parano1d, what data is available and whether the question can be answered independently.</p></li>
