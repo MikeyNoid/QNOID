@@ -3,6 +3,12 @@
 This history tracks the public dashboard software, not the separately versioned
 research, scientific evidence packages, NFT commitments or installed tools.
 
+## v1.0.2 — 2026-12-31
+
+- Raised the v2.0 activation label on the mobile Permanode timeline and
+  extended its connector so it no longer overlaps NFT activation.
+  All milestone heights, recorder statistics and desktop layout are unchanged.
+
 ## v1.0.1 — 2026-12-31
 
 - Dashboard-wide detection of newly published builds, including on mobile

@@ -110,6 +110,10 @@
 @media(max-width: 1180px) { .pn-milestones { grid-template-columns: repeat(3,minmax(0,1fr)); } .pn-milestone:nth-child(n) .pn-info-bubble { left: 0; right: auto; } .pn-milestone:nth-child(3n) .pn-info-bubble { left: auto; right: 0; } }
 @media(max-width: 760px) {
   .pn-milestones { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  /* Give the wrapped NFT activation label a separate level below v2.0. */
+  .pn-graph-endpoints { margin-bottom: 94px; }
+  .pn-marker--v20 .pn-activation-label { bottom: 64px; }
+  .pn-marker--v20 .pn-activation-label::after { height: 55px; }
   .pn-activation-label .pn-info-title { font-size: 10px; gap: 2px; white-space: normal; width: 86px; justify-content: center; text-align: center; }
   .pn-info .pn-info-bubble, .pn-activation-label .pn-info-bubble, .pn-milestone:nth-child(n) .pn-info-bubble { position: fixed; bottom: 18px; left: 12px; right: 12px; width: auto; max-width: none; transform: none; }
 }
