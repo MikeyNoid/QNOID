@@ -1,6 +1,6 @@
 {
   "schema": "qnoid-permanode-public-status-v2",
-  "publishedUtc": "2026-12-31T16:13:05+00:00",
+  "publishedUtc": "2026-12-31T23:34:50+00:00",
   "earlier": {
     "start": 107822,
     "end": 279369,
@@ -31,14 +31,14 @@
   },
   "live": {
     "firstCapturedHeight": 436051,
-    "lastCapturedHeight": 444952,
-    "distinctCapturedHeights": 8902
+    "lastCapturedHeight": 445850,
+    "distinctCapturedHeights": 9800
   },
   "coverage": {
     "startHeight": 0,
-    "endHeight": 444952,
+    "endHeight": 445850,
     "firstCapturedHeight": 107822,
-    "latestRecordedHeight": 444952,
+    "latestRecordedHeight": 445850,
     "segments": [
       [
         0,
@@ -402,14 +402,14 @@
       ],
       [
         436129,
-        444952,
+        445850,
         "live"
       ]
     ],
     "counts": {
       "historical": 328260,
       "partial": 47,
-      "live": 8824,
+      "live": 9722,
       "missing": 107822
     }
   }
