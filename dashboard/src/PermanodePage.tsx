@@ -236,7 +236,7 @@ export default function PermanodePage() {
       <div className="section-heading"><h2>Archive overview</h2><span className="muted">Reconciled snapshot: {date(status.publishedUtc)}</span></div>
       <div className="pn-metrics">
         <div className="panel pn-metric"><span>Latest recorded block</span>{status.coverage.latestRecordedHeight != null ? <LiveNumber value={status.coverage.latestRecordedHeight} /> : <strong>Not published</strong>}</div>
-        <div className="panel pn-metric"><span>Transaction summaries</span>{transactionSummaries !== null && validCount(transactionSummaries) ? <LiveNumber value={transactionSummaries} /> : <strong aria-label="Transaction total unavailable">—</strong>}</div>
+        <div className="panel pn-metric"><span>Transaction summaries</span>{transactionSummaries !== null && validCount(transactionSummaries) ? <LiveNumber value={transactionSummaries} /> : <strong aria-label="Transaction total unavailable">—</strong>}<small>Since block {number(status.earlier.start)}</small></div>
         <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong></div>
         <div className="panel pn-metric"><span>Historical blocks captured</span><strong>{number(captured)}</strong></div>
       </div>
