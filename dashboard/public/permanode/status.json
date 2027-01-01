@@ -1,6 +1,6 @@
 {
   "schema": "qnoid-permanode-public-status-v2",
-  "publishedUtc": "2027-01-01T02:01:55+00:00",
+  "publishedUtc": "2027-01-01T02:13:22+00:00",
   "earlier": {
     "start": 107822,
     "end": 279369,
@@ -15,9 +15,11 @@
       "checked": 171548,
       "reportUtc": "2027-01-01T02:01:48.519507+00:00",
       "reportSha256": "b1489f5ec2bdd5103b585e11d7bf5e319c3476ddfb2293d453b8b7247bb44a40",
-      "identityCheckedUtc": "2027-01-01T02:01:48+00:00",
-      "method": "full"
-    }
+      "identityCheckedUtc": "2027-01-01T02:13:20+00:00",
+      "method": "unchanged",
+      "reportJson": "{\n  \"checked_blocks\": 171548,\n  \"sqlite_integrity\": \"PASS\",\n  \"evidence_integrity\": \"PASS\",\n  \"errors\": [],\n  \"schema\": \"qnoid-historical-range-verification-v2\",\n  \"binding\": {\n    \"start_height\": 107822,\n    \"end_height\": 279369,\n    \"collector_sha256\": \"2b0f84c98a46b0f919bd71ab71d8431a15bced1b432dac4283cb3cb1e8136b38\",\n    \"archive_identity\": {\n      \"database\": {\n        \"bytes\": 601063424,\n        \"sha256\": \"3dd4600ada4fba9b337d7e7f1922f5060820309ffbb484a4d4c621e3c8257a09\"\n      },\n      \"wal\": null\n    }\n  },\n  \"verified_utc\": \"2027-01-01T02:01:48.519507+00:00\"\n}\n"
+    },
+    "previousVerificationReports": []
   },
   "original": {
     "start": 279370,
@@ -33,20 +35,22 @@
       "checked": 156759,
       "reportUtc": "2027-01-01T02:01:54.634577+00:00",
       "reportSha256": "02197832ee73bfccbf2e8cc8bebc04fddc1b3ea8e241e3b2066f01b564f11a9d",
-      "identityCheckedUtc": "2027-01-01T02:01:54+00:00",
-      "method": "full"
-    }
+      "identityCheckedUtc": "2027-01-01T02:13:22+00:00",
+      "method": "unchanged",
+      "reportJson": "{\n  \"checked_blocks\": 156759,\n  \"sqlite_integrity\": \"PASS\",\n  \"evidence_integrity\": \"PASS\",\n  \"errors\": [],\n  \"schema\": \"qnoid-historical-range-verification-v2\",\n  \"binding\": {\n    \"start_height\": 279370,\n    \"end_height\": 436128,\n    \"collector_sha256\": \"2b0f84c98a46b0f919bd71ab71d8431a15bced1b432dac4283cb3cb1e8136b38\",\n    \"archive_identity\": {\n      \"database\": {\n        \"bytes\": 441757696,\n        \"sha256\": \"bd58c9c808c6efc72298d86e4106d03b84e705681160b969ab87e7227ce1bd0e\"\n      },\n      \"wal\": null\n    }\n  },\n  \"verified_utc\": \"2027-01-01T02:01:54.634577+00:00\"\n}\n"
+    },
+    "previousVerificationReports": []
   },
   "live": {
     "firstCapturedHeight": 436051,
-    "lastCapturedHeight": 446142,
-    "distinctCapturedHeights": 10092
+    "lastCapturedHeight": 446161,
+    "distinctCapturedHeights": 10111
   },
   "coverage": {
     "startHeight": 0,
-    "endHeight": 446142,
+    "endHeight": 446161,
     "firstCapturedHeight": 107822,
-    "latestRecordedHeight": 446142,
+    "latestRecordedHeight": 446161,
     "segments": [
       [
         0,
@@ -410,14 +414,14 @@
       ],
       [
         436129,
-        446142,
+        446161,
         "live"
       ]
     ],
     "counts": {
       "historical": 328260,
       "partial": 47,
-      "live": 10014,
+      "live": 10033,
       "missing": 107822
     }
   }
