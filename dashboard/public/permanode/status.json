@@ -1,6 +1,6 @@
 {
   "schema": "qnoid-permanode-public-status-v2",
-  "publishedUtc": "2027-01-01T00:00:19+00:00",
+  "publishedUtc": "2027-01-01T02:01:55+00:00",
   "earlier": {
     "start": 107822,
     "end": 279369,
@@ -11,7 +11,13 @@
     "responseBytes": 319359495,
     "latestCapturedHeight": 279369,
     "lastAcquiredUtc": "2026-12-29T13:43:01+00:00",
-    "verification": null
+    "verification": {
+      "checked": 171548,
+      "reportUtc": "2027-01-01T02:01:48.519507+00:00",
+      "reportSha256": "b1489f5ec2bdd5103b585e11d7bf5e319c3476ddfb2293d453b8b7247bb44a40",
+      "identityCheckedUtc": "2027-01-01T02:01:48+00:00",
+      "method": "full"
+    }
   },
   "original": {
     "start": 279370,
@@ -25,20 +31,22 @@
     "lastAcquiredUtc": "2026-12-29T01:55:05+00:00",
     "verification": {
       "checked": 156759,
-      "reportUtc": "2026-12-29T09:03:16+00:00",
-      "reportSha256": "d35e8ce7640e68f2e47b87cc7eb649b36d4644a6bce574a02048e26ab70027f5"
+      "reportUtc": "2027-01-01T02:01:54.634577+00:00",
+      "reportSha256": "02197832ee73bfccbf2e8cc8bebc04fddc1b3ea8e241e3b2066f01b564f11a9d",
+      "identityCheckedUtc": "2027-01-01T02:01:54+00:00",
+      "method": "full"
     }
   },
   "live": {
     "firstCapturedHeight": 436051,
-    "lastCapturedHeight": 445900,
-    "distinctCapturedHeights": 9850
+    "lastCapturedHeight": 446142,
+    "distinctCapturedHeights": 10092
   },
   "coverage": {
     "startHeight": 0,
-    "endHeight": 445900,
+    "endHeight": 446142,
     "firstCapturedHeight": 107822,
-    "latestRecordedHeight": 445900,
+    "latestRecordedHeight": 446142,
     "segments": [
       [
         0,
@@ -402,14 +410,14 @@
       ],
       [
         436129,
-        445900,
+        446142,
         "live"
       ]
     ],
     "counts": {
       "historical": 328260,
       "partial": 47,
-      "live": 9772,
+      "live": 10014,
       "missing": 107822
     }
   }
