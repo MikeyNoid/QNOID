@@ -1,0 +1,125 @@
+import contextlib
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+COLLECTOR = Path(os.environ.get('QNOID_HISTORICAL_COLLECTOR', str(Path.home() / 'QNOID_Trace' / 'historical_nft_archive' / 'bin' / 'qnoid_historical_nft_archive_v1_0_2.py'))).resolve()
+spec = importlib.util.spec_from_file_location('refresh', HERE / 'refresh-permanode-status.py')
+refresh = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(refresh)
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+class EvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.hist = self.root / 'historical_nft_archive'
+        self.hist.joinpath('bin').mkdir(parents=True)
+        shutil.copyfile(COLLECTOR, self.hist / 'bin' / refresh.COLLECTOR_NAME)
+        self.arc = refresh.load_collector(self.hist)
+        self.earlier = self.hist / 'pre_native_era'
+        self.live_db = self.root / 'live.sqlite3'
+        for root,start,end in ((self.earlier,107822,279369),(self.hist,279370,436128)):
+            self.arc.START = start
+            self.arc.init(root, end)
+            with contextlib.closing(self.arc.connect(root)) as db:
+                for height, partial in ((start,False),(start+1,root == self.earlier)):
+                    h=hashlib.sha256(str(height).encode()).hexdigest()
+                    raw=json.dumps({'height':height,'hash':h,'canonical':True,'archived':True,'body_captured':not partial,'transactions':[] if partial else [{'txid':hashlib.sha256(str(height+10).encode()).hexdigest(),'native_operation':'create_collection'}]}).encode()
+                    receipt=json.dumps({'id':1,'result':h}).encode()
+                    self.arc.persist(db,height,raw,receipt,h,'2026-12-29T00:00:00+00:00','synthetic')
+        self.arc.START = 279370
+        with contextlib.closing(sqlite3.connect(self.live_db)) as db:
+            db.execute('CREATE TABLE blocks(height INTEGER, body_captured INTEGER)')
+            db.execute('INSERT INTO blocks VALUES(436129,1)')
+            db.commit()
+        # Preserve the pre-existing legacy verification report.
+        self.legacy = self.hist/'reports'/'verify-20261229-090316-000001.json'
+        self.legacy.write_text(json.dumps({'checked_blocks':2,'sqlite_integrity':'PASS','evidence_integrity':'PASS','errors':[]}))
+        self.legacy_sha = sha(self.legacy)
+    def dbidentities(self):
+        return [refresh.archive_identity(r/'data'/'historical_native_era.sqlite3') for r in (self.hist,self.earlier)]
+    def test_full_cache_and_partial(self):
+        before = self.dbidentities()
+        first = refresh.build(self.root,self.live_db)
+        self.assertEqual(first['earlier']['partial'],1)
+        self.assertEqual(first['coverage']['counts']['partial'],1)
+        for r in ('earlier','original'):
+            self.assertEqual(first[r]['verification']['method'],'full')
+            self.assertEqual(first[r]['verification']['checked'],2)
+        self.assertEqual(sha(self.legacy),self.legacy_sha)
+        reports = {r:sorted((d/'reports').glob('verify-*.json')) for r,d in [('earlier',self.earlier),('original',self.hist)]}
+        cache = refresh.build(self.root,self.live_db)
+        for r,d in [('earlier',self.earlier),('original',self.hist)]:
+            self.assertEqual(cache[r]['verification']['method'],'unchanged')
+            self.assertEqual(cache[r]['verification']['reportSha256'],first[r]['verification']['reportSha256'])
+            self.assertEqual(cache[r]['verification']['reportUtc'],first[r]['verification']['reportUtc'])
+            self.assertEqual(sorted((d/'reports').glob('verify-*.json')),reports[r])
+        self.assertEqual(before,self.dbidentities())
+    def test_detect_corrupted_evidence_and_preserve_report(self):
+        refresh.build(self.root,self.live_db)
+        dbpath = self.earlier/'data'/'historical_native_era.sqlite3'
+        with contextlib.closing(sqlite3.connect(dbpath)) as db:
+            db.execute("UPDATE blocks SET response_sha256='bad' WHERE height=107822")
+            db.commit()
+        before = self.dbidentities()
+        with self.assertRaisesRegex(ValueError,'verification FAILED'):
+            refresh.build(self.root,self.live_db)
+        self.assertEqual(before,self.dbidentities())
+        latest=sorted((self.earlier/'reports').glob('verify-*.json'))[-1]
+        self.assertEqual(json.loads(latest.read_bytes())['evidence_integrity'],'FAIL')
+    def test_changed_archive_validates_again(self):
+        refresh.build(self.root,self.live_db)
+        dbpath=self.earlier/'data'/'historical_native_era.sqlite3'
+        with contextlib.closing(sqlite3.connect(dbpath)) as db:
+            db.execute("UPDATE metadata SET value='synthetic-updated' WHERE key='created_utc'")
+            db.commit()
+        result=refresh.build(self.root,self.live_db)
+        self.assertEqual(result['earlier']['verification']['method'],'full')
+        self.assertEqual(result['original']['verification']['method'],'unchanged')
+    def test_invalid_cache_revalidates(self):
+        refresh.build(self.root,self.live_db)
+        path=sorted((self.earlier/'reports').glob('verify-*.json'))[-1]
+        path.write_text('not json')
+        result=refresh.build(self.root,self.live_db)
+        self.assertEqual(result['earlier']['verification']['method'],'full')
+    def test_wal_committed_change_detected(self):
+        refresh.build(self.root,self.live_db)
+        dbpath=self.earlier/'data'/'historical_native_era.sqlite3'
+        with contextlib.closing(sqlite3.connect(dbpath)) as db:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.execute('PRAGMA wal_autocheckpoint=0')
+            db.execute("UPDATE blocks SET response_sha256='bad' WHERE height=107822")
+            db.commit()
+            self.assertIsNotNone(refresh.archive_identity(dbpath)['wal'])
+            with self.assertRaisesRegex(ValueError,'verification FAILED'):
+                refresh.build(self.root,self.live_db)
+    def test_pinned_collector_failure(self):
+        p=self.hist/'bin'/refresh.COLLECTOR_NAME
+        p.write_bytes(p.read_bytes()+b'# modified')
+        with self.assertRaisesRegex(ValueError,'collector fingerprint mismatch'):
+            refresh.build(self.root,self.live_db)
+    def test_archive_change_mid_read_stops(self):
+        before = refresh.archive_identity(self.earlier/'data'/'historical_native_era.sqlite3')
+        with patch.object(refresh,'archive_identity',side_effect=[before,{'database':'changed','wal':None}]):
+            with self.assertRaisesRegex(ValueError,'changed during verification'):
+                refresh.read_range(self.earlier,107822,279369,self.arc)
+        self.assertFalse(list((self.earlier/'reports').glob('verify-*.json')))
+    def test_no_network_during_build(self):
+        with patch('socket.socket',side_effect=AssertionError('network forbidden')):
+            result=refresh.build(self.root,self.live_db)
+            self.assertEqual(result['earlier']['verification']['checked'],2)
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

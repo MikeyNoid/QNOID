@@ -6,7 +6,7 @@ type ArchiveRange = {
   start: number; end: number; captured: number; bodyReported: number;
   partial: number; transactionSummaries: number; responseBytes: number;
   latestCapturedHeight: number | null; lastAcquiredUtc: string | null;
-  verification: { checked: number; reportUtc: string; reportSha256: string } | null;
+  verification: { checked: number; reportUtc: string; reportSha256: string; identityCheckedUtc?: string; method?: 'full' | 'unchanged' } | null;
 }
 type Status = {
   schema: 'qnoid-permanode-public-status-v2'; publishedUtc: string;
@@ -100,7 +100,7 @@ function Timeline({ status }: { status: Status }) {
     <details className="pn-details pn-verification"><summary>Evidence verification</summary>
       {[['Earlier history',status.earlier],['Original historical archive',status.original]].map(([label,range]) => {
         const r = range as ArchiveRange
-        return <div key={label as string}><h4>{label as string}</h4>{r.verification ? <><p>{number(r.verification.checked)} block records checked. SQLite and evidence integrity passed on {date(r.verification.reportUtc)}.</p><p className="pn-hash">Verification report SHA-256: {r.verification.reportSha256}</p></> : <p>Full evidence verification not yet recorded for this snapshot.</p>}</div>
+        return <div key={label as string}><h4>{label as string}</h4>{r.verification ? <><p>{number(r.verification.checked)} block records checked. SQLite and evidence integrity passed on {date(r.verification.reportUtc)}.</p>{r.verification.identityCheckedUtc && <p>{r.verification.method === 'unchanged' ? 'Archive database and WAL fingerprints match the verified snapshot as of ' : 'Archive database and WAL fingerprints confirmed on '}{date(r.verification.identityCheckedUtc)}.</p>}{r.partial > 0 && <p>{number(r.partial)} partial responses remain. Verification confirms the preserved records and their integrity.</p>}<p className="pn-hash">Verification report SHA-256: {r.verification.reportSha256}</p></> : <p>Full evidence verification not yet recorded for this snapshot.</p>}</div>
       })}
     </details>
   </section>

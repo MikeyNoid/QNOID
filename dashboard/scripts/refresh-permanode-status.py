@@ -9,9 +9,13 @@ from pathlib import Path
 import re
 import sqlite3
 import tempfile
+import types
 from contextlib import closing
 
 SCHEMA = 'qnoid-permanode-public-status-v2'
+VERIFICATION_SCHEMA = 'qnoid-historical-range-verification-v2'
+COLLECTOR_NAME = 'qnoid_historical_nft_archive_v1_0_2.py'
+COLLECTOR_SHA256 = '2b0f84c98a46b0f919bd71ab71d8431a15bced1b432dac4283cb3cb1e8136b38'
 
 def utc():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
@@ -23,21 +27,126 @@ def ro(path):
     db.execute('BEGIN')
     return db
 
-def verification(root, count):
-    # Only claim the last recorded successful check, not current re-verification.
+def load_collector(hist):
+    # Reuse the exact verifier already pinned by the historical merge process.
+    path = hist / 'bin' / COLLECTOR_NAME
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != COLLECTOR_SHA256:
+        raise ValueError('Pinned historical collector fingerprint mismatch')
+    collector = types.ModuleType('qnoid_public_archive_verifier')
+    collector.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), collector.__dict__)
+    if (collector.START, collector.DEFAULT_END) != (279370, 436128):
+        raise ValueError('Unexpected historical collector range')
+    return collector
+
+def stable_file_identity(path, *, optional=False):
+    # A WAL can contain committed database pages. Never cache on the main
+    # SQLite file alone. An absent or empty WAL has no committed pages.
+    try:
+        with path.open('rb') as f:
+            before = os.fstat(f.fileno())
+            digest = hashlib.file_digest(f, 'sha256').hexdigest()
+            after = os.fstat(f.fileno())
+        current = path.stat()
+    except FileNotFoundError:
+        if optional and not path.exists():
+            return None
+        raise
+    identity = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+    if not identity(before) == identity(after) == identity(current):
+        raise ValueError('Historical database changed while hashing: ' + str(path))
+    if optional and before.st_size == 0:
+        return None
+    return {'bytes': before.st_size, 'sha256': digest}
+
+def archive_identity(path):
+    # Rollback journals indicate an archive is not in its expected frozen state.
+    journal = Path(str(path) + '-journal')
+    if journal.exists() and journal.stat().st_size:
+        raise ValueError('Historical archive has an active rollback journal')
+    return {'database': stable_file_identity(path),
+            'wal': stable_file_identity(Path(str(path) + '-wal'), optional=True)}
+
+def passing(data, count):
+    return (type(data.get('checked_blocks')) is int and data['checked_blocks'] == count
+            and data.get('sqlite_integrity') == 'PASS'
+            and data.get('evidence_integrity') == 'PASS' and data.get('errors') == [])
+
+def cached_report(root, binding, count):
     paths = sorted((root / 'reports').glob('verify-*.json'), reverse=True)
-    for path in paths[:1]:
-        match = re.fullmatch(r'verify-(\d{8}-\d{6})-\d+\.json', path.name)
-        if not match:
-            continue
+    if not paths:
+        return None
+    path = paths[0]  # A newer failure or legacy report requires a fresh check.
+    match = re.fullmatch(r'verify-(\d{8}-\d{6})-\d+\.json', path.name)
+    if not match:
+        return None
+    try:
         raw = path.read_bytes()
         data = json.loads(raw)
-        if data.get('checked_blocks') == count and data.get('sqlite_integrity') == 'PASS' and data.get('evidence_integrity') == 'PASS' and data.get('errors') == []:
-            return {'checked': count, 'reportUtc': dt.datetime.strptime(match.group(1), '%Y%m%d-%H%M%S').replace(tzinfo=dt.timezone.utc).isoformat(), 'reportSha256': hashlib.sha256(raw).hexdigest()}
+        created = dt.datetime.fromisoformat(data.get('verified_utc', ''))
+        stamp = dt.datetime.strptime(match.group(1), '%Y%m%d-%H%M%S').replace(tzinfo=dt.timezone.utc)
+        if (data.get('schema') == VERIFICATION_SCHEMA and data.get('binding') == binding
+                and passing(data, count) and created.tzinfo is not None
+                and created.astimezone(dt.timezone.utc).replace(microsecond=0) == stamp
+                and created <= dt.datetime.now(dt.timezone.utc)):
+            return data, raw
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass  # An unusable cached report cannot establish integrity.
     return None
 
-def read_range(root, start, end):
-    with closing(ro(root / 'data' / 'historical_native_era.sqlite3')) as db:
+def save_report(root, data, moment):
+    reports = root / 'reports'
+    reports.mkdir(parents=True, exist_ok=True)
+    path = reports / ('verify-' + moment.strftime('%Y%m%d-%H%M%S-%f') + '.json')
+    raw = (json.dumps(data, indent=2, ensure_ascii=True) + '\n').encode('utf-8')
+    with path.open('xb') as f:
+        f.write(raw)
+        f.flush()
+        os.fsync(f.fileno())
+    if path.read_bytes() != raw:
+        raise ValueError('Historical verification report write mismatch')
+    return raw
+
+def verify_range(root, path, db, collector, start, end, count, before):
+    binding = {'start_height': start, 'end_height': end,
+               'collector_sha256': COLLECTOR_SHA256, 'archive_identity': before}
+    cached = cached_report(root, binding, count)
+    if cached is not None:
+        data, raw = cached
+        method = 'unchanged'
+    else:
+        if not count:
+            raise ValueError('Historical range has no captured evidence')
+        db.row_factory = sqlite3.Row
+        old_start = collector.START
+        try:
+            collector.START = start
+            if collector.bounds(db) != (start, end):
+                raise ValueError('Historical verification range mismatch')
+            result = collector.verify(db)
+        finally:
+            collector.START = old_start
+        moment = dt.datetime.now(dt.timezone.utc)
+        data = {**result, 'schema': VERIFICATION_SCHEMA, 'binding': binding,
+                'verified_utc': moment.isoformat()}
+        method = 'full'
+    # Confirm both file identities again while the SQLite read transaction is
+    # still open. Never publish a PASS against an archive that changed mid-read.
+    if archive_identity(path) != before:
+        raise ValueError('Historical archive changed during verification')
+    if method == 'full':
+        raw = save_report(root, data, moment)
+    if not passing(data, count):
+        raise ValueError('Historical evidence verification FAILED for ' + str(root))
+    return {'checked': count, 'reportUtc': data['verified_utc'],
+            'reportSha256': hashlib.sha256(raw).hexdigest(),
+            'identityCheckedUtc': utc(), 'method': method}
+
+def read_range(root, start, end, collector):
+    path = (root / 'data' / 'historical_native_era.sqlite3').resolve(strict=True)
+    before = archive_identity(path)
+    with closing(ro(path)) as db:
         config = dict(db.execute("SELECT key,value FROM metadata WHERE key IN ('start_height','end_height')"))
         if (int(config['start_height']), int(config['end_height'])) != (start, end):
             raise ValueError('Historical range mismatch')
@@ -54,8 +163,8 @@ def read_range(root, start, end):
         heights = [(h, 'historical' if status == 'body_reported' else 'partial') for h,status in db.execute('SELECT height,status FROM blocks ORDER BY height')]
         if len(heights) != n:
             raise ValueError('Historical coverage inventory mismatch')
-        result = {'start':start,'end':end,'captured':n,'bodyReported':body,'partial':partial,'transactionSummaries':tx,'responseBytes':size,'latestCapturedHeight':hi,'lastAcquiredUtc':last,'verification':None}
-    result['verification'] = verification(root, n)
+        verified = verify_range(root, path, db, collector, start, end, n, before)
+        result = {'start':start,'end':end,'captured':n,'bodyReported':body,'partial':partial,'transactionSummaries':tx,'responseBytes':size,'latestCapturedHeight':hi,'lastAcquiredUtc':last,'verification':verified}
     return result, heights
 
 def read_live(path):
@@ -103,8 +212,9 @@ def timeline(earlier, original, live, target_end):
 
 def build(trace_root, live_db):
     hist = trace_root / 'historical_nft_archive'
-    earlier, early_heights = read_range(hist / 'pre_native_era', 107822, 279369)
-    original, original_heights = read_range(hist, 279370, 436128)
+    collector = load_collector(hist)
+    earlier, early_heights = read_range(hist / 'pre_native_era', 107822, 279369, collector)
+    original, original_heights = read_range(hist, 279370, 436128, collector)
     live, live_heights = read_live(live_db)
     coverage = timeline(early_heights, original_heights, live_heights, original['end'])
     return {'schema': SCHEMA, 'publishedUtc': utc(), 'earlier': earlier, 'original': original, 'live': live, 'coverage':coverage}
