@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import QnoidIcon from './QnoidIcon'
+import { CloudLiveBadge, LiveNumber, usePermanodeLive, type PermanodeLive } from './CloudStatus'
 import CopyableFingerprint from './research/components/CopyableFingerprint'
 import './PermanodePage.css'
 
@@ -63,7 +64,66 @@ function MilestoneTitle({ id, label, description }: { id: string; label: string;
     <span id={id} role="tooltip" className={`pn-info-bubble${open ? ' pn-info-open' : ''}`}>{description}</span>
   </span>
 }
-function Timeline({ status }: { status: Status }) {
+
+function extendLiveCoverage(snapshot: Status, live: PermanodeLive): Status {
+  if (snapshot.original.end !== live.historicalEndHeight) return snapshot
+
+  const segments: Segment[] = []
+  const counts = { historical: 0, partial: 0, live: 0, missing: 0 }
+
+  function add(a: number, b: number, kind: SegmentKind) {
+    if (a > b) return
+    counts[kind] += b - a + 1
+    const last = segments[segments.length - 1]
+
+    if (last && last[2] === kind && last[1] + 1 === a) {
+      last[1] = b
+    } else {
+      segments.push([a, b, kind])
+    }
+  }
+
+  for (const [a, b, kind] of snapshot.coverage.segments) {
+    if (a <= live.historicalEndHeight) {
+      add(a, Math.min(b, live.historicalEndHeight), kind)
+    }
+  }
+
+  let cursor = live.historicalEndHeight + 1
+
+  for (const [a, b] of live.liveRanges) {
+    add(cursor, a - 1, 'missing')
+    add(a, b, 'live')
+    cursor = b + 1
+  }
+
+  const overlap = (snapshot.live?.distinctCapturedHeights ?? 0)
+    - snapshot.coverage.counts.live
+
+  const combined: Status = {
+    ...snapshot,
+    coverage: {
+      ...snapshot.coverage,
+      endHeight: live.latestRecordedHeight,
+      latestRecordedHeight: live.latestRecordedHeight,
+      segments,
+      counts
+    },
+    live: {
+      firstCapturedHeight: snapshot.live?.firstCapturedHeight ?? live.liveRanges[0][0],
+      lastCapturedHeight: live.latestRecordedHeight,
+      distinctCapturedHeights: overlap + live.additionalLiveBlocks
+    }
+  }
+
+  return validStatus(combined) ? combined : snapshot
+}
+
+function Timeline({ status, liveUtc, liveError }: {
+  status: Status
+  liveUtc?: string
+  liveError: boolean
+}) {
   const c = status.coverage
   const scale = c.endHeight + 1
   const markers: { height: number; label: string; kind: string; description: string; short?: string }[] = [
@@ -73,7 +133,7 @@ function Timeline({ status }: { status: Status }) {
     { height: 210537, label: 'v2.0 activation', kind: 'v20', short: 'v2.0', description: 'Proof-native contracts, a 30-second target block interval and revised issuance rules.' },
     { height: 279370, label: 'Native Finance & NFT activation', kind: 'nft', short: 'NFT activation', description: 'Native Finance and NFTs activated with token launches, native decentralised exchange functionality, bonding curves and NFT marketplace operations.' },
     ...(status.live?.firstCapturedHeight != null ? [{ height: status.live.firstCapturedHeight, label: 'Live recorder begins', kind: 'recorder', description: 'The earliest block height recorded by our live recorder.' }] : []),
-    ...(c.latestRecordedHeight !== null ? [{ height: c.latestRecordedHeight, label: 'Latest recorded block', kind: 'latest', description: 'The newest block stored in this published snapshot, not necessarily the current network tip.' }] : [])
+    ...(c.latestRecordedHeight !== null ? [{ height: c.latestRecordedHeight, label: 'Latest recorded block', kind: 'latest', description: 'The latest recorded block, not necessarily the current network tip.' }] : [])
   ].filter(m => m.height <= c.endHeight).sort((a,b) => a.height-b.height)
   const recovered = c.counts.historical + c.counts.live
   const rangeCount = c.firstCapturedHeight !== null && c.latestRecordedHeight !== null ? c.latestRecordedHeight - c.firstCapturedHeight + 1 : 0
@@ -83,8 +143,9 @@ function Timeline({ status }: { status: Status }) {
       <div><h2>Blockchain history</h2>
         <p>{c.firstCapturedHeight !== null && c.latestRecordedHeight !== null ? <>Archive observations from block <strong>{number(c.firstCapturedHeight)}</strong> to <strong>{number(c.latestRecordedHeight)}</strong>.</> : 'Awaiting captured archive observations.'}</p>
       </div>
-      <div className="pn-timeline-total"><strong>{number(recovered)}</strong><span>distinct block heights with bodies recorded</span></div>
+      <div className="pn-timeline-total"><LiveNumber value={recovered} /><span>distinct block heights with bodies recorded</span></div>
     </div>
+    <div className="hero-tags pn-timeline-live"><CloudLiveBadge publishedUtc={liveUtc} error={liveError} maxAgeMs={30000} label="LIVE · CLOUD RECORDING" /></div>
     <div className="pn-graph" role="group" aria-label={`Blockchain timeline from genesis to block ${number(c.endHeight)}. ${number(c.counts.historical)} historical block bodies, ${number(c.counts.live)} additional live bodies, ${number(c.counts.partial)} partial and ${number(c.counts.missing)} unavailable or not yet recovered.`}>
       <div className="pn-graph-endpoints"><span>Genesis · 0</span><span>Block {number(c.endHeight)}</span></div>
       <div className="pn-chain-line">
@@ -107,7 +168,8 @@ function Timeline({ status }: { status: Status }) {
   </section>
 }
 export default function PermanodePage() {
-  const [status, setStatus] = useState<Status | null>(null)
+  const [snapshot, setStatus] = useState<Status | null>(null)
+  const { live, error: liveError } = usePermanodeLive()
   const [error, setError] = useState(false)
   useEffect(() => {
     let active = true
@@ -119,7 +181,7 @@ export default function PermanodePage() {
       controller = new AbortController()
       timeout = window.setTimeout(() => controller?.abort(), 15_000)
       try {
-        const url = `${import.meta.env.BASE_URL}permanode/status.json?fresh=${Date.now()}`
+        const url = `${import.meta.env.VITE_QNOID_PREVIEW === "1" ? import.meta.env.BASE_URL : "https://live.qnoid.org/"}permanode/status.json?fresh=${Date.now()}`
         const res = await fetch(url, { cache: 'no-store', signal: controller.signal })
         if (!res.ok) throw new Error('Snapshot unavailable')
         const data: Status = await res.json()
@@ -155,21 +217,46 @@ export default function PermanodePage() {
       window.removeEventListener('online', check)
     }
   }, [])
+  const eligible = snapshot && live
+    && Date.parse(live.observedUtc) >= Date.parse(snapshot.publishedUtc)
+    ? live : null
+  const status = snapshot && eligible ? extendLiveCoverage(snapshot, eligible) : snapshot
+  const liveUtc = status !== snapshot && eligible ? eligible.observedUtc : undefined
+
   const captured = status ? status.earlier.captured + status.original.captured : 0
   const total = status ? target(status.earlier) + target(status.original) : 0
   const partial = status ? status.earlier.partial + status.original.partial : 0
   return <div className="pn-page">
-    <section className="hero pn-hero"><div className="eyebrow">PARANO1D · BLOCKCHAIN ARCHIVE</div><div className="pn-hero-title"><QnoidIcon name="compute" size={42} /><h1>QNOID <span>Permanode</span></h1></div><p>Preserving Parano1d's recorded blockchain history for independent research and verification.</p><div className="hero-tags"><span>Read-only public overview</span><span>Historical recovery + live recording</span></div></section>
+    <section className="hero pn-hero"><div className="eyebrow">PARANO1D · BLOCKCHAIN ARCHIVE</div><div className="pn-hero-title"><QnoidIcon name="compute" size={42} /><h1>QNOID <span>Permanode</span></h1></div><p>Now operating on dedicated cloud infrastructure, continuously recording and preserving Parano1d blockchain history for independent research and verification.</p><div className="hero-tags"><CloudLiveBadge publishedUtc={liveUtc} error={liveError} maxAgeMs={30000} label="LIVE · CLOUD RECORDING" /><span>Read-only public overview</span><span>Historical recovery + live recording</span></div></section>
     {error && <p className="notice" role="status">{status ? 'The latest refresh could not be loaded. Showing the last published snapshot below.' : 'The public statistics snapshot is not available yet.'}</p>}
     {status ? <>
-      <div className="section-heading"><h2>Archive overview</h2><span className="muted">Snapshot: {date(status.publishedUtc)}</span></div>
+      <div className="section-heading"><h2>Archive overview</h2><span className="muted">Reconciled snapshot: {date(status.publishedUtc)}</span></div>
       <div className="pn-metrics">
         <div className="panel pn-metric"><span>Historical blocks captured</span><strong>{number(captured)}</strong><small>of {number(total)} targeted blocks</small></div>
-        <div className="panel pn-metric"><span>Latest recorded block</span><strong>{status.live?.lastCapturedHeight != null ? number(status.live.lastCapturedHeight) : "Not published"}</strong><small>Latest published recorder snapshot</small></div>
+        <div className="panel pn-metric"><span>Latest recorded block</span>{status.live?.lastCapturedHeight != null ? <LiveNumber value={status.live.lastCapturedHeight} /> : <strong>Not published</strong>}<small>{liveUtc ? "Latest recorder observation" : "Latest published recorder snapshot"}</small></div>
         <div className="panel pn-metric"><span>Transaction summaries</span><strong>{number(status.earlier.transactionSummaries + status.original.transactionSummaries)}</strong><small>Historical archives only</small></div>
         <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong><small>Require evidence review</small></div>
       </div>
-      <Timeline status={status} />
+      <section className="panel cloud-data-panel">
+        <h2>Continuous blockchain recording</h2>
+        <div className="cloud-metrics">
+          <div className="cloud-metric">
+            <LiveNumber value={status.coverage.counts.historical + status.coverage.counts.live} />
+            <span>Combined recorded block bodies</span>
+          </div>
+          <div className="cloud-metric cloud-lavender">
+            <LiveNumber value={status.coverage.counts.live} />
+            <span>Additional live-recorded blocks</span>
+          </div>
+          <div className="cloud-metric">
+            <strong>24/7</strong><span>Continuous cloud recording</span>
+          </div>
+        </div>
+        <p>Native blockchain recording and Permanode indexing operate independently of local computers. Historical and live evidence is reconciled automatically every four hours.</p>
+        <p className="cloud-note">Live block statistics refresh every five seconds. Historical gaps and partial responses remain visible below.</p>
+      </section>
+      {liveUtc && <p className="cloud-note">Latest verified recorder observation: {new Date(liveUtc).toLocaleString('en-GB', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium' })} UTC</p>}
+      <Timeline status={status} liveUtc={liveUtc} liveError={liveError} />
 
     </> : !error ? <p className="muted" role="status">Loading published archive statistics…</p> : null}
     <section className="panel pn-access"><div><h2>Request archive access</h2><p>Historical datasets are available on request for developers, researchers and the Parano1d community. This page publishes only archive statistics; individual block and wallet lookup is not yet enabled. No database or bulk evidence files are distributed through the dashboard.</p></div><a className="pn-contact" href="https://x.com/QNOIDresearch" target="_blank" rel="noopener noreferrer">Contact @QNOIDresearch on X ↗</a></section>

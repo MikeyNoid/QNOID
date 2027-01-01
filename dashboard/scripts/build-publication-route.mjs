@@ -33,7 +33,7 @@ const hash = createHash('sha256')
 hash.update(readFileSync(new URL(import.meta.url)))
 for (const file of filesUnder(dist).sort()) {
   const path = relative(dist, file).replaceAll('\\', '/')
-  if (path === releasePath || path === snapshotPath) continue
+  if (path === releasePath || path === snapshotPath || path === 'trace/status.json') continue
   const bytes = readFileSync(file)
   hash.update(path + '\0' + bytes.length + '\0')
   hash.update(bytes)

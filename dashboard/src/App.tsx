@@ -742,7 +742,7 @@ function App() {
 
           <footer className="footer">
             <span>QNOID · Quantum Technology Platform</span>
-            <span>{isReviewPreview ? 'Development preview' : 'Public research dashboard'}</span>
+            <span>{isReviewPreview ? 'Development preview' : 'Public research dashboard'} · v{dashboardVersion}</span>
             <span className="qnoid-independence-footer">{independenceStatement}</span>
           </footer>
         </div>

@@ -1,0 +1,124 @@
+
+/* Existing QNOID dashboard palette and responsive panel styling. */
+.hero-tags .cloud-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: .035em;
+}
+.hero-tags .cloud-fresh {
+  color: #73FEC4;
+  background: #102b21;
+  border-color: #73FEC466;
+}
+.hero-tags .cloud-waiting {
+  color: #F1C578;
+  background: #29251a;
+  border-color: #F1C57855;
+}
+.cloud-live-indicator > i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cloud-fresh > i {
+  animation: cloud-live-pulse 3s ease-in-out infinite;
+}
+@keyframes cloud-live-pulse {
+  0%, 100% { opacity: .75; box-shadow: 0 0 5px #73FEC455; }
+  50% { opacity: 1; box-shadow: 0 0 14px #73FEC4bb; }
+}
+.cloud-data-panel {
+  border-color: #365448;
+  background: radial-gradient(ellipse at 85% 0%, #73FEC409, transparent 65%), #0C1916;
+}
+.cloud-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.cloud-metric {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #20392F;
+  border-radius: 10px;
+  background: #07110e;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cloud-metric strong {
+  color: #73FEC4;
+  font-size: clamp(24px, 3vw, 34px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cloud-metric.cloud-lavender strong { color: #BBA5F5; }
+.cloud-metric span, .cloud-note {
+  color: #91AAA2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cloud-data-panel .cloud-note { margin-bottom: 0; }
+.cloud-scope { color: #73FEC4; font-size: 14px; }
+@media (max-width: 760px) {
+  .cloud-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cloud-metric { padding: 13px; }
+  .cloud-metrics .cloud-metric:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-fresh > i { animation: none; }
+}
+
+
+/* Prominent live status animation: shared desktop and mobile. */
+.hero-tags .cloud-fresh {
+  animation: cloud-badge-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes cloud-badge-pulse {
+  0%, 100% {
+    border-color: #73FEC466;
+    background-color: #102b21;
+    box-shadow: 0 0 5px #73FEC420;
+  }
+  50% {
+    border-color: #73FEC4;
+    background-color: #1a4233;
+    box-shadow: 0 0 20px #73FEC477, inset 0 0 10px #73FEC418;
+  }
+}
+
+.pn-timeline-live {
+  margin-top: 16px;
+}
+
+.cloud-live-number {
+  display: inline-block;
+  transform-origin: center;
+}
+
+.cloud-data-panel .cloud-schedule {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #C6DED3;
+  margin-top: 17px;
+}
+
+@media (max-width: 760px) {
+  .cloud-data-panel .cloud-schedule {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tags .cloud-fresh {
+    animation: none;
+    box-shadow: 0 0 8px #73FEC440;
+  }
+}

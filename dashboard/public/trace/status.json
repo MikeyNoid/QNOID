@@ -1,0 +1,22 @@
+{
+  "schema": "qnoid-trace-public-status-v1",
+  "publishedUtc": "2027-01-01T15:09:09+00:00",
+  "collectionCycleUtc": "2027-01-01T15:08:07.757264+00:00",
+  "archiveSnapshotUtc": "2027-01-01T15:08:07.673723+00:00",
+  "collectionCatalogue": 97,
+  "advancedCollections": 31,
+  "basicCollections": 66,
+  "monitorIntervalSeconds": 120,
+  "reconciliationIntervalSeconds": 14400,
+  "archiveCoverage": {
+    "startHeight": 107822,
+    "endHeight": 447711,
+    "acceptedHeights": 339843,
+    "unacceptedHeights": 47,
+    "bodyCoveragePercent": 99.986172,
+    "nftEraStartHeight": 279370,
+    "nftEraUnacceptedHeights": 0,
+    "nftEraContiguous": true
+  },
+  "publicInteractiveAnalysisEnabled": false
+}

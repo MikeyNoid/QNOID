@@ -1,4 +1,5 @@
 import QnoidIcon from '../QnoidIcon'
+import { CloudLiveBadge, useTraceStatus, cloudNumber, cloudDate } from '../CloudStatus'
 import parano1dLogo from '../parano1d-logo.webp'
 import OwnershipCard from '../research/parano1d/OwnershipCard'
 import './Parano1dHub.css'
@@ -46,8 +47,8 @@ export default function Parano1dHub({ onNavigate }: { onNavigate: Navigate }) {
     </section>
     <div className="section-heading"><div><div className="eyebrow">CHAIN DATA &amp; ANALYTICS</div><h2>Infrastructure</h2></div></div>
     <div className="parano1d-services-grid">
-      <HubCard icon="compute" status="Published archive" title="Permanode & blockchain history" text="Explore the recovered historical blockchain archive, additional live-recorded blocks, coverage milestones and reconciled evidence." action="View blockchain history" onClick={()=>onNavigate('permanode')}/>
-      <HubCard icon="trace" status="Local tooling · in development" title="QNOID Trace" text="Collection-level NFT research, wallet relationships and historical evidence, built on verified cached data and read-only archive investigation." action="Explore QNOID Trace" onClick={()=>onNavigate('trace')}/>
+      <HubCard icon="compute" status="Cloud recording deployed" title="Permanode & blockchain history" text="Explore the recovered historical blockchain archive, additional live-recorded blocks, coverage milestones and reconciled evidence." action="View blockchain history" onClick={()=>onNavigate('permanode')}/>
+      <HubCard icon="trace" status="Cloud automation deployed" title="QNOID Trace" text="Continuous NFT collection monitoring, wallet relationship research and verified historical evidence. Public interactive tools remain under integration." action="Explore QNOID Trace" onClick={()=>onNavigate('trace')}/>
     </div>
     <OwnershipCard heading="Independent blockchain research" onOpen={()=>onNavigate('ownership-proofs')}/>
     <div className="section-heading"><div><div className="eyebrow">COMMUNITY</div><h2>Research requests</h2></div></div>
@@ -60,18 +61,34 @@ export default function Parano1dHub({ onNavigate }: { onNavigate: Navigate }) {
 }
 
 export function TraceOverview({ onNavigate }: { onNavigate: Navigate }) {
+  const { status, error } = useTraceStatus()
   return <>
     <div className="experiment-publication-navigation"><button type="button" onClick={()=>onNavigate('parano1d')}>← Back to Parano1d</button></div>
-    <section className="hero parano1d-hub-hero"><div><div className="eyebrow">PARANO1D / NFT COLLECTION INTELLIGENCE</div><h1>QNOID <span>Trace.</span></h1><p>Evidence-backed research into Parano1d NFT collections and wallet relationships.</p><div className="hero-tags"><span>Local research tooling</span><span>Public service in development</span></div></div><span className="trace-hero-symbol"><QnoidIcon name="trace" size={110}/></span></section>
+    <section className="hero parano1d-hub-hero"><div><div className="eyebrow">PARANO1D / NFT COLLECTION INTELLIGENCE</div><h1>QNOID <span>Trace.</span></h1><p>Now operating on dedicated cloud infrastructure, continuously collecting and analysing Parano1d blockchain and NFT collection data for evidence-backed research.</p><div className="hero-tags"><CloudLiveBadge publishedUtc={status?.publishedUtc} error={error} label="LIVE · COLLECTION MONITORING" /><span>Automated intelligence</span><span>Evidence-backed analysis</span></div></div><span className="trace-hero-symbol"><QnoidIcon name="trace" size={110}/></span></section>
+    <section className="panel cloud-data-panel">
+      <h2>Live NFT collection intelligence</h2>
+      {status ? <>
+        <div className="cloud-metrics">
+          <div className="cloud-metric"><strong>{cloudNumber(status.collectionCatalogue)}</strong><span>Collections monitored</span></div>
+          <div className="cloud-metric cloud-lavender"><strong>{cloudNumber(status.advancedCollections)}</strong><span>Advanced collection studies</span></div>
+          <div className="cloud-metric"><strong>{cloudNumber(status.basicCollections)}</strong><span>Basic collection profiles</span></div>
+        </div>
+        <p><strong className="cloud-scope">{status.archiveCoverage.bodyCoveragePercent.toFixed(4)}% verified body coverage</strong> within the recovered range from block {cloudNumber(status.archiveCoverage.startHeight)} to {cloudNumber(status.archiveCoverage.endHeight)}. {cloudNumber(status.archiveCoverage.unacceptedHeights)} heights remain without accepted body coverage.</p>
+        {status.archiveCoverage.nftEraContiguous && <p className="cloud-scope">No unaccepted block heights in the reconciled NFT-era window.</p>}
+        <p className="cloud-note">Latest verified collection cycle: {cloudDate(status.collectionCycleUtc)}</p>
+        <p className="cloud-note">Public snapshot: {cloudDate(status.publishedUtc)}</p>
+      </> : <p className="muted">{error ? 'Verified collection statistics are temporarily unavailable.' : 'Loading verified collection statistics…'}</p>}
+      <p className="cloud-schedule">Collection monitoring runs every two minutes, with automated historical and live archive reconciliation every four hours.</p>
+    </section>
     <section className="panel"><h2>What QNOID Trace investigates</h2><div className="parano1d-capabilities">
       <div><QnoidIcon name="nfts"/><h3>NFT collections</h3><p>Collection supply, holdings, recorded marketplace activity and original-recipient retention, where supported by the evidence.</p></div>
       <div><QnoidIcon name="trace"/><h3>Wallet relationships</h3><p>Recorded NOID payment connections and funding paths up to 10 wallet hops. Recognised exchanges are treated separately from participant wallets.</p></div>
       <div><QnoidIcon name="compute"/><h3>Historical context</h3><p>Verified archived observations and separately dated snapshots, preserving gaps and provenance.</p></div>
-    </div><div className="notice">QNOID Trace currently runs locally. Public collection analysis will become available when the dashboard is connected to the QNOID Trace service.</div></section>
+    </div><div className="notice">QNOID Trace is operational on dedicated cloud infrastructure. Further integration of the Trace software with the public dashboard is required before its full collection analysis and wallet investigation tools become available to users.</div></section>
     <section className="panel trace-analysis-panel">
-      <div className="trace-analysis-heading"><h2>Input collection ID for analysis</h2><span className="product-status">Not live yet</span></div>
+      <div className="trace-analysis-heading"><h2>Input collection ID for analysis</h2><span className="product-status">Software integration pending</span></div>
       <p>Enter a Parano1d NFT collection ID. Once connected to QNOID Trace, the dashboard will show a Collection Overview by default, with optional Advanced Analysis. Information buttons will explain how each result is gathered in plain English.</p>
-      <div className="trace-analysis-form"><label htmlFor="trace-collection-id">Collection ID</label><div className="trace-analysis-controls"><input id="trace-collection-id" type="text" autoComplete="off" spellCheck={false} placeholder="Enter collection ID" maxLength={128}/><button type="button" className="community-primary" disabled>Analyse collection</button></div><small>Analysis is not live yet. No information is sent from this field.</small></div>
+      <div className="trace-analysis-form"><label htmlFor="trace-collection-id">Collection ID</label><div className="trace-analysis-controls"><input id="trace-collection-id" type="text" autoComplete="off" spellCheck={false} placeholder="Enter collection ID" maxLength={128}/><button type="button" className="community-primary" disabled>Analyse collection</button></div><small>Public interactive analysis is not yet connected. No information is sent from this field.</small></div>
       <p className="notice">This research is provided for transparency and information only. Findings do not establish wrongdoing or misconduct by any individual, wallet holder or project.</p>
     </section>
   </>
