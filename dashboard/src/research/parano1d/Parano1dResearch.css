@@ -1,4 +1,6 @@
 .ownership-entry .experiment-entry-card { border-color:#477A64; background:radial-gradient(ellipse at 96% 0%,#73FEC410,transparent 65%),#0C1916; }
+.ownership-entry .experiment-entry-card:hover,
+.ownership-entry .experiment-entry-card:focus-visible { border-color:#73FEC4; background:#132820; }
 .ownership-header { border-color:#477A64; }
 .ownership-method { margin-top:14px; }
 .ownership-verify-link { justify-self:start; white-space:normal; }
