@@ -59,6 +59,10 @@ class EvidenceTests(unittest.TestCase):
         for r in ('earlier','original'):
             self.assertEqual(first[r]['verification']['method'],'full')
             self.assertEqual(first[r]['verification']['checked'],2)
+            v = first[r]['verification']
+            self.assertEqual(hashlib.sha256(v['reportJson'].encode('utf-8')).hexdigest(),v['reportSha256'])
+            actual = sorted(((self.earlier if r == 'earlier' else self.hist)/'reports').glob('verify-*.json'))[-1].read_bytes()
+            self.assertEqual(v['reportJson'].encode('utf-8'),actual)
         self.assertEqual(sha(self.legacy),self.legacy_sha)
         reports = {r:sorted((d/'reports').glob('verify-*.json')) for r,d in [('earlier',self.earlier),('original',self.hist)]}
         cache = refresh.build(self.root,self.live_db)
@@ -66,6 +70,7 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(cache[r]['verification']['method'],'unchanged')
             self.assertEqual(cache[r]['verification']['reportSha256'],first[r]['verification']['reportSha256'])
             self.assertEqual(cache[r]['verification']['reportUtc'],first[r]['verification']['reportUtc'])
+            self.assertEqual(cache[r]['verification']['reportJson'],first[r]['verification']['reportJson'])
             self.assertEqual(sorted((d/'reports').glob('verify-*.json')),reports[r])
         self.assertEqual(before,self.dbidentities())
     def test_detect_corrupted_evidence_and_preserve_report(self):
@@ -81,7 +86,7 @@ class EvidenceTests(unittest.TestCase):
         latest=sorted((self.earlier/'reports').glob('verify-*.json'))[-1]
         self.assertEqual(json.loads(latest.read_bytes())['evidence_integrity'],'FAIL')
     def test_changed_archive_validates_again(self):
-        refresh.build(self.root,self.live_db)
+        first = refresh.build(self.root,self.live_db)
         dbpath=self.earlier/'data'/'historical_native_era.sqlite3'
         with contextlib.closing(sqlite3.connect(dbpath)) as db:
             db.execute("UPDATE metadata SET value='synthetic-updated' WHERE key='created_utc'")
@@ -89,6 +94,19 @@ class EvidenceTests(unittest.TestCase):
         result=refresh.build(self.root,self.live_db)
         self.assertEqual(result['earlier']['verification']['method'],'full')
         self.assertEqual(result['original']['verification']['method'],'unchanged')
+        previous = result['earlier']['previousVerificationReports']
+        self.assertEqual(len(previous),1)
+        self.assertEqual(previous[0]['reportSha256'],first['earlier']['verification']['reportSha256'])
+        self.assertEqual(previous[0]['reportJson'],first['earlier']['verification']['reportJson'])
+    def test_private_fields_never_embedded(self):
+        refresh.build(self.root,self.live_db)
+        report=sorted((self.earlier/'reports').glob('verify-*.json'))[-1]
+        data=json.loads(report.read_bytes())
+        data['private_path']='C:/PRIVATE/example'
+        report.write_bytes((json.dumps(data,indent=2,ensure_ascii=True)+'\n').encode())
+        result=refresh.build(self.root,self.live_db)
+        self.assertNotIn('PRIVATE',result['earlier']['verification']['reportJson'])
+        self.assertEqual(result['earlier']['verification']['method'],'full')
     def test_invalid_cache_revalidates(self):
         refresh.build(self.root,self.live_db)
         path=sorted((self.earlier/'reports').glob('verify-*.json'))[-1]

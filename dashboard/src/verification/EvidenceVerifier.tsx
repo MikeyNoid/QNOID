@@ -10,6 +10,7 @@ import packages from '../research/components/evidence-packages.json'
 import {
   verifyPackage,
   findPackageForFingerprint,
+  sha256,
 } from './verificationEngine'
 
 import type {
@@ -18,6 +19,9 @@ import type {
   VerificationStatus,
 } from './verificationEngine'
 
+import { verifyPermanodeFingerprint, verifyIndexedFingerprint } from './verifyPublicFingerprint'
+import type { DirectFingerprintResult } from './verifyPublicFingerprint'
+
 import '../research/experiment012/Experiment012Evidence.css'
 import './EvidenceVerifier.css'
 
@@ -25,7 +29,8 @@ const MAX_ARCHIVE = 16 * 1024 * 1024
 
 async function readPublicPackage(
   url: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  maxBytes = MAX_ARCHIVE
 ): Promise<Uint8Array> {
   const response = await fetch(url, {
     signal,
@@ -40,7 +45,7 @@ async function readPublicPackage(
 
   const length = Number(response.headers.get('Content-Length'))
 
-  if (Number.isFinite(length) && length > MAX_ARCHIVE) {
+  if (Number.isFinite(length) && length > maxBytes) {
     throw new Error('Package exceeds the verification size limit.')
   }
 
@@ -60,7 +65,7 @@ async function readPublicPackage(
 
       total += next.value.length
 
-      if (total > MAX_ARCHIVE) {
+      if (total > maxBytes) {
         throw new Error('Package exceeds the verification size limit.')
       }
 
@@ -144,6 +149,8 @@ export default function EvidenceVerifier() {
   const [fingerprint, setFingerprint] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [directResult, setDirectResult] = useState<DirectFingerprintResult | null>(null)
+  const [localFile, setLocalFile] = useState<File | null>(null)
 
   const [composite, setComposite] = useState<3 | 4 | null>(null)
   const [report, setReport] = useState<PackageResult | null>(null)
@@ -163,6 +170,7 @@ export default function EvidenceVerifier() {
 
   function clearResults() {
     setComposite(null)
+    setDirectResult(null)
     setReport(null)
     setMessage('')
     setVerificationSource('')
@@ -241,15 +249,87 @@ export default function EvidenceVerifier() {
     }
 
     if (!found) {
-      setMessage(
-        'Evidence not verified. No matching public QNOID evidence record.'
-      )
+      await verifyOtherPublic(value)
       return
     }
 
     selectPublication(found.publication_id)
 
     await verifyOnline(found)
+  }
+
+  async function verifyOtherPublic(value: string) {
+    setBusy(true)
+    setMessage('Checking published reports and public file fingerprints...')
+    const request = new AbortController()
+    controller.current = request
+    const timeout = window.setTimeout(() => request.abort(), 60000)
+    const base = import.meta.env.BASE_URL
+    const suffix = '?fresh=' + Date.now()
+    let unavailable = false
+    try {
+      let result: DirectFingerprintResult | null = null
+      try {
+        const bytes = await readPublicPackage(base + 'permanode/status.json' + suffix, request.signal)
+        result = await verifyPermanodeFingerprint(bytes, value)
+      } catch { unavailable = true }
+      if (!result) {
+        try {
+          const index = await readPublicPackage(base + 'fingerprint-index.json' + suffix, request.signal)
+          result = await verifyIndexedFingerprint(index, value, (path, size) => {
+            // Bound automatic downloads to protect a visitor's browser. Larger
+            // files can still be checked using the local-file option.
+            if (size > 256 * 1024 * 1024) throw new Error('Use local-file verification for large files')
+            return readPublicPackage(base + path + suffix, request.signal, Math.max(size, 1))
+          })
+        } catch { unavailable = true }
+      }
+      setDirectResult(result)
+      setMessage(result
+        ? (result.status === 'MATCH' ? 'Evidence fingerprint verified.' : 'Evidence not verified. See the result below.')
+        : unavailable
+          ? 'Evidence not verified. No matching available public record; a public source may be unavailable. You can check the original file locally below.'
+          : 'Evidence not verified. No matching public QNOID evidence record. You can check the original file locally below.')
+    } finally {
+      window.clearTimeout(timeout)
+      controller.current = null
+      setBusy(false)
+    }
+  }
+
+  async function verifyLocal() {
+    clearResults()
+    const value = fingerprint.trim().toLowerCase()
+    if (!/^[a-f0-9]{64}$/.test(value) || !localFile) {
+      setMessage('Enter a complete SHA-256 fingerprint and select the original file.')
+      return
+    }
+    const file = localFile
+    setBusy(true)
+    setMessage('Calculating the selected file fingerprint in your browser...')
+    try {
+      const actual = await sha256(new Uint8Array(await file.arrayBuffer()))
+      setDirectResult({ title: file.name, expected: value, actual,
+        status: actual === value ? 'MATCH' : 'MISMATCH',
+        detail: actual === value
+          ? 'The local file matches the supplied fingerprint. This does not establish QNOID registration or the origin of the file.'
+          : 'The selected file does not match the supplied fingerprint.' })
+      setMessage(actual === value ? 'Local file fingerprint matches.' : 'Local file fingerprint mismatch.')
+    } catch {
+      setMessage('The local file could not be hashed in this browser. No integrity match has been established.')
+    } finally { setBusy(false) }
+  }
+
+  function downloadReport(result: DirectFingerprintResult) {
+    if (result.status !== 'MATCH' || !result.reportJson) return
+    const url = URL.createObjectURL(new Blob([result.reportJson], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'permanode-verification-' + result.expected + '.json'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 30000)
   }
 
   async function runPackage(
@@ -371,12 +451,12 @@ export default function EvidenceVerifier() {
         onSubmit={verifyFingerprint}
       >
         <label htmlFor="qnoid-fingerprint">
-          Research package, file, manifest or NFT evidence fingerprint
+          QNOID evidence SHA-256 fingerprint
         </label>
 
         <p>
-          Paste any registered package, individual file, manifest or NFT evidence
-          fingerprint. The verifier checks the containing public package or combined NFT evidence. NFT 003 includes both research stages. NFT 004 includes all three hardware comparisons and the final artwork.
+          Paste a research, NFT, report, manifest, snapshot or other public file fingerprint.
+          The verifier calculates the fingerprint of the available evidence; an unavailable or unknown record is not verified.
         </p>
 
         <div className="qnoid-verify-controls">
@@ -405,6 +485,16 @@ export default function EvidenceVerifier() {
         </div>
       </form>
 
+      <div className="qnoid-verify-block">
+        <label htmlFor="qnoid-local-evidence">Verify any original file locally</label>
+        <p>Use the same SHA-256 field above. The file stays in your browser and is not uploaded. A local match checks the bytes, not their origin or registration.</p>
+        <div className="qnoid-verify-controls">
+          <input id="qnoid-local-evidence" type="file" disabled={busy}
+            onChange={event => { clearResults(); setLocalFile(event.target.files?.[0] ?? null) }} />
+          <button type="button" className="qnoid-primary-verify" disabled={busy || !localFile} onClick={verifyLocal}>Verify local file</button>
+        </div>
+      </div>
+
       {message && (
         <div
           className="experiment-evidence-notice"
@@ -412,6 +502,22 @@ export default function EvidenceVerifier() {
           aria-live="polite"
         >
           <p>{message}</p>
+        </div>
+      )}
+
+      {directResult && (
+        <div className="qnoid-verification-result" data-status={directResult.status}>
+          <h3>{directResult.status === 'MATCH' ? 'Evidence fingerprint matches' : 'Evidence not verified'}</h3>
+          <h4>{directResult.title}</h4>
+          <Status status={directResult.status} />
+          <p>{directResult.detail}</p>
+          <span>Expected SHA-256</span>
+          <CopyableFingerprint value={directResult.expected} />
+          <span>Calculated SHA-256</span>
+          {directResult.actual ? <CopyableFingerprint value={directResult.actual} /> : <span>Not calculated</span>}
+          {directResult.status === 'MATCH' && directResult.reportJson && (
+            <button type="button" className="qnoid-primary-verify" onClick={() => downloadReport(directResult)}>Download verified report</button>
+          )}
         </div>
       )}
 

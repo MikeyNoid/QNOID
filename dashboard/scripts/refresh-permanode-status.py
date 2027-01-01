@@ -83,6 +83,37 @@ def passing(data, count):
             and data.get('sqlite_integrity') == 'PASS'
             and data.get('evidence_integrity') == 'PASS' and data.get('errors') == [])
 
+def public_report_json(data, raw):
+    # Publish only the exact, canonical successful report. This allowlist
+    # excludes raw transactions, paths, RPC bodies and failed check details.
+    required = {'checked_blocks', 'sqlite_integrity', 'evidence_integrity',
+                'errors', 'schema', 'binding', 'verified_utc'}
+    if set(data) != required or not passing(data, data.get('checked_blocks')):
+        raise ValueError('Report contains unexpected fields or is not a PASS')
+    binding = data.get('binding')
+    if (data.get('schema') != VERIFICATION_SCHEMA or not isinstance(binding,dict)
+            or set(binding) != {'start_height','end_height','collector_sha256','archive_identity'}
+            or binding['collector_sha256'] != COLLECTOR_SHA256
+            or type(binding['start_height']) is not int or type(binding['end_height']) is not int
+            or not 0 < data['checked_blocks'] <= binding['end_height']-binding['start_height']+1):
+        raise ValueError('Unexpected report binding')
+    identity = binding['archive_identity']
+    if not isinstance(identity,dict) or set(identity) != {'database','wal'}:
+        raise ValueError('Unexpected archive identity')
+    for name,part in identity.items():
+        if name == 'wal' and part is None:
+            continue
+        if (not isinstance(part,dict) or set(part) != {'bytes','sha256'}
+                or type(part['bytes']) is not int or part['bytes'] <= 0
+                or not isinstance(part['sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',part['sha256'])):
+            raise ValueError('Unexpected database fingerprint')
+    stamp = dt.datetime.fromisoformat(data['verified_utc'])
+    if stamp.tzinfo is None or stamp > dt.datetime.now(dt.timezone.utc):
+        raise ValueError('Unexpected report timestamp')
+    if len(raw) > 16384 or raw != (json.dumps(data, indent=2, ensure_ascii=True) + '\n').encode('utf-8'):
+        raise ValueError('Unexpected report encoding or size')
+    return raw.decode('utf-8')
+
 def cached_report(root, binding, count):
     paths = sorted((root / 'reports').glob('verify-*.json'), reverse=True)
     if not paths:
@@ -100,10 +131,36 @@ def cached_report(root, binding, count):
                 and passing(data, count) and created.tzinfo is not None
                 and created.astimezone(dt.timezone.utc).replace(microsecond=0) == stamp
                 and created <= dt.datetime.now(dt.timezone.utc)):
+            public_report_json(data, raw)
             return data, raw
     except (OSError, ValueError, TypeError, AttributeError):
         pass  # An unusable cached report cannot establish integrity.
     return None
+
+def previous_public_reports(root, start, end, current_sha):
+    # Keep earlier successful report fingerprints verifiable after a new
+    # archive edition is published. Legacy reports have no archive binding.
+    reports = []
+    seen = {current_sha}
+    for path in sorted((root / 'reports').glob('verify-*.json')):
+        try:
+            if path.stat().st_size > 16384:
+                continue
+            raw = path.read_bytes()
+            data = json.loads(raw)
+            report = public_report_json(data,raw)
+            binding = data['binding']
+            if (binding['start_height'],binding['end_height']) != (start,end):
+                continue
+            sha = hashlib.sha256(raw).hexdigest()
+            if sha in seen:
+                continue
+            seen.add(sha)
+            reports.append({'checked':data['checked_blocks'],'reportUtc':data['verified_utc'],
+                            'reportSha256':sha,'reportJson':report})
+        except (OSError,ValueError,TypeError,AttributeError,KeyError):
+            continue
+    return reports
 
 def save_report(root, data, moment):
     reports = root / 'reports'
@@ -151,7 +208,8 @@ def verify_range(root, path, db, collector, start, end, count, before):
         raise ValueError('Historical evidence verification FAILED for ' + str(root))
     return {'checked': count, 'reportUtc': data['verified_utc'],
             'reportSha256': hashlib.sha256(raw).hexdigest(),
-            'identityCheckedUtc': utc(), 'method': method}
+            'identityCheckedUtc': utc(), 'method': method,
+            'reportJson': public_report_json(data, raw)}
 
 def read_range(root, start, end, collector):
     path = (root / 'data' / 'historical_native_era.sqlite3').resolve(strict=True)
@@ -174,7 +232,7 @@ def read_range(root, start, end, collector):
         if len(heights) != n:
             raise ValueError('Historical coverage inventory mismatch')
         verified = verify_range(root, path, db, collector, start, end, n, before)
-        result = {'start':start,'end':end,'captured':n,'bodyReported':body,'partial':partial,'transactionSummaries':tx,'responseBytes':size,'latestCapturedHeight':hi,'lastAcquiredUtc':last,'verification':verified}
+        result = {'start':start,'end':end,'captured':n,'bodyReported':body,'partial':partial,'transactionSummaries':tx,'responseBytes':size,'latestCapturedHeight':hi,'lastAcquiredUtc':last,'verification':verified,'previousVerificationReports':previous_public_reports(root,start,end,verified['reportSha256'])}
     return result, heights
 
 def read_live(path):

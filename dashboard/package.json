@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/build-publication-route.mjs",
+    "build": "tsc -b && vite build && node scripts/build-publication-route.mjs && node scripts/build-fingerprint-index.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
