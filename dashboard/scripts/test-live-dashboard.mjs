@@ -168,12 +168,12 @@ try {
       return {
         names: tiles.map(t => t.querySelector('span')?.textContent),
         values: tiles.map(t => t.querySelector('strong')?.textContent.trim()),
-        subtitles: tiles.some(t => t.querySelector('small')),
+        subtitles: tiles.map(t => t.querySelector('small')?.textContent.trim() ?? null),
         pulse: tiles.map(t => active(t.querySelector('strong'))),
         timeline: timeline?.querySelector('strong')?.textContent.trim(),
         timelineLabel: timeline?.querySelector('span')?.textContent,
         timelinePulse: active(timeline?.querySelector('strong')),
-        version: document.querySelector('.footer')?.textContent.includes('v1.0.8'),
+        version: document.querySelector('.footer')?.textContent.includes('v1.0.9'),
         width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
         badges: [...document.querySelectorAll('.cloud-live-indicator')].map(b => ({
           text: b.textContent.trim(), animation: getComputedStyle(b).animationName
@@ -187,7 +187,7 @@ try {
     }, name + ' initial recorded count')
     assert.deepEqual(initial.names, ['Latest recorded block', 'Transaction summaries', 'Partial responses', 'Historical blocks captured'])
     assert.deepEqual(initial.values, [format(live.latestRecordedHeight), format(historicalTransactions + live.additionalLiveTransactionSummaries), format(partial), format(historicalCaptured)])
-    assert.equal(initial.subtitles, false)
+    assert.deepEqual(initial.subtitles, [null, 'Since block ' + format(permanode.earlier.start), null, null])
     assert.equal(initial.timeline, initial.values[0])
     assert.equal(initial.timelineLabel, 'Latest recorded block')
     assert(initial.version)
@@ -236,7 +236,7 @@ try {
           coverage: coverage.textContent.trim(),
           live: badge?.textContent.trim(),
           animation: getComputedStyle(badge).animationName,
-          version: document.querySelector('.footer')?.textContent.includes('v1.0.8'),
+          version: document.querySelector('.footer')?.textContent.includes('v1.0.9'),
           width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
           analysisDisabled: document.querySelector('.trace-analysis-controls button')?.disabled
         } : null
