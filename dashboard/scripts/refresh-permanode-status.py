@@ -43,18 +43,28 @@ def load_collector(hist):
 def stable_file_identity(path, *, optional=False):
     # A WAL can contain committed database pages. Never cache on the main
     # SQLite file alone. An absent or empty WAL has no committed pages.
+    # On Windows, stat(path) and fstat(handle) can expose different ctime
+    # semantics. Compare each API's own before/after observation instead of
+    # treating a cross-API timestamp difference as a database mutation.
+    identity = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
     try:
-        with path.open('rb') as f:
-            before = os.fstat(f.fileno())
-            digest = hashlib.file_digest(f, 'sha256').hexdigest()
-            after = os.fstat(f.fileno())
-        current = path.stat()
+        path_before = path.stat()
     except FileNotFoundError:
-        if optional and not path.exists():
+        if optional:
             return None
         raise
-    identity = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
-    if not identity(before) == identity(after) == identity(current):
+    # An optional WAL disappearing after the initial observation is an error,
+    # not proof of an absent WAL. Check pathname identity with the handle open.
+    with path.open('rb') as f:
+        before = os.fstat(f.fileno())
+        digest = hashlib.file_digest(f, 'sha256').hexdigest()
+        after = os.fstat(f.fileno())
+        path_after = path.stat()
+    if (identity(before) != identity(after) or identity(path_before) != identity(path_after)
+            or before.st_size != path_before.st_size
+            or before.st_mtime_ns != path_before.st_mtime_ns
+            or (before.st_ino and path_before.st_ino and
+                (before.st_dev, before.st_ino) != (path_before.st_dev, path_before.st_ino))):
         raise ValueError('Historical database changed while hashing: ' + str(path))
     if optional and before.st_size == 0:
         return None

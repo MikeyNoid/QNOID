@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -116,6 +117,54 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'changed during verification'):
                 refresh.read_range(self.earlier,107822,279369,self.arc)
         self.assertFalse(list((self.earlier/'reports').glob('verify-*.json')))
+    def test_path_handle_ctime_difference(self):
+        # Simulate Windows os.stat and fstat exposing differing ctime values.
+        path = self.earlier/'data'/'historical_native_era.sqlite3'
+        expected = refresh.stable_file_identity(path)
+        real_fstat = os.fstat
+        def windows_fstat(fd):
+            st = real_fstat(fd)
+            return SimpleNamespace(**{k: getattr(st,k) for k in ('st_dev','st_ino','st_size','st_mtime_ns')}, st_ctime_ns=st.st_ctime_ns-1000000)
+        with patch.object(refresh.os,'fstat',side_effect=windows_fstat):
+            self.assertEqual(refresh.stable_file_identity(path),expected)
+    def test_mutation_detected_despite_ctime_difference(self):
+        path = self.earlier/'data'/'historical_native_era.sqlite3'
+        real_fstat = os.fstat
+        def windows_fstat(fd):
+            st = real_fstat(fd)
+            return SimpleNamespace(**{k: getattr(st,k) for k in ('st_dev','st_ino','st_size','st_mtime_ns')}, st_ctime_ns=st.st_ctime_ns-1000000)
+        real_digest = hashlib.file_digest
+        def mutate(f, algo):
+            out = real_digest(f,algo)
+            with path.open('ab') as write:
+                write.write(b'changed')
+            return out
+        with patch.object(refresh.os,'fstat',side_effect=windows_fstat), patch.object(refresh.hashlib,'file_digest',side_effect=mutate):
+            with self.assertRaisesRegex(ValueError,'changed while hashing'):
+                refresh.stable_file_identity(path)
+    def test_replaced_file_detected_while_handle_open(self):
+        path = self.earlier/'data'/'historical_native_era.sqlite3'
+        replacement = path.with_suffix('.replacement')
+        replacement.write_bytes(path.read_bytes())
+        real_digest = hashlib.file_digest
+        def replace(f, algo):
+            out = real_digest(f,algo)
+            os.replace(replacement,path)
+            return out
+        with patch.object(refresh.hashlib,'file_digest',side_effect=replace):
+            with self.assertRaises((ValueError,PermissionError)):
+                refresh.stable_file_identity(path)
+    def test_wal_disappearance_during_hash_is_not_absence(self):
+        path = self.root/'test-wal'
+        path.write_bytes(b'example')
+        real_digest = hashlib.file_digest
+        def remove(f, algo):
+            out = real_digest(f,algo)
+            path.unlink()
+            return out
+        with patch.object(refresh.hashlib,'file_digest',side_effect=remove):
+            with self.assertRaises((FileNotFoundError,PermissionError)):
+                refresh.stable_file_identity(path,optional=True)
     def test_no_network_during_build(self):
         with patch('socket.socket',side_effect=AssertionError('network forbidden')):
             result=refresh.build(self.root,self.live_db)
