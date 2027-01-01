@@ -162,6 +162,7 @@ export type PermanodeLive = {
   historicalEndHeight: number
   latestRecordedHeight: number
   additionalLiveBlocks: number
+  additionalLiveTransactionSummaries?: number
   liveRanges: [number, number][]
   recordingIntervalSeconds: number
 }
@@ -176,6 +177,7 @@ function validPermanodeLive(value: unknown): value is PermanodeLive {
     || s.historicalEndHeight !== 436128
     || !count(s.latestRecordedHeight)
     || !count(s.additionalLiveBlocks)
+    || (s.additionalLiveTransactionSummaries !== undefined && !count(s.additionalLiveTransactionSummaries))
     || s.recordingIntervalSeconds !== 5
     || !Array.isArray(s.liveRanges)
     || s.liveRanges.length === 0

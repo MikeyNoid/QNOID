@@ -73,7 +73,7 @@ export function TraceOverview({ onNavigate }: { onNavigate: Navigate }) {
           <div className="cloud-metric cloud-lavender"><strong>{cloudNumber(status.advancedCollections)}</strong><span>Advanced collection studies</span></div>
           <div className="cloud-metric"><strong>{cloudNumber(status.basicCollections)}</strong><span>Basic collection profiles</span></div>
         </div>
-        <p><strong className="cloud-scope">{status.archiveCoverage.bodyCoveragePercent.toFixed(4)}% verified body coverage</strong> within the recovered range from block {cloudNumber(status.archiveCoverage.startHeight)} to {cloudNumber(status.archiveCoverage.endHeight)}. {cloudNumber(status.archiveCoverage.unacceptedHeights)} heights remain without accepted body coverage.</p>
+        <p><strong className="cloud-scope">{status.archiveCoverage.bodyCoveragePercent.toFixed(4)}% verified body coverage</strong> within the recovered range from block {cloudNumber(status.archiveCoverage.startHeight)} to {cloudNumber(status.archiveCoverage.endHeight)}.</p>
         {status.archiveCoverage.nftEraContiguous && <p className="cloud-scope">No unaccepted block heights in the reconciled NFT-era window.</p>}
         <p className="cloud-note">Latest verified collection cycle: {cloudDate(status.collectionCycleUtc)}</p>
         <p className="cloud-note">Public snapshot: {cloudDate(status.publishedUtc)}</p>

@@ -143,7 +143,7 @@ function Timeline({ status, liveUtc, liveError }: {
       <div><h2>Blockchain history</h2>
         <p>{c.firstCapturedHeight !== null && c.latestRecordedHeight !== null ? <>Archive observations from block <strong>{number(c.firstCapturedHeight)}</strong> to <strong>{number(c.latestRecordedHeight)}</strong>.</> : 'Awaiting captured archive observations.'}</p>
       </div>
-      <div className="pn-timeline-total"><LiveNumber value={recovered} /><span>distinct block heights with bodies recorded</span></div>
+      <div className="pn-timeline-total">{c.latestRecordedHeight !== null ? <LiveNumber value={c.latestRecordedHeight} /> : <strong>Not published</strong>}<span>Latest recorded block</span></div>
     </div>
     <div className="hero-tags pn-timeline-live"><CloudLiveBadge publishedUtc={liveUtc} error={liveError} maxAgeMs={30000} label="LIVE · CLOUD RECORDING" /></div>
     <div className="pn-graph" role="group" aria-label={`Blockchain timeline from genesis to block ${number(c.endHeight)}. ${number(c.counts.historical)} historical block bodies, ${number(c.counts.live)} additional live bodies, ${number(c.counts.partial)} partial and ${number(c.counts.missing)} unavailable or not yet recovered.`}>
@@ -224,7 +224,10 @@ export default function PermanodePage() {
   const liveUtc = status !== snapshot && eligible ? eligible.observedUtc : undefined
 
   const captured = status ? status.earlier.captured + status.original.captured : 0
-  const total = status ? target(status.earlier) + target(status.original) : 0
+  const liveTransactions = liveUtc ? eligible?.additionalLiveTransactionSummaries : undefined
+  const transactionSummaries = status && liveTransactions !== undefined
+    ? status.earlier.transactionSummaries + status.original.transactionSummaries + liveTransactions
+    : null
   const partial = status ? status.earlier.partial + status.original.partial : 0
   return <div className="pn-page">
     <section className="hero pn-hero"><div className="eyebrow">PARANO1D · BLOCKCHAIN ARCHIVE</div><div className="pn-hero-title"><QnoidIcon name="compute" size={42} /><h1>QNOID <span>Permanode</span></h1></div><p>Now operating on dedicated cloud infrastructure, continuously recording and preserving Parano1d blockchain history for independent research and verification.</p><div className="hero-tags"><CloudLiveBadge publishedUtc={liveUtc} error={liveError} maxAgeMs={30000} label="LIVE · CLOUD RECORDING" /><span>Read-only public overview</span><span>Historical recovery + live recording</span></div></section>
@@ -232,10 +235,10 @@ export default function PermanodePage() {
     {status ? <>
       <div className="section-heading"><h2>Archive overview</h2><span className="muted">Reconciled snapshot: {date(status.publishedUtc)}</span></div>
       <div className="pn-metrics">
-        <div className="panel pn-metric"><span>Historical blocks captured</span><strong>{number(captured)}</strong><small>of {number(total)} targeted blocks</small></div>
-        <div className="panel pn-metric"><span>Latest recorded block</span>{status.live?.lastCapturedHeight != null ? <LiveNumber value={status.live.lastCapturedHeight} /> : <strong>Not published</strong>}<small>{liveUtc ? "Latest recorder observation" : "Latest published recorder snapshot"}</small></div>
-        <div className="panel pn-metric"><span>Transaction summaries</span><strong>{number(status.earlier.transactionSummaries + status.original.transactionSummaries)}</strong><small>Historical archives only</small></div>
-        <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong><small>Require evidence review</small></div>
+        <div className="panel pn-metric"><span>Latest recorded block</span>{status.coverage.latestRecordedHeight != null ? <LiveNumber value={status.coverage.latestRecordedHeight} /> : <strong>Not published</strong>}</div>
+        <div className="panel pn-metric"><span>Transaction summaries</span>{transactionSummaries !== null && validCount(transactionSummaries) ? <LiveNumber value={transactionSummaries} /> : <strong aria-label="Transaction total unavailable">—</strong>}</div>
+        <div className="panel pn-metric"><span>Partial responses</span><strong>{number(partial)}</strong></div>
+        <div className="panel pn-metric"><span>Historical blocks captured</span><strong>{number(captured)}</strong></div>
       </div>
       <section className="panel cloud-data-panel">
         <h2>Continuous blockchain recording</h2>
